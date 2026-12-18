@@ -82,6 +82,12 @@ From **20 to 29 November 2026** the prototype (Show Player, EcoFrames Listen and
 4. **Live show:** the hub sends the main mix to the hall speakers and every other track to the listeners, in sync, with live meters on its 8" screen.
 5. **After the show:** the house lights fade back up and the hub saves the session log.
 
+## The case
+
+![Three views of the Inclusia Hub in a row, on white: the black case open from behind with six green circuit cards standing on the Motherboard; the parts floating apart in an exploded view, with labels for the boards, front panel, covers and back panel; and the closed case from behind with four upright antennas and the rear connectors](images/inclusia-hub-case.jpg)
+
+*The Inclusia Hub, shown from its design files: open from behind, exploded view, and closed from behind. Card guides, rods, cables, spacers and small screws are left out of the exploded view. In the open view, the rear card guide is hidden and the cables are not shown. The case is under development (release candidate v1.0.0-rc.1); details can differ from the boards.*
+
 ## How it is built
 
 ```text
