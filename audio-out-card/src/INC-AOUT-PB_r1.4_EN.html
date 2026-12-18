@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-AOUT-PB rev 1.4: Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief</title>
+<meta name="author" content="Inclusia Hub design team (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-AOUT-PB rev 1.4"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-brief">
+
+<header class="briefhead">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Product brief</p>
+  <h1 class="title">Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief</h1>
+  <p class="briefid">INC-AOUT-PB rev 1.4 · <span class="status st-preliminary">Preliminary</span>
+   · Inclusia Hub Audio OUT Card v1.0.0-rc.1 · 2026-12-18</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>The Audio OUT Card sends the sound of the Inclusia Hub out of the box: to amplifiers, hearing loops, assistive-listening transmitters or a mixing desk, and to the operator&#x27;s headphones. Every output stays muted until the Hub switches it on. Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.</p></section>
+</header>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-page1"><span class="secno">1</span> What the card is and who it helps</h2>
+<p><strong>Inclusia Hub Audio OUT Card v1.0.0-rc.1</strong>: the plug-in card that sends the sound of the Hub out of the box. The Hub is an open-source box for accessible cinema screenings: <em>one screening for everyone</em>. The other documents are listed in <a href="#sec-page3">section 3</a>. Marks: <span class="vs vs-D" title="datasheet">[D]</span> datasheet or design document, <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-T" title="target">[T]</span> design target; OPEN: not settled yet.</p>
+<h3 id="sec-1-1"><span class="secno">1.1</span> What the card does for a screening</h3>
+<p>At an accessible screening, several sound streams run at once: the film sound, audio description and interpretation into other languages. The Hub mixes them; the Audio OUT Card sends each mix, on its own balanced line output, to the equipment that brings it to the people who use it.</p>
+<ul>
+<li><strong>Blind and partially sighted people</strong> follow the film with audio description, through an assistive-listening transmitter and personal receivers fed from one output.</li>
+<li><strong>Deaf and hard-of-hearing people</strong> who use hearing aids or cochlear implants with a telecoil, or assistive-listening receivers, get the sound from a hearing-loop driver or a transmitter on another output.</li>
+<li><strong>People who follow the film in another language</strong> get the interpretation on its own output and transmitter channel.</li>
+<li><strong>The hall</strong> gets the film sound through an amplifier and speakers, or the venue's mixing desk.</li>
+<li><strong>The operator</strong> checks any of this on headphones from the operator output.</li>
+</ul>
+<p>The Hub sets which mix goes to which output (planned firmware; OPEN). The card is <strong>open hardware</strong>: anyone can build, repair and adapt it.</p>
+<h3 id="sec-1-2"><span class="secno">1.2</span> What the card connects to</h3>
+<ul>
+<li><strong>The Hub motherboard</strong>, through the right-angle 2 × 20-pin slot header J101 on the bottom edge <span class="vs vs-D" title="datasheet">[D]</span>. It plugs in vertically, in card slot S1 to S4 (S2 by default) <span class="vs vs-D" title="datasheet">[D]</span>. The slot brings digital audio (TDM), I²C control, 5 V and 12 V; the 12 V needs the slot's 12 V jumper link fitted on the motherboard <span class="vs vs-D" title="datasheet">[D]</span>. An ID memory tells the Hub what the card is and the power it needs <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>Eight XLR sockets on the back panel</strong>, through four 4-pin leads, two channels per lead <span class="vs vs-D" title="datasheet">[D]</span>. The cable shield is joined to the chassis at the XLR socket only <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>The operator headset jack</strong> (3.5 mm, left wall of the Hub <span class="vs vs-D" title="datasheet">[D]</span>), through one 4-pin lead [D]: the sound of outputs 7 and 8 <span class="vs vs-D" title="datasheet">[D]</span>. Its microphone goes to the Audio IN Card.</li>
+</ul>
+<h2 id="sec-page2"><span class="secno">2</span> Key facts and overview</h2>
+<table class="short" id="tab-pbspec"><caption><span class="capno">Table 1.</span> Key facts of the Audio OUT Card (from <span class="id">INC-AOUT-DS</span>, which names each source; none measured yet)</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outputs</td>
+<td>8 balanced line outputs, XLR on the back panel, wired to the card <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Output level</td>
+<td>Target +15 dBu at 0 dBFS into 10 kΩ <span class="vs vs-T" title="target">[T]</span>; +15.39 dBu unloaded, +15.24 dBu into 10 kΩ, +14.87 to +15.75 dBu into 10 kΩ over part tolerances <span class="vs vs-C" title="calculated">[C]</span>; about +13.5 dBu into 600 Ω <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Frequency response</td>
+<td>−0.16 dB at 20 kHz (output filter −0.12 dB <span class="vs vs-C" title="calculated">[C]</span>, converter −0.04 dB <span class="vs vs-D" title="datasheet">[D]</span>); −3 dB at 4.1 Hz into 10 kΩ and 46 Hz into 600 Ω, at worst 4.8 Hz and 54 Hz <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Headphone output</td>
+<td>1 stereo output, same sound as outputs 7 and 8 <span class="vs vs-D" title="datasheet">[D]</span>; about 0.46 V rms into 32 Ω at full level <span class="vs vs-C" title="calculated">[C]</span>; the Hub starts at −12 dB and allows at most −3 dB until a bench heat test shows full level is safe <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Audio in</td>
+<td>TDM, 8 × 32-bit slots, 24-bit, bit clock 12.288 MHz, 48 kHz <span class="vs vs-D" title="datasheet">[D]</span>; TI PCM1690 digital-to-analogue converter (DAC) <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Muting</td>
+<td>18 photorelay switches (TLP172AM): 2 per output, 2 for the headphones; open, so muted, without power <span class="vs vs-D" title="datasheet">[D]</span>; all mute when 12 V falls below 9.80–10.60 V <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Power from the slot</td>
+<td>12 V: about 212 mA busy, about 343 mA worst case <span class="vs vs-C" title="calculated">[C]</span>, within the declared 250 mA busy and 380 mA peak <span class="vs vs-D" title="datasheet">[D]</span>. 5 V: 0.067 A busy, 0.232 A peak <span class="vs vs-C" title="calculated">[C]</span>, declared 80 mA and 240 mA <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Board</td>
+<td>65.0 × 100.0 × 1.6 mm, 6 layers, gold-flash (ENIG) finish <span class="vs vs-D" title="datasheet">[D]</span>; 422 parts in 59 lines of the parts list (BOM), top side only <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<figure id="fig-pboverview"><svg role="img" aria-label="Block drawing in three parts. On the left, the Hub motherboard mixes film sound, audio description and interpretation into eight channels and sends them as TDM digital audio, I²C control and 5 V and 12 V power to the slot header J101 of the Audio OUT Card (slot S2, or S1 to S4). Inside the dashed card edge, the audio goes from J101 to the eight-channel DAC PCM1690, then to eight balanced output stages OPA1612, then through mute switches, two per output, to the back panel. A second path takes outputs 7 and 8 from the DAC to the headphone amplifier and its own mute switches, then to the headset jack on the left wall. Below, the I/O expander and ID memory receive the I²C control and switch the mute switches on; the supplies and the 12 V supervisor receive the power and mute all outputs when 12 V is low. On the right, the back panel with eight XLR line outputs feeds an amplifier and hall speakers, a hearing-loop driver, an assistive-listening transmitter, and a mixing desk or recorder; the headset jack feeds the operator headphones. A legend tells power, audio, control and the card edge apart by line style. The text version below gives the same content." focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="600" height="250" font-family="Inclusia Sans" font-size="11">
+  <title>Audio OUT Card: how it sits in the Hub and what plugs into it</title>
+  <desc>The Hub motherboard sends eight channels of digital audio, control and power through slot header J101 to the Audio OUT Card. The card turns the audio into eight balanced line outputs on XLR sockets on the back panel and one operator headphone output. A text version is given in the document.</desc>
+  <defs>
+    <marker id="f1-oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b3d5c"/>
+    </marker>
+    <marker id="f1-op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a1240"/>
+    </marker>
+    <marker id="f1-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a3d8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
+  <text x="2" y="14" font-size="12" font-weight="bold" fill="#0b3d5c">In the Hub</text>
+  <text x="146" y="14" font-size="12" font-weight="bold" fill="#0b3d5c">Audio OUT Card (plugs into a slot)</text>
+  <text x="520" y="14" font-size="12" font-weight="bold" fill="#0b3d5c">Panel sockets and what plugs in</text>
+
+  
+  <rect x="140" y="22" width="368" height="270" fill="none" stroke="#3d4a55" stroke-width="1.2" stroke-dasharray="6,4"/>
+
+  
+  <rect x="2" y="26" width="104" height="258" rx="3" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#1a1a1a">
+    <text x="9" y="44" font-weight="bold">Hub</text>
+    <text x="9" y="58" font-weight="bold">motherboard</text>
+    <text x="9" y="82">film sound,</text>
+    <text x="9" y="96">audio</text>
+    <text x="9" y="110">description,</text>
+    <text x="9" y="124">interpretation</text>
+    <text x="9" y="148">mixed into</text>
+    <text x="9" y="162">8 channels</text>
+  </g>
+
+  
+  <rect x="150" y="26" width="50" height="258" rx="3" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#1a1a1a">
+    <text x="156" y="44" font-weight="bold">Slot</text>
+    <text x="156" y="58" font-weight="bold">header</text>
+    <text x="156" y="72" font-weight="bold">J101</text>
+    <text x="156" y="100">slot S2</text>
+    <text x="156" y="114">(S1–S4)</text>
+  </g>
+
+  
+  <g fill="#dbe9f7" stroke="#1f4e79">
+    <rect x="214" y="30" width="86" height="56" rx="3" stroke-width="1.6"/>
+    <rect x="314" y="30" width="92" height="56" rx="3"/>
+    <rect x="420" y="30" width="66" height="56" rx="3"/>
+    <rect x="314" y="150" width="92" height="40" rx="3"/>
+    <rect x="420" y="150" width="66" height="40" rx="3"/>
+  </g>
+  <rect x="214" y="204" width="192" height="34" rx="3" fill="#efe6f6" stroke="#5a3d8a"/>
+  <rect x="214" y="248" width="192" height="34" rx="3" fill="#fbeef3" stroke="#8a1240"/>
+  <g fill="#1a1a1a">
+    <text x="221" y="47" font-weight="bold">DAC</text>
+    <text x="221" y="61">8 channels</text>
+    <text x="221" y="75">PCM1690</text>
+    <text x="320" y="47" font-weight="bold">Output stages</text>
+    <text x="320" y="61">8, balanced</text>
+    <text x="320" y="75">OPA1612</text>
+    <text x="426" y="47" font-weight="bold">Mute</text>
+    <text x="426" y="61">switches</text>
+    <text x="426" y="75" font-size="9.5">2 per output</text>
+    <text x="320" y="166" font-weight="bold">Headphone</text>
+    <text x="320" y="180">amplifier</text>
+    <text x="426" y="166" font-weight="bold">Mute</text>
+    <text x="426" y="180">switches</text>
+    <text x="221" y="218">I/O expander (mute, 12 V sense,</text>
+    <text x="221" y="232">lights) and ID memory</text>
+    <text x="221" y="262">Supplies and 12 V supervisor:</text>
+    <text x="221" y="276">12 V low, all outputs mute</text>
+  </g>
+
+  
+  <g stroke="#0b3d5c" stroke-width="1.4" fill="none">
+    <line x1="106" y1="58" x2="148" y2="58" marker-end="url(#f1-oa)"/>
+    <line x1="200" y1="58" x2="212" y2="58" marker-end="url(#f1-oa)"/>
+    <line x1="300" y1="58" x2="312" y2="58" marker-end="url(#f1-oa)"/>
+    <line x1="406" y1="58" x2="418" y2="58" marker-end="url(#f1-oa)"/>
+    <line x1="486" y1="58" x2="518" y2="58" marker-end="url(#f1-oa)"/>
+    <polyline points="257,86 257,170 312,170" marker-end="url(#f1-oa)"/>
+    <line x1="406" y1="170" x2="418" y2="170" marker-end="url(#f1-oa)"/>
+    <line x1="486" y1="170" x2="518" y2="170" marker-end="url(#f1-oa)"/>
+    <line x1="582" y1="37" x2="598" y2="37" marker-end="url(#f1-oa)"/>
+    <line x1="582" y1="67" x2="598" y2="67" marker-end="url(#f1-oa)"/>
+    <line x1="582" y1="97" x2="598" y2="97" marker-end="url(#f1-oa)"/>
+    <line x1="582" y1="127" x2="598" y2="127" marker-end="url(#f1-oa)"/>
+    <line x1="582" y1="170" x2="598" y2="170" marker-end="url(#f1-oa)"/>
+  </g>
+  <g fill="#0b3d5c" font-size="10">
+    <text x="110" y="52">TDM</text>
+    <text x="262" y="134">outputs</text>
+    <text x="262" y="146">7 and 8</text>
+  </g>
+
+  
+  <g stroke="#5a3d8a" stroke-width="1.3" fill="none" stroke-dasharray="5,3">
+    <line x1="106" y1="221" x2="148" y2="221" marker-end="url(#f1-oc)"/>
+    <line x1="200" y1="221" x2="212" y2="221" marker-end="url(#f1-oc)"/>
+    <polyline points="406,221 453,221 453,192" marker-end="url(#f1-oc)"/>
+    <polyline points="406,214 498,214 498,100 470,100 470,88" marker-end="url(#f1-oc)"/>
+  </g>
+  <g fill="#5a3d8a" font-size="10">
+    <text x="110" y="215">I²C</text>
+    <text x="458" y="204" font-size="9">unmute</text>
+  </g>
+
+  
+  <g stroke="#8a1240" stroke-width="2.6" fill="none">
+    <line x1="106" y1="265" x2="148" y2="265" marker-end="url(#f1-op)"/>
+    <line x1="200" y1="265" x2="212" y2="265" marker-end="url(#f1-op)"/>
+  </g>
+  <g fill="#8a1240" font-size="10">
+    <text x="108" y="259" font-size="9">5 V, 12 V</text>
+  </g>
+
+  
+  <g fill="#fdf0d5" stroke="#8a5a00">
+    <rect x="520" y="30" width="62" height="104" rx="3"/>
+    <rect x="520" y="148" width="62" height="44" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="526" y="48" font-weight="bold">Back</text>
+    <text x="526" y="62" font-weight="bold">panel</text>
+    <text x="526" y="80">8 XLR</text>
+    <text x="526" y="94">line</text>
+    <text x="526" y="108">outputs</text>
+    <text x="526" y="163" font-weight="bold" font-size="10">Headset</text>
+    <text x="526" y="175" font-size="10">jack, left</text>
+    <text x="526" y="187" font-size="10">wall</text>
+  </g>
+
+  
+  <g fill="#e3f1df" stroke="#2e6b2e">
+    <rect x="600" y="24" width="118" height="26" rx="3"/>
+    <rect x="600" y="54" width="118" height="26" rx="3"/>
+    <rect x="600" y="84" width="118" height="26" rx="3"/>
+    <rect x="600" y="114" width="118" height="26" rx="3"/>
+    <rect x="600" y="157" width="118" height="26" rx="3"/>
+  </g>
+  <g fill="#1a1a1a" font-size="10">
+    <text x="605" y="35">Amplifier and</text>
+    <text x="605" y="46">hall speakers</text>
+    <text x="605" y="65">Hearing-loop</text>
+    <text x="605" y="76">driver</text>
+    <text x="605" y="95">Assistive-listening</text>
+    <text x="605" y="106">transmitter</text>
+    <text x="605" y="125">Mixing desk or</text>
+    <text x="605" y="136">recorder</text>
+    <text x="605" y="168">Operator</text>
+    <text x="605" y="179">headphones</text>
+  </g>
+
+  
+  <g fill="none">
+    <line x1="526" y1="224" x2="554" y2="224" stroke="#8a1240" stroke-width="2.6"/>
+    <line x1="526" y1="240" x2="554" y2="240" stroke="#0b3d5c" stroke-width="1.4"/>
+    <line x1="526" y1="256" x2="554" y2="256" stroke="#5a3d8a" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <rect x="526" y="266" width="28" height="10" stroke="#3d4a55" stroke-width="1.2" stroke-dasharray="6,4"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="560" y="228">power</text>
+    <text x="560" y="244">audio (analogue and TDM)</text>
+    <text x="560" y="260">control</text>
+    <text x="560" y="275">card edge</text>
+  </g>
+</svg><figcaption><span class="capno">Figure 1.</span> How the Audio OUT Card sits in the Hub and what plugs into it</figcaption></figure>
+<p><strong>Text version.</strong> Hub motherboard → slot header J101 (slot S2, or S1–S4): TDM audio, I²C, 5 V and 12 V. On the card: DAC (digital-to-analogue converter, PCM1690) → 8 balanced output stages (OPA1612) → mute switches, 2 per output → 8 XLR outputs, back panel → amplifier, hearing-loop driver, transmitter, mixing desk or recorder. DAC outputs 7 and 8 → headphone amplifier → mute switches → headset jack, left wall → operator headphones. I²C → I/O expander (a chip with extra on/off lines: mute, 12 V sense, lights) and ID memory; the expander unmutes the switches. 5 V and 12 V → supplies and 12 V supervisor (a chip that watches the 12 V supply), which mutes all outputs when 12 V is low.</p>
+<p><strong>Words used.</strong> <em>Balanced</em>: two signal wires and a shield; it rejects hum picked up on the cable. <em>XLR</em>: the round, locking three-pin audio connector. <em>Line level</em>: the level between audio devices. <em>dBu</em>, <em>dBFS</em>: units of audio level; 0 dBFS is the full digital level. <em>Ω, kΩ</em>: ohm and kilohm, units of resistance; 10 kΩ is a usual line input, 600 Ω a heavier, older one. <em>V rms</em>: the effective value of an alternating voltage. <em>TDM</em>: one wire set that carries several audio channels in turn. <em>photorelay</em>: a switch with no moving parts, worked by a small built-in light. <em>Hearing loop</em>: a wire loop around the hall that sends sound to hearing aids with a telecoil. <em>Phantom power</em>: 48 V <span class="vs vs-D" title="datasheet">[D]</span> sent down a cable by a microphone input. <em>I²C</em>: a two-wire control bus.</p>
+<h2 id="sec-page3"><span class="secno">3</span> Safety, status and documents</h2>
+<h3 id="sec-3-1"><span class="secno">3.1</span> Safety by design</h3>
+<ul>
+<li><strong>Muted until the Hub says so.</strong> Each output leg passes through a photorelay switch that is open, so muted, whenever it is not driven <span class="vs vs-D" title="datasheet">[D]</span>. After any start or reset, resistors hold every mute line off; the Hub's unmute command is the only &quot;go&quot; <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>Unmute after a wait.</strong> The Hub unmutes the outputs no sooner than 16 s after the card's 12 V comes up, the headphones no sooner than 20 s <span class="vs vs-D" title="datasheet">[D]</span>, so that the capacitors that block steady voltage in each output have charged. By design no thump should reach speakers or ears (to be confirmed on the bench).</li>
+<li><strong>Silence at every frequency.</strong> A muted switch alone still lets a faint trace of high-pitched sound through (about −40 dB at 20 kHz <span class="vs vs-C" title="calculated">[C]</span>), so the Hub also mutes the converter digitally, before it opens the switches.</li>
+<li><strong>Mute again when 12 V is missing.</strong> A supervisor chip that watches the 12 V supply removes the drive of every mute switch when 12 V falls below 9.80–10.60 V <span class="vs vs-C" title="calculated">[C]</span>; a sense input tells the Hub &quot;12 V missing&quot; <span class="vs vs-D" title="datasheet">[D]</span>. After a power loss or reset the card comes back muted, and the Hub repeats its start sequence <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>Phantom power by mistake.</strong> Two 100 V capacitors per leg <span class="vs vs-D" title="datasheet">[D]</span> and clamp diodes, which divert excess voltage to the supply, are designed to stand 48 V phantom power fed into an output <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li><strong>Hearing safety.</strong> Headphone volume starts at −12 dB, with a user-set maximum; the Hub never goes above −3 dB until the bench heat test allows full level <span class="vs vs-D" title="datasheet">[D]</span> (planned firmware).</li>
+</ul>
+<table class="short" id="tab-pbfacts"><caption><span class="capno">Table 2.</span> Status, licences, supporters, contact and citation</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>v1.0.0-rc.1 prototype, not for sale. Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values. The factory's parts review is pending; the parts list may still change (OPEN).</td>
+</tr>
+<tr>
+<td><strong>Licences, source</strong></td>
+<td>Hardware <span class="id">CERN-OHL-S-2</span>.0; documents CC <span class="id">BY-SA</span> 4.0; scripts MIT. Source: the EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone” and the order files, https://oshwlab.com/info765/project_vvfmarmk.</td>
+</tr>
+<tr>
+<td><strong>Supporters</strong></td>
+<td>None named in this revision; the project lead sets the wording (OPEN).</td>
+</tr>
+<tr>
+<td><strong>Contact</strong></td>
+<td>EcoFrames non-profit organisation, Greece, through the OSHWLab project page. Entered in EasyEDA Spark 2026.</td>
+</tr>
+<tr>
+<td><strong>How to cite</strong></td>
+<td>EcoFrames (2026). <em>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief</em> (<span class="id">INC-AOUT-PB</span>, revision 1.4). EcoFrames non-profit organisation, Greece.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Planned for the bench</strong> (all OPEN; the steps are in <span class="id">INC-AOUT-TP</span>): every audio figure (level, response, noise, distortion); the clock check (v1.0.0-rc.1 clocks the converter from the Hub's bit clock, with no separate clock chip <span class="vs vs-D" title="datasheet">[D]</span>; if that adds distortion, the next board version adds the chip back); clicks at mute and unmute, power-off and 12 V loss while playing; 48 V phantom power into each output and a shorted XLR pin with phantom on; heat, every part at least 10 °C below its limit at 35 °C room temperature <span class="vs vs-T" title="target">[T]</span>; the Hub firmware's start and mute sequence, not yet run on a card. Not in <span class="id">INC-AOUT-TP</span>: electromagnetic compatibility (EMC: not disturbing, and not being disturbed by, other equipment) and electrical safety, judged for the whole Hub (OPEN).</p>
+<p><strong>Documents.</strong> <strong><span class="id">INC-AOUT-PB</span></strong> product brief (this document) · <strong><span class="id">INC-AOUT-DS</span></strong> datasheet, the source of every number · <strong><span class="id">INC-AOUT-AR</span></strong> design analysis and verification report · <strong><span class="id">INC-AOUT-TP</span></strong> bring-up and test plan · <strong><span class="id">INC-AOUT-BG</span></strong> build and ordering note. Files: <code>order_files/</code> (Gerber board-making files, BOM and placement file as ordered); <code>schematic/</code> (the schematic); <code>3d/</code> (3D model, STEP and zipped); <code>data/</code> (assembly drawing, capacitor-voltage table, all 434 placement positions: 422 fitted, 12 left empty <span class="vs vs-D" title="datasheet">[D]</span>).</p>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> Prototype for use inside the Inclusia Hub only. Fit and remove the card with the box switched off. Never feed phantom power to the outputs on purpose. Read <span class="id">INC-AOUT-TP</span> before the first power-up.</p>
+</aside>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-AOUT-PB</span> revision 1.4, 2026-12-18, Preliminary.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-AOUT-PB.md</code>, built with <code>tools/docbuild.py</code> (<span class="id">INC-STD-DOC</span> rev 0.1).</li>
+<li><strong>Tools</strong>: markdown-it-py (Python 3.12), Microsoft Edge (headless), PyMuPDF; checked with veraPDF 1.30.3 (PDF/<span class="id">UA-1</span>, PDF/A-2a); EDA tool EasyEDA Pro.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. Document: Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0); hardware: <span class="id">CERN-OHL-S-2</span>.0; scripts: MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief</em> (<span class="id">INC-AOUT-PB</span>, revision 1.4). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos; a second-model review used two Gemini 4 models. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; the project lead approves each release before it is published, and this revision was approved on 18 Dec 2026.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. A prototype for use inside the Inclusia Hub; <span class="id">INC-AOUT-DS</span> is the reference for every number.</li>
+</ul>
+
+</main>
+
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-AOUT-PB rev 1.4</td></tr>
+ <tr><th scope="row">Document type</th><td>Product brief</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Inclusia Hub design team (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Independent AI-assisted reviews of the first draft: two read-only reviews and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, with the BOM and the netlist), 14 Dec 2026; every point checked against the design files (REVIEW_r1.0.md)</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB; a copy of the design as ordered), https://oshwlab.com/info765/project_vvfmarmk</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-14</td><td>Preliminary</td><td>First issue, from the design files as ordered</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-14</td><td>Preliminary</td><td>Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio OUT card Rev A, AOUT card, OUT_card, PCB1); PhotoMOS changed to photorelay (Toshiba&#x27;s term for the TLP172AM); the schematic, 3D model, placement list and assembly drawing files renamed to match; the schematic re-exported from the renamed project with the standard title block and a name line on every sheet, and two outdated sheet notes corrected (headphone gain −0.513; CS2100 note); the printed mark quoted with single spaces. No design, value or order change.</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-15</td><td>Preliminary</td><td>r1.2: naming corrections after r1.1 (former names: see 1.1): company name EcoFrames non-profit organisation; the printed mark quoted in full; official titles in the citation and the related documents. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-18</td><td>Preliminary</td><td>Related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-AOUT-DS</td><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet</td><td>1.4</td></tr><tr><td>INC-AOUT-AR</td><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report</td><td>1.4</td></tr><tr><td>INC-AOUT-TP</td><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan</td><td>1.4</td></tr><tr><td>INC-AOUT-BG</td><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note</td><td>1.4</td></tr></tbody></table>
+</section>
+</body></html>

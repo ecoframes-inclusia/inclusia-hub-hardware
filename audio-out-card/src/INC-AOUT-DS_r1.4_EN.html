@@ -1,0 +1,3069 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-AOUT-DS rev 1.4: Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet</title>
+<meta name="author" content="Inclusia Hub design team (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-AOUT-DS rev 1.4"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Datasheet</p>
+  <h1 class="title">Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet</h1>
+  <p class="subtitle">Eight balanced XLR line outputs and an operator headphone output from a TDM input, for the Inclusia Hub</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-AOUT-DS</td></tr>
+    <tr><th scope="row">Revision</th><td>1.4</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 (silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12”)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-18</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>Datasheet of the Audio OUT Card v1.0.0-rc.1: features, block diagram, the 2 × 20 slot header pinout, the eight XLR output channels on four headers and the headphone header, the DAC and analogue output chain, muting, power, the TDM C input, the I²C and expander maps, the ID record, ratings, power budget, thermal and mechanical data, test pads and the known limitations. Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-AOUT-DS rev 1.4</td></tr>
+ <tr><th scope="row">Document type</th><td>Datasheet</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 (silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12”)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Inclusia Hub design team (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Independent AI-assisted reviews of the first draft: two read-only reviews and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, with the BOM and the netlist), 14 Dec 2026; every point checked against the design files (REVIEW_r1.0.md)</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB; a copy of the design as ordered), https://oshwlab.com/info765/project_vvfmarmk</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-14</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026, from the design files as ordered (netlist, BOM and placement file of 14 Dec 2026)</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-14</td><td>Preliminary</td><td>Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio OUT card Rev A, AOUT card, OUT_card, PCB1); PhotoMOS changed to photorelay (Toshiba&#x27;s term for the TLP172AM); the schematic, 3D model, placement list and assembly drawing files renamed to match; the schematic re-exported from the renamed project with the standard title block and a name line on every sheet, and two outdated sheet notes corrected (headphone gain −0.513; CS2100 note); the printed mark quoted with single spaces. No design, value or order change.</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-15</td><td>Preliminary</td><td>r1.2: naming corrections after r1.1 (former names: see 1.1): company name EcoFrames non-profit organisation; the printed mark quoted in full; official titles in the citation and the related documents. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-18</td><td>Preliminary</td><td>Wording of the release changed to rc1; related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-AOUT-PB</td><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief</td><td>1.4</td></tr><tr><td>INC-AOUT-AR</td><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report</td><td>1.4</td></tr><tr><td>INC-AOUT-TP</td><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan</td><td>1.4</td></tr><tr><td>INC-AOUT-BG</td><td>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note</td><td>1.4</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-overview"><span class="tnum">1</span> <span class="ttext">Overview</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-1"><span class="tnum">1.1</span> <span class="ttext">Description</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-2"><span class="tnum">1.2</span> <span class="ttext">Features</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-3"><span class="tnum">1.3</span> <span class="ttext">Roles in a screening</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-1-4"><span class="tnum">1.4</span> <span class="ttext">Block diagram</span><span class="tpage">8</span></a></li><li class="toc2"><a href="#sec-compat"><span class="tnum">1.5</span> <span class="ttext">Compatibility</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-1-6"><span class="tnum">1.6</span> <span class="ttext">Identification</span><span class="tpage">9</span></a></li><li class="toc1"><a href="#sec-connectors"><span class="tnum">2</span> <span class="ttext">Connectors and pinout</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-2-1"><span class="tnum">2.1</span> <span class="ttext">Connector list</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-j101"><span class="tnum">2.2</span> <span class="ttext">J101 slot header</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-xlr"><span class="tnum">2.3</span> <span class="ttext">Output connectors J1401–J1404 (XLR harness)</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-j1201"><span class="tnum">2.4</span> <span class="ttext">J1201 operator headphones</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-testpads"><span class="tnum">2.5</span> <span class="ttext">Test pads</span><span class="tpage">13</span></a></li><li class="toc1"><a href="#sec-specs"><span class="tnum">3</span> <span class="ttext">Specifications</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-3-1"><span class="tnum">3.1</span> <span class="ttext">Absolute maximum ratings</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-3-2"><span class="tnum">3.2</span> <span class="ttext">ESD and handling</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-3-3"><span class="tnum">3.3</span> <span class="ttext">Recommended operating conditions</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-3-4"><span class="tnum">3.4</span> <span class="ttext">Tested characteristics</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-bydesign"><span class="tnum">3.5</span> <span class="ttext">Characteristics by design</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-current"><span class="tnum">3.6</span> <span class="ttext">Power consumption</span><span class="tpage">16</span></a></li><li class="toc2"><a href="#sec-3-7"><span class="tnum">3.7</span> <span class="ttext">Timing</span><span class="tpage">17</span></a></li><li class="toc1"><a href="#sec-analog"><span class="tnum">4</span> <span class="ttext">DAC and analogue outputs</span><span class="tpage">19</span></a></li><li class="toc2"><a href="#sec-4-1"><span class="tnum">4.1</span> <span class="ttext">Converter</span><span class="tpage">19</span></a></li><li class="toc2"><a href="#sec-4-2"><span class="tnum">4.2</span> <span class="ttext">Output chain per channel</span><span class="tpage">19</span></a></li><li class="toc2"><a href="#sec-4-3"><span class="tnum">4.3</span> <span class="ttext">Headphone path</span><span class="tpage">20</span></a></li><li class="toc1"><a href="#sec-mute"><span class="tnum">5</span> <span class="ttext">Muting</span><span class="tpage">21</span></a></li><li class="toc2"><a href="#sec-5-1"><span class="tnum">5.1</span> <span class="ttext">Hardware</span><span class="tpage">21</span></a></li><li class="toc2"><a href="#sec-5-2"><span class="tnum">5.2</span> <span class="ttext">Firmware order</span><span class="tpage">21</span></a></li><li class="toc1"><a href="#sec-power"><span class="tnum">6</span> <span class="ttext">Power</span><span class="tpage">23</span></a></li><li class="toc2"><a href="#sec-6-1"><span class="tnum">6.1</span> <span class="ttext">Power tree</span><span class="tpage">23</span></a></li><li class="toc2"><a href="#sec-6-2"><span class="tnum">6.2</span> <span class="ttext">Status inputs</span><span class="tpage">23</span></a></li><li class="toc2"><a href="#sec-6-3"><span class="tnum">6.3</span> <span class="ttext">Protection</span><span class="tpage">23</span></a></li><li class="toc1"><a href="#sec-thermal"><span class="tnum">7</span> <span class="ttext">Thermal</span><span class="tpage">25</span></a></li><li class="toc1"><a href="#sec-mechanical"><span class="tnum">8</span> <span class="ttext">Mechanical</span><span class="tpage">26</span></a></li><li class="toc2"><a href="#sec-8-1"><span class="tnum">8.1</span> <span class="ttext">Keep-out zones and limits</span><span class="tpage">27</span></a></li><li class="toc2"><a href="#sec-8-2"><span class="tnum">8.2</span> <span class="ttext">Board build</span><span class="tpage">27</span></a></li><li class="toc1"><a href="#sec-firmware"><span class="tnum">9</span> <span class="ttext">Firmware interface</span><span class="tpage">29</span></a></li><li class="toc2"><a href="#sec-tdm"><span class="tnum">9.1</span> <span class="ttext">TDM C input format</span><span class="tpage">29</span></a></li><li class="toc2"><a href="#sec-i2c"><span class="tnum">9.2</span> <span class="ttext">I²C map</span><span class="tpage">30</span></a></li><li class="toc2"><a href="#sec-expander"><span class="tnum">9.3</span> <span class="ttext">Expander bit map</span><span class="tpage">30</span></a></li><li class="toc2"><a href="#sec-idrecord"><span class="tnum">9.4</span> <span class="ttext">ID record</span><span class="tpage">31</span></a></li><li class="toc1"><a href="#sec-compliance"><span class="tnum">10</span> <span class="ttext">Compliance and environment</span><span class="tpage">33</span></a></li><li class="toc1"><a href="#sec-limitations"><span class="tnum">11</span> <span class="ttext">Known limitations</span><span class="tpage">34</span></a></li><li class="toc1"><a href="#sec-abbr"><span class="tnum">12</span> <span class="ttext">Abbreviations</span><span class="tpage">36</span></a></li><li class="toc1"><a href="#sec-related"><span class="tnum">13</span> <span class="ttext">Related documents and resources</span><span class="tpage">37</span></a></li><li class="toc1"><a href="#u-annex-a-value-sources"><span class="tnum"></span> <span class="ttext">Annex A: Value sources</span><span class="tpage">38</span></a></li><li class="toc1"><a href="#u-annex-b-typical-characteristics"><span class="tnum"></span> <span class="ttext">Annex B: Typical characteristics</span><span class="tpage">39</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">40</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-overview"><span class="secno">1</span> Overview</h2>
+<p><strong>Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.</strong> Every number carries a marker: <span class="vs vs-D" title="datasheet">[D]</span> from a part datasheet or a design document, <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-T" title="target">[T]</span> a target or a plan. OPEN marks a value or a question the sources do not settle. Source names such as <span class="id">AOUT-CALC</span> are evidence IDs; Annex A lists them. Datasheets are cited by maker and part number.</p>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Description</h3>
+<p>The Audio OUT Card v1.0.0-rc.1 is a plug-in card for the Inclusia Hub, an open-source box for accessible cinema screenings (<em>one screening for everyone</em>). The Hub receives the film sound, audio description and interpretation, mixes them, and sends eight channels of digital audio to this card. The card turns them into eight balanced analogue line outputs. They go to XLR sockets on the Hub's back panel, and from there to amplifiers, hearing-loop drivers, assistive-listening transmitters or a mixing desk. An operator headphone output lets the operator listen in.</p>
+<p>The motherboard sends the eight channels on the slot's TDM C bus [D <span class="id">AOUT-REQ</span>]. A TI PCM1690 eight-channel converter (U301) makes eight differential analogue signals. Each channel then passes a TI OPA1612 filter and line driver, a solid-state mute switch on each leg, protection parts and a DC block, and leaves the card on a JST XH header, two channels per header [D <span class="id">AOUT-NET</span>]. A Nisshinbo (formerly JRC) NJM4556AM amplifier (U1201) drives the headphones from channels 7 and 8 [D <span class="id">AOUT-NET</span>].</p>
+<p>Every output is muted by hardware until the Hub unmutes it. The mute switches are photorelays that are open when their LED is off, so an unpowered or reset card is silent; the outputs mute again by themselves if the 12 V supply falls too low [D <span class="id">AOUT-REQ</span>, <span class="id">AOUT-NET</span>].</p>
+<p>The card sits in slot S2 of the default box; audio cards may use slots S1 to S4 [D <span class="id">AOUT-REQ</span>]. It needs the slot's 5 V and 12 V; the 12 V jumper of the slot must be fitted [D <span class="id">AOUT-REQ</span>, slot standard v0.8.1 §5.4].</p>
+<h3 id="sec-1-2"><span class="secno">1.2</span> Features</h3>
+<ul>
+<li>Eight balanced line outputs, OUT1–OUT8, on four 4-pin JST XH headers J1401–J1404 (hot and cold of two channels each), wired to XLR sockets on the back panel; the cable shield is bonded at the XLR only [D <span class="id">AOUT-NET</span>, <span class="id">AOUT-REQ</span>].</li>
+<li>Output level at 0 dBFS: +15.39 dBu balanced with no load and about +15.24 dBu into 10 kΩ, at the nominal converter supply of 5.04 V; +14.87 to +15.75 dBu into 10 kΩ over the supply and resistor tolerances, +14.33 to +16.26 dBu with the converter's maximum gain error; about +13.5 dBu into 600 Ω [C <span class="id">INC-AOUT-AR</span>].</li>
+<li>Eight-channel 24-bit converter TI PCM1690: 113 dB dynamic range and −94 dB THD+N (typical, TI, 48 kHz) [D TI SBAS448B §6].</li>
+<li>Per channel: TI OPA1612 second-order low-pass filter and differential-to-single-ended stage (gain 0.8, 51 kHz, Q 0.70) and a unity inverter for the cold leg [C <span class="id">AOUT-CALC</span>; D <span class="id">AOUT-NET</span>].</li>
+<li>Hardware mute: one Toshiba TLP172AM photorelay in series with each leg (16 for the outputs, 2 for the headphones), open = muted when unpowered [D <span class="id">AOUT-NET</span>, Toshiba TLP172AM].</li>
+<li>Fail-safe mute drive: a TI TPS3808 supervisor removes the LED supply of every photorelay when 12 V falls below 9.80–10.60 V or when the Hub clears the global unmute bit [C <span class="id">AOUT-CALC</span>; D <span class="id">AOUT-NET</span>].</li>
+<li>Protection against 48 V phantom power fed back into an output: 100 V DC-block capacitors (2 × 4.7 µF per leg), 47 Ω surge resistor, BAV99 clamps to the rails, 22 kΩ bleeder [D <span class="id">AOUT-NET</span>; C <span class="id">AOUT-CALC</span>].</li>
+<li>Operator headphone output on J1201: NJM4556AM, gain −0.513, 0.46 V rms (6.6 mW) into 32 Ω at 0 dBFS, with its own photorelay mute and 220 µF coupling [C <span class="id">AOUT-CALC</span>; D <span class="id">AOUT-NET</span>].</li>
+<li>TDM C input: 8 slots × 32 bit (24-bit data), 48 kHz, bit clock 12.288 MHz, which is also the converter's system clock [D <span class="id">AOUT-REQ</span>, <span class="id">AOUT-DSR</span>].</li>
+<li>Card logic: I²C buffer TCA9517A (U102), I/O expander TCA9535 at 0x24 (U1301), open-drain interrupt buffer SN74LVC1G07 (U103), ID EEPROM AT24CS02 at 0x50 (U101) [D <span class="id">AOUT-NET</span>].</li>
+<li>Supplies made on the card: 3.3 V (<span class="id">AMS1117-3</span>.3, U201) from 5 V; the converter's analogue 5 V (TPS7A4901, U202) and a 6 V mid-rail reference (VMID, buffered by U204) from 12 V [D <span class="id">AOUT-NET</span>].</li>
+<li>Two red status LEDs (LED1301, LED1302) under firmware control [D <span class="id">AOUT-NET</span>].</li>
+<li>65.0 × 100.0 × 1.6 mm, 6 layers, ENIG; 422 parts on the top side, fitted by the factory (order submitted); 12 positions not fitted (R102 and 11 bare test pads) [D <span class="id">AOUT-ORD</span>].</li>
+</ul>
+<h3 id="sec-1-3"><span class="secno">1.3</span> Roles in a screening</h3>
+<table class="short" id="tab-roles"><caption><span class="capno">Table 1.</span> What each function does for an accessible screening</caption>
+<thead>
+<tr>
+<th scope="col">Function</th>
+<th scope="col">What it does for the audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eight balanced line outputs</td>
+<td>Feed the cinema amplifier, a hearing-loop driver, an assistive-listening transmitter or a mixing desk, so that film sound, audio description and interpretation reach every listener in the way that suits them</td>
+</tr>
+<tr>
+<td>Muted until the Hub says go</td>
+<td>Designed so that a power-up, a reset or a re-plug never sends a thump or noise into a hearing loop, a headset or the hall <span class="vs vs-T" title="target">[T]</span>; to be checked on the built cards</td>
+</tr>
+<tr>
+<td>Mute on low 12 V</td>
+<td>Designed so that a failing supply mutes the outputs instead of sending distorted sound [T <span class="id">AOUT-TST</span>]. With a fast 12 V drop at full scale, a short clipped burst before the mute is possible; at −6 dBFS there is none (<a href="#sec-mute">section 5</a>) [C <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Phantom-power protection</td>
+<td>Designed so that a desk or a transmitter with 48 V phantom power switched on does not damage the output <span class="vs vs-T" title="target">[T]</span>; to be tested on the built cards</td>
+</tr>
+<tr>
+<td>Operator headphones</td>
+<td>The operator can listen to the audio description or the interpretation before and during a show</td>
+</tr>
+<tr>
+<td>ID memory</td>
+<td>Tells the Hub what card it is and how much power it needs, so the Hub can budget its supplies [D slot standard v0.8.1 §7]</td>
+</tr>
+<tr>
+<td>Open hardware</td>
+<td>A cinema, a school or a community group can build, repair and adapt the card</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-1-4"><span class="secno">1.4</span> Block diagram</h3>
+<figure id="fig-block"><svg role="img" aria-label="Block diagram of the Audio OUT Card inside a dashed card edge. On the left are the J101 slot pins: TDM C bit clock, frame sync and data in on pins 31, 32 and 33; the slot I²C bus on pins 3 and 5; INT_N on pin 16; the ID bus on pins 27 and 28; and the power pins for 5 V, 12 V and the slot 3.3 V. On the right are the output headers J1401 to J1404, two channels each, and the headphone header J1201. In the top band the TDM lines pass 100 Ω series resistors into the converter U301, which feeds eight output stages with OPA1612 op amps; each of the 16 output legs then passes a build-out resistor, a photorelay mute, a clamp, a surge resistor, a DC block, a bleeder and an RF filter to the headers. Below them the headphone amplifier U1201 takes channels 7 and 8 and drives J1201 through its own photorelay mutes. The middle band holds the I²C buffer U102, the interrupt buffer U103, the ID EEPROM U101, the I/O expander U1301 and the mute drive with the supervisor U203. The lower band holds the supplies: the 3.3 V regulator U201 from 5 V, the 12 V filter FB201, the converter supply U202 behind a pre-drop resistor, the VMID reference and a list of the 12 V loads. Thick lines are power, thin solid lines audio and TDM, dashed lines control. The text version below the figure gives the same content." focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 640" width="700" height="640" font-family="Inclusia Sans" font-size="11">
+  <title>Audio OUT Card block diagram</title>
+  <defs>
+    <marker id="f1-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b3d5c"/>
+    </marker>
+    <marker id="f1-mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a1240"/>
+    </marker>
+    <marker id="f1-mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a3d8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="640" fill="#ffffff"/>
+
+  
+  <rect x="90" y="14" width="508" height="612" fill="none" stroke="#3d4a55" stroke-width="1.2" stroke-dasharray="6,4"/>
+
+  
+  <g fill="#fdf0d5" stroke="#8a5a00">
+    <rect x="4" y="24" width="92" height="78" rx="3"/>
+    <rect x="4" y="256" width="92" height="40" rx="3"/>
+    <rect x="4" y="306" width="92" height="40" rx="3"/>
+    <rect x="4" y="366" width="92" height="40" rx="3"/>
+    <rect x="4" y="444" width="92" height="40" rx="3"/>
+    <rect x="4" y="500" width="92" height="40" rx="3"/>
+    <rect x="4" y="566" width="92" height="54" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="10" y="39" font-weight="bold">J101</text>
+    <text x="10" y="53">pins 31, 32, 33</text>
+    <text x="10" y="67">TDM C BCLK,</text>
+    <text x="10" y="81">WS, DOUT in</text>
+    <text x="10" y="95">12.288 MHz</text>
+    <text x="10" y="271" font-weight="bold">pins 3, 5</text>
+    <text x="10" y="285">slot I²C</text>
+    <text x="10" y="321" font-weight="bold">pin 16</text>
+    <text x="10" y="335">INT_N out</text>
+    <text x="10" y="381" font-weight="bold">pins 27, 28</text>
+    <text x="10" y="395">ID bus</text>
+    <text x="10" y="459" font-weight="bold">pins 2, 4</text>
+    <text x="10" y="473">5 V</text>
+    <text x="10" y="515" font-weight="bold">pin 15</text>
+    <text x="10" y="529">12 V (jumper)</text>
+    <text x="10" y="581" font-weight="bold">pins 1, 17</text>
+    <text x="10" y="595">slot 3.3 V</text>
+    <text x="10" y="609">≤ 5 mA</text>
+  </g>
+
+  
+  <g fill="#fdf0d5" stroke="#8a5a00">
+    <rect x="588" y="24" width="108" height="40" rx="3"/>
+    <rect x="588" y="72" width="108" height="40" rx="3"/>
+    <rect x="588" y="120" width="108" height="40" rx="3"/>
+    <rect x="588" y="168" width="108" height="40" rx="3"/>
+    <rect x="588" y="218" width="108" height="54" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="594" y="39" font-weight="bold">J1401</text>
+    <text x="594" y="53">OUT1, OUT2</text>
+    <text x="594" y="87" font-weight="bold">J1402</text>
+    <text x="594" y="101">OUT3, OUT4</text>
+    <text x="594" y="135" font-weight="bold">J1403</text>
+    <text x="594" y="149">OUT5, OUT6</text>
+    <text x="594" y="183" font-weight="bold">J1404</text>
+    <text x="594" y="197">OUT7, OUT8</text>
+    <text x="594" y="233" font-weight="bold">J1201</text>
+    <text x="594" y="247">headphones</text>
+    <text x="594" y="261">L, R, GND</text>
+  </g>
+
+  
+  <g fill="#dbe9f7" stroke="#1f4e79">
+    <rect x="110" y="24" width="68" height="78" rx="3"/>
+    <rect x="190" y="24" width="94" height="126" rx="3" stroke-width="1.6"/>
+    <rect x="296" y="24" width="114" height="126" rx="3"/>
+    <rect x="422" y="24" width="154" height="184" rx="3"/>
+    <rect x="296" y="218" width="190" height="64" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="116" y="39" font-weight="bold">R106–R108</text>
+    <text x="116" y="53">100 Ω</text>
+    <text x="116" y="67">series</text>
+    <text x="196" y="39" font-weight="bold">U301</text>
+    <text x="196" y="53" font-weight="bold">PCM1690</text>
+    <text x="196" y="67">8-channel DAC</text>
+    <text x="196" y="81">I²C 0x4E</text>
+    <text x="196" y="95">SCKI = BCK</text>
+    <text x="196" y="109">VCC_A, 3V3</text>
+    <text x="196" y="123">8 differential</text>
+    <text x="196" y="137">outputs</text>
+    <text x="302" y="39" font-weight="bold">Output stage ×8</text>
+    <text x="302" y="53">U401–U1101</text>
+    <text x="302" y="67">OPA1612</text>
+    <text x="302" y="81">MFB low-pass,</text>
+    <text x="302" y="95">gain 0.8, 51 kHz</text>
+    <text x="302" y="109">inverter makes</text>
+    <text x="302" y="123">the cold leg</text>
+    <text x="302" y="137">→ hot + cold</text>
+    <text x="428" y="39" font-weight="bold">Per leg (×16)</text>
+    <text x="428" y="53">22 Ω build-out</text>
+    <text x="428" y="67">TLP172AM photorelay</text>
+    <text x="428" y="81">mute (open = muted)</text>
+    <text x="428" y="95">BAV99 clamp, 100 kΩ</text>
+    <text x="428" y="109">bias to VMID</text>
+    <text x="428" y="123">47 Ω surge resistor</text>
+    <text x="428" y="137">DC block 2 × 4.7 µF 100 V</text>
+    <text x="428" y="151">22 kΩ bleeder</text>
+    <text x="428" y="165">ferrite + 1 nF to GND</text>
+    <text x="428" y="179">no shield pin: shield</text>
+    <text x="428" y="193">at the XLR only</text>
+    <text x="302" y="233" font-weight="bold">Headphone amp U1201</text>
+    <text x="302" y="247">NJM4556AM, gain −0.513, from</text>
+    <text x="302" y="261">OUT7/OUT8 hot; 47 Ω, photorelay</text>
+    <text x="302" y="275">K1201/K1202, 220 µF</text>
+  </g>
+
+  
+  <g fill="none" stroke="#0b3d5c" stroke-width="1.2" marker-end="url(#f1-ma)">
+    <line x1="96" y1="63" x2="108" y2="63"/>
+    <line x1="178" y1="63" x2="188" y2="63"/>
+    <line x1="284" y1="87" x2="294" y2="87"/>
+    <line x1="410" y1="87" x2="420" y2="87"/>
+    <line x1="576" y1="44" x2="586" y2="44"/>
+    <line x1="576" y1="92" x2="586" y2="92"/>
+    <line x1="576" y1="140" x2="586" y2="140"/>
+    <line x1="576" y1="188" x2="586" y2="188"/>
+    <line x1="486" y1="245" x2="586" y2="245"/>
+    <line x1="353" y1="150" x2="353" y2="216"/>
+  </g>
+
+  
+  <g fill="#ece6f5" stroke="#5a3d8a">
+    <rect x="110" y="256" width="96" height="54" rx="3"/>
+    <rect x="110" y="320" width="96" height="40" rx="3"/>
+    <rect x="110" y="370" width="96" height="40" rx="3"/>
+    <rect x="220" y="290" width="164" height="132" rx="3"/>
+    <rect x="398" y="290" width="178" height="132" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="116" y="271" font-weight="bold">U102</text>
+    <text x="116" y="285">TCA9517A</text>
+    <text x="116" y="299">I²C buffer</text>
+    <text x="116" y="335" font-weight="bold">U103</text>
+    <text x="116" y="349">open-drain INT</text>
+    <text x="116" y="385" font-weight="bold">U101 AT24CS02</text>
+    <text x="116" y="399">ID record 0x50</text>
+    <text x="226" y="305" font-weight="bold">U1301 TCA9535, 0x24</text>
+    <text x="226" y="319">I/O expander</text>
+    <text x="226" y="333">P0.0–P0.7: OUT1–8 on</text>
+    <text x="226" y="347">P1.0: global unmute</text>
+    <text x="226" y="361">P1.1: 12 V present (in)</text>
+    <text x="226" y="375">P1.2, P1.3: status LEDs</text>
+    <text x="226" y="389">P1.4: headphones on</text>
+    <text x="226" y="403">pull-downs = muted</text>
+    <text x="404" y="305" font-weight="bold">Mute drive</text>
+    <text x="404" y="319">U203 TPS3808 watches 12V_A:</text>
+    <text x="404" y="333">below 9.8–10.6 V, or global</text>
+    <text x="404" y="347">unmute = 0 → mute</text>
+    <text x="404" y="361">Q201, Q202 switch 12V_LED</text>
+    <text x="404" y="375">to the photorelay LEDs;</text>
+    <text x="404" y="389">one MMBT3904 per channel</text>
+    <text x="404" y="403">and one for the headphones</text>
+  </g>
+
+  
+  <g fill="none" stroke="#5a3d8a" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#f1-mc)">
+    <line x1="96" y1="276" x2="108" y2="276"/>
+    <polyline points="206,296 213,296 213,320 218,320"/>
+    <polyline points="158,256 158,166 237,166 237,152"/>
+    <polyline points="220,340 213,340 213,345 208,345"/>
+    <line x1="110" y1="326" x2="98" y2="326"/>
+    <line x1="96" y1="386" x2="108" y2="386"/>
+    <line x1="384" y1="340" x2="396" y2="340"/>
+    <line x1="540" y1="290" x2="540" y2="210"/>
+    <line x1="420" y1="290" x2="420" y2="284"/>
+  </g>
+  <text x="163" y="180" fill="#5a3d8a">I²C</text>
+  <text x="544" y="284" fill="#5a3d8a">mute</text>
+
+  
+  <g fill="#fbe3ea" stroke="#8a1240">
+    <rect x="110" y="444" width="140" height="40" rx="3"/>
+    <rect x="110" y="500" width="100" height="40" rx="3"/>
+    <rect x="110" y="566" width="140" height="40" rx="3"/>
+    <rect x="270" y="496" width="150" height="62" rx="3"/>
+    <rect x="270" y="568" width="150" height="48" rx="3"/>
+    <rect x="440" y="444" width="136" height="172" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="116" y="459" font-weight="bold">U201 AMS1117-3.3</text>
+    <text x="116" y="473">3V3: DAC VDD, logic</text>
+    <text x="116" y="515" font-weight="bold">FB201</text>
+    <text x="116" y="529">→ 12V_A</text>
+    <text x="116" y="581" font-weight="bold">U101, U102 side A</text>
+    <text x="116" y="595">only</text>
+    <text x="276" y="511" font-weight="bold">3 × 100 Ω pre-drop</text>
+    <text x="276" y="525" font-weight="bold">U202 TPS7A4901</text>
+    <text x="276" y="539">VCC_A about 5.04 V</text>
+    <text x="276" y="553">(DAC analogue)</text>
+    <text x="276" y="583" font-weight="bold">VMID: R215/R216,</text>
+    <text x="276" y="597">U204 buffer, about 6 V</text>
+    <text x="276" y="611">(half of 12V_A)</text>
+    <text x="446" y="459" font-weight="bold">12V_A feeds</text>
+    <text x="446" y="473">8 output stages</text>
+    <text x="446" y="487">VMID buffer</text>
+    <text x="446" y="501">headphone amp</text>
+    <text x="446" y="515">BAV99 clamp rail</text>
+    <text x="446" y="529">mute LED supply</text>
+    <text x="446" y="543">(12V_LED)</text>
+    <text x="446" y="557">12 V present divider</text>
+    <text x="446" y="571">supervisor sense</text>
+    <text x="446" y="585">DAC LDO (through</text>
+    <text x="446" y="599">the pre-drop)</text>
+  </g>
+
+  
+  <g fill="none" stroke="#8a1240" stroke-width="3" marker-end="url(#f1-mp)">
+    <line x1="96" y1="464" x2="106" y2="464"/>
+    <line x1="96" y1="520" x2="106" y2="520"/>
+    <line x1="96" y1="586" x2="106" y2="586"/>
+    <line x1="210" y1="520" x2="266" y2="520"/>
+    <polyline points="258,520 258,592 266,592"/>
+    <polyline points="258,520 258,430 436,430 436,440"/>
+  </g>
+
+  <text x="300" y="633" fill="#3d4a55" font-size="10">Thick: power. Thin solid: audio and TDM. Dashed: control.</text>
+</svg><figcaption><span class="capno">Figure 1.</span> Block diagram of the Audio OUT Card. Slot pins are on the left, output headers on the right</figcaption></figure>
+<p><strong>Text version.</strong> Line styles: power thick, audio and TDM thin solid, control dashed.</p>
+<ul>
+<li>TDM input: J101 pins 31, 32, 33 (TDM C bit clock, frame sync, data; 12.288 MHz) → R106, R107, R108 (100 Ω in series) → U301 BCK, LRCK, DIN. The bit clock also drives the converter's system clock SCKI through the 0 Ω link R304.</li>
+<li>Converter U301 (PCM1690, I²C 0x4E, analogue supply VCC_A, digital supply 3V3) → eight differential outputs → eight output stages U401–U1101 (OPA1612: a multiple-feedback low-pass filter with gain 0.8 makes the hot leg; a unity inverter makes the cold leg).</li>
+<li>Each of the 16 legs → 22 Ω build-out → photorelay mute (TLP172AM, open = muted) → node held at VMID through 100 kΩ, BAV99 clamp to GND and 12V_A → 47 Ω surge resistor → DC block 2 × 4.7 µF 100 V → 22 kΩ bleeder to GND → ferrite and 1 nF to GND → header J1401 (OUT1, OUT2), J1402 (OUT3, OUT4), J1403 (OUT5, OUT6) or J1404 (OUT7, OUT8). The headers carry no shield pin; the shield is bonded at the XLR.</li>
+<li>Headphones: the hot legs of channels 7 and 8 → U1201 (NJM4556AM, gain −0.513) → 47 Ω → photorelay K1201, K1202 → 220 µF → J1201 (L, R, GND, GND).</li>
+<li>Control: J101 pins 3 and 5 (slot I²C) → U102 (TCA9517A) → U301 and the expander U1301 (TCA9535, 0x24). U1301 switches each channel's mute (P0.0–P0.7), the global unmute (P1.0), the two status LEDs (P1.2, P1.3) and the headphone mute (P1.4), and reads &quot;12 V present&quot; (P1.1). Its interrupt goes through U103 (open drain) to J101 pin 16 (INT_N). J101 pins 27 and 28 (ID bus) → ID EEPROM U101 (AT24CS02, 0x50).</li>
+<li>Mute drive: U203 (TPS3808) watches 12V_A and the global unmute bit; Q201 and Q202 switch the photorelay LED supply 12V_LED; one MMBT3904 per channel and one for the headphones switches each LED string.</li>
+<li>Power: J101 pins 2 and 4 (5 V) → U201 (<span class="id">AMS1117-3</span>.3) → 3V3 for the converter's digital side and the logic. J101 pin 15 (12 V) → FB201 → 12V_A for the output stages, the VMID buffer, the headphone amplifier, the clamp rail, the mute LED supply, the 12 V present divider and the supervisor; 12V_A → 3 × 100 Ω pre-drop → U202 (TPS7A4901) → VCC_A about 5.04 V for the converter's analogue side; 12V_A → R215/R216 divider → U204 buffer → VMID about 6 V. J101 pins 1 and 17 (slot 3.3 V, ≤ 5 mA) → U101 and side A of U102 only.</li>
+</ul>
+<h3 id="sec-compat"><span class="secno">1.5</span> Compatibility</h3>
+<table class="short" id="tab-compat"><caption><span class="capno">Table 2.</span> What this datasheet revision applies to</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board</td>
+<td>Inclusia Hub Audio OUT Card v1.0.0-rc.1; back silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12” [D <span class="id">AOUT-GBR</span>]</td>
+</tr>
+<tr>
+<td>This document</td>
+<td><span class="id">INC-AOUT-DS</span> revision 1.4 (Preliminary), 2026-12-18</td>
+</tr>
+<tr>
+<td>Order files</td>
+<td>Gerber zip, BOM and placement file of 14 Dec 2026, in <code>order_files/</code>; <span class="id">SHA-256</span> in <span class="id">INC-AOUT-BG</span> [D <span class="id">AOUT-ORD</span>]</td>
+</tr>
+<tr>
+<td>Slot standard</td>
+<td>Inclusia slot standard v0.8 / v0.8.1: pinout, supplies, ID record v1, mechanics <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Motherboard</td>
+<td>Inclusia Hub motherboard with slots to v0.8.x; slot S2 in the default box plan (S1–S4 allowed), 12 V jumper fitted, TDM C to the slot through the motherboard's per-slot buffers [D <span class="id">AOUT-REQ</span>, <span class="id">AOUT-REV</span>]</td>
+</tr>
+<tr>
+<td>Hub firmware</td>
+<td>Not written (OPEN). The card driver is planned to follow the firmware brief <span class="id">AOUT-FW</span> and <a href="#sec-firmware">section 9</a> <span class="vs vs-T" title="target">[T]</span></td>
+</tr>
+<tr>
+<td>Back panel and harness</td>
+<td>Eight XLR sockets and the operator headset jack with their leads, from the enclosure design; the panel wiring is not part of this card (OPEN here, <a href="#sec-limitations">section 11</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>JLCPCB has not yet finished its review of the order. The order BOM lists LCSC C6186 for U201 (<span class="id">AMS1117-3</span>.3), but JLCPCB's order page showed no supplier for it after submission, so the BOM may still change after that review (OPEN, <a href="#sec-limitations">section 11</a>) [D <span class="id">AOUT-ORD</span>, <span class="id">AOUT-JLC</span>]. The build and ordering note <span class="id">INC-AOUT-BG</span> holds the rc1 file list.</p>
+<h3 id="sec-1-6"><span class="secno">1.6</span> Identification</h3>
+<ul>
+<li>Back silkscreen: “INCLUSIA AUDIO OUT CARD”, “REV A 2026-12”, “Designed in Dryopi 2026”, “<span class="id">CERN-OHL-S-2</span>.0”, the EcoFrames mark, an open-hardware gear, a QR code to the project's video channel, the pin labels of J1401–J1404 and J1201, and a test-pad table, and a label at every test pad except TP1507 [D <span class="id">AOUT-GBR</span>]. The silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12” on the ordered cards marks Audio OUT Card v1.0.0-rc.1.</li>
+<li>Top silkscreen: 92 of the 434 part positions carry a printed designator; the others did not fit. A builder finds them in the assembly drawing <code>data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_assembly_drawing.pdf</code>, or by their centre in the placement list <code>data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv</code> of this release, which also lists R102 and the test pads [D <span class="id">AOUT-GBR</span>, <span class="id">AOUT-ORD</span>].</li>
+<li>ID EEPROM: AT24CS02 at 0x50 on the ID bus. Its factory serial number reads at device address 0x58, word address 0x80, 16 bytes read from the start [D Microchip DS20006330A]. The record content is in <a href="#sec-idrecord">section 9.4</a>.</li>
+</ul>
+<h2 id="sec-connectors"><span class="secno">2</span> Connectors and pinout</h2>
+<h3 id="sec-2-1"><span class="secno">2.1</span> Connector list</h3>
+<table class="short" id="tab-conn"><caption><span class="capno">Table 3.</span> Connectors (order BOM and netlist)</caption>
+<thead>
+<tr>
+<th scope="col">Ref</th>
+<th scope="col">Part [D <span class="id">AOUT-NET</span>]</th>
+<th scope="col">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J101</td>
+<td>2 × 20 right-angle pin header, 2.54 mm (<span class="id">B-2100R40P-B110</span>, LCSC C124369)</td>
+<td>Slot connector to the motherboard, on the bottom edge; through-hole, soldered by hand by JLCPCB [D <span class="id">AOUT-ORD</span>]</td>
+</tr>
+<tr>
+<td>J1401–J1404</td>
+<td>JST <span class="id">S4B-XH-A</span>, 4 pins, 2.5 mm pitch, side entry (LCSC C157925)</td>
+<td>OUT1–OUT8: leads to the back-panel XLR sockets, two channels per header (<a href="#sec-xlr">section 2.3</a>); through-hole, soldered by hand by JLCPCB</td>
+</tr>
+<tr>
+<td>J1201</td>
+<td>JST <span class="id">S4B-XH-A</span> (LCSC C157925)</td>
+<td>Lead to the operator headset jack: headphones L, R and ground (<a href="#sec-j1201">section 2.4</a>)</td>
+</tr>
+<tr>
+<td>TP1501, TP1505–TP1514</td>
+<td>Bare pads (11)</td>
+<td>Bring-up test points (<a href="#sec-testpads">section 2.5</a>); not fitted</td>
+</tr>
+</tbody>
+</table>
+<p>The mating parts are not on the BOM: a JST <span class="id">XHP-4</span> housing with XH crimp contacts for each header [D JST XH catalogue]. The JST XH series is rated 3 A and 250 V, −25 to +85 °C including self-heating [D JST <span class="id">T-1-2187</span> §3, <span class="id">AOUT-DSR</span>].</p>
+<h3 id="sec-j101"><span class="secno">2.2</span> J101 slot header</h3>
+<p>The header follows slot standard v0.8 in the Raspberry Pi 40-pin order. Pin 1 is at the front end of the card; the odd row (row A) is nearer the card plane <span class="vs vs-D" title="datasheet">[D]</span>. Pin 1 has the square pad.</p>
+<p>Type codes: P power, G ground, I input to the card (from the motherboard), O output from the card, IO both ways, OD open-drain output, NC not connected. The slot standard names directions from the motherboard; this table names them from the card.</p>
+<table id="tab-j101"><caption><span class="capno">Table 4.</span> J101 pin map; all entries <span class="vs vs-D" title="datasheet">[D]</span> from the order netlist (<span class="id">AOUT-NET</span>) and slot standard v0.8.1 unless marked</caption>
+<thead>
+<tr>
+<th scope="col">Pin</th>
+<th scope="col">Name</th>
+<th scope="col">Type</th>
+<th scope="col">Voltage domain</th>
+<th scope="col">Function</th>
+<th scope="col">State at reset</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3V3_SLOT</td>
+<td>P</td>
+<td>Slot 3.3 V</td>
+<td>Supply for U101 and the slot side (A) of U102</td>
+<td>On while the slot is powered</td>
+<td>≤ 5 mA in all; never joined to the card's own 3.3 V</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5V_SLOT</td>
+<td>P</td>
+<td>5 V</td>
+<td>Card logic supply, to U201</td>
+<td>Off until the motherboard enables the slot</td>
+<td>2.2 kΩ bleeder R201 on the card</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SLOT_SDA</td>
+<td>IO</td>
+<td>Slot 3.3 V</td>
+<td>Slot I²C data, to U102 side A</td>
+<td>High impedance</td>
+<td>4.7 kΩ pull-up on the motherboard; none on the card</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5V_SLOT</td>
+<td>P</td>
+<td>5 V</td>
+<td>As pin 2</td>
+<td>As pin 2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>5</td>
+<td>SLOT_SCL</td>
+<td>I</td>
+<td>Slot 3.3 V</td>
+<td>Slot I²C clock, to U102 side A</td>
+<td>High impedance</td>
+<td>As pin 3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>GND</td>
+<td>G</td>
+<td>–</td>
+<td>Ground</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>7</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>SYNC_400K, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>8</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>Slot UART, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>9</td>
+<td>GND</td>
+<td>G</td>
+<td>–</td>
+<td>Ground</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>10</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>Slot UART, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>11</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>RESET_N, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>12</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>TDM A bit clock, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>13</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>BOOT_N, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>14</td>
+<td>GND</td>
+<td>G</td>
+<td>–</td>
+<td>Ground</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>15</td>
+<td>12V_SLOT</td>
+<td>P</td>
+<td>12 V</td>
+<td>Analogue supply: output stages, converter LDO, headphones, mute drive</td>
+<td>Off until the Hub switches 12 V on (jumper fitted)</td>
+<td>Through FB201 to 12V_A</td>
+</tr>
+<tr>
+<td>16</td>
+<td>INT_N</td>
+<td>OD</td>
+<td>Motherboard pull-up</td>
+<td>Interrupt to the Hub: U103 (SN74LVC1G07) passes the expander INT</td>
+<td>Released unless the expander INT is low</td>
+<td>10 kΩ pull-up on the motherboard; none on the card</td>
+</tr>
+<tr>
+<td>17</td>
+<td>3V3_SLOT</td>
+<td>P</td>
+<td>Slot 3.3 V</td>
+<td>As pin 1</td>
+<td>As pin 1</td>
+<td>–</td>
+</tr>
+<tr>
+<td>18</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>TDM B bit clock, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>19</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>Slot SPI, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>20</td>
+<td>GND</td>
+<td>G</td>
+<td>–</td>
+<td>Ground</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>21</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>Slot SPI, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>22</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>TDM B frame sync, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>23</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>Slot SPI, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>24</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>Slot SPI, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>25</td>
+<td>GND</td>
+<td>G</td>
+<td>–</td>
+<td>Ground</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>26</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>Slot SPI, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>27</td>
+<td>ID_SDA</td>
+<td>IO</td>
+<td>Slot 3.3 V</td>
+<td>ID bus data, U101 SDA</td>
+<td>High impedance</td>
+<td>4.7 kΩ pull-up on the motherboard</td>
+</tr>
+<tr>
+<td>28</td>
+<td>ID_SCL</td>
+<td>I</td>
+<td>Slot 3.3 V</td>
+<td>ID bus clock, U101 SCL</td>
+<td>High impedance</td>
+<td>As pin 27</td>
+</tr>
+<tr>
+<td>29</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>TDM B, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>30</td>
+<td>GND</td>
+<td>G</td>
+<td>–</td>
+<td>Ground</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>31</td>
+<td>TDMC_BCLK</td>
+<td>I</td>
+<td>3.3 V logic</td>
+<td>TDM C bit clock, through R106 100 Ω to U301 BCK; also the converter system clock SCKI through R304 0 Ω</td>
+<td>Driven by the motherboard buffer only after the slot is enabled</td>
+<td>12.288 MHz</td>
+</tr>
+<tr>
+<td>32</td>
+<td>TDMC_WS</td>
+<td>I</td>
+<td>3.3 V logic</td>
+<td>TDM C frame sync, through R107 100 Ω to U301 LRCK</td>
+<td>As pin 31</td>
+<td>48 kHz</td>
+</tr>
+<tr>
+<td>33</td>
+<td>TDMC_DOUT</td>
+<td>I</td>
+<td>3.3 V logic</td>
+<td>TDM C data from the Hub, through R108 100 Ω to U301 DIN1</td>
+<td>As pin 31</td>
+<td>8 slots × 32 bit</td>
+</tr>
+<tr>
+<td>34</td>
+<td>GND</td>
+<td>G</td>
+<td>–</td>
+<td>Ground</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>35</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>TDM A frame sync, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>36</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>TDM C DIN (card to Hub), not used: the card only receives</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>37</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>AUX1, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>38</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>TDM A DIN, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+<tr>
+<td>39</td>
+<td>PRES_N</td>
+<td>G</td>
+<td>–</td>
+<td>Card present: tied to ground</td>
+<td>–</td>
+<td>Pull-up on the motherboard</td>
+</tr>
+<tr>
+<td>40</td>
+<td>NC</td>
+<td>NC</td>
+<td>–</td>
+<td>TDM A DOUT, not used</td>
+<td>–</td>
+<td>Isolated pad</td>
+</tr>
+</tbody>
+</table>
+<p>In all, 13 pins carry signals or power, 8 are ground (including PRES_N) and 19 are not connected [C <span class="id">AOUT-NET</span>]. The 100 Ω series resistors R106–R108 limit the current into the converter's clock and data pins; the slot standard puts its own 22 Ω series resistor at the motherboard buffer [D <span class="id">AOUT-NET</span>, slot standard v0.8.1 §6.1].</p>
+<h3 id="sec-xlr"><span class="secno">2.3</span> Output connectors J1401–J1404 (XLR harness)</h3>
+<p>Each header carries two balanced channels: hot and cold of the odd channel on pins 1 and 2, hot and cold of the even channel on pins 3 and 4. There is no shield pin on the card: each channel's cable shield is bonded to the chassis at the XLR socket only [D <span class="id">AOUT-NET</span>, <span class="id">AOUT-REQ</span>]. By the usual XLR convention, hot goes to XLR pin 2 and cold to XLR pin 3; the panel wiring is part of the enclosure design (OPEN in this datasheet).</p>
+<table class="short" id="tab-xlr"><caption><span class="capno">Table 5.</span> J1401–J1404 pin map [D <span class="id">AOUT-NET</span>]</caption>
+<thead>
+<tr>
+<th scope="col">Header</th>
+<th scope="col">Pin 1</th>
+<th scope="col">Pin 2</th>
+<th scope="col">Pin 3</th>
+<th scope="col">Pin 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1401</td>
+<td>OUT1 hot (CH1_OH)</td>
+<td>OUT1 cold (CH1_OC)</td>
+<td>OUT2 hot (CH2_OH)</td>
+<td>OUT2 cold (CH2_OC)</td>
+</tr>
+<tr>
+<td>J1402</td>
+<td>OUT3 hot (CH3_OH)</td>
+<td>OUT3 cold (CH3_OC)</td>
+<td>OUT4 hot (CH4_OH)</td>
+<td>OUT4 cold (CH4_OC)</td>
+</tr>
+<tr>
+<td>J1403</td>
+<td>OUT5 hot (CH5_OH)</td>
+<td>OUT5 cold (CH5_OC)</td>
+<td>OUT6 hot (CH6_OH)</td>
+<td>OUT6 cold (CH6_OC)</td>
+</tr>
+<tr>
+<td>J1404</td>
+<td>OUT7 hot (CH7_OH)</td>
+<td>OUT7 cold (CH7_OC)</td>
+<td>OUT8 hot (CH8_OH)</td>
+<td>OUT8 cold (CH8_OC)</td>
+</tr>
+</tbody>
+</table>
+<table class="short" id="tab-xlrpin"><caption><span class="capno">Table 6.</span> Electrical data of each output pin</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Analogue output, balanced, ground-referenced (DC-blocked)</td>
+<td>[D <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>State at reset</td>
+<td>Muted: the photorelay is open; the pin is held near 0 V by the 22 kΩ bleeder</td>
+<td>[D <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>DC resistance to ground, any state</td>
+<td>22 kΩ per pin (bleeder), so about 44 kΩ hot to cold whatever the mute state</td>
+<td>[D <span class="id">AOUT-NET</span>; C]</td>
+</tr>
+<tr>
+<td>Source impedance, unmuted</td>
+<td>About 70–71 Ω per leg (22 Ω build-out + 47 Ω surge resistor + 1–2 Ω photorelay on-resistance), about 140 Ω balanced</td>
+<td>[C <span class="id">AOUT-CALC</span>; D Toshiba TLP172AM]</td>
+</tr>
+<tr>
+<td>Level at 0 dBFS</td>
+<td>+15.39 dBu with no load, about +15.24 dBu into 10 kΩ; about +13.5 dBu into 600 Ω</td>
+<td>[C <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Peak current per leg into 600 Ω balanced</td>
+<td>About 9.2 mA</td>
+<td>[C <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>External DC on the pin</td>
+<td>Survives 48 V phantom power fed in through 6.81 kΩ per leg, by design (39.8 V across the 100 V DC block)</td>
+<td>[C <span class="id">INC-AOUT-AR</span>; T <span class="id">AOUT-TST</span>]</td>
+</tr>
+</tbody>
+</table>
+<p>The headers are on the rear edge, pin 1 nearest the slot header; pin positions are in <a href="#sec-mechanical">section 8</a>.</p>
+<h3 id="sec-j1201"><span class="secno">2.4</span> J1201 operator headphones</h3>
+<p>The operator's headset jack sits on the left wall of the box; its headphone wires come to J1201 on this card, and its microphone goes to the Audio IN Card [D <span class="id">AOUT-REQ</span>].</p>
+<table class="short" id="tab-j1201"><caption><span class="capno">Table 7.</span> J1201 pin map [D <span class="id">AOUT-NET</span>]</caption>
+<thead>
+<tr>
+<th scope="col">Pin</th>
+<th scope="col">Name</th>
+<th scope="col">Type</th>
+<th scope="col">Voltage domain</th>
+<th scope="col">Function</th>
+<th scope="col">State at reset</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HP_L</td>
+<td>A</td>
+<td>Audio, 0 V DC</td>
+<td>Left headphone: channel 7 through U1201, 47 Ω, K1201 and C1204 220 µF</td>
+<td>Muted (K1201 open); 10 kΩ R1204 to ground</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HP_R</td>
+<td>A</td>
+<td>Audio, 0 V DC</td>
+<td>Right headphone: channel 8 through U1201, 47 Ω, K1202 and C1205 220 µF</td>
+<td>Muted (K1202 open); 10 kΩ R1208 to ground</td>
+<td>–</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GND</td>
+<td>G</td>
+<td>–</td>
+<td>Headphone return</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>4</td>
+<td>GND</td>
+<td>G</td>
+<td>–</td>
+<td>Headphone return</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> Hearing safety: full scale at the headphones is about 0.46 V rms, 6.6 mW into 32 Ω [C <span class="id">INC-AOUT-AR</span>]. The firmware is planned to start the headphone volume at −12 dB with a user-set maximum [D <span class="id">AOUT-FW</span>], and to cap the output at −3 dB digital on top of that maximum (converter attenuation 0xF9 on channels 7 and 8), about 0.33 V rms, 3.3 mW into 32 Ω, until the bench heat test allows more [D <span class="id">AOUT-DEC</span> P2; C]. Put the headset on only after the level is set.</p>
+</aside>
+<h3 id="sec-testpads"><span class="secno">2.5</span> Test pads</h3>
+<p>The test pads are bare copper on the top side and are not fitted (DNP) [D <span class="id">AOUT-NET</span>]. Positions are card coordinates in mm (<a href="#sec-mechanical">section 8</a>). This datasheet calls the axes y and z: card y is the X column and card z the Y column of the placement list <code>data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv</code>, which lists the test pads too. <span class="id">INC-AOUT-TP</span> and <span class="id">INC-AOUT-BG</span> give the same numbers as x, y. The back silkscreen repeats this table, and every test pad has a label beside it except TP1507 (no free spot) [D <span class="id">AOUT-GBR</span>].</p>
+<table id="tab-tp"><caption><span class="capno">Table 8.</span> Test pads (order placement file; nets from the netlist) <span class="vs vs-D" title="datasheet">[D]</span></caption>
+<thead>
+<tr>
+<th scope="col">Pad</th>
+<th scope="col">Net</th>
+<th scope="col">Position y, z (mm)</th>
+<th scope="col">Pad</th>
+<th scope="col">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TP1514</td>
+<td>GND</td>
+<td>58.60, 26.67</td>
+<td>3.4 × 1.8 mm</td>
+<td>Ground reference for every reading</td>
+</tr>
+<tr>
+<td>TP1501</td>
+<td>5V_SLOT</td>
+<td>1.57, 87.46</td>
+<td>3.4 × 1.8 mm</td>
+<td>Slot 5 V</td>
+</tr>
+<tr>
+<td>TP1505</td>
+<td>VCC_A</td>
+<td>50.67, 45.46</td>
+<td>3.4 × 1.8 mm</td>
+<td>Converter analogue supply, 4.92–5.23 V, nominal 5.04 V <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>TP1506</td>
+<td>VMID</td>
+<td>50.67, 53.66</td>
+<td>3.4 × 1.8 mm</td>
+<td>Mid-rail reference, about 6 V <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>TP1507</td>
+<td>12V_LED</td>
+<td>50.67, 61.96</td>
+<td>3.4 × 1.8 mm</td>
+<td>Photorelay LED supply: about 12 V = unmute allowed, 0 V = muted</td>
+</tr>
+<tr>
+<td>TP1508</td>
+<td>SUP_OK</td>
+<td>50.67, 70.16</td>
+<td>3.4 × 1.8 mm</td>
+<td>Supervisor output: high (3.3 V) = 12 V good and global unmute set</td>
+</tr>
+<tr>
+<td>TP1509</td>
+<td>DAC_BCK</td>
+<td>26.40, 9.88</td>
+<td>Ø1.1 mm</td>
+<td>TDM bit clock at the converter (= SCKI), 12.288 MHz</td>
+</tr>
+<tr>
+<td>TP1510</td>
+<td>DAC_LRCK</td>
+<td>17.28, 9.88</td>
+<td>Ø1.1 mm</td>
+<td>TDM frame clock at the converter, 48 kHz</td>
+</tr>
+<tr>
+<td>TP1511</td>
+<td>DAC_DIN</td>
+<td>29.05, 9.88</td>
+<td>Ø1.1 mm</td>
+<td>TDM data into the converter</td>
+</tr>
+<tr>
+<td>TP1512</td>
+<td>SDA</td>
+<td>60.80, 21.80</td>
+<td>3.4 × 1.8 mm</td>
+<td>Card-side I²C data</td>
+</tr>
+<tr>
+<td>TP1513</td>
+<td>SCL</td>
+<td>58.81, 97.97</td>
+<td>3.4 × 1.8 mm</td>
+<td>Card-side I²C clock</td>
+</tr>
+</tbody>
+</table>
+<p>Pad sizes are from the <span class="id">IPC-D-356A</span> netlist: 3.43 × 1.78 mm (Keystone 5017 land) and 1.10 mm round [D <span class="id">AOUT-GBR</span>]. Some nets have no pad. Probe them at pad 1 of a capacitor (the Pad X, Pad Y columns of the placement list): 3V3 at C307 pad 1 (19.79, 9.98), 3V3_SLOT at C101 pad 1 (35.78, 22.23) and 12V_A at C207 pad 1 (7.81, 20.69). A ground near the TDM pads is C307 pad 2 (21.79, 9.98) [D CPL, <span class="id">AOUT-NET</span>]. TP1502–TP1504 and TP1515 were removed during layout and do not exist [D <span class="id">AOUT-TST</span>].</p>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> The output pins can carry about 40 V DC if a source with phantom power is connected to them [C <span class="id">AOUT-CALC</span>]. Unplug the output leads, or switch phantom power off at the far end, before you probe the output nodes.</p>
+</aside>
+<h2 id="sec-specs"><span class="secno">3</span> Specifications</h2>
+<h3 id="sec-3-1"><span class="secno">3.1</span> Absolute maximum ratings</h3>
+<p>These are the lowest part ratings on each path. The card has no card-level rating of its own.</p>
+<table id="tab-absmax"><caption><span class="capno">Table 9.</span> Limits that must not be exceeded</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Limit</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slot 5 V (pins 2, 4)</td>
+<td>15 V at the AMS1117 input; the 5 V capacitors are rated 25 V</td>
+<td>[D AMS1117 datasheet, <span class="id">AOUT-CALC</span>]. Dissipation in U201 limits long-term use well before that; the slot gives at most 5.96 V in a motherboard converter fault, 40 % of the rating [C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Slot 12 V (pin 15)</td>
+<td>OPEN at card level. Lowest ratings on the 12 V path: SS8550 (Q202) 25 V; OPA1612 40 V absolute (36 V operating); TPS7A4901 36 V; NJM4556AM ±18 V; 12 V capacitors 50 V</td>
+<td>[D <span class="id">AOUT-CALC</span>, TI SBOS450C, TI SBVS121E, Nisshinbo (formerly JRC) NJM4556AM]. The calculations check every part up to the motherboard's 12 V over-voltage limit of 15.7 V: worst part 63 % (Q202) [C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Slot 3.3 V (pins 1, 17)</td>
+<td>6.25 V</td>
+<td>[D Microchip DS20006330A, AT24CS02 supply]; TCA9517A supply 7 V [D TI SCPS245]</td>
+</tr>
+<tr>
+<td>Slot I²C, pins 3 and 5</td>
+<td>−0.5 to 7 V</td>
+<td>[D TI TCA9517A, SCPS245]</td>
+</tr>
+<tr>
+<td>ID bus, pins 27 and 28</td>
+<td>−1.0 to +7.0 V</td>
+<td>[D Microchip AT24CS02]</td>
+</tr>
+<tr>
+<td>INT_N, pin 16</td>
+<td>−0.5 to 6.5 V at the SN74LVC1G07 output</td>
+<td>[D TI SN74LVC1G07, SCES296]</td>
+</tr>
+<tr>
+<td>TDM C pins 31, 32, 33</td>
+<td>−0.3 V to VDD + 0.3 V (and &lt; 4 V) at the converter pin, behind 100 Ω; input current ±10 mA</td>
+<td>[D TI SBAS448B §6.1]</td>
+</tr>
+<tr>
+<td>Converter analogue supply VCC_A (inside the card)</td>
+<td>6.5 V</td>
+<td>[D TI SBAS448B §6.1]; the LDO sets 4.92–5.23 V [C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Converter digital supply 3V3 (inside the card)</td>
+<td>4.0 V</td>
+<td>[D TI SBAS448B §6.1]</td>
+</tr>
+<tr>
+<td>Expander inputs, among them 12 V present (P1.1)</td>
+<td>−0.5 to 6 V (5.5 V recommended maximum)</td>
+<td>[D TI TCA9535, SCPS201D]; P1.1 reaches 3.95 V at 15.7 V on 12 V [C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Output pins J1401–J1404</td>
+<td>No voltage limit is rated. By design they withstand 48 V phantom power through 6.81 kΩ per leg (IEC 61938 feed)</td>
+<td>[C <span class="id">AOUT-CALC</span>; T <span class="id">AOUT-TST</span>]</td>
+</tr>
+<tr>
+<td>Headphone pins J1201</td>
+<td>OPEN: no external voltage is rated. Connect only headphones</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Ambient for the lowest-rated parts</td>
+<td>−25 to +85 °C (JST XH); −40 to +85 °C (PCM1690, NJM4556AM, OPA1612 specified range)</td>
+<td>[D JST <span class="id">T-1-2187</span>; TI SBAS448B §6.3; Nisshinbo (formerly JRC) NJM4556AM; TI SBOS450C §6.3]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-3-2"><span class="secno">3.2</span> ESD and handling</h3>
+<ul>
+<li>The converter U301 is rated ±1000 V HBM and ±250 V CDM; the OPA1612 is rated ±3000 V HBM [D TI SBAS448B §6.2, TI SBOS450C]. The ratings of the other parts are not collected here (OPEN). Handle the card at an ESD-safe bench.</li>
+<li>The output legs reach the op amps only through the DC block and the BAV99 clamps to ground and 12V_A; there is no TVS diode on the outputs [D <span class="id">AOUT-NET</span>]. The 1 nF RF capacitor at each pin takes an ESD strike first (<a href="#sec-limitations">section 11</a>).</li>
+<li>The slot pins have no ESD parts; the card is meant to sit inside the closed box.</li>
+</ul>
+<h3 id="sec-3-3"><span class="secno">3.3</span> Recommended operating conditions</h3>
+<table class="short" id="tab-roc"><caption><span class="capno">Table 10.</span> Recommended operating conditions</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slot 5 V at the card</td>
+<td>4.73–5.12 V; the slot gives 5.06 V normally and up to 5.96 V if a converter fails, which the card is designed to survive</td>
+<td>[D <span class="id">AOUT-REQ</span>, slot standard v0.8.1 §5.1; C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Slot 12 V at the card</td>
+<td>11.4–12.3 V (the output headroom is calculated at 11.4 V)</td>
+<td>[D <span class="id">AOUT-CALC</span>]. Below 9.80–10.60 V the card mutes itself [C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Slot 3.3 V</td>
+<td>From the slot; card draw ≤ 5 mA</td>
+<td>[D slot standard v0.8.1 §5.3]</td>
+</tr>
+<tr>
+<td>TDM C</td>
+<td>8 slots × 32 bit, 48 kHz, bit clock 12.288 MHz</td>
+<td>[D <span class="id">AOUT-REQ</span>]</td>
+</tr>
+<tr>
+<td>Slot I²C speed</td>
+<td>100 kHz (the TCA9517A path)</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>Output load</td>
+<td>10 kΩ or more balanced for the full level and bass; 600 Ω works at about −1.87 dB and with the bass corner at about 54 Hz (worst case)</td>
+<td>[C <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Headphone load</td>
+<td>32 Ω or more</td>
+<td>[C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Room temperature</td>
+<td>Up to 35 °C with the fan on (design case for the heat rule)</td>
+<td>[D slot standard v0.8.1 §9]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-3-4"><span class="secno">3.4</span> Tested characteristics</h3>
+<p>None yet. The bench test plan <span class="id">INC-AOUT-TP</span> lists the tests and limits.</p>
+<h3 id="sec-bydesign"><span class="secno">3.5</span> Characteristics by design</h3>
+<table id="tab-bydesign"><caption><span class="capno">Table 11.</span> Characteristics by design (not measured)</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Converter full scale</td>
+<td>1.6 × VCC_A peak-to-peak differential: 8.06 V p-p at 5.04 V</td>
+<td>[D TI SBAS448B §7.3.1; C]</td>
+</tr>
+<tr>
+<td>Converter dynamic range, SNR</td>
+<td>113 dB typical, 106 dB minimum (A-weighted, 48 kHz)</td>
+<td>[D TI SBAS448B §6.6]</td>
+</tr>
+<tr>
+<td>Converter THD+N at 0 dB</td>
+<td>−94 dB typical, −88 dB maximum (48 kHz)</td>
+<td>[D TI SBAS448B §6.6]</td>
+</tr>
+<tr>
+<td>Converter channel separation</td>
+<td>109 dB typical, 103 dB minimum</td>
+<td>[D TI SBAS448B §6.6]</td>
+</tr>
+<tr>
+<td>Converter gain error</td>
+<td>±2 % typical, ±6 % maximum of full scale</td>
+<td>[D TI SBAS448B §6.6]</td>
+</tr>
+<tr>
+<td>Output stage gain (differential to single-ended)</td>
+<td>0.80 (R2/R1 = 12 kΩ / 15 kΩ)</td>
+<td>[C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Line level at 0 dBFS, balanced</td>
+<td>+15.39 dBu with no load, about +15.24 dBu into 10 kΩ (−0.15 dB), at VCC_A 5.04 V; +14.87 to +15.75 dBu into 10 kΩ over VCC_A 4.92–5.23 V and R2/R1 ± 2 %; +14.33 to +16.26 dBu with the converter's ±6 % maximum gain error</td>
+<td>[C <span class="id">INC-AOUT-AR</span>; D TI SBAS448B §6.6]</td>
+</tr>
+<tr>
+<td>Line level at 0 dBFS, 600 Ω balanced</td>
+<td>About +13.5 dBu (−1.87 dB from the build-out and surge resistors)</td>
+<td>[C <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Low-pass filter</td>
+<td>f0 51 kHz, Q 0.70; −0.12 dB at 20 kHz, plus −0.04 dB from the converter's own filter, about −0.16 dB in all</td>
+<td>[C <span class="id">AOUT-CALC</span>; D TI SBAS448B §6.6]</td>
+</tr>
+<tr>
+<td>Low-frequency −3 dB point</td>
+<td>4.1 Hz into 10 kΩ and 46 Hz into 600 Ω balanced at nominal capacitance; 4.8 Hz and 54 Hz with −10 % capacitance and −5 % DC bias</td>
+<td>[C <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Headroom at 0 dBFS, 11.4 V supply</td>
+<td>About 1.3 V to the op-amp swing limit; per-leg peak about 3.41 V around VMID (worst case)</td>
+<td>[C, E <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Converter load</td>
+<td>R1 15 kΩ against the 14.3 kΩ minimum for a DC-coupled load</td>
+<td>[D TI SBAS448B note 3; C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Mute off-isolation (photorelay open, COFF 20 pF typical)</td>
+<td>About −60 dB at 2 kHz and −40 dB at 20 kHz into 10 kΩ; about −27 dB at 20 kHz with no load</td>
+<td>[C <span class="id">AOUT-REV</span> C1; D Toshiba TLP172AM]</td>
+</tr>
+<tr>
+<td>Muted output vs unmuted (bench limit)</td>
+<td>≥ 80 dB below the unmuted level</td>
+<td>[T <span class="id">AOUT-TST</span>]</td>
+</tr>
+<tr>
+<td>Power-up bump at the output, muted</td>
+<td>About 0.28 V peak nominal, subsonic, with the 2.2 s VMID time constant; 0.32–0.41 V with the tolerance and DC-bias loss of the X5R VMID capacitors</td>
+<td>[C, E <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Phantom fed into an output</td>
+<td>39.8 V DC across the DC block (100 V parts); 22 kΩ bleeder 72 mW (77 % of its derated rating); plug-in step 7.7 mA into the clamps</td>
+<td>[C <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Phantom short (leg shorted to ground with phantom on)</td>
+<td>DC-block discharge about 0.83 A peak through the 47 Ω surge resistor, time constant 0.44 ms; about 7.4 mJ per leg, 33 W peak in the resistor. BAV99 surge rating 1 A for a 1 ms square pulse</td>
+<td>[C <span class="id">INC-AOUT-AR</span>; D Nexperia BAV99]</td>
+</tr>
+<tr>
+<td>Output short while playing, 0 dBFS</td>
+<td>Hot to cold: about 48 mA peak through 2 × 71 Ω, about 0.35 W in one OPA1612 package (Tj about 122 °C at 70 °C local air: above the 115 °C rule, inside the 125 °C operating limit, for the fault's duration only). Hot to ground: about 0.24 W. Resistive path only</td>
+<td>[C, E <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Headphone gain</td>
+<td>−0.513 (R1202 20 kΩ / R1201 39 kΩ)</td>
+<td>[D BOM, <span class="id">AOUT-DEC</span>; C]</td>
+</tr>
+<tr>
+<td>Headphone level at 0 dBFS</td>
+<td>1.16 V rms open circuit; about 0.46 V rms, 6.6 mW into 32 Ω (0.47 V rms, 7.0 mW at VCC_A 5.04 V)</td>
+<td>[C <span class="id">AOUT-DEC</span>, <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Headphone low-frequency −3 dB point</td>
+<td>About 9 Hz into 32 Ω (220 µF with 32 Ω + 47 Ω)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Output noise, converter and analogue chain</td>
+<td>About −93.9 dBu (15.7 µV rms) balanced, a dynamic range of about 109 dB: the output stage's unweighted noise (about 11.9 µV rms, −96.3 dBu, at 50 °C) added to the converter's typical A-weighted noise. About −89.6 dBu (25.8 µV rms) with the converter at its 106 dB minimum. No noise target is set (OPEN)</td>
+<td>[E <span class="id">INC-AOUT-AR</span>; D TI SBAS448B §6.6, TI SBOS450C]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-current"><span class="secno">3.6</span> Power consumption</h3>
+<table id="tab-current"><caption><span class="capno">Table 12.</span> Power budget</caption>
+<thead>
+<tr>
+<th scope="col">Rail</th>
+<th scope="col">Case</th>
+<th scope="col">Current</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 V</td>
+<td>Peak, with the start-up in-rush</td>
+<td>0.232 A by calculation; declared 240 mA in the ID record</td>
+<td>[C <span class="id">AOUT-CALC</span>; D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>5 V</td>
+<td>Busy (converter running, logic, LEDs)</td>
+<td>0.067 A by calculation; declared 80 mA</td>
+<td>[C <span class="id">AOUT-CALC</span>; D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>5 V</td>
+<td>Pre-ID allowance of the slot</td>
+<td>≤ 0.35 A</td>
+<td>[D slot standard v0.8.1 §5.2]</td>
+</tr>
+<tr>
+<td>3V3 (card)</td>
+<td>Converter digital side</td>
+<td>57 mA typical, 90 mA maximum</td>
+<td>[D TI SBAS448B §6.7]</td>
+</tr>
+<tr>
+<td>VCC_A</td>
+<td>Converter analogue side</td>
+<td>74 mA typical, 110 mA maximum</td>
+<td>[D TI SBAS448B §6.7]</td>
+</tr>
+<tr>
+<td>12 V</td>
+<td>Peak: 9 × OPA1612 at the hot-case maximum, LDO, headphones at 0 dBFS, photorelay LEDs, 600 Ω loads</td>
+<td>About 343 mA; declared 380 mA in the ID record (about 10 % margin)</td>
+<td>[C <span class="id">INC-AOUT-AR</span>; D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>12 V</td>
+<td>Busy</td>
+<td>About 212 mA by calculation; declared 250 mA</td>
+<td>[C <span class="id">INC-AOUT-AR</span>; D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>12 V</td>
+<td>Photorelay LED strings</td>
+<td>5.3–6.6 mA each; 8 channel strings and 1 headphone string</td>
+<td>[C DR6, <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>12 V</td>
+<td>OPA1612 quiescent</td>
+<td>3.6 mA typical, 4.5 mA maximum per channel at 25 °C; 2 channels per package, 9 packages</td>
+<td>[D TI SBOS450C §6.5]</td>
+</tr>
+<tr>
+<td>12 V</td>
+<td>NJM4556AM quiescent</td>
+<td>8 mA typical, 12 mA maximum</td>
+<td>[D Nisshinbo (formerly JRC) NJM4556AM]</td>
+</tr>
+<tr>
+<td>12 V</td>
+<td>Motherboard port P9, shared</td>
+<td>≥ 1.05 A, shared with the fan and the Audio IN Card; the slot standard books the Audio OUT Card at 0.45 A worst case</td>
+<td>[D slot standard v0.8.1 §5.4]</td>
+</tr>
+<tr>
+<td>Slot 3.3 V</td>
+<td>EEPROM and the slot side of the I²C buffer</td>
+<td>≤ 5 mA</td>
+<td>[D slot standard v0.8.1 §5.3]</td>
+</tr>
+<tr>
+<td>All</td>
+<td>Busy power, from the declared busy currents</td>
+<td>About 3.4 W (5 V × 80 mA + 12 V × 250 mA)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+</tbody>
+</table>
+<table class="short" id="tab-cin"><caption><span class="capno">Table 13.</span> Input capacitance</caption>
+<thead>
+<tr>
+<th scope="col">Rail</th>
+<th scope="col">Capacitance</th>
+<th scope="col">Limit</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 V, directly on the pins</td>
+<td>10.1 µF</td>
+<td>–</td>
+<td>[C <span class="id">AOUT-NET</span>, BOM]</td>
+</tr>
+<tr>
+<td>5 V, with the 3.3 V rail behind U201</td>
+<td>42.7 µF (the AMS1117 has no soft start, so it charges its 32.6 µF output with the slot ramp); 47.0 µF at +10 % tolerance, accepted for v1.0.0-rc.1</td>
+<td>≤ 47 µF</td>
+<td>[C <span class="id">AOUT-NET</span>; D slot standard v0.8.1 §5.1]</td>
+</tr>
+<tr>
+<td>12 V, up to the LDO input</td>
+<td>41.1 µF (12V_SLOT 10.1 µF, 12V_A 21.0 µF, 12V_PRE 10.0 µF)</td>
+<td>–</td>
+<td>[C <span class="id">AOUT-NET</span>, BOM]</td>
+</tr>
+<tr>
+<td>12 V, with VCC_A behind U202</td>
+<td>73.4 µF</td>
+<td>≤ 120 µF</td>
+<td>[C <span class="id">AOUT-NET</span>; D slot standard v0.8.1 §5.4]</td>
+</tr>
+</tbody>
+</table>
+<p>The VMID capacitors (66 µF) charge through the 50 kΩ of R215 ∥ R216, and each 220 µF headphone capacitor through 10 kΩ + 10 kΩ in series (left R1211 and R1204, right R1212 and R1208), so they add no in-rush [C <span class="id">AOUT-NET</span>, BOM].</p>
+<h3 id="sec-3-7"><span class="secno">3.7</span> Timing</h3>
+<table id="tab-timing"><caption><span class="capno">Table 14.</span> Timing</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slot 12 V start (motherboard)</td>
+<td>About 50 ms after the enable, then a ramp of 12–18 ms (≥ 10 ms)</td>
+<td>[D slot standard v0.8.1 §5.4]</td>
+</tr>
+<tr>
+<td>12 V only after the slot 5 V, and only when the ID asks for it</td>
+<td>Rule of the motherboard firmware</td>
+<td>[D slot standard v0.8.1 §5.4]</td>
+</tr>
+<tr>
+<td>Supervisor threshold on 12V_A</td>
+<td>9.80–10.60 V falling; hysteresis 1.5 % typical</td>
+<td>[C <span class="id">AOUT-CALC</span>; D TI SBVS050N]</td>
+</tr>
+<tr>
+<td>Supervisor release delay (CT open)</td>
+<td>20 ms typical, 12–28 ms</td>
+<td>[D TI SBVS050N §6.6]</td>
+</tr>
+<tr>
+<td>Photorelay turn-on / turn-off</td>
+<td>≤ 2 ms / ≤ 0.5 ms (at 5 mA LED current)</td>
+<td>[D Toshiba TLP172AM §13]</td>
+</tr>
+<tr>
+<td>VMID time constant</td>
+<td class="num">2.2 s</td>
+<td>[C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>Earliest line unmute</td>
+<td>≥ 16 s after 12 V is up (DC-block capacitors charged through VMID; they then lag VMID by less than 10 mV)</td>
+<td>[D <span class="id">AOUT-FW</span>; C <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>Headphone coupling pre-charge</td>
+<td>Time constant 4.4 s: each 220 µF charges through 10 kΩ + 10 kΩ in series (left R1211 and R1204, right R1212 and R1208); earliest headphone unmute ≥ 20 s after 12V_A is up, restarted after any 12V_A dip</td>
+<td>[C <span class="id">AOUT-DEC</span>, <span class="id">INC-AOUT-AR</span>; D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>Converter internal reset after clocks start</td>
+<td>3846 SCKI cycles, about 313 µs at 12.288 MHz</td>
+<td>[D TI SBAS448B §7.3; C]</td>
+</tr>
+<tr>
+<td>TDM bit period at 12.288 MHz</td>
+<td>81.4 ns; the converter needs ≥ 40 ns period and ≥ 15 ns high and low on BCK</td>
+<td>[C; D TI SBAS448B §6.10]</td>
+</tr>
+<tr>
+<td>SCKI (= BCK) duty cycle</td>
+<td>40–60 %, that is 32.6–48.8 ns high and low at 12.288 MHz, because BCK is also the system clock; the motherboard guarantees it by a firmware rule, to be verified at the bench (OPEN, <a href="#tab-tdm">Table 22</a>)</td>
+<td>[D TI SBAS448B §6.8, <span class="id">AOUT-DEC</span> P6; C]</td>
+</tr>
+<tr>
+<td>TDM frame sync and data set-up and hold</td>
+<td>≥ 10 ns each to the BCK rising edge; about 40 ns available when the Hub launches on the falling edge</td>
+<td>[D TI SBAS448B §6.10; E <span class="id">AOUT-DSR</span>]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-analog"><span class="secno">4</span> DAC and analogue outputs</h2>
+<h3 id="sec-4-1"><span class="secno">4.1</span> Converter</h3>
+<p>U301 is a TI PCM1690 in <span class="id">HTSSOP-48</span> with an exposed pad [D <span class="id">AOUT-NET</span>]. It runs in software (I²C) control mode: MODE (pin 24) and ADR0 (pin 22) are tied to ground and ADR1 (pin 23) is pulled to 3V3 by R303, giving the address 0x4E [D <span class="id">AOUT-NET</span>, TI SBAS448B §7.3]. RST (pin 15) is pulled high by R301 10 kΩ, so the converter runs from its internal power-on reset [D <span class="id">AOUT-NET</span>]. The analogue mute input AMUTEI (pin 18) is tied straight to 3V3, so it never mutes; the converter is muted only over I²C [D <span class="id">AOUT-NET</span>, <span class="id">AOUT-FW</span>].</p>
+<p>The analogue supply VCC1/VCC2 (pins 25, 47) comes from VCC_A, with 10 µF + 1 µF + 100 nF at each pin; the digital supply VDD (pin 12) comes from 3V3 with the same set; VCOM (pin 26) has 10 µF [D <span class="id">AOUT-NET</span>]. The PCM1690 needs no supply sequence; the mute switches cover the output transient at power-up [D TI SBAS448B §7.3, <span class="id">AOUT-DSR</span>].</p>
+<h3 id="sec-4-2"><span class="secno">4.2</span> Output chain per channel</h3>
+<p>All eight channels are the same. Channel 1 parts are listed; channel 2 uses 5xx, … channel 8 uses 11xx (for example R409 → R509 → … → R1109) [D <span class="id">AOUT-NET</span>].</p>
+<table id="tab-chain"><caption><span class="capno">Table 15.</span> Output chain of channel 1, from the converter to the header (hot leg / cold leg) [D <span class="id">AOUT-NET</span>, BOM]</caption>
+<thead>
+<tr>
+<th scope="col">Stage</th>
+<th scope="col">Parts (hot / cold)</th>
+<th scope="col">Value</th>
+<th scope="col">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">1 Converter</td>
+<td>U301 VOUT1+ / VOUT1− (pins 43 / 44)</td>
+<td>Differential, centred on VCOM</td>
+<td>Conversion</td>
+</tr>
+<tr>
+<td>2 Filter input</td>
+<td>R404 / R401 (R1)</td>
+<td>15 kΩ 1 %</td>
+<td>Converter load and filter</td>
+</tr>
+<tr>
+<td class="num">3 Filter</td>
+<td>R405 to VMID / R402 to the output (R2) 12 kΩ; R406 / R403 (R3) 820 Ω; C403 to VMID / C402 (C2) 330 pF C0G; C404 (C1) between the two nodes 1.5 nF C0G</td>
+<td>Multiple-feedback, second order (TI PCM1690 Fig. 40 topology)</td>
+<td>Removes the converter's out-of-band noise; gain 0.8</td>
+</tr>
+<tr>
+<td class="num">4 Driver</td>
+<td>U401 half A</td>
+<td>OPA1612, 12V_A supply, VMID reference</td>
+<td>Makes the hot leg (CH1_HOT)</td>
+</tr>
+<tr>
+<td class="num">5 Inverter</td>
+<td>U401 half B with R407 / R408 10 kΩ and C405 22 pF</td>
+<td>Gain −1</td>
+<td>Makes the cold leg (CH1_COLD)</td>
+</tr>
+<tr>
+<td>6 Build-out</td>
+<td>R409 / R410</td>
+<td class="num">22 Ω</td>
+<td>Isolates the op amp from cable capacitance</td>
+</tr>
+<tr>
+<td class="num">7 Mute</td>
+<td>K401 / K402, Toshiba TLP172AM</td>
+<td>On-resistance ≤ 2 Ω; open when the LED is off</td>
+<td>Series mute (<a href="#sec-mute">section 5</a>)</td>
+</tr>
+<tr>
+<td>8 Bias and clamp (node X)</td>
+<td>R411 / R412 100 kΩ to VMID; D401 / D402 BAV99 to GND and 12V_A</td>
+<td>–</td>
+<td>Keeps the node at VMID while muted (no step at unmute); clamps transients to the rails</td>
+</tr>
+<tr>
+<td>9 Surge resistor</td>
+<td>R418 / R419, 1206</td>
+<td class="num">47 Ω</td>
+<td>Limits the discharge of the DC block into the clamps after a phantom short</td>
+</tr>
+<tr>
+<td>10 DC block</td>
+<td>C406 + C407 / C408 + C409, Taiyo Yuden HMK325C7475KMHPE</td>
+<td>2 × 4.7 µF 100 V X7S per leg</td>
+<td>Blocks VMID from the line and phantom power from the card</td>
+</tr>
+<tr>
+<td>11 Bleeder (node Y)</td>
+<td>R413 / R414 to GND</td>
+<td class="num">22 kΩ</td>
+<td>Holds the line side at 0 V DC</td>
+</tr>
+<tr>
+<td>12 RF filter</td>
+<td>FB401 / FB402 ferrite (Sunlord GZ1608D601TF); C410 / C411 to GND</td>
+<td>1 nF 100 V X7R</td>
+<td>Keeps RF from the cable out of the card</td>
+</tr>
+<tr>
+<td class="num">13 Header</td>
+<td>J1401 pin 1 / pin 2</td>
+<td>–</td>
+<td>To the XLR</td>
+</tr>
+</tbody>
+</table>
+<p>The photorelay sits on the op-amp side of the DC block, so it never sees the phantom DC; its 60 V off-state rating is not stressed by a phantom source [D <span class="id">AOUT-CALC</span>, Toshiba TLP172AM].</p>
+<table class="short" id="tab-channels"><caption><span class="capno">Table 16.</span> Channel blocks</caption>
+<thead>
+<tr>
+<th scope="col">Output</th>
+<th scope="col">Converter pins (+ / −)</th>
+<th scope="col">Op amp</th>
+<th scope="col">Mutes</th>
+<th scope="col">Header pins</th>
+<th scope="col">Mute bit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OUT1</td>
+<td>43 / 44</td>
+<td>U401</td>
+<td>K401, K402</td>
+<td>J1401.1 / .2</td>
+<td>P0.0</td>
+</tr>
+<tr>
+<td>OUT2</td>
+<td>41 / 42</td>
+<td>U501</td>
+<td>K501, K502</td>
+<td>J1401.3 / .4</td>
+<td>P0.1</td>
+</tr>
+<tr>
+<td>OUT3</td>
+<td>39 / 40</td>
+<td>U601</td>
+<td>K601, K602</td>
+<td>J1402.1 / .2</td>
+<td>P0.2</td>
+</tr>
+<tr>
+<td>OUT4</td>
+<td>37 / 38</td>
+<td>U701</td>
+<td>K701, K702</td>
+<td>J1402.3 / .4</td>
+<td>P0.3</td>
+</tr>
+<tr>
+<td>OUT5</td>
+<td>35 / 36</td>
+<td>U801</td>
+<td>K801, K802</td>
+<td>J1403.1 / .2</td>
+<td>P0.4</td>
+</tr>
+<tr>
+<td>OUT6</td>
+<td>33 / 34</td>
+<td>U901</td>
+<td>K901, K902</td>
+<td>J1403.3 / .4</td>
+<td>P0.5</td>
+</tr>
+<tr>
+<td>OUT7</td>
+<td>31 / 32</td>
+<td>U1001</td>
+<td>K1001, K1002</td>
+<td>J1404.1 / .2</td>
+<td>P0.6</td>
+</tr>
+<tr>
+<td>OUT8</td>
+<td>29 / 30</td>
+<td>U1101</td>
+<td>K1101, K1102</td>
+<td>J1404.3 / .4</td>
+<td>P0.7</td>
+</tr>
+</tbody>
+</table>
+<p>All [D <span class="id">AOUT-NET</span>]. TDM slot n goes to output n + 1 (slots 0–7 → OUT1–OUT8) [D <span class="id">AOUT-DSR</span>, TI SBAS448B Fig. 36].</p>
+<h3 id="sec-4-3"><span class="secno">4.3</span> Headphone path</h3>
+<p>U1201 (NJM4556AM, <span class="id">DMP-8</span>) is an inverting amplifier with both halves referenced to VMID. Its left input takes CH7_HOT through R1201 39 kΩ, its right input CH8_HOT through R1205 39 kΩ; the feedback resistors R1202 and R1206 are 20 kΩ with 47 pF, so the gain is −0.513 [D BOM, <span class="id">AOUT-DEC</span>; C]. Each output passes 47 Ω (R1203, R1207), a photorelay (K1201, K1202, LEDs in series, switched by Q1201 from HP_ON), and a 220 µF 16 V 105 °C electrolytic (C1204, C1205) to J1201 [D <span class="id">AOUT-NET</span>]. On the amplifier side, R1211 and R1212 (10 kΩ) hold the capacitor at VMID while muted, so unmuting gives no step; on the jack side R1204 and R1208 (10 kΩ) hold the pin at 0 V. Each capacitor therefore pre-charges through 10 kΩ + 10 kΩ in series (left R1211 and R1204, right R1212 and R1208), time constant 4.4 s <span class="vs vs-C" title="calculated">[C]</span>; D1201 and D1202 (BAV99) clamp the amplifier side to the rails [D <span class="id">AOUT-NET</span>].</p>
+<p>R1211/R1212 were changed from 100 kΩ to 10 kΩ, and R1202/R1206 from 10 kΩ to 20 kΩ, before manufacture: this shortens the capacitor pre-charge from about 24 s to about 4.4 s and doubles the headphone level [D <span class="id">AOUT-DEC</span>; C]. The netlist of the order set was exported before this change and the placement list's “Device” column still names the old parts; the BOM and the schematic PDF of this release carry the ordered values and win [D <span class="id">AOUT-DEC</span>].</p>
+<p>The volume is set digitally by the Hub (router gain); the card has no volume control [D <span class="id">AOUT-REQ</span>].</p>
+<h2 id="sec-mute"><span class="secno">5</span> Muting</h2>
+<h3 id="sec-5-1"><span class="secno">5.1</span> Hardware</h3>
+<p>Each channel has one photorelay per leg. The two LEDs of a channel are in series: 12V_LED → 1.5 kΩ (R415) → LED of K401 → LED of K402 → an MMBT3904 (Q401) → GND. Q401 is driven from its expander bit through 10 kΩ, with a 100 kΩ pull-down, so a high-impedance expander pin leaves the channel muted [D <span class="id">AOUT-NET</span>]. The headphone pair works the same way (R1213, K1201, K1202, Q1201, HP_ON) [D <span class="id">AOUT-NET</span>].</p>
+<p>The LED supply 12V_LED comes from 12V_A through the PNP switch Q202 (SS8550), driven by Q201 from SUP_OK, the open-drain output of the supervisor U203 (TPS3808G01) [D <span class="id">AOUT-NET</span>]. U203 senses 12V_A through R208 220 kΩ / R209 9.1 kΩ: SUP_OK goes low below 9.80–10.60 V [C <span class="id">AOUT-CALC</span>]. Its manual-reset input MR is the expander's global-unmute bit MUTE_ALL_N (P1.0), held low at reset by R211 10 kΩ against the supervisor's internal 70–90 kΩ pull-up (MR 0.42 V) [C <span class="id">AOUT-CALC</span>; D TI SBVS050N]. U203 runs from the card 3.3 V.</p>
+<p>An output plays only when all of these hold: the card 3.3 V is up, 12V_A is above the threshold, MUTE_ALL_N = 1, and the channel's bit is 1. Any one of them missing opens the photorelay pair [D <span class="id">AOUT-NET</span>].</p>
+<table class="short" id="tab-mutestates"><caption><span class="capno">Table 17.</span> Mute states</caption>
+<thead>
+<tr>
+<th scope="col">Condition</th>
+<th scope="col">12V_LED</th>
+<th scope="col">Photorelay</th>
+<th scope="col">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card unpowered, or 12 V off</td>
+<td>Off</td>
+<td>Open</td>
+<td>Muted</td>
+</tr>
+<tr>
+<td>Power-up, expander not yet configured (all pins inputs, pull-downs)</td>
+<td>Off (MR low)</td>
+<td>Open</td>
+<td>Muted</td>
+</tr>
+<tr>
+<td>12V_A below 9.80–10.60 V</td>
+<td>Off (supervisor reset)</td>
+<td>Open</td>
+<td>Muted</td>
+</tr>
+<tr>
+<td>MUTE_ALL_N = 0</td>
+<td>Off</td>
+<td>Open</td>
+<td>Muted</td>
+</tr>
+<tr>
+<td>MUTE_ALL_N = 1, CHn_ON = 0</td>
+<td>On</td>
+<td>Open for channel n</td>
+<td>Channel n muted</td>
+</tr>
+<tr>
+<td>MUTE_ALL_N = 1, CHn_ON = 1, 12 V good</td>
+<td>On</td>
+<td>Closed for channel n</td>
+<td>Channel n plays</td>
+</tr>
+<tr>
+<td>HP_ON = 1 (with MUTE_ALL_N = 1, 12 V good)</td>
+<td>On</td>
+<td>K1201, K1202 closed</td>
+<td>Headphones play</td>
+</tr>
+</tbody>
+</table>
+<p>All [D <span class="id">AOUT-NET</span>, <span class="id">AOUT-FW</span>]. The LED current is 5.3–6.6 mA from 11.4 to 12.3 V (LED forward voltage 1.1–1.4 V), at least 1.7 times the 3 mA maximum trigger current [C DR6, <span class="id">INC-AOUT-AR</span>; D Toshiba TLP172AM].</p>
+<h3 id="sec-5-2"><span class="secno">5.2</span> Firmware order</h3>
+<p>The card has no processor: the Hub's unmute write is its &quot;go&quot; [D <span class="id">AOUT-REQ</span>]. The order below is from the firmware brief <span class="id">AOUT-FW</span> [D]:</p>
+<ol>
+<li>At reset every expander pin is an input; the pull-downs keep the card muted.</li>
+<li>Write the expander output registers 0x02 and 0x03 to 0x00, then the configuration registers 0x06 = 0x00 and 0x07 = 0xE2. Read P1.1: if 0, report &quot;12 V missing: fit the slot's 12 V jumper&quot; and stop.</li>
+<li>Start the TDM C clocks; set up the converter with register 0x40 = 0xED and 0x41 = 0x80 OR FMTDA (<a href="#tab-tdm">Table 22</a>), with its soft mute (MUTDA) on.</li>
+<li>Wait until at least 16 s after the card's 12 V came up (headphones: 20 s after 12V_A).</li>
+<li>Set MUTE_ALL_N = 1, then CHn_ON = 1 for the channels in use (and HP_ON = 1), then switch the converter's soft mute off.</li>
+<li>To mute: converter soft mute on → CHn_ON = 0 and HP_ON = 0 → MUTE_ALL_N = 0 if wanted.</li>
+</ol>
+<p>The converter's soft mute comes first and goes last, because the open photorelay still passes high frequencies through its off capacitance (<a href="#tab-bydesign">Table 11</a>) [D <span class="id">AOUT-REV</span> C1].</p>
+<p>The Hub also mutes the card on any slot power warning (12 V under- or over-voltage, a power-good drop) before the hardware mute trips, so a fast 12 V loss at full scale gives no clipped burst at the outputs [D <span class="id">AOUT-DEC</span> P4]. With at least 25 ms of warning it uses the converter's soft mute (MUTDA, a ramp of about 21 ms); with less, it also sets the fast output power-down OPEDA = 1111 (register 0x42, bits 7–4), which takes the outputs straight to VCOM because PSMDA = 1 [D <span class="id">AOUT-DEC</span> §8].</p>
+<h2 id="sec-power"><span class="secno">6</span> Power</h2>
+<h3 id="sec-6-1"><span class="secno">6.1</span> Power tree</h3>
+<table class="short" id="tab-rails"><caption><span class="capno">Table 18.</span> Card rails</caption>
+<thead>
+<tr>
+<th scope="col">Rail</th>
+<th scope="col">From</th>
+<th scope="col">Made by</th>
+<th scope="col">Feeds</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5V_SLOT</td>
+<td>J101 pins 2, 4</td>
+<td>Motherboard</td>
+<td>U201 input; 2.2 kΩ bleeder R201 (below 0.3 V in 500 ms after switch-off)</td>
+<td>[D <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>3V3 (card)</td>
+<td>5V_SLOT</td>
+<td>U201 <span class="id">AMS1117-3</span>.3, 3.201–3.399 V over load and temperature [D AMS1117]; 2 × 10 µF tantalum output capacitors (C203, C220)</td>
+<td>Converter VDD, TCA9535, TCA9517A side B, SN74LVC1G07, TPS3808, status LEDs; bleeder R202 6.8 kΩ</td>
+<td>[D <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>3V3_SLOT</td>
+<td>J101 pins 1, 17</td>
+<td>Motherboard</td>
+<td>U101 and U102 side A only (≤ 5 mA)</td>
+<td>[D <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>12V_SLOT → 12V_A</td>
+<td>J101 pin 15</td>
+<td>FB201 ferrite (100 Ω at 100 MHz, 0.15 Ω DC, 800 mA) and 2 × 10 µF</td>
+<td>Output op amps, VMID buffer, headphone amp, BAV99 clamp rail, Q202, supervisor and 12 V present dividers</td>
+<td>[D <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>12V_PRE</td>
+<td>12V_A</td>
+<td>R203–R205, 3 × 100 Ω 1206 in parallel = 33 Ω</td>
+<td>U202 input; ≥ 7.7 V at the lowest 12 V</td>
+<td>[D <span class="id">AOUT-NET</span>; C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>VCC_A</td>
+<td>12V_PRE</td>
+<td>U202 TPS7A4901 with R206 39 kΩ / R207 12 kΩ, 10 nF feed-forward and noise capacitors</td>
+<td>Converter VCC1, VCC2; 4.92–5.23 V, nominal 5.04 V (VFB 1.185 V)</td>
+<td>[D <span class="id">AOUT-NET</span>; C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>VMID</td>
+<td>12V_A</td>
+<td>R215/R216 100 kΩ divider with 2 × 22 µF, U204 (OPA1612 follower), R217 47 Ω and 22 µF</td>
+<td>Op-amp references, the 100 kΩ bias resistors at every node X and the headphone bias; about 6.0 V at 12 V</td>
+<td>[D <span class="id">AOUT-NET</span>; C]</td>
+</tr>
+<tr>
+<td>12V_LED</td>
+<td>12V_A</td>
+<td>Q202, switched by the supervisor</td>
+<td>Photorelay LED strings (<a href="#sec-mute">section 5</a>)</td>
+<td>[D <span class="id">AOUT-NET</span>]</td>
+</tr>
+</tbody>
+</table>
+<p>The slot 5 V reaches about 4.73–4.76 V at the card, so the converter's analogue 5 V is made from 12 V instead, to keep the full output level [D <span class="id">AOUT-REQ</span>]. The card 3.3 V is never joined to the slot 3.3 V [D <span class="id">AOUT-NET</span>].</p>
+<p>At power-off, D203 and D204 (B5819W) let the VMID capacitors discharge into 12V_A instead of into the op-amp inputs [D <span class="id">AOUT-NET</span>, <span class="id">AOUT-REV</span> B3].</p>
+<h3 id="sec-6-2"><span class="secno">6.2</span> Status inputs</h3>
+<ul>
+<li>12 V present: R218 100 kΩ / R219 33 kΩ from 12V_A to expander P1.1 (12V_SENSE): 2.98 V at 12 V, 2.44 V at 10 V, 3.95 V at 15.7 V; it reads 1 above about 9.3 V (input high 2.31 V), inside the expander's 5.5 V recommended input maximum (6 V absolute) [C <span class="id">AOUT-CALC</span>; D TI TCA9535]. It does not depend on the global mute [D <span class="id">AOUT-NET</span>].</li>
+<li>The motherboard has no &quot;12 V jumper fitted&quot; sense bit; the card reports a missing 12 V rail itself [D slot standard v0.8.1 §5.4].</li>
+</ul>
+<h3 id="sec-6-3"><span class="secno">6.3</span> Protection</h3>
+<ul>
+<li>The card has no fuse or eFuse of its own on 12 V or 5 V; the motherboard measures each slot's currents and switches off and latches a slot above its declared peak [D slot standard v0.8.1 §5.5]. This is why the 12 V peak is declared at 380 mA (<a href="#sec-current">section 3.6</a>).</li>
+<li>The AMS1117 survives the 5.96 V motherboard fault case [D AMS1117; C <span class="id">AOUT-CALC</span>].</li>
+<li>The TDM C lines reach the card only through the motherboard's per-slot buffers, which are high-impedance while the slot is off, so the unpowered converter is not back-fed [D <span class="id">AOUT-REV</span> B7].</li>
+<li>If phantom power is applied to the outputs of an unpowered card, the BAV99 upper diodes can lift 12V_A (<a href="#sec-limitations">section 11</a>).</li>
+</ul>
+<h2 id="sec-thermal"><span class="secno">7</span> Thermal</h2>
+<p>Rule: every part stays at least 10 K below its datasheet rating at a 35 °C room with the fan on [D slot standard v0.8.1 §9]. The slot standard names the Audio OUT Card as the hottest card in the box [E slot standard v0.8.1 §9]. The card mean is estimated at about 63–65 °C [E <span class="id">AOUT-REQ</span>].</p>
+<table class="short" id="tab-thermal"><caption><span class="capno">Table 19.</span> Estimated dissipation and temperatures (none measured)</caption>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">Case</th>
+<th scope="col">Estimate</th>
+<th scope="col">Limit (rating − 10 K)</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U202 TPS7A4901</td>
+<td>Worst normal case: 12.3 V, 110 mA, 70 °C local air, θJA 63.4 K/W</td>
+<td>0.41 W, Tj about 96 °C</td>
+<td>115 °C</td>
+<td>[C <span class="id">INC-AOUT-AR</span>; D TI SBVS121E]</td>
+</tr>
+<tr>
+<td>U202 TPS7A4901</td>
+<td>Slot 12 V at the 15.7 V over-voltage cut-off (fault only)</td>
+<td>0.79 W, Tj about 120 °C</td>
+<td>115 °C</td>
+<td>[C <span class="id">INC-AOUT-AR</span>; <span class="id">AOUT-REV</span> C3: accepted as a fault-only state]</td>
+</tr>
+<tr>
+<td>R203–R205 pre-drop</td>
+<td>Worst normal case</td>
+<td>0.13 W each, 54 % of rating; 0.40 W in all</td>
+<td>–</td>
+<td>[C <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>U1201 NJM4556AM</td>
+<td>0 dBFS sine on both sides into 32 Ω (gain 0.513), 70 °C local air</td>
+<td>187–277 mW against the 300 mW package rating; Tj about 103–114 °C at θJA 120–160 K/W (the maker gives no θJA); about 162 °C at the 333 K/W implied by the 300 mW rating. At the firmware cap of −3 dB (<a href="#sec-j1201">section 2.4</a>): about 246 mW (313 mW into a shorted plug), Tj about 100–109 °C</td>
+<td>OPEN (no Tj rating published; ambient rating 85 °C)</td>
+<td>[E <span class="id">INC-AOUT-AR</span>; D Nisshinbo (formerly JRC) NJM4556AM; D <span class="id">AOUT-DEC</span> P2]</td>
+</tr>
+<tr>
+<td>U201 <span class="id">AMS1117-3</span>.3</td>
+<td>5.06 V in, about 0.1 A</td>
+<td>0.17 W, about +10 K</td>
+<td>–</td>
+<td>[C, E <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>U301 PCM1690</td>
+<td>48 kHz, 70 °C local air, 29.2 K/W</td>
+<td>558 mW typical, 847 mW maximum; Tj about 95 °C at the maximum</td>
+<td>Local air below 75 °C (ambient rating 85 °C)</td>
+<td>[D TI SBAS448B §6.7; C <span class="id">INC-AOUT-AR</span>]</td>
+</tr>
+<tr>
+<td>U401–U1101, U204 OPA1612</td>
+<td>Full scale into 600 Ω loads, 70 °C local air, 150 K/W (<span class="id">SOIC-8</span>)</td>
+<td>About 176 mW per package; Tj about 90–96 °C</td>
+<td>115 °C (operating range to 125 °C)</td>
+<td>[C, E <span class="id">INC-AOUT-AR</span>; D TI SBOS450C]</td>
+</tr>
+<tr>
+<td>Logic ICs (85 °C ambient types)</td>
+<td>Local air</td>
+<td>About 68–70 °C, 5–7 K below the 75 °C limit</td>
+<td>75 °C</td>
+<td>[E <span class="id">AOUT-CALC</span>]</td>
+</tr>
+<tr>
+<td>TLP172AM</td>
+<td>–</td>
+<td>Rated −40 to 110 °C</td>
+<td>100 °C</td>
+<td>[D Toshiba TLP172AM §6]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The converter LDO U202 and the pre-drop resistors sit low at the front edge, next to the front guide contact zone, as the slot standard asks for hot parts [D <span class="id">AOUT-LAY</span>, slot standard v0.8.1 §9]. The converter U301 sits about 17 mm from U202 [C CPL].</li>
+<li>The electrolytics C1204 and C1205 are 105 °C, 2000 h parts [D DMBJ RVT series].</li>
+<li>The guide contact zones are GND copper on the outer layers, stitched to the inner ground planes; the solder side presses on the guide's soft pad and is the cold face [D <span class="id">AOUT-LAY</span>, slot standard v0.8.1 §9].</li>
+<li>The bench heat test (<span class="id">INC-AOUT-TP</span> stage 10) decides; the NJM4556AM stays OPEN until TP step 10.4 [T <span class="id">AOUT-TST</span>].</li>
+</ul>
+<h2 id="sec-mechanical"><span class="secno">8</span> Mechanical</h2>
+<figure id="fig-outline"><svg role="img" aria-label="Component-side drawing of the Audio OUT Card, 65.0 mm wide and 100.0 mm tall. The slot header J101 runs along the bottom edge with pin 1 at the front (left). The four output headers J1401 to J1404 and the headphone header J1201 stand in a column at the rear edge (right), with the two 220 µF capacitors near the top. Two columns of parts run up the front half: the eight output op amps U401 to U1101 at the front edge and the 16 photorelay mutes beside them; the headphone amplifier U1201 and its two photorelay mutes sit at the top. The converter U301 and its supply LDO U202 sit above the header at the front; the logic, the 3.3 V regulator, the supervisor and the VMID buffer sit above the header toward the rear. Grey strips mark the guide contact zones, hollow squares mark the 11 test pads and black dots the three fiducials. Notes above and below the drawing explain the coordinates and the symbols. The text version and the tables below the figure give the same positions." focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 697 692" width="697" height="692" font-family="Inclusia Sans" font-size="11">
+<title>Audio OUT Card outline, slot header, output and headphone connectors, keep-out zones, test pads and main parts</title>
+<rect x="0" y="0" width="697" height="692" fill="#ffffff"/>
+<polygon points="212.0,496.0 212.0,76.0 485.0,76.0 485.0,496.0 212.0,496.0" fill="#e3f1df" stroke="#2e6b2e" stroke-width="1.5"/>
+<rect x="212.0" y="143.2" width="12.6" height="352.8" fill="#c9d6c4" stroke="#2e6b2e" stroke-width="0.6" stroke-dasharray="2,2"/>
+<rect x="472.4" y="386.8" width="12.6" height="109.2" fill="#c9d6c4" stroke="#2e6b2e" stroke-width="0.6" stroke-dasharray="2,2"/>
+<rect x="241.0" y="465.1" width="214.8" height="57.4" fill="#fff6e0" stroke="#8a5a00" stroke-width="0.9" stroke-dasharray="4,2"/>
+<rect x="435.3" y="324.5" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="435.3" y="265.9" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="435.3" y="207.3" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="435.3" y="148.8" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="435.3" y="90.2" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="355.3" y="78.5" width="37.1" height="29.0" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="393.7" y="78.5" width="37.1" height="29.0" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="273.9" y="411.8" width="52.5" height="25.6" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="228.2" y="442.8" width="12.6" height="12.6" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="448.5" y="432.1" width="14.3" height="27.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="230.0" y="83.8" width="21.0" height="21.0" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="343.0" y="437.0" width="32.8" height="18.5" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="388.8" y="408.0" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="443.1" y="413.7" width="8.4" height="8.4" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="345.7" y="393.6" width="12.2" height="6.7" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="343.9" y="410.1" width="12.6" height="12.6" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="264.7" y="86.9" width="19.3" height="15.5" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="299.2" y="87.4" width="19.3" height="15.5" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="358.2" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="323.8" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="289.4" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="254.5" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="220.1" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="185.2" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="150.8" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="115.9" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="356.1" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="356.1" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="321.2" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="321.2" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="286.8" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="286.8" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="251.9" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="251.9" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="217.5" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="217.5" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="182.6" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="182.6" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="148.2" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="148.2" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="113.3" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="113.3" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="111.9" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="101.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="132.9" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="122.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="346.1" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="335.6" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="367.1" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="356.6" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="287.5" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="277.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="308.5" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="298.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="229.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="218.5" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="250.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="239.5" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="170.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="159.9" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="191.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="180.9" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="247.1" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="247.1" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="257.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="257.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="268.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="268.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="279.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="279.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="289.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="289.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="300.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="300.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="311.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="311.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="321.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="321.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="332.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="332.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="343.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="343.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="353.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="353.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="364.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="364.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="375.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="375.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="385.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="385.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="396.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="396.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="407.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="407.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="417.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="417.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="428.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="428.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="439.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="439.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="449.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="449.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="285.9" cy="389.3" r="2.1" fill="#1a1a1a" stroke="none"/>
+<circle cx="465.7" cy="479.2" r="2.1" fill="#1a1a1a" stroke="none"/>
+<circle cx="429.6" cy="147.4" r="2.1" fill="#1a1a1a" stroke="none"/>
+<rect x="215.1" y="125.2" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="421.3" y="301.6" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="421.3" y="267.1" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="421.3" y="232.3" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="421.3" y="197.8" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="319.4" y="451.0" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="281.1" y="451.0" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="330.5" y="451.0" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="463.9" y="400.9" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="455.5" y="81.0" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="454.6" y="380.5" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="237.5" y="91.3" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="237.5,94.3 204.0,94.3 186.0,94.3" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="97.3" fill="#1f4e79" text-anchor="end">U1201 headphone amp NJM4556A</text>
+<rect x="265.5" y="87.8" width="52.1" height="14.3" fill="none" stroke="#1f4e79" stroke-width="0.9"/>
+<polyline points="265.5,94.9 204.0,94.9 186.0,111.3" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="114.3" fill="#1f4e79" text-anchor="end">K1201, K1202 headphone mutes</text>
+<rect x="290.1" y="114.2" width="32.8" height="260.4" fill="none" stroke="#1f4e79" stroke-width="0.9"/>
+<polyline points="290.1,244.4 204.0,244.4 186.0,244.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="247.4" fill="#1f4e79" text-anchor="end">K401–K1102 photorelay mutes</text>
+<rect x="226.8" y="116.7" width="19.3" height="257.5" fill="none" stroke="#1f4e79" stroke-width="0.9"/>
+<polyline points="226.8,245.5 204.0,245.5 186.0,261.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="264.4" fill="#1f4e79" text-anchor="end">U401–U1101 output op amps</text>
+<rect x="348.8" y="393.9" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="348.8,396.9 204.0,396.9 186.0,396.9" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="399.9" fill="#1f4e79" text-anchor="end">U101 ID EEPROM AT24CS02</text>
+<rect x="347.2" y="413.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="347.2,416.4 204.0,416.4 186.0,416.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="419.4" fill="#1f4e79" text-anchor="end">U102 I²C buffer TCA9517A</text>
+<rect x="297.2" y="421.6" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="297.2,424.6 204.0,424.6 186.0,433.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="436.4" fill="#1f4e79" text-anchor="end">U301 DAC PCM1690</text>
+<rect x="231.5" y="446.1" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="231.5,449.1 204.0,449.1 186.0,450.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="453.4" fill="#1f4e79" text-anchor="end">U202 DAC supply LDO TPS7A4901</text>
+<rect x="345.5" y="470.7" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="345.5,473.7 204.0,473.7 186.0,473.7" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="476.7" fill="#1f4e79" text-anchor="end">J101 slot header, 2 × 20</text>
+<rect x="356.1" y="79.4" width="73.9" height="27.3" fill="none" stroke="#1f4e79" stroke-width="0.9"/>
+<polyline points="430.0,93.0 493.0,93.0 511.0,93.0" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="96.0" fill="#1f4e79">C1204, C1205 220 µF (tallest)</text>
+<rect x="442.6" y="114.1" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,117.1 493.0,117.1 511.0,117.1" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="120.1" fill="#1f4e79">J1201 headphone lead</text>
+<rect x="442.6" y="172.7" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,175.7 493.0,175.7 511.0,175.7" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="178.7" fill="#1f4e79">J1404 OUT7, OUT8</text>
+<rect x="442.6" y="231.2" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,234.2 493.0,234.2 511.0,234.2" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="237.2" fill="#1f4e79">J1403 OUT5, OUT6</text>
+<rect x="442.6" y="289.8" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,292.8 493.0,292.8 511.0,292.8" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="295.8" fill="#1f4e79">J1402 OUT3, OUT4</text>
+<rect x="442.6" y="348.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,351.4 493.0,351.4 511.0,351.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="354.4" fill="#1f4e79">J1401 OUT1, OUT2</text>
+<rect x="396.3" y="413.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<line x1="399.3" y1="416.4" x2="399.3" y2="403.8" stroke="#1f4e79" stroke-width="0.6"/>
+<polyline points="399.3,403.8 493.0,403.8 511.0,403.8" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="406.8" fill="#1f4e79">U204 VMID buffer OPA1612</text>
+<rect x="444.3" y="414.9" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="450.3,417.9 493.0,417.9 511.0,420.8" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="423.8" fill="#1f4e79">U203 12 V supervisor TPS3808</text>
+<rect x="452.6" y="442.7" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="458.6,445.7 493.0,445.7 511.0,445.7" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="448.7" fill="#1f4e79">U201 3.3 V regulator AMS1117</text>
+<rect x="356.4" y="443.2" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<line x1="359.4" y1="446.2" x2="359.4" y2="460.9" stroke="#1f4e79" stroke-width="0.6"/>
+<polyline points="359.4,460.9 493.0,460.9 511.0,462.7" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="465.7" fill="#1f4e79">U1301 I/O expander TCA9535</text>
+<line x1="247.1" y1="482.0" x2="247.1" y2="526.5" stroke="#8a1240" stroke-width="1"/>
+<text x="247.1" y="535.5" fill="#8a1240" font-weight="bold" text-anchor="middle">pin 1</text>
+<text x="212.0" y="550.9" text-anchor="end">FRONT edge (y 0)</text>
+<text x="485.0" y="550.9">REAR edge (y 65)</text>
+<line x1="212.0" y1="562.9" x2="485.0" y2="562.9" stroke="#1a1a1a"/>
+<line x1="212.0" y1="557.9" x2="212.0" y2="567.9" stroke="#1a1a1a"/>
+<line x1="485.0" y1="557.9" x2="485.0" y2="567.9" stroke="#1a1a1a"/>
+<text x="348.5" y="578.9" text-anchor="middle">65.0 mm (card y 0.0–65.0)</text>
+<text x="16" y="20" font-weight="bold">Component side. Card coordinates in mm: y from the front edge, z from the header edge.</text>
+<text x="16" y="35">The bottom edge with the slot header J101 plugs into the motherboard; the top edge faces the lid.</text>
+<text x="16" y="601">Card height 100.0 mm (card z 0.0 at the header edge to 100.0 at the top edge). Grey strips: guide</text>
+<text x="16" y="616">contact zones, 3 mm deep (front edge to z 84, rear edge to z 26; GND copper only, no parts). Dashed</text>
+<text x="16" y="631">brown: J101 body (its pins pass the bottom edge). Grey boxes: part bodies; the XH headers</text>
+<text x="16" y="646">J1401–J1404 and J1201 open toward the rear edge. Hollow red squares: the 11 bare test pads TP1501</text>
+<text x="16" y="661">and TP1505–TP1514 (not fitted). Small circles: header holes Ø1.02 (J101) and Ø1.0 (XH). Black dots:</text>
+<text x="16" y="676">the 3 fiducials. No mounting holes and no non-plated holes.</text>
+</svg><figcaption><span class="capno">Figure 2.</span> Board outline, keep-out zones and main part positions (drawn from the order files by make_outline_svg.py)</figcaption></figure>
+<p><strong>Text version.</strong> Card coordinates in mm, seen from the component side: y runs along the 65 mm edge from the front edge (y 0, the J101 pin-1 end) to the rear edge (y 65); z runs from the header edge (z 0) to the top edge (z 100). Card y and z are the Mid X and Mid Y columns of the placement list.</p>
+<ul>
+<li>Outline: 65.0 × 100.0 mm rectangle (outline Gerber 0–65.000 × 0–100.000 mm), 1.6 mm nominal (1.538 mm in the nominal <span class="id">JLC06161H-3313</span> stack-up) [D <span class="id">AOUT-GBR</span>, <span class="id">AOUT-JLC</span>]. No mounting holes and no non-plated holes; the order set has no NPTH drill file [D <span class="id">AOUT-GBR</span>].</li>
+<li>J101: centre (32.50, 5.31); pin 1 at (8.37, 4.04), square pad; odd row at z 4.04, even row at z 6.58, pitch 2.54 mm; holes Ø1.02 mm; the body spans y 6.9–58.1, and the right-angle pins pass the bottom edge to about z −6.3 [D <span class="id">AOUT-GBR</span>, <span class="id">AOUT-LAY</span> part export].</li>
+<li>Output headers (holes Ø1.0 mm, pitch 2.5 mm, row at y 55.61, body to the rear edge y 65.0, opening toward the rear): J1401 pins 1–4 at z 30.69 / 33.19 / 35.69 / 38.19; J1402 at z 44.63–52.13; J1403 at z 58.57–66.07; J1404 at z 72.52–80.02 [D <span class="id">AOUT-GBR</span>].</li>
+<li>J1201: pins 1–4 at y 55.61, z 86.46 / 88.96 / 91.46 / 93.96 [D <span class="id">AOUT-GBR</span>].</li>
+<li>Output op amps U401–U1101 at y 5.83, z 30.80 to 88.50 (8.2 mm steps); photorelay pairs at y 20.24 and 24.74, from z 31.01 (K401, K402) to z 88.81 (K1101, K1102) [D CPL].</li>
+<li>Headphone block: U1201 (6.79, 95.65), K1201 (14.84, 95.54), K1202 (23.05, 95.44), C1204 (38.54, 95.95), C1205 (47.69, 95.95) [D CPL].</li>
+<li>Converter and supplies: U301 (21.00, 17.00), U202 (5.35, 11.17), R203–R205 near (4.4–5.6, 16.6–25.5), FB201 (10.24, 25.62), U201 (58.00, 11.97), U204 (44.60, 18.96), U203 (56.02, 18.59) [D CPL].</li>
+<li>Logic: U1301 (35.08, 11.85), U102 (32.91, 18.95), U103 (36.55, 17.40), U101 (33.29, 23.59), LED1301 (32.83, 26.13), LED1302 (36.33, 26.13) [D CPL].</li>
+<li>Fiducials (1.0 mm copper, 2.0 mm mask opening): (17.60, 25.40), (60.40, 4.00), (51.80, 83.00) [D <span class="id">AOUT-GBR</span>].</li>
+<li>Guide contact zones drawn: front y 0–3, z 0–84; rear y 62–65, z 0–26 (<a href="#tab-keepout">Table 20</a>).</li>
+<li>Test pads: positions in <a href="#tab-tp">Table 8</a>.</li>
+</ul>
+<h3 id="sec-8-1"><span class="secno">8.1</span> Keep-out zones and limits</h3>
+<table class="short" id="tab-keepout"><caption><span class="capno">Table 20.</span> Keep-out zones and height limits</caption>
+<thead>
+<tr>
+<th scope="col">Zone or limit</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front guide contact zone</td>
+<td>y 0–3, z 0–84: GND copper and stitching vias only, no parts or tracks</td>
+<td>[D <span class="id">AOUT-LAY</span>, slot standard v0.8.1 §9]</td>
+</tr>
+<tr>
+<td>Rear guide contact zone (slot S2)</td>
+<td>y 62–65, z 0–26; the lowest header starts above z 26</td>
+<td>[D <span class="id">AOUT-LAY</span>]</td>
+</tr>
+<tr>
+<td>Rear edge</td>
+<td>The XH bodies reach the rear edge (y 65.0); a mated plug and its lead continue behind the card into the space behind slot S2</td>
+<td>[D <span class="id">AOUT-LAY</span> part export]</td>
+</tr>
+<tr>
+<td>Component side height</td>
+<td>≤ 12 mm</td>
+<td>[D slot standard v0.8.1 §3]</td>
+</tr>
+<tr>
+<td>Solder side height</td>
+<td>≤ 2 mm; no parts on the solder side, only the through-hole pins of J101 and the XH headers</td>
+<td>[D slot standard v0.8.1 §3, <span class="id">AOUT-LAY</span>]</td>
+</tr>
+</tbody>
+</table>
+<table class="short" id="tab-heights"><caption><span class="capno">Table 21.</span> Tallest parts on the component side</caption>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">Height</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1204, C1205 electrolytics</td>
+<td>Ø6.3 × 7.7 mm</td>
+<td>[D DMBJ RVT1C221M0607]</td>
+</tr>
+<tr>
+<td>J1401–J1404, J1201 (side entry)</td>
+<td>OPEN: height not checked here (JST XH side-entry drawing); body 11.8 mm deep along the card in the part export</td>
+<td>[D <span class="id">AOUT-LAY</span> part export]</td>
+</tr>
+<tr>
+<td>U1201 and the op amps</td>
+<td>Below the electrolytics (<span class="id">SOIC-8</span> / <span class="id">DMP-8</span>)</td>
+<td><span class="vs vs-E" title="estimated">[E]</span></td>
+</tr>
+</tbody>
+</table>
+<p>The fit of the mated plugs and the lead bend behind the rear edge is to be checked on the first card (OPEN).</p>
+<h3 id="sec-8-2"><span class="secno">8.2</span> Board build</h3>
+<ul>
+<li>6 layers, JLCPCB stack-up <span class="id">JLC06161H-3313</span>, 1.6 mm (1.538 mm nominal for this stack-up), 1 oz outer and 0.5 oz inner copper; <span class="id">FR-4</span> TG155 [D <span class="id">AOUT-JLC</span>].</li>
+<li>Layer use: L1 signals and parts / L2 GND / L3 signals / L4 GND / L5 12V_A, VMID and 3V3 pours with GND fill / L6 signals [D <span class="id">AOUT-ORD</span>, <span class="id">AOUT-GBR</span>].</li>
+<li>ENIG 1 µ&quot; finish, green solder mask, white silkscreen [D <span class="id">AOUT-JLC</span>]. ENIG for the 0.5 mm-pitch <span class="id">HTSSOP-48</span> of U301 [D <span class="id">AOUT-ORD</span>].</li>
+<li>Vias: 1398 with a 0.20 mm hole and 0.457 mm pad, all epoxy-filled and capped (POFV), via-in-pad included [C <span class="id">AOUT-GBR</span> drill file; D <span class="id">AOUT-JLC</span>]. No impedance control; IPC Class 2; flying-probe and 4-wire Kelvin test [D <span class="id">AOUT-JLC</span>].</li>
+<li>Through holes: 40 × Ø1.02 mm (J101), 20 × Ø1.0 mm (XH headers) [C <span class="id">AOUT-GBR</span> drill file].</li>
+<li>Assembly: JLCPCB Economic PCBA, top side only. JLCPCB fits all 422 BOM parts (59 lines), including the through-hole J101, J1201 and J1401–J1404, which it solders by hand [D <span class="id">AOUT-JLC</span>, <span class="id">AOUT-ORD</span>]. Not fitted (DNP): R102 and the 11 test pads [D <span class="id">AOUT-ORD</span>].</li>
+</ul>
+<h2 id="sec-firmware"><span class="secno">9</span> Firmware interface</h2>
+<p>The firmware is not written. This section describes what the hardware needs; the firmware brief <span class="id">AOUT-FW</span> holds the full set-up order <span class="vs vs-T" title="target">[T]</span>.</p>
+<h3 id="sec-tdm"><span class="secno">9.1</span> TDM C input format</h3>
+<table id="tab-tdm"><caption><span class="capno">Table 22.</span> TDM C on the Audio OUT Card</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role</td>
+<td>The card only receives; the Hub drives bit clock (pin 31), frame sync (pin 32) and data (pin 33). Pin 36 (TDM C DIN) is not connected</td>
+<td>[D <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>8 slots × 32 bit, 24-bit data MSB first, fs 48 kHz, bit clock 12.288 MHz (256 fs) on DIN1</td>
+<td>[D <span class="id">AOUT-REQ</span>, <span class="id">AOUT-DSR</span>]</td>
+</tr>
+<tr>
+<td>Frame alignment</td>
+<td>24-bit left-justified TDM (frame sync high first, no bit delay) or 24-bit I²S TDM (one-bit delay); the converter's format register must match what the Hub sends (OPEN until the firmware sets it)</td>
+<td>[D <span class="id">AOUT-DSR</span>, TI SBAS448B §7.4.2]</td>
+</tr>
+<tr>
+<td>System clock</td>
+<td>SCKI = BCK through R304 0 Ω (256 fs); the PCM1690 needs no fixed phase between SCKI and BCK/LRCK, only a fixed ratio; the system-clock duty cycle must be 40–60 % (<a href="#tab-timing">Table 14</a>)</td>
+<td>[D <span class="id">AOUT-NET</span>; TI SBAS448B §7.4.3, §6.8]</td>
+</tr>
+<tr>
+<td>Control mode</td>
+<td>Software (I²C) only: in hardware mode TDM needs SCKI at 512 fs</td>
+<td>[D TI SBAS448B Table 5, <span class="id">AOUT-DSR</span>]</td>
+</tr>
+<tr>
+<td>Mode control, register 0x40</td>
+<td>0xED: MRST = 1, SRST = 1; AMUTE[3:0] = 1011 (mute on the DAC-disable command, on asynchronous clocks and on SCKI halt; zero detect off, so silence does not mute); SRDA = 01, single rate. Single rate is required: with SCKI = BCK = 256 fs the automatic mode would pick dual rate and lose outputs 5–8</td>
+<td>[D <span class="id">AOUT-DEC</span> §8, TI SBAS448B Table 12; <span class="id">AOUT-REV</span> A3]</td>
+</tr>
+<tr>
+<td>Format, register 0x41</td>
+<td>0x80 OR the format bits FMTDA: PSMDA = 1, so that a fast output power-down (OPEDA) goes to VCOM instead of AGND, which would thump through the DC-block capacitors. FMTDA follows the frame alignment above (OPEN)</td>
+<td>[D <span class="id">AOUT-DEC</span> §8, TI SBAS448B]</td>
+</tr>
+<tr>
+<td>Slot map</td>
+<td>Slot 0 → OUT1 … slot 7 → OUT8; slots 0–1 are the hall pair</td>
+<td>[D <span class="id">AOUT-DSR</span>, <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>Clock loss</td>
+<td>The converter resets internally and returns by itself; its output goes to VCOM</td>
+<td>[D TI SBAS448B §7.3]</td>
+</tr>
+<tr>
+<td>ID format mask</td>
+<td>0x0004 (bit 2: 8 × 32 bit at 12.288 MHz, bus C)</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>BCK duty cycle from the Hub</td>
+<td>The TDM C source is the <span class="id">ESP32-P4</span> I²S controller through the motherboard's slot buffer. The motherboard guarantees 40–60 % by a firmware rule: BCK comes from an even integer divider of the main audio clock MCLK, never 1 or an odd number (plan: MCLK 49.152 MHz, bus C BCK = MCLK / 4), giving 50 % nominal and about 47.5–52.5 % with buffer and trace asymmetry. Verified at the bench (motherboard scope check at the slot, <span class="id">INC-AOUT-TP</span> step 4.3): OPEN</td>
+<td>[D <span class="id">AOUT-DEC</span> P6; E]</td>
+</tr>
+<tr>
+<td>Bench proof</td>
+<td>The SCKI = BCK clocking has never been run on a bench; <span class="id">INC-AOUT-TP</span> steps 4.3 and 6.11 test it (<a href="#sec-limitations">section 11</a>)</td>
+<td>[D <span class="id">AOUT-TST</span>]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-i2c"><span class="secno">9.2</span> I²C map</h3>
+<table class="short" id="tab-i2c"><caption><span class="capno">Table 23.</span> I²C devices</caption>
+<thead>
+<tr>
+<th scope="col">Bus</th>
+<th scope="col">Device</th>
+<th scope="col">Address (7-bit)</th>
+<th scope="col">Notes</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slot I²C (pins 3, 5), behind U102</td>
+<td>U301 PCM1690</td>
+<td>0x4E (MODE = 0, ADR0 = 0, ADR1 = 1)</td>
+<td>The Audio IN Card's converter also uses 0x4E on its own slot branch; the Hub opens one branch at a time</td>
+<td>[D <span class="id">AOUT-NET</span>; slot standard v0.8.1 §6.4]</td>
+</tr>
+<tr>
+<td>Slot I²C, behind U102</td>
+<td>U1301 TCA9535</td>
+<td>0x24 (A2 = 1, A1 = 0, A0 = 0)</td>
+<td>No internal pull-ups</td>
+<td>[D <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>ID bus (pins 27, 28)</td>
+<td>U101 AT24CS02</td>
+<td>0x50 record, 0x58 serial number</td>
+<td>Not on the slot I²C bus</td>
+<td>[D <span class="id">AOUT-NET</span>, Microchip DS20006330A]</td>
+</tr>
+</tbody>
+</table>
+<p>Both slot-bus addresses are clear of the reserved list of slot standard v0.8.1 §6.4 <span class="vs vs-C" title="calculated">[C]</span>. The bus runs at 100 kHz through the TCA9517A; the buffer has pull-ups of 4.7 kΩ on its card side (R103, R104) and none on the slot side [D <span class="id">AOUT-NET</span>, <span class="id">AOUT-FW</span>].</p>
+<h3 id="sec-expander"><span class="secno">9.3</span> Expander bit map</h3>
+<p>U1301 has no reset pin. At power-up all pins are inputs; pull-downs hold the outputs in the safe state. The output registers start at 0xFF, so the firmware writes registers 0x02 and 0x03 to 0x00 before it writes the configuration registers 0x06 and 0x07 [D TI TCA9535, <span class="id">AOUT-FW</span>].</p>
+<table id="tab-expander"><caption><span class="capno">Table 24.</span> TCA9535 port map [D <span class="id">AOUT-NET</span>, <span class="id">AOUT-FW</span>]</caption>
+<thead>
+<tr>
+<th scope="col">Port (pin)</th>
+<th scope="col">Net</th>
+<th scope="col">Direction</th>
+<th scope="col">Function</th>
+<th scope="col">Reset state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0.0 (4)</td>
+<td>CH1_ON</td>
+<td>Output</td>
+<td>OUT1 photorelay pair: 1 = unmuted</td>
+<td>Muted (R420 100 kΩ pull-down)</td>
+</tr>
+<tr>
+<td>P0.1 (5)</td>
+<td>CH2_ON</td>
+<td>Output</td>
+<td>OUT2</td>
+<td>Muted (R520)</td>
+</tr>
+<tr>
+<td>P0.2 (6)</td>
+<td>CH3_ON</td>
+<td>Output</td>
+<td>OUT3</td>
+<td>Muted (R620)</td>
+</tr>
+<tr>
+<td>P0.3 (7)</td>
+<td>CH4_ON</td>
+<td>Output</td>
+<td>OUT4</td>
+<td>Muted (R720)</td>
+</tr>
+<tr>
+<td>P0.4 (8)</td>
+<td>CH5_ON</td>
+<td>Output</td>
+<td>OUT5</td>
+<td>Muted (R820)</td>
+</tr>
+<tr>
+<td>P0.5 (9)</td>
+<td>CH6_ON</td>
+<td>Output</td>
+<td>OUT6</td>
+<td>Muted (R920)</td>
+</tr>
+<tr>
+<td>P0.6 (10)</td>
+<td>CH7_ON</td>
+<td>Output</td>
+<td>OUT7</td>
+<td>Muted (R1020)</td>
+</tr>
+<tr>
+<td>P0.7 (11)</td>
+<td>CH8_ON</td>
+<td>Output</td>
+<td>OUT8</td>
+<td>Muted (R1120)</td>
+</tr>
+<tr>
+<td>P1.0 (13)</td>
+<td>MUTE_ALL_N</td>
+<td>Output</td>
+<td>Global unmute: 1 = allowed; 0 holds the supervisor in reset, so every LED string loses its supply</td>
+<td>Muted (R211 10 kΩ pull-down)</td>
+</tr>
+<tr>
+<td>P1.1 (14)</td>
+<td>12V_SENSE</td>
+<td>Input</td>
+<td>12 V present: 1 above about 9.3 V <span class="vs vs-C" title="calculated">[C]</span>; valid also while muted</td>
+<td>–</td>
+</tr>
+<tr>
+<td>P1.2 (15)</td>
+<td>LED1</td>
+<td>Output</td>
+<td>LED1301 through R1310 470 Ω; 1 = on</td>
+<td>Off (R1301 10 kΩ)</td>
+</tr>
+<tr>
+<td>P1.3 (16)</td>
+<td>LED2</td>
+<td>Output</td>
+<td>LED1302 through R1311 470 Ω</td>
+<td>Off (R1302)</td>
+</tr>
+<tr>
+<td>P1.4 (17)</td>
+<td>HP_ON</td>
+<td>Output</td>
+<td>Headphone photorelay pair: 1 = unmuted</td>
+<td>Muted (R1303 10 kΩ)</td>
+</tr>
+<tr>
+<td>P1.5 (18) and P1.6 (19)</td>
+<td>EXP_SP6</td>
+<td>Input only</td>
+<td>Spare; the two pins are joined on the board: never set either as an output</td>
+<td>Low (R1305 10 kΩ)</td>
+</tr>
+<tr>
+<td>P1.7 (20)</td>
+<td>EXP_SP7</td>
+<td>Input</td>
+<td>Spare</td>
+<td>Low (R1306 10 kΩ)</td>
+</tr>
+</tbody>
+</table>
+<p>Configuration 0x07 = 0xE2 makes P1.0, P1.2, P1.3 and P1.4 outputs and keeps P1.1 and P1.5–P1.7 inputs [D <span class="id">AOUT-FW</span>; C]. The expander INT output (pin 1) has a 10 kΩ pull-up (R105) and drives INT_N through U103 [D <span class="id">AOUT-NET</span>]. The status LEDs draw about 3 mA each [E <span class="id">AOUT-NET</span>].</p>
+<p>Firmware rules from the hardware [D <span class="id">AOUT-FW</span>]:</p>
+<ul>
+<li>An OUT-card reset or power loss resets the expander and mutes the card. Poll configuration registers 0x06/0x07 (or watch INT_N); after a reset, run the start sequence again from step 2, in order.</li>
+<li>P1.1 falling mutes the card in hardware already; the firmware logs it and restarts from step 2 when P1.1 returns.</li>
+<li>The hardware analogue mute pin of the converter is not used; the converter mutes over I²C only.</li>
+</ul>
+<h3 id="sec-idrecord"><span class="secno">9.4</span> ID record</h3>
+<p>The ID record v1 is 128 bytes, little-endian, with a <span class="id">CRC-32</span> over 0x00–0x7B [D slot standard v0.8.1 §7]. The EEPROM's write-protect pin is pulled high to 3V3_SLOT by R101 10 kΩ (write-protected); R102 (0 Ω to ground) is not fitted [D <span class="id">AOUT-NET</span>]. The record is written once per card at bench bring-up with no soldering: a temporary short across the R102 pads (a 2-pin spring probe or tweezers) is held while the Hub's <code>id write &lt;slot&gt;</code> command runs (under 1 s, with CRC check and read-back) [D <span class="id">AOUT-DEC</span> P7]. The record content itself is still OPEN in several fields. Fields that the sources do not settle are OPEN; the integrator sets them.</p>
+<table id="tab-idrecord"><caption><span class="capno">Table 25.</span> ID record v1 fields for the Audio OUT Card (offsets and sizes from slot standard v0.8.1 §7)</caption>
+<thead>
+<tr>
+<th scope="col">Offset</th>
+<th scope="col">Size (bytes)</th>
+<th scope="col">Field</th>
+<th scope="col">Planned value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td>4</td>
+<td>Magic</td>
+<td>“INCL”</td>
+<td>[D slot standard]</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>1</td>
+<td>Format version</td>
+<td>1</td>
+<td>[D slot standard]</td>
+</tr>
+<tr>
+<td>0x05</td>
+<td>1</td>
+<td>Record length</td>
+<td>128</td>
+<td>[D slot standard]</td>
+</tr>
+<tr>
+<td>0x06</td>
+<td>2</td>
+<td>Card type</td>
+<td>OPEN (card-type registry)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>0x08</td>
+<td>2</td>
+<td>Hardware version MAJOR (0x08), MINOR (0x09)</td>
+<td>OPEN (mapping of v1.0.0-rc.1)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>0x0A</td>
+<td>2</td>
+<td>Vendor</td>
+<td>0x0001 (EcoFrames)</td>
+<td>[D slot standard]</td>
+</tr>
+<tr>
+<td>0x0C</td>
+<td>16</td>
+<td>Serial</td>
+<td>Copy of the EEPROM factory serial number, zero-padded</td>
+<td>[D slot standard]</td>
+</tr>
+<tr>
+<td>0x1C</td>
+<td>2</td>
+<td>5 V peak current, mA</td>
+<td>240</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>0x1E</td>
+<td>2</td>
+<td>12 V peak current, mA</td>
+<td>380</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>0x20</td>
+<td>1</td>
+<td>5 V input capacitance, µF</td>
+<td>OPEN; 42.7 µF with the 3.3 V rail, 10.1 µF on the pins (limit 47 µF)</td>
+<td>[C <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>0x21</td>
+<td>1</td>
+<td>Power flags</td>
+<td>Bit 0 = 1 (needs 12 V after 5 V); bit 1 = 0 (no SYNC_400K)</td>
+<td>[C <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>0x22</td>
+<td>1</td>
+<td>TDM buses listened</td>
+<td>0x04 (bit 2, bus C)</td>
+<td>[C <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>0x23</td>
+<td>1</td>
+<td>TDM buses driven on DIN</td>
+<td>0x00 (the card sends no TDM data)</td>
+<td>[C <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>0x24–0x26</td>
+<td>3</td>
+<td>First TDM slot per bus A, B, C</td>
+<td>0, 0, 0 (bus C byte at 0x26)</td>
+<td>[D <span class="id">AOUT-DSR</span>]</td>
+</tr>
+<tr>
+<td>0x27–0x29</td>
+<td>3</td>
+<td>Number of TDM slots per bus A, B, C</td>
+<td>0, 0, 8 (bus C byte at 0x29)</td>
+<td>[D <span class="id">AOUT-DSR</span>]</td>
+</tr>
+<tr>
+<td>0x2A</td>
+<td>1</td>
+<td>Slot width, bits</td>
+<td>32</td>
+<td>[D <span class="id">AOUT-REQ</span>]</td>
+</tr>
+<tr>
+<td>0x2B</td>
+<td>5</td>
+<td>Slot pins used (bit n−1 = pin n)</td>
+<td>OPEN; the 13 signal and power pins of <a href="#tab-j101">Table 4</a> give the mask 0x01CC01C01F (ground pins not counted)</td>
+<td>[C <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>0x30</td>
+<td>8</td>
+<td>I²C addresses used</td>
+<td>4E 24 00 00 00 00 00 00</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>0x38</td>
+<td>1</td>
+<td>Bus flags</td>
+<td>Bit 1 = 1 (INT_N used); bits 0 and 2 = 0</td>
+<td>[C <span class="id">AOUT-NET</span>]</td>
+</tr>
+<tr>
+<td>0x39</td>
+<td>2</td>
+<td>Minimum hub protocol version</td>
+<td>OPEN</td>
+<td>–</td>
+</tr>
+<tr>
+<td>0x3B</td>
+<td>1</td>
+<td>Hardware version PATCH</td>
+<td>OPEN</td>
+<td>–</td>
+</tr>
+<tr>
+<td>0x3C</td>
+<td>2</td>
+<td>Supported TDM formats</td>
+<td>0x0004</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>0x3E</td>
+<td>2</td>
+<td>5 V busy current, mA</td>
+<td>80</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>0x40</td>
+<td>2</td>
+<td>12 V busy current, mA</td>
+<td>250</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>0x42</td>
+<td>2</td>
+<td>Aux 5 V peak current, mA</td>
+<td>0 (no aux lead)</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>0x44</td>
+<td>2</td>
+<td>Aux 5 V busy current, mA</td>
+<td>0</td>
+<td>[D <span class="id">AOUT-FW</span>]</td>
+</tr>
+<tr>
+<td>0x46</td>
+<td>54</td>
+<td>Text body (fixed key list)</td>
+<td>OPEN</td>
+<td>–</td>
+</tr>
+<tr>
+<td>0x7C</td>
+<td>4</td>
+<td><span class="id">CRC-32</span></td>
+<td>Over 0x00–0x7B</td>
+<td>[D slot standard]</td>
+</tr>
+</tbody>
+</table>
+<p>The firmware brief also asks for a flag &quot;bit 3 = 1: slot I²C at most 100 kHz&quot; [D <span class="id">AOUT-FW</span>]. Slot standard v0.8.1 defines only bits 0–2 of the bus flags (0x38), so where this flag goes is OPEN.</p>
+<h2 id="sec-compliance"><span class="secno">10</span> Compliance and environment</h2>
+<ul>
+<li>There are no measured values yet. The card is a sub-assembly for use inside the Inclusia Hub and carries no conformity marking; the box-level EMC and safety targets are set in the Hub's own documents (OPEN here).</li>
+<li>The outputs are designed to survive 48 V phantom power (IEC 61938 P48: 48 ± 4 V through 6.8 kΩ per leg) fed into them, muted or unmuted, powered or not [T <span class="id">AOUT-TST</span>; C <span class="id">AOUT-CALC</span>].</li>
+<li>The card runs from the slot's low-voltage supplies; the highest voltage it makes is 12 V. An external phantom source can put up to about 52 V on the output side of the DC block [C <span class="id">AOUT-CALC</span>].</li>
+<li>Licences: hardware <span class="id">CERN-OHL-S-2</span>.0, documents CC <span class="id">BY-SA</span> 4.0, scripts MIT.</li>
+</ul>
+<h2 id="sec-limitations"><span class="secno">11</span> Known limitations</h2>
+<ol>
+<li><strong>No measured values yet.</strong> Every value is calculated, estimated or taken from datasheets and design documents.</li>
+<li><strong>No firmware.</strong> The card driver, the mute order and the ID record content are planned only (<a href="#sec-firmware">section 9</a>).</li>
+<li><strong>Converter clock not bench-proven.</strong> The PCM1690 runs with SCKI = BCK at 256 fs in software mode, which the datasheet allows; the bench test (<span class="id">INC-AOUT-TP</span> steps 4.3 and 6.11; row T7 of the internal plan) has never been run. The CS2100 clock-generator option was deleted from v1.0.0-rc.1, so there is no fallback clock on the board; <span class="id">INC-AOUT-TP</span> compares THD+N with a clean external clock fed through R304 lifted [D <span class="id">AOUT-TST</span>, <span class="id">AOUT-DSR</span>].</li>
+<li><strong>JLCPCB review: OPEN.</strong> The order BOM lists LCSC C6186 for U201 (<span class="id">AMS1117-3</span>.3); JLCPCB's order page showed no supplier for it after submission. OPEN until JLCPCB's review; the BOM may change [D <span class="id">AOUT-ORD</span>, <span class="id">AOUT-JLC</span>].</li>
+<li><strong>Reflow ratings to confirm (OPEN).</strong> JLCPCB was asked to confirm the 255 ± 5 °C Economic profile for 19 parts with no published ≥ 260 °C rating, among them the TLP172AM (no MSL published) and the 220 µF electrolytics (260 °C for 5 s, one reflow only). U203 (TPS3808 in the DRV package) is rated 260 °C, MSL 1 [D, TI Package Option Addendum].</li>
+<li><strong>U301 solder-mask dam</strong> is 0.092 mm, under JLCPCB's 0.10 mm minimum; gang relief between the pins was accepted. Check U301 for bridges under magnification before the first power-up [D <span class="id">AOUT-DEC</span>, <span class="id">AOUT-TST</span>].</li>
+<li><strong>Via-in-pad on small parts:</strong> 28 0402 parts have a via fully or partly in one pad (confirmed by the hardware inspector's order-gate count), for example C501 and R511; they and the TSSOP pins with vias in the pad were accepted with filled and capped vias. <span class="id">INC-AOUT-BG</span> lists them; <span class="id">INC-AOUT-TP</span> step 0.2 inspects all of them for tombstones [D <span class="id">AOUT-DEC</span>, <span class="id">AOUT-INS</span>].</li>
+<li><strong>Mute off-isolation</strong> is only about −40 dB at 20 kHz into 10 kΩ, because of the photorelay off capacitance. The converter's soft mute must come first [C <span class="id">AOUT-REV</span> C1].</li>
+<li><strong>Power-down transients:</strong> when 12 V falls, VMID and the muted nodes follow, giving a common-mode step of about −1.1 V per leg; the headphone clamps D1201/D1202 can pull the amplifier side down with 12V_A and couple a step to the headphones. Balanced inputs reject most of the line step; the size is to be measured (bench) [E <span class="id">AOUT-REV</span> C2, <span class="id">AOUT-DEC</span>]. The next board version adds a series resistor before the headphone clamp or moves it to the jack side.</li>
+<li><strong>VMID crosstalk into the headphones:</strong> R217 sits outside the U204 follower loop, so low-frequency current from the eight output stages modulates VMID, which the headphone amplifier passes on (estimate about −47 dB for one channel at 20–100 Hz). The balanced line outputs cancel it [E <span class="id">AOUT-REV</span>]. The next board version puts R217 inside the loop or enlarges C218.</li>
+<li><strong>VMID capacitors are X5R:</strong> their DC bias lowers the capacitance and the 2.2 s time constant, so the power-up bump can reach 0.32–0.41 V instead of the 0.28 V nominal; <span class="id">INC-AOUT-TP</span> step 5.1 records it [C, E <span class="id">INC-AOUT-AR</span>; <span class="id">AOUT-REV</span>].</li>
+<li><strong>NJM4556AM heat is OPEN:</strong> at full headphone level it dissipates up to about 277 mW against its 300 mW package rating, and its junction temperature (about 103–114 °C; 100–109 °C at the −3 dB firmware cap, 246 mW) is estimated only. Until <span class="id">INC-AOUT-TP</span> step 10.4 (row 22 of the internal plan) decides, the firmware caps the headphone output at −3 dB digital (<a href="#sec-j1201">section 2.4</a>) [E <span class="id">INC-AOUT-AR</span>; D <span class="id">AOUT-DEC</span> P2].</li>
+<li><strong>TPS7A4901 at the 12 V over-voltage cut-off</strong> (15.7 V) reaches about 120 °C (0.79 W), over the 115 °C rule limit; accepted as a fault-only state [C <span class="id">INC-AOUT-AR</span>, <span class="id">AOUT-REV</span> C3].</li>
+<li><strong>Surge-resistor pulse rating:</strong> the 47 Ω 1206 resistors take about 7.4 mJ and 33 W peak per phantom short; the maker's pulse curve was not checked (OPEN, <span class="id">INC-AOUT-TP</span> step 7.2) [C <span class="id">INC-AOUT-AR</span>].</li>
+<li><strong>No TVS on the outputs:</strong> an ESD strike at the XLR reaches the 1 nF 0603 capacitor first, then the BAV99 through the DC block [E <span class="id">AOUT-REV</span> C8].</li>
+<li><strong>No shield pin on the card:</strong> the RF capacitors return to card ground, which reaches the chassis only through the slot connector [E <span class="id">AOUT-REV</span> C7].</li>
+<li><strong>Phantom into an unpowered card</strong> can back-power 12V_A through the BAV99 upper diodes, up to about 122 mA with phantom on all 16 legs [C <span class="id">AOUT-REV</span> C9].</li>
+<li><strong>No 3.3 V brown-out supervisor:</strong> in a partial 3.3 V sag the supervisor and the expander may keep the outputs unmuted while the converter is out of its supply range [E <span class="id">AOUT-REV</span> C10].</li>
+<li><strong>AMS1117 minimum load:</strong> with the converter idle the 3.3 V load can be under the regulator's 10 mA minimum, so the output may creep up; bench check at 5 V only, no clocks [D AMS1117, <span class="id">AOUT-REV</span> C4].</li>
+<li><strong>Converter outputs sink DC</strong> of about 130 µA into the VMID-referenced filter; the datasheet only specifies loads to ground. The bench THD+N test checks the effect [C <span class="id">AOUT-REV</span> C6].</li>
+<li><strong>DC-block capacitors are X7S ceramics:</strong> into 600 Ω at 20–60 Hz, and with phantom applied, their voltage coefficient can raise distortion and move the bass corner [E <span class="id">AOUT-REV</span> C11].</li>
+<li><strong>1210 capacitors near the rear connectors</strong> can crack if the board flexes when leads are plugged in; a cracked capacitor with phantom applied feeds DC into the clamp node [E <span class="id">AOUT-REV</span> C12].</li>
+<li><strong>Silkscreen:</strong> 92 of 434 designators fit on the top side; the rest are in the placement list [D <span class="id">AOUT-GBR</span>].</li>
+<li><strong>Layout items for the next board version:</strong> one DAC_OUT7P bottom-layer leg crosses a 12V_A strip edge without a stitching capacitor; inner-layer 12V_A and VMID pour pieces; the 1.10 mm test-pad footprint and its 0.132 mm gap to a ground via; a via inside one fiducial's clear ring [D <span class="id">AOUT-DEC</span>].</li>
+<li><strong>ID record writing:</strong> the write protection is released by a temporary short across the R102 pads while the Hub's <code>id write</code> command runs, once per card at bring-up [D <span class="id">AOUT-DEC</span> P7]; several record fields are still OPEN (<a href="#sec-idrecord">section 9.4</a>).</li>
+<li><strong>Bus flag for 100 kHz</strong> has no defined bit in slot standard v0.8.1 (<a href="#sec-idrecord">section 9.4</a>).</li>
+<li><strong>Output noise</strong> is an estimate only (about −93.9 dBu typical, −89.6 dBu worst, <a href="#tab-bydesign">Table 11</a>), and no noise target is set (OPEN); TP measures it at digital zero.</li>
+<li><strong>Harness:</strong> the XLR and headset jack wiring and the fit of the mated XH plugs behind the rear edge are to be checked on the first card (OPEN).</li>
+<li><strong>No hardware limit on the headphone level:</strong> the safe start level relies on the firmware's −12 dB default and its −3 dB cap (<a href="#sec-j1201">section 2.4</a>).</li>
+<li><strong>LED-string resistors:</strong> the nine 1.5 kΩ 0603 resistors run at about 65 % of their 0.1 W rating (117 mW only in the 15.7 V fault band), above the 60 % rule; accepted for v1.0.0-rc.1, <span class="id">INC-AOUT-TP</span> step 3.10 measures the string current; the next board version uses 1206 parts or 2 × 3.0 kΩ [C <span class="id">INC-AOUT-AR</span>; D <span class="id">AOUT-DEC</span> P1].</li>
+<li><strong>5 V capacitance at the limit:</strong> 42.7 µF nominal reaches 47.0 µF, the slot limit, only at +10 % capacitance tolerance; accepted for v1.0.0-rc.1, the next board version trims one capacitor [C <span class="id">INC-AOUT-AR</span>; D <span class="id">AOUT-DEC</span> P3].</li>
+<li><strong>Clipping before the mute:</strong> with a fast 12 V drop at full scale, the op amps can clip at about the same 12 V level at which the supervisor mutes (9.8 V into 10 kΩ, 10.2 V into 600 Ω), so a short clipped burst is possible; at −6 dBFS there is none. The Hub soft-mutes the card on any slot power warning before the hardware mute trips [C <span class="id">INC-AOUT-AR</span>; D <span class="id">AOUT-DEC</span> P4].</li>
+</ol>
+<h2 id="sec-abbr"><span class="secno">12</span> Abbreviations</h2>
+<table id="tab-abbr"><caption><span class="capno">Table 26.</span> Abbreviations</caption>
+<thead>
+<tr>
+<th scope="col">Term</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BCK, BCLK</td>
+<td>Bit clock of the TDM bus</td>
+</tr>
+<tr>
+<td>BOM</td>
+<td>Bill of materials</td>
+</tr>
+<tr>
+<td>COFF</td>
+<td>Off-state output capacitance of a photorelay</td>
+</tr>
+<tr>
+<td>CPL</td>
+<td>Component placement list</td>
+</tr>
+<tr>
+<td>DAC</td>
+<td>Digital-to-analogue converter (here U301, PCM1690)</td>
+</tr>
+<tr>
+<td>dBFS</td>
+<td>Decibels relative to digital full scale</td>
+</tr>
+<tr>
+<td>dBu</td>
+<td>Audio level in decibels relative to 0.775 V rms</td>
+</tr>
+<tr>
+<td>DC block</td>
+<td>Capacitors in series with the output that pass audio but stop DC</td>
+</tr>
+<tr>
+<td>DIN, DOUT</td>
+<td>TDM data; on the slot, DOUT is from the Hub to the card</td>
+</tr>
+<tr>
+<td>DNP</td>
+<td>Do not populate (position not fitted)</td>
+</tr>
+<tr>
+<td>ENIG</td>
+<td>Electroless nickel, immersion gold (PCB finish)</td>
+</tr>
+<tr>
+<td>ESD</td>
+<td>Electrostatic discharge</td>
+</tr>
+<tr>
+<td>HBM, CDM</td>
+<td>Human-body and charged-device ESD models</td>
+</tr>
+<tr>
+<td>I²C</td>
+<td>Two-wire control bus</td>
+</tr>
+<tr>
+<td>I/O expander</td>
+<td>U1301, the chip that gives the Hub on/off control lines on the card (mutes, LEDs)</td>
+</tr>
+<tr>
+<td>ID record</td>
+<td>Card description in the ID EEPROM (slot standard §7)</td>
+</tr>
+<tr>
+<td>LDO</td>
+<td>Low-dropout linear regulator</td>
+</tr>
+<tr>
+<td>LRCK, WS</td>
+<td>Frame sync (word select) of the TDM bus</td>
+</tr>
+<tr>
+<td>MFB</td>
+<td>Multiple-feedback active filter</td>
+</tr>
+<tr>
+<td>MR</td>
+<td>Manual-reset input of the supervisor</td>
+</tr>
+<tr>
+<td>OPEN</td>
+<td>Not settled by the sources</td>
+</tr>
+<tr>
+<td>PCBA</td>
+<td>PCB assembly</td>
+</tr>
+<tr>
+<td>Photorelay</td>
+<td>Solid-state relay: an LED that switches two MOSFETs through an optical link</td>
+</tr>
+<tr>
+<td>POFV</td>
+<td>Plated over filled via (epoxy-filled and capped)</td>
+</tr>
+<tr>
+<td>SCKI</td>
+<td>System clock input of the converter</td>
+</tr>
+<tr>
+<td>SNR</td>
+<td>Signal-to-noise ratio</td>
+</tr>
+<tr>
+<td>TDM</td>
+<td>Time-division multiplexed audio bus</td>
+</tr>
+<tr>
+<td>THD+N</td>
+<td>Total harmonic distortion plus noise</td>
+</tr>
+<tr>
+<td>VCOM</td>
+<td>Common-mode voltage output of the converter</td>
+</tr>
+<tr>
+<td>VMID</td>
+<td>The card's mid-rail reference, about half of 12V_A</td>
+</tr>
+<tr>
+<td>XLR</td>
+<td>Round locking three-pin audio connector</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-related"><span class="secno">13</span> Related documents and resources</h2>
+<ul>
+<li><span class="id">INC-AOUT-PB</span>, Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief, rev 1.2.</li>
+<li><span class="id">INC-AOUT-AR</span>, Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report, rev 1.2: the evidence behind the <span class="vs vs-C" title="calculated">[C]</span> values.</li>
+<li><span class="id">INC-AOUT-TP</span>, Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan, rev 1.2.</li>
+<li><span class="id">INC-AOUT-BG</span>, Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note, rev 1.2.</li>
+<li>Inclusia slot standard v0.8.1: pinout, supplies, ID record v1, mechanics, heat rule.</li>
+<li>Order files in <code>order_files/</code> (<span class="id">SHA-256</span> in <span class="id">INC-AOUT-BG</span>), the placement list <code>data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv</code> and the assembly drawing <code>data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_assembly_drawing.pdf</code>, published beside these documents.</li>
+<li>Schematic <code>schematic/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_SCH.pdf</code> and the 3D model <code>3d/Inclusia_Audio_OUT_Card_v1.0.0-rc.1.step</code> (also as <code>3d/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_STEP.zip</code>), published beside these documents.</li>
+<li>Part datasheets (not attached): TI PCM1690 (SBAS448B), TI OPA1612 (SBOS450C), TI TPS7A4901 (SBVS121E), TI TPS3808 (SBVS050N), TI TCA9535 (SCPS201D), TI TCA9517A (SCPS245), TI SN74LVC1G07 (SCES296), Microchip AT24CS02 (DS20006330A), Advanced Monolithic Systems AMS1117, Nisshinbo (formerly JRC) NJM4556AM, Toshiba TLP172AM, Nexperia BAV99, JST XH (<span class="id">T-1-2187</span> and catalogue), DMBJ RVT series.</li>
+</ul>
+<h2 id="u-annex-a-value-sources">Annex A: Value sources</h2>
+<p>The evidence IDs below name the design team's internal records. They are not part of the public release; the analysis report <span class="id">INC-AOUT-AR</span> summarises them. The public release carries these documents, the order files and the full placement list.</p>
+<table id="tab-sources"><caption><span class="capno">Table 27.</span> Evidence used in this datasheet</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Title and date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">AOUT-REQ</span></td>
+<td>Audio OUT Card phase-1 report with the project lead's decisions of 8 Dec 2026 (slot, TDM C format, op amps, photorelay muting, headers, budgets, heat rule)</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-DEC</span></td>
+<td>Design decisions of 10–14 Dec 2026: review fixes, accepted layout exceptions, value changes before manufacture (R1202/R1206, R1211/R1212)</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-CALC</span></td>
+<td>Calculations (phase 2 script and output, 10 Dec 2026), design-rule tests DR1–DR14 on the drawn values, and the pre-layout verification report with its addendum of 14 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-DSR</span></td>
+<td>Datasheet facts (TLP172AM, RVT electrolytic, JST XH, NJM4556AM, TPS7A4901, TPS3808) and the PCM1690 TDM check, 8–14 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-NET</span></td>
+<td>Netlist (PADS and EasyEDA export), BOM and placement file of the order set, 14 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-LAY</span></td>
+<td>Layout notes, routing plan and placement notes, 10–12 Dec 2026, and the part export of the design</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-GBR</span></td>
+<td>Gerber zip, drill files and <span class="id">IPC-D-356A</span> netlist of the order set, 14 Dec 2026, with the back-silkscreen content</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-INS</span></td>
+<td>Hardware inspector (AI-assisted) reports: order gate pass, BOM rows, silkscreen, back silkscreen, submit check, 13–14 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-ORD</span></td>
+<td>Order notes and settings as ordered, 14 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-JLC</span></td>
+<td>JLCPCB form record: stack-up, options, BOM match (59 of 59 lines) and placement-viewer pin-1 check, 14 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-TST</span></td>
+<td>Bench test plan rev 0.1 with its 14 Dec 2026 updates and the test-pad map</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-FW</span></td>
+<td>Firmware brief rev 0.2, 10 Dec 2026, with the 13–14 Dec 2026 additions</td>
+</tr>
+<tr>
+<td><span class="id">AOUT-REV</span></td>
+<td>Phase-4 independent schematic review (10 Dec 2026) and the second-model design review with its triage (14 Dec 2026)</td>
+</tr>
+</tbody>
+</table>
+<p>Where two sources disagree, the order netlist, BOM and placement file win. Superseded notes, not used here: relays, NE5532 op amps, a ULN2803 driver, a CS2100 clock generator, a TCA9555 expander and 3-pin headers in the early plans; the PCM1690 address 0x4C; 33 Ω TDM series resistors; a 4-layer stack-up; the 100 kΩ / 10 kΩ headphone values; the CS2100 address 0x4F in the ID record; and older test-pad and probe positions in the test plan (the placement list is used).</p>
+<h2 id="u-annex-b-typical-characteristics">Annex B: Typical characteristics</h2>
+<p>None yet. Curves will be added from the bench measurements of <span class="id">INC-AOUT-TP</span>.</p>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-AOUT-DS</span> revision 1.4, 2026-12-18. Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-AOUT-DS.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1. The outline figure is drawn by <code>src/make_outline_svg.py</code> from the order files (outline Gerber, drill file, top solder mask, placement list) and a part export.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet</em> (<span class="id">INC-AOUT-DS</span>, revision 1.4). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos; a second-model review checked the design before the order. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; the project lead approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+</body></html>

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="600" height="250" font-family="Noto Sans, Arial, sans-serif" font-size="11">
+  <title>Audio OUT Card: how it sits in the Hub and what plugs into it</title>
+  <desc>The Hub motherboard sends eight channels of digital audio, control and power through slot header J101 to the Audio OUT Card. The card turns the audio into eight balanced line outputs on XLR sockets on the back panel and one operator headphone output. A text version is given in the document.</desc>
+  <defs>
+    <marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b3d5c"/>
+    </marker>
+    <marker id="op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a1240"/>
+    </marker>
+    <marker id="oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a3d8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
+  <text x="2" y="14" font-size="12" font-weight="bold" fill="#0b3d5c">In the Hub</text>
+  <text x="146" y="14" font-size="12" font-weight="bold" fill="#0b3d5c">Audio OUT Card (plugs into a slot)</text>
+  <text x="520" y="14" font-size="12" font-weight="bold" fill="#0b3d5c">Panel sockets and what plugs in</text>
+
+  <!-- card edge -->
+  <rect x="140" y="22" width="368" height="270" fill="none" stroke="#3d4a55" stroke-width="1.2" stroke-dasharray="6,4"/>
+
+  <!-- Hub motherboard (outside the card) -->
+  <rect x="2" y="26" width="104" height="258" rx="3" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#1a1a1a">
+    <text x="9" y="44" font-weight="bold">Hub</text>
+    <text x="9" y="58" font-weight="bold">motherboard</text>
+    <text x="9" y="82">film sound,</text>
+    <text x="9" y="96">audio</text>
+    <text x="9" y="110">description,</text>
+    <text x="9" y="124">interpretation</text>
+    <text x="9" y="148">mixed into</text>
+    <text x="9" y="162">8 channels</text>
+  </g>
+
+  <!-- slot header J101 on the card -->
+  <rect x="150" y="26" width="50" height="258" rx="3" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#1a1a1a">
+    <text x="156" y="44" font-weight="bold">Slot</text>
+    <text x="156" y="58" font-weight="bold">header</text>
+    <text x="156" y="72" font-weight="bold">J101</text>
+    <text x="156" y="100">slot S2</text>
+    <text x="156" y="114">(S1–S4)</text>
+  </g>
+
+  <!-- blocks on the card -->
+  <g fill="#dbe9f7" stroke="#1f4e79">
+    <rect x="214" y="30" width="86" height="56" rx="3" stroke-width="1.6"/>
+    <rect x="314" y="30" width="92" height="56" rx="3"/>
+    <rect x="420" y="30" width="66" height="56" rx="3"/>
+    <rect x="314" y="150" width="92" height="40" rx="3"/>
+    <rect x="420" y="150" width="66" height="40" rx="3"/>
+  </g>
+  <rect x="214" y="204" width="192" height="34" rx="3" fill="#efe6f6" stroke="#5a3d8a"/>
+  <rect x="214" y="248" width="192" height="34" rx="3" fill="#fbeef3" stroke="#8a1240"/>
+  <g fill="#1a1a1a">
+    <text x="221" y="47" font-weight="bold">DAC</text>
+    <text x="221" y="61">8 channels</text>
+    <text x="221" y="75">PCM1690</text>
+    <text x="320" y="47" font-weight="bold">Output stages</text>
+    <text x="320" y="61">8, balanced</text>
+    <text x="320" y="75">OPA1612</text>
+    <text x="426" y="47" font-weight="bold">Mute</text>
+    <text x="426" y="61">switches</text>
+    <text x="426" y="75" font-size="9.5">2 per output</text>
+    <text x="320" y="166" font-weight="bold">Headphone</text>
+    <text x="320" y="180">amplifier</text>
+    <text x="426" y="166" font-weight="bold">Mute</text>
+    <text x="426" y="180">switches</text>
+    <text x="221" y="218">I/O expander (mute, 12 V sense,</text>
+    <text x="221" y="232">lights) and ID memory</text>
+    <text x="221" y="262">Supplies and 12 V supervisor:</text>
+    <text x="221" y="276">12 V low, all outputs mute</text>
+  </g>
+
+  <!-- audio: solid -->
+  <g stroke="#0b3d5c" stroke-width="1.4" fill="none">
+    <line x1="106" y1="58" x2="148" y2="58" marker-end="url(#oa)"/>
+    <line x1="200" y1="58" x2="212" y2="58" marker-end="url(#oa)"/>
+    <line x1="300" y1="58" x2="312" y2="58" marker-end="url(#oa)"/>
+    <line x1="406" y1="58" x2="418" y2="58" marker-end="url(#oa)"/>
+    <line x1="486" y1="58" x2="518" y2="58" marker-end="url(#oa)"/>
+    <polyline points="257,86 257,170 312,170" marker-end="url(#oa)"/>
+    <line x1="406" y1="170" x2="418" y2="170" marker-end="url(#oa)"/>
+    <line x1="486" y1="170" x2="518" y2="170" marker-end="url(#oa)"/>
+    <line x1="582" y1="37" x2="598" y2="37" marker-end="url(#oa)"/>
+    <line x1="582" y1="67" x2="598" y2="67" marker-end="url(#oa)"/>
+    <line x1="582" y1="97" x2="598" y2="97" marker-end="url(#oa)"/>
+    <line x1="582" y1="127" x2="598" y2="127" marker-end="url(#oa)"/>
+    <line x1="582" y1="170" x2="598" y2="170" marker-end="url(#oa)"/>
+  </g>
+  <g fill="#0b3d5c" font-size="10">
+    <text x="110" y="52">TDM</text>
+    <text x="262" y="134">outputs</text>
+    <text x="262" y="146">7 and 8</text>
+  </g>
+
+  <!-- control: dashed -->
+  <g stroke="#5a3d8a" stroke-width="1.3" fill="none" stroke-dasharray="5,3">
+    <line x1="106" y1="221" x2="148" y2="221" marker-end="url(#oc)"/>
+    <line x1="200" y1="221" x2="212" y2="221" marker-end="url(#oc)"/>
+    <polyline points="406,221 453,221 453,192" marker-end="url(#oc)"/>
+    <polyline points="406,214 498,214 498,100 470,100 470,88" marker-end="url(#oc)"/>
+  </g>
+  <g fill="#5a3d8a" font-size="10">
+    <text x="110" y="215">I²C</text>
+    <text x="458" y="204" font-size="9">unmute</text>
+  </g>
+
+  <!-- power: thick -->
+  <g stroke="#8a1240" stroke-width="2.6" fill="none">
+    <line x1="106" y1="265" x2="148" y2="265" marker-end="url(#op)"/>
+    <line x1="200" y1="265" x2="212" y2="265" marker-end="url(#op)"/>
+  </g>
+  <g fill="#8a1240" font-size="10">
+    <text x="108" y="259" font-size="9">5 V, 12 V</text>
+  </g>
+
+  <!-- outside the card: panel sockets -->
+  <g fill="#fdf0d5" stroke="#8a5a00">
+    <rect x="520" y="30" width="62" height="104" rx="3"/>
+    <rect x="520" y="148" width="62" height="44" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="526" y="48" font-weight="bold">Back</text>
+    <text x="526" y="62" font-weight="bold">panel</text>
+    <text x="526" y="80">8 XLR</text>
+    <text x="526" y="94">line</text>
+    <text x="526" y="108">outputs</text>
+    <text x="526" y="163" font-weight="bold" font-size="10">Headset</text>
+    <text x="526" y="175" font-size="10">jack, left</text>
+    <text x="526" y="187" font-size="10">wall</text>
+  </g>
+
+  <!-- what plugs in -->
+  <g fill="#e3f1df" stroke="#2e6b2e">
+    <rect x="600" y="24" width="118" height="26" rx="3"/>
+    <rect x="600" y="54" width="118" height="26" rx="3"/>
+    <rect x="600" y="84" width="118" height="26" rx="3"/>
+    <rect x="600" y="114" width="118" height="26" rx="3"/>
+    <rect x="600" y="157" width="118" height="26" rx="3"/>
+  </g>
+  <g fill="#1a1a1a" font-size="10">
+    <text x="605" y="35">Amplifier and</text>
+    <text x="605" y="46">hall speakers</text>
+    <text x="605" y="65">Hearing-loop</text>
+    <text x="605" y="76">driver</text>
+    <text x="605" y="95">Assistive-listening</text>
+    <text x="605" y="106">transmitter</text>
+    <text x="605" y="125">Mixing desk or</text>
+    <text x="605" y="136">recorder</text>
+    <text x="605" y="168">Operator</text>
+    <text x="605" y="179">headphones</text>
+  </g>
+
+  <!-- legend -->
+  <g fill="none">
+    <line x1="526" y1="224" x2="554" y2="224" stroke="#8a1240" stroke-width="2.6"/>
+    <line x1="526" y1="240" x2="554" y2="240" stroke="#0b3d5c" stroke-width="1.4"/>
+    <line x1="526" y1="256" x2="554" y2="256" stroke="#5a3d8a" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <rect x="526" y="266" width="28" height="10" stroke="#3d4a55" stroke-width="1.2" stroke-dasharray="6,4"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="560" y="228">power</text>
+    <text x="560" y="244">audio (analogue and TDM)</text>
+    <text x="560" y="260">control</text>
+    <text x="560" y="275">card edge</text>
+  </g>
+</svg>

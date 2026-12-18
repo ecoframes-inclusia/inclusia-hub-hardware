@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 769 470" width="769" height="470" font-family="Noto Sans, Arial, sans-serif" font-size="10">
+<title>HALL Board outline, mounting holes and connector positions</title>
+<rect x="0" y="0" width="769" height="470" fill="#ffffff"/>
+<polygon points="60.0,400.3 60.0,73.9 469.6,73.9 469.6,40.0 565.6,40.0 565.6,73.9 568.2,73.9 568.2,182.1 568.2,182.7 568.4,183.3 568.7,183.9 569.1,184.3 569.6,184.7 570.1,185.0 570.7,185.2 571.4,185.3 683.4,185.3 684.0,185.2 684.6,185.0 685.1,184.7 685.6,184.3 686.0,183.9 686.3,183.3 686.5,182.7 686.6,182.1 686.6,172.5 729.4,172.5 729.4,400.3 60.0,400.3" fill="#e3f1df" stroke="#2e6b2e" stroke-width="1.5"/>
+<polygon points="109.6,258.2 109.6,251.8 157.6,251.8 157.6,258.2 109.6,258.2" fill="#ffffff" stroke="#2e6b2e" stroke-width="1"/>
+<polygon points="109.6,228.8 109.6,222.4 157.6,222.4 157.6,228.8 109.6,228.8" fill="#ffffff" stroke="#2e6b2e" stroke-width="1"/>
+<polygon points="178.4,371.5 178.4,288.3 184.8,288.3 184.8,371.5 178.4,371.5" fill="#ffffff" stroke="#2e6b2e" stroke-width="1"/>
+<circle cx="535.8" cy="76.0" r="1.9" fill="#ffffff" stroke="#555" stroke-width="0.8"/>
+<circle cx="498.8" cy="76.0" r="1.9" fill="#ffffff" stroke="#555" stroke-width="0.8"/>
+<circle cx="588.0" cy="240.6" r="4.1" fill="#ffffff" stroke="#555" stroke-width="0.8"/>
+<circle cx="530.4" cy="240.6" r="4.1" fill="#ffffff" stroke="#555" stroke-width="0.8"/>
+<circle cx="664.8" cy="192.6" r="4.1" fill="#ffffff" stroke="#555" stroke-width="0.8"/>
+<circle cx="607.2" cy="192.6" r="4.1" fill="#ffffff" stroke="#555" stroke-width="0.8"/>
+<circle cx="277.6" cy="374.7" r="8.6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="289.6" y="378.7" font-size="9">Ø2.7 (96.0, 73.0)</text>
+<circle cx="488.8" cy="374.7" r="8.6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="500.8" y="378.7" font-size="9">Ø2.7 (129.0, 73.0)</text>
+<circle cx="92.0" cy="189.1" r="8.6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="104.0" y="193.1" font-size="9">Ø2.7 (67.0, 102.0)</text>
+<circle cx="456.8" cy="198.7" r="8.6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="468.8" y="202.7" font-size="9">Ø2.7 (124.0, 100.5)</text>
+<rect x="97.6" y="319.8" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="107.6" y="317.8" fill="#1f4e79">J601 DMX</text>
+<rect x="248.0" y="274.7" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="258.0" y="272.7" fill="#1f4e79">J602 RS-232</text>
+<rect x="318.3" y="122.3" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="328.3" y="120.3" fill="#1f4e79">J603 inputs</text>
+<rect x="171.2" y="121.9" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="181.2" y="119.9" fill="#1f4e79">J604 relays</text>
+<rect x="408.5" y="141.3" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="418.5" y="139.3" fill="#1f4e79">J605 barrel IN1</text>
+<rect x="555.2" y="249.1" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="565.2" y="247.1" fill="#1f4e79">J606 to PB J1</text>
+<rect x="513.3" y="64.3" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="523.3" y="62.3" fill="#1f4e79">J607 USB-C IN2</text>
+<rect x="632.0" y="201.1" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="642.0" y="199.1" fill="#1f4e79">J608 to PB J2</text>
+<rect x="376.0" y="364.3" width="8" height="8" fill="none" stroke="#8a5a00" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="386.0" y="362.3" fill="#8a5a00">J611 (underside) to MB J610</text>
+<rect x="177.6" y="325.9" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="187.6" y="323.9" fill="#1f4e79">U602 isolator</text>
+<rect x="500.8" y="143.5" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="510.8" y="141.5" fill="#1f4e79">U605 PD</text>
+<rect x="646.4" y="250.7" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="656.4" y="248.7" fill="#1f4e79">U606 eFuse</text>
+<rect x="619.2" y="338.7" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="629.2" y="336.7" fill="#1f4e79">U601 0x76</text>
+<rect x="497.6" y="313.1" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="507.6" y="311.1" fill="#1f4e79">U604 0x4D</text>
+<rect x="225.6" y="164.3" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="235.6" y="162.3" fill="#1f4e79">K670</text>
+<rect x="152.0" y="164.3" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="162.0" y="162.3" fill="#1f4e79">K680</text>
+<line x1="60.0" y1="422.3" x2="729.4" y2="422.3" stroke="#1a1a1a"/>
+<text x="354.7" y="436.3">104.6 mm (x 62.0–166.6)</text>
+<line x1="38.0" y1="400.3" x2="38.0" y2="40.0" stroke="#1a1a1a"/>
+<text x="30.0" y="220.2" transform="rotate(-90 30.0 220.2)" text-anchor="middle">56.3 mm (y 69.0–125.3)</text>
+<text x="60" y="18" font-weight="bold">Top view, motherboard coordinates in mm. Rear panel side at the top (y 120–125.3).</text>
+<text x="60" y="456">Blue: top-side parts (centre points from the CPL). Dashed brown: J611 on the underside. White shapes: holes and milled cut-outs.</text>
+</svg>

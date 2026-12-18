@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 697 692" width="697" height="692" font-family="Noto Sans, Arial, sans-serif" font-size="11">
+<title>Audio OUT Card outline, slot header, output and headphone connectors, keep-out zones, test pads and main parts</title>
+<rect x="0" y="0" width="697" height="692" fill="#ffffff"/>
+<polygon points="212.0,496.0 212.0,76.0 485.0,76.0 485.0,496.0 212.0,496.0" fill="#e3f1df" stroke="#2e6b2e" stroke-width="1.5"/>
+<rect x="212.0" y="143.2" width="12.6" height="352.8" fill="#c9d6c4" stroke="#2e6b2e" stroke-width="0.6" stroke-dasharray="2,2"/>
+<rect x="472.4" y="386.8" width="12.6" height="109.2" fill="#c9d6c4" stroke="#2e6b2e" stroke-width="0.6" stroke-dasharray="2,2"/>
+<rect x="241.0" y="465.1" width="214.8" height="57.4" fill="#fff6e0" stroke="#8a5a00" stroke-width="0.9" stroke-dasharray="4,2"/>
+<rect x="435.3" y="324.5" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="435.3" y="265.9" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="435.3" y="207.3" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="435.3" y="148.8" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="435.3" y="90.2" width="49.7" height="53.9" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="355.3" y="78.5" width="37.1" height="29.0" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="393.7" y="78.5" width="37.1" height="29.0" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="273.9" y="411.8" width="52.5" height="25.6" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="228.2" y="442.8" width="12.6" height="12.6" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="448.5" y="432.1" width="14.3" height="27.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="230.0" y="83.8" width="21.0" height="21.0" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="343.0" y="437.0" width="32.8" height="18.5" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="388.8" y="408.0" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="443.1" y="413.7" width="8.4" height="8.4" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="345.7" y="393.6" width="12.2" height="6.7" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="343.9" y="410.1" width="12.6" height="12.6" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="264.7" y="86.9" width="19.3" height="15.5" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="299.2" y="87.4" width="19.3" height="15.5" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="358.2" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="323.8" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="289.4" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="254.5" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="220.1" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="185.2" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="150.8" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="226.0" y="115.9" width="21.0" height="16.8" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="356.1" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="356.1" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="321.2" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="321.2" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="286.8" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="286.8" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="251.9" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="251.9" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="217.5" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="217.5" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="182.6" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="182.6" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="148.2" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="148.2" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="289.3" y="113.3" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<rect x="308.2" y="113.3" width="15.5" height="19.3" fill="#f4f4f4" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="111.9" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="101.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="132.9" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="122.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="346.1" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="335.6" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="367.1" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="356.6" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="287.5" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="277.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="308.5" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="298.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="229.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="218.5" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="250.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="239.5" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="170.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="159.9" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="191.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="445.6" cy="180.9" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="247.1" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="247.1" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="257.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="257.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="268.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="268.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="279.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="279.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="289.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="289.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="300.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="300.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="311.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="311.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="321.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="321.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="332.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="332.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="343.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="343.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="353.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="353.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="364.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="364.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="375.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="375.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="385.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="385.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="396.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="396.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="407.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="407.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="417.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="417.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="428.5" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="428.5" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="439.2" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="439.2" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="449.8" cy="479.0" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="449.8" cy="468.4" r="2.1" fill="#ffffff" stroke="#555555" stroke-width="0.7"/>
+<circle cx="285.9" cy="389.3" r="2.1" fill="#1a1a1a" stroke="none"/>
+<circle cx="465.7" cy="479.2" r="2.1" fill="#1a1a1a" stroke="none"/>
+<circle cx="429.6" cy="147.4" r="2.1" fill="#1a1a1a" stroke="none"/>
+<rect x="215.1" y="125.2" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="421.3" y="301.6" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="421.3" y="267.1" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="421.3" y="232.3" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="421.3" y="197.8" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="319.4" y="451.0" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="281.1" y="451.0" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="330.5" y="451.0" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="463.9" y="400.9" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="455.5" y="81.0" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="454.6" y="380.5" width="7" height="7" fill="#ffffff" stroke="#8a1240" stroke-width="1.3"/>
+<rect x="237.5" y="91.3" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="237.5,94.3 204.0,94.3 186.0,94.3" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="97.3" fill="#1f4e79" text-anchor="end">U1201 headphone amp NJM4556A</text>
+<rect x="265.5" y="87.8" width="52.1" height="14.3" fill="none" stroke="#1f4e79" stroke-width="0.9"/>
+<polyline points="265.5,94.9 204.0,94.9 186.0,111.3" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="114.3" fill="#1f4e79" text-anchor="end">K1201, K1202 headphone mutes</text>
+<rect x="290.1" y="114.2" width="32.8" height="260.4" fill="none" stroke="#1f4e79" stroke-width="0.9"/>
+<polyline points="290.1,244.4 204.0,244.4 186.0,244.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="247.4" fill="#1f4e79" text-anchor="end">K401–K1102 photorelay mutes</text>
+<rect x="226.8" y="116.7" width="19.3" height="257.5" fill="none" stroke="#1f4e79" stroke-width="0.9"/>
+<polyline points="226.8,245.5 204.0,245.5 186.0,261.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="264.4" fill="#1f4e79" text-anchor="end">U401–U1101 output op amps</text>
+<rect x="348.8" y="393.9" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="348.8,396.9 204.0,396.9 186.0,396.9" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="399.9" fill="#1f4e79" text-anchor="end">U101 ID EEPROM AT24CS02</text>
+<rect x="347.2" y="413.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="347.2,416.4 204.0,416.4 186.0,416.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="419.4" fill="#1f4e79" text-anchor="end">U102 I²C buffer TCA9517A</text>
+<rect x="297.2" y="421.6" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="297.2,424.6 204.0,424.6 186.0,433.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="436.4" fill="#1f4e79" text-anchor="end">U301 DAC PCM1690</text>
+<rect x="231.5" y="446.1" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="231.5,449.1 204.0,449.1 186.0,450.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="453.4" fill="#1f4e79" text-anchor="end">U202 DAC supply LDO TPS7A4901</text>
+<rect x="345.5" y="470.7" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="345.5,473.7 204.0,473.7 186.0,473.7" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="182.0" y="476.7" fill="#1f4e79" text-anchor="end">J101 slot header, 2 × 20</text>
+<rect x="356.1" y="79.4" width="73.9" height="27.3" fill="none" stroke="#1f4e79" stroke-width="0.9"/>
+<polyline points="430.0,93.0 493.0,93.0 511.0,93.0" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="96.0" fill="#1f4e79">C1204, C1205 220 µF (tallest)</text>
+<rect x="442.6" y="114.1" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,117.1 493.0,117.1 511.0,117.1" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="120.1" fill="#1f4e79">J1201 headphone lead</text>
+<rect x="442.6" y="172.7" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,175.7 493.0,175.7 511.0,175.7" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="178.7" fill="#1f4e79">J1404 OUT7, OUT8</text>
+<rect x="442.6" y="231.2" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,234.2 493.0,234.2 511.0,234.2" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="237.2" fill="#1f4e79">J1403 OUT5, OUT6</text>
+<rect x="442.6" y="289.8" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,292.8 493.0,292.8 511.0,292.8" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="295.8" fill="#1f4e79">J1402 OUT3, OUT4</text>
+<rect x="442.6" y="348.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="448.6,351.4 493.0,351.4 511.0,351.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="354.4" fill="#1f4e79">J1401 OUT1, OUT2</text>
+<rect x="396.3" y="413.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<line x1="399.3" y1="416.4" x2="399.3" y2="403.8" stroke="#1f4e79" stroke-width="0.6"/>
+<polyline points="399.3,403.8 493.0,403.8 511.0,403.8" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="406.8" fill="#1f4e79">U204 VMID buffer OPA1612</text>
+<rect x="444.3" y="414.9" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="450.3,417.9 493.0,417.9 511.0,420.8" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="423.8" fill="#1f4e79">U203 12 V supervisor TPS3808</text>
+<rect x="452.6" y="442.7" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="458.6,445.7 493.0,445.7 511.0,445.7" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="448.7" fill="#1f4e79">U201 3.3 V regulator AMS1117</text>
+<rect x="356.4" y="443.2" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<line x1="359.4" y1="446.2" x2="359.4" y2="460.9" stroke="#1f4e79" stroke-width="0.6"/>
+<polyline points="359.4,460.9 493.0,460.9 511.0,462.7" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="515.0" y="465.7" fill="#1f4e79">U1301 I/O expander TCA9535</text>
+<line x1="247.1" y1="482.0" x2="247.1" y2="526.5" stroke="#8a1240" stroke-width="1"/>
+<text x="247.1" y="535.5" fill="#8a1240" font-weight="bold" text-anchor="middle">pin 1</text>
+<text x="212.0" y="550.9" text-anchor="end">FRONT edge (y 0)</text>
+<text x="485.0" y="550.9">REAR edge (y 65)</text>
+<line x1="212.0" y1="562.9" x2="485.0" y2="562.9" stroke="#1a1a1a"/>
+<line x1="212.0" y1="557.9" x2="212.0" y2="567.9" stroke="#1a1a1a"/>
+<line x1="485.0" y1="557.9" x2="485.0" y2="567.9" stroke="#1a1a1a"/>
+<text x="348.5" y="578.9" text-anchor="middle">65.0 mm (card y 0.0–65.0)</text>
+<text x="16" y="20" font-weight="bold">Component side. Card coordinates in mm: y from the front edge, z from the header edge.</text>
+<text x="16" y="35">The bottom edge with the slot header J101 plugs into the motherboard; the top edge faces the lid.</text>
+<text x="16" y="601">Card height 100.0 mm (card z 0.0 at the header edge to 100.0 at the top edge). Grey strips: guide</text>
+<text x="16" y="616">contact zones, 3 mm deep (front edge to z 84, rear edge to z 26; GND copper only, no parts). Dashed</text>
+<text x="16" y="631">brown: J101 body (its pins pass the bottom edge). Grey boxes: part bodies; the XH headers</text>
+<text x="16" y="646">J1401–J1404 and J1201 open toward the rear edge. Hollow red squares: the 11 bare test pads TP1501</text>
+<text x="16" y="661">and TP1505–TP1514 (not fitted). Small circles: header holes Ø1.02 (J101) and Ø1.0 (XH). Black dots:</text>
+<text x="16" y="676">the 3 fiducials. No mounting holes and no non-plated holes.</text>
+</svg>

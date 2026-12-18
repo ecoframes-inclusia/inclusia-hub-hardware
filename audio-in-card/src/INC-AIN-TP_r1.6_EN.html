@@ -1,0 +1,3293 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-AIN-TP rev 1.6: Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan</title>
+<meta name="author" content="Inclusia Hub design team (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-AIN-TP rev 1.6"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Test plan</p>
+  <h1 class="title">Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan</h1>
+  <p class="subtitle">Bench stages from unpowered checks to 48 V phantom power, audio, fault cases and heat, with every pass limit traced to its source and a blank measurement log for v1.0.0-rc.1</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-AIN-TP</td></tr>
+    <tr><th scope="row">Revision</th><td>1.6</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>Inclusia Hub Audio IN Card v1.0.0-rc.1 (back silkscreen “INCLUSIA AUDIO IN CARD / REV A 2026-12”)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-18</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>How to power and test the first Audio IN Cards one step at a time: unpowered checks, logic power, the ID memory and the I²C bus, the default-OFF states, the 12 V eFuse, the 51 V boost with and without the sync clock, 48 V phantom power per channel, the supply-sense flags, the pad relays, the converter set-up and the TDM output, audio performance, fault cases, heat at a 35 °C room and the light-pipe LEDs. Every limit has its source. Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-AIN-TP rev 1.6</td></tr>
+ <tr><th scope="row">Document type</th><td>Test plan</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub Audio IN Card v1.0.0-rc.1 (back silkscreen “INCLUSIA AUDIO IN CARD / REV A 2026-12”)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Inclusia Hub design team (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Independent AI-assisted review of the first draft, 13 Dec 2026 (REVIEW_r1.0.md), and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026); every point checked against the design files; a second round with the BOM and the netlist, 14 Dec 2026 (REVIEW_r1.1.md)</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio IN Card v1.0.0-rc.1” (schematic INC-AIN-SCH, PCB INC-AIN-PCB; a copy of the as-ordered design), https://oshwlab.com/info765/project_vvfmarmk</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026, with the independent review (REVIEW_r1.0.md) and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026) applied</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-14</td><td>Preliminary</td><td>Second round of the second-model review (Gemini 4 Neon and Gemini 4 Carbon, with the BOM and the netlist; REVIEW_r1.1.md): microphone load corrected to about 2.2 kΩ, the ID write-protect path documented, test limits for 4.1 and the production test, CMRR, fault and headset-detect steps, phantom wording after resets, registers and terms. No change to the ordered board.</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-14</td><td>Preliminary</td><td>Parts change before manufacture (decision IN-22, from the hardware inspector&#x27;s finding F6 on revision 1.1): R206 is 10 kΩ instead of 100 kΩ and D402/D432/D462 are BAT46W (LCSC C7420332) instead of B5819W, so that diode leakage cannot hold the converter in shutdown. The order of 13 Dec 2026 was cancelled before payment and placed again on 14 Dec 2026 with BOM_v3 and CPL_v3 (D402/D432/D462 at 180° for JLCPCB&#x27;s part model); the Gerber is unchanged. Design source named: the board in the Inclusia Hub EasyEDA project</td><td>Inclusia Hub design team</td><td>IN-22</td></tr><tr><td>1.3</td><td>2026-12-15</td><td>Preliminary</td><td>Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio IN card Rev A, Audio IN card, Rev A, IN_card, PCB1_1, Board1, PCB1, EasyEDA project “Inclusia Audio IN card”, Audio_IN_card_RevA_y11_STEP.zip, SCH_Audio_IN_card_2026-12-14.pdf). The schematic PDF is a new export from the renamed design: title block and one note line per sheet only, no change to parts or connections. No change to the ordered board.</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: naming corrections after r1.3 (former names: see 1.3): company name EcoFrames non-profit organisation; Audio OUT Card and Power Board written as their official names. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-18</td><td>Preliminary</td><td>Related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-AIN-PB</td><td>Inclusia Hub Audio IN Card v1.0.0-rc.1 - Product Brief</td><td>1.6</td></tr><tr><td>INC-AIN-DS</td><td>Inclusia Hub Audio IN Card v1.0.0-rc.1 - Datasheet</td><td>1.6</td></tr><tr><td>INC-AIN-AR</td><td>Inclusia Hub Audio IN Card v1.0.0-rc.1 - Design Analysis and Verification Report (Annex A defines the evidence IDs cited here)</td><td>1.6</td></tr><tr><td>INC-AIN-BG</td><td>Inclusia Hub Audio IN Card v1.0.0-rc.1 - Build and Ordering Note</td><td>1.6</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-tp-intro"><span class="tnum">1</span> <span class="ttext">Introduction</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-1"><span class="tnum">1.1</span> <span class="ttext">Scope and objectives</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-2"><span class="tnum">1.2</span> <span class="ttext">Test numbers</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-3"><span class="tnum">1.3</span> <span class="ttext">Test items and sample size</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-tp-order"><span class="tnum">1.4</span> <span class="ttext">Order of work</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-5"><span class="tnum">1.5</span> <span class="ttext">Rules for every stage</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-1-6"><span class="tnum">1.6</span> <span class="ttext">Modes used in this plan</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-1-7"><span class="tnum">1.7</span> <span class="ttext">Abbreviations</span><span class="tpage">7</span></a></li><li class="toc1"><a href="#sec-tp-equipment"><span class="tnum">2</span> <span class="ttext">Equipment</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-tp-probe"><span class="tnum">2.1</span> <span class="ttext">Where to probe</span><span class="tpage">11</span></a></li><li class="toc1"><a href="#sec-tp-safety"><span class="tnum">3</span> <span class="ttext">Safety during tests</span><span class="tpage">14</span></a></li><li class="toc1"><a href="#sec-tp-stages-a"><span class="tnum">4</span> <span class="ttext">Bring-up: build, logic power and the I²C bus</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-tp-s0"><span class="tnum">4.1</span> <span class="ttext">Stage 0: unpowered checks</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-tp-s1"><span class="tnum">4.2</span> <span class="ttext">Stage 1: 5 V and 3.3 V</span><span class="tpage">16</span></a></li><li class="toc2"><a href="#sec-tp-id"><span class="tnum">4.3</span> <span class="ttext">ID memory and I²C</span><span class="tpage">17</span></a></li><li class="toc2"><a href="#sec-tp-default"><span class="tnum">4.4</span> <span class="ttext">Expander and default-OFF states</span><span class="tpage">17</span></a></li><li class="toc1"><a href="#sec-tp-stages-b"><span class="tnum">5</span> <span class="ttext">Bring-up: 12 V, boost and phantom</span><span class="tpage">18</span></a></li><li class="toc2"><a href="#sec-tp-efuse"><span class="tnum">5.1</span> <span class="ttext">12 V and the eFuse</span><span class="tpage">18</span></a></li><li class="toc2"><a href="#sec-tp-boost"><span class="tnum">5.2</span> <span class="ttext">Phantom boost with and without SYNC</span><span class="tpage">18</span></a></li><li class="toc2"><a href="#sec-tp-phantom"><span class="tnum">5.3</span> <span class="ttext">Phantom per channel at the XLR</span><span class="tpage">19</span></a></li><li class="toc2"><a href="#sec-tp-sense"><span class="tnum">5.4</span> <span class="ttext">Supply-sense flags and the rail-sense fault</span><span class="tpage">22</span></a></li><li class="toc1"><a href="#sec-tp-stages-c"><span class="tnum">6</span> <span class="ttext">Bring-up: relays, converter, TDM and audio</span><span class="tpage">23</span></a></li><li class="toc2"><a href="#sec-tp-relay"><span class="tnum">6.1</span> <span class="ttext">Pad relays</span><span class="tpage">23</span></a></li><li class="toc2"><a href="#sec-tp-tdm"><span class="tnum">6.2</span> <span class="ttext">ADC set-up and TDM output</span><span class="tpage">23</span></a></li><li class="toc2"><a href="#sec-tp-audio"><span class="tnum">6.3</span> <span class="ttext">Audio performance</span><span class="tpage">24</span></a></li><li class="toc1"><a href="#sec-tp-stages-d"><span class="tnum">7</span> <span class="ttext">Bring-up: fault cases, heat, LEDs and ESD</span><span class="tpage">26</span></a></li><li class="toc2"><a href="#sec-tp-faults"><span class="tnum">7.1</span> <span class="ttext">Fault cases</span><span class="tpage">26</span></a></li><li class="toc2"><a href="#sec-tp-heat"><span class="tnum">7.2</span> <span class="ttext">Thermal at a 35 °C room</span><span class="tpage">28</span></a></li><li class="toc2"><a href="#sec-tp-led"><span class="tnum">7.3</span> <span class="ttext">Light-pipe LEDs</span><span class="tpage">28</span></a></li><li class="toc2"><a href="#sec-tp-esd"><span class="tnum">7.4</span> <span class="ttext">ESD, last</span><span class="tpage">28</span></a></li><li class="toc1"><a href="#sec-tp-production"><span class="tnum">8</span> <span class="ttext">Production test, every card (stage 7)</span><span class="tpage">29</span></a></li><li class="toc1"><a href="#sec-tp-gates"><span class="tnum">9</span> <span class="ttext">Bench gates</span><span class="tpage">30</span></a></li><li class="toc1"><a href="#sec-tp-coverage"><span class="tnum">10</span> <span class="ttext">Coverage</span><span class="tpage">31</span></a></li><li class="toc1"><a href="#sec-tp-charac"><span class="tnum">11</span> <span class="ttext">Characterisation plan</span><span class="tpage">32</span></a></li><li class="toc1"><a href="#sec-tp-data"><span class="tnum">12</span> <span class="ttext">Data management</span><span class="tpage">33</span></a></li><li class="toc1"><a href="#sec-tp-exit"><span class="tnum">13</span> <span class="ttext">Entry and exit criteria, deviations, responsibilities</span><span class="tpage">34</span></a></li><li class="toc1"><a href="#sec-tp-diffs"><span class="tnum">14</span> <span class="ttext">Differences from the earlier sources</span><span class="tpage">35</span></a></li><li class="toc1"><a href="#u-annex-a-blank-measurement-logs"><span class="tnum"></span> <span class="ttext">Annex A: Blank measurement logs</span><span class="tpage">37</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">42</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-tp-intro"><span class="secno">1</span> Introduction</h2>
+<aside class="callout important" role="note"><p><strong class="cw">Important:</strong> <strong>Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.</strong> No measurement of this card exists yet. Every expected value and every limit in this plan is a prediction or a target with its source: <span class="vs vs-D" title="datasheet">[D]</span> datasheet or design document, <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-T" title="target">[T]</span> target; OPEN where no source settles it. Results go into a separate test report (<span class="id">INC-AIN-TR-001</span>), never into this plan.</p>
+</aside>
+<p>The Inclusia Hub Audio IN Card v1.0.0-rc.1 brings microphones and line sources into the Inclusia Hub, for audio description, assistive listening and multilingual sound at accessible screenings. Before a card is used at a screening, this plan checks that it is safe, that phantom power behaves, and that the audio is clean.</p>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Scope and objectives</h3>
+<p>This plan covers the first assembled Audio IN Cards v1.0.0-rc.1: JLCPCB Economic assembly, 295 parts on the top side, including the three pad relays K501, K601 and K701 of the revised parts list [D, <span class="id">AIN-ORD</span>]. It answers six questions:</p>
+<ol>
+<li>Is the card built correctly and free of shorts before power is applied (stage 0)?</li>
+<li>On 5 V alone, do the 3.3 V rail, the ID memory, the I²C bus and the safe default states work (stage 1)?</li>
+<li>Do the 12 V eFuse, the 51 V boost converter and the 48 V phantom rail work, with and without the sync clock (stage 2)?</li>
+<li>Does phantom power switch per channel to 48 ± 4 V through its 6.78 kΩ feed resistors, report supply faults and switch off safely (stages 2, 3 and 5)?</li>
+<li>Do the pad relays, the converter set-up, the TDM output and the audio meet their limits and targets (stages 4 and 5)?</li>
+<li>Does the card survive the fault cases, heat at a 35 °C room and ESD at the connectors (stages 3, 5 and 6)?</li>
+</ol>
+<p>It collects the card's bench test plan (revision 0.2, 13 Dec 2026) [<span class="id">AIN-TST</span>], the requirements [<span class="id">AIN-REQ</span>], the calculations [<span class="id">AIN-CALC</span>], the pre-layout verification [<span class="id">AIN-PRE</span>], the schematic review findings [<span class="id">AIN-REV</span>], the firmware brief [<span class="id">AIN-FW</span>], the order notes and order-set changes [<span class="id">AIN-ORD</span>] and the netlist [<span class="id">AIN-NET</span>]. <span class="id">INC-AIN-AR</span>, Annex A, describes each evidence ID. <a href="#sec-tp-diffs">section 14</a> lists where this plan differs from them.</p>
+<h3 id="sec-1-2"><span class="secno">1.2</span> Test numbers</h3>
+<p>Test numbers are those of the bench test plan revision 0.2 [<span class="id">AIN-TST</span>], so that <span class="id">INC-AIN-BG</span>, <span class="id">INC-AIN-AR</span> and the test report can cite them. The first digit is the stage of that plan: 0 unpowered, 1 logic power, 2 phantom supply, 3 inputs and protection, 4 audio, 5 firmware and fault policy, 6 thermal, 7 production test. The chapters below follow the bring-up order, so a few numbers appear outside their stage. Tests added by this plan carry the next free number of their stage and are marked “(new)”.</p>
+<h3 id="sec-1-3"><span class="secno">1.3</span> Test items and sample size</h3>
+<table class="short" id="tab-items"><caption><span class="capno">Table 1.</span> Test items</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Quantity</th>
+<th scope="col">Used for</th>
+<th scope="col">Why this number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audio IN Card v1.0.0-rc.1, assembled by JLCPCB</td>
+<td>2 [D, <span class="id">AIN-JLC</span>]</td>
+<td>Card 1: every stage in the order of <a href="#tab-order">Table 2</a>. Card 2: stages 0–5 and 7 after card 1 has passed stage 3</td>
+<td>Only two assembled cards exist. Card 1 finds the faults before card 2 is powered</td>
+</tr>
+<tr>
+<td>Bare Audio IN Card PCB, v1.0.0-rc.1</td>
+<td>3 [D, <span class="id">AIN-JLC</span>]</td>
+<td>Reference for land patterns and the via in the pad of R902 (look only)</td>
+<td>No parts fitted</td>
+</tr>
+<tr>
+<td>Engineering card (card 1 or card 2)</td>
+<td>1</td>
+<td>Tests that stress the card or may need rework: 2.11 snubber if needed, 3.10, stage 6, 3.8. Tests 2.10b and 2.20 are dropped for v1.0.0-rc.1 (<a href="#sec-tp-diffs">section 14</a>)</td>
+<td>These tests are run once per design, not per card</td>
+</tr>
+<tr>
+<td>Panel XLR leads and headset jack board of the Hub</td>
+<td>1 set</td>
+<td>Stages 3–5 and ESD (3.8)</td>
+<td>ESD and live plugging are applied at the panel connectors</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-tp-order"><span class="secno">1.4</span> Order of work</h3>
+<p>The motherboard and the Power Board of the Hub are brought up first, with their own test plans. Stages 0–4 of this plan run on the bench with a slot breakout (<a href="#sec-tp-equipment">section 2</a>). Tests marked “in the Hub” need a motherboard slot and the Hub firmware. On the first card, run the phases of <a href="#tab-order">Table 2</a> in order and stop at the first failed limit [D, <span class="id">AIN-TST</span>].</p>
+<table class="short" id="tab-order"><caption><span class="capno">Table 2.</span> Bring-up order for the first card</caption>
+<thead>
+<tr>
+<th scope="col">Phase</th>
+<th scope="col">Power</th>
+<th scope="col">Tests</th>
+<th scope="col">Stop if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Unpowered</td>
+<td>none</td>
+<td>0.1–0.7</td>
+<td>any rail below 1 kΩ to GND, or the R434 pin 1 reading not within 5 % of R404 pin 1 (0.4) [D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>B. Logic power</td>
+<td>3V3_SLOT first, then 5 V with a 200 mA limit; 12 V off</td>
+<td>1.5, 1.1, 1.2, 1.4, 1.7, 1.9, 1.8, 5.1, 1.3, 1.7b again (0x4E must now answer), 5.6</td>
+<td>5 V steady above 60 mA, or 3V3 outside 3.24–3.36 V [D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>C. Boost, no phantom load</td>
+<td>12 V with a 0.3 A limit, ramped slowly, all phantom off; SC1 on V51 (TP1005) during the first ramp</td>
+<td>2.0 with 2.2 (first ramp, to 12.0 V only), 2.3 (no load), 2.4; only then 2.1 (ramp to 17.5 V), 2.5, 2.6, 2.7, 2.18</td>
+<td>V51 above 53 V at any time: switch 12 V off at once [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]; steady 12 V current above 100 mA at no load [E, <span class="id">AIN-TST</span>]; V51 or P48 outside its limit</td>
+</tr>
+<tr>
+<td>D. Phantom, one channel at a time</td>
+<td>as C</td>
+<td>3.1, 3.2, 3.6, 2.15 on IN1, then IN2, then IN3; then 2.9 with all three</td>
+<td>a leg above 7.2 mA, an ADC pin outside 0.97–2.0 V during the ramp, or 12 V above 0.25 A [D, <span class="id">AIN-TST</span>; C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>E. First audio</td>
+<td>as C; phantom off for line tests</td>
+<td>4.10, 5.5 (8 × 16 only), 4.1, 4.6, 4.7</td>
+<td>wrong slot or channel, clipping, or a 400 kHz tone in band [D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>F. The rest</td>
+<td>as needed</td>
+<td>the rest of stages 2–6, in order; 4.2 and 4.3 only with TDM at 8 × 32, after 5.5a has passed at 8 × 32 (<a href="#sec-tp-audio">section 6.3</a>); ESD (3.8) last</td>
+<td>as each row</td>
+</tr>
+</tbody>
+</table>
+<p>If JLCPCB did not fit the relays (it was asked to, <a href="#sec-tp-s0">section 4.1</a>), phases A–C still run. The relays are then fitted by a rework technician after phase C, and 0.6 is repeated before phase D.</p>
+<h3 id="sec-1-5"><span class="secno">1.5</span> Rules for every stage</h3>
+<ul>
+<li><strong>A step fails if a reading is outside its limit: stop, switch off, record, and find the cause before going on.</strong></li>
+<li>Every supply has a current limit. Watch the current while each rail comes up.</li>
+<li><strong>Before any change at the inputs</strong> (a lead, plug, test load or probe at J501, J601 or J701): switch phantom off on that channel, wait at least 15 s, and measure below 5 V on XLR pins 2 and 3 (<a href="#sec-tp-safety">section 3</a>). Test 3.9 is the only exception; it plugs leads live on purpose.</li>
+<li><strong>Phantom on several channels:</strong> one channel at a time, the next only after the previous one has settled, at least 1.5 s apart. This is a mandatory firmware requirement [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>; <span class="id">AIN-FW</span> §4]; host scripts that set PH1–PH3 directly follow it too.</li>
+<li>Rows that say “record” are kept for the test report and the ID record; they do not decide a pass.</li>
+<li>Record the card label, the ID serial (test 1.9), date, room temperature, operator, instrument and settings for every reading.</li>
+<li>Rework is done by a rework technician, never as part of a routine bring-up. The project side does no hand soldering for this order [D, <span class="id">AIN-ORD</span>].</li>
+</ul>
+<h3 id="sec-1-6"><span class="secno">1.6</span> Modes used in this plan</h3>
+<ul>
+<li><strong>Line mode</strong> is the pad-IN state: relay off, the default after any reset. It takes up to +24 dBu [D, <span class="id">AIN-FW</span>].</li>
+<li><strong>Mic mode</strong> is the pad-OUT state: relay on, the direct path [D, <span class="id">AIN-FW</span>].</li>
+<li>The ADC gain is 0 dB in line mode and 42 dB in mic mode, unless a row says otherwise. Record the gain with every audio reading.</li>
+</ul>
+<h3 id="sec-1-7"><span class="secno">1.7</span> Abbreviations</h3>
+<table id="tab-tp-abbr"><caption><span class="capno">Table 3.</span> Abbreviations used in this plan</caption>
+<thead>
+<tr>
+<th scope="col">Term</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADC</td>
+<td>The 4-channel audio converter U801 (TI TLV320ADC5140)</td>
+</tr>
+<tr>
+<td>AREG, VREF</td>
+<td>Internal 1.8 V regulator and 2.75 V reference of the ADC</td>
+</tr>
+<tr>
+<td>BCLK, WS</td>
+<td>Bit clock and word (frame) clock of the TDM bus</td>
+</tr>
+<tr>
+<td>CMRR</td>
+<td>Common-mode rejection ratio</td>
+</tr>
+<tr>
+<td>CTIA</td>
+<td>The usual wiring of a four-contact (TRRS) 3.5 mm headset plug, with the microphone on the sleeve</td>
+</tr>
+<tr>
+<td>dBFS</td>
+<td>Level relative to the ADC full scale</td>
+</tr>
+<tr>
+<td>dBu</td>
+<td>Voltage level relative to 0.775 Vrms</td>
+</tr>
+<tr>
+<td>DNP</td>
+<td>Do not populate: a position left empty on purpose</td>
+</tr>
+<tr>
+<td>eFuse</td>
+<td>Electronic fuse U301 (TI TPS259470) on the 12 V input</td>
+</tr>
+<tr>
+<td>EIN</td>
+<td>Equivalent input noise</td>
+</tr>
+<tr>
+<td>ESD</td>
+<td>Electrostatic discharge</td>
+</tr>
+<tr>
+<td>FLT</td>
+<td>Fault output of the eFuse (EFUSE_FLT_N, low = fault)</td>
+</tr>
+<tr>
+<td>ID record</td>
+<td>Card identity data in the ID memory U101 (Microchip AT24CS02)</td>
+</tr>
+<tr>
+<td>MICBIAS</td>
+<td>Bias supply of the ADC for the headset microphone</td>
+</tr>
+<tr>
+<td>P48</td>
+<td>The 48 V phantom rail after the post-regulator U303</td>
+</tr>
+<tr>
+<td>PH1–PH3, MIC1–MIC3, LED1–LED3</td>
+<td>Expander outputs: phantom on, relay on (pad OUT), indicator LED on</td>
+</tr>
+<tr>
+<td>SHDNZ</td>
+<td>Shutdown input of the ADC (ADC_SHDNZ, low = shutdown)</td>
+</tr>
+<tr>
+<td>SYNC</td>
+<td>The 400 kHz sync clock from the slot (SYNC_400K)</td>
+</tr>
+<tr>
+<td>TDM</td>
+<td>Time-division multiplexed audio bus to the Hub</td>
+</tr>
+<tr>
+<td>THD, THD+N</td>
+<td>Total harmonic distortion, without and with noise</td>
+</tr>
+<tr>
+<td>Tj</td>
+<td>Junction temperature</td>
+</tr>
+<tr>
+<td>TP10xx</td>
+<td>Bare test pad (no part fitted)</td>
+</tr>
+<tr>
+<td>UVLO, OVLO</td>
+<td>Under-voltage and over-voltage lock-out of the eFuse</td>
+</tr>
+<tr>
+<td>V51</td>
+<td>The 51 V boost converter output</td>
+</tr>
+<tr>
+<td>XLR pins 1, 2, 3</td>
+<td>Shield, hot, cold</td>
+</tr>
+<tr>
+<td>Card headers J501, J601, J701, pins 1, 2, 3</td>
+<td>Hot, cold, shield: header pins 1 / 2 / 3 = XLR pins 2 / 3 / 1 [D, <span class="id">AIN-NET</span>]. In this plan “pin” means the XLR pin unless the row says “header pin”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-tp-equipment"><span class="secno">2</span> Equipment</h2>
+<table id="tab-equip"><caption><span class="capno">Table 4.</span> Instruments and set-ups</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Item</th>
+<th scope="col">Need</th>
+<th scope="col">Accuracy and calibration <span class="vs vs-T" title="target">[T]</span></th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PS1</td>
+<td>Bench supply, 5 V</td>
+<td>Current limit and readout; 200 mA limit for the first power-up; slow ramp down and up for 1.4; dips for 5.3 (or on SB1)</td>
+<td>readout for monitoring; limits are read on DMM1 or SC1</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>PS2</td>
+<td>Bench supply, 12 V</td>
+<td>0.8–1.0 A, only for 2.12, 5.4a and stage 7 (so the eFuse, not the supply, limits first); 0.3 A limit otherwise; slow ramp from 0 V to 17.5 V for 2.1</td>
+<td>readout for monitoring; the 2.9 currents are read on DMM1 or a calibrated readout (±1 %)</td>
+<td>[D, <span class="id">AIN-TST</span>]; 17.5 V from the 17.0 V OVLO maximum [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>SB1</td>
+<td>Slot breakout (stands in for the motherboard slot)</td>
+<td>3V3_SLOT; 5 V through a soft-start switch like the TPS22953; 12 V ramp of 10 ms or more; ID and slot I²C with 4.7 kΩ pull-ups; INT_N with a 10 kΩ pull-up; SYNC_400K at 3.3 V, 400 kHz, with an enable, also 360 and 440 kHz and 37 % and 65 % duty for 2.19</td>
+<td>SYNC frequency ±0.1 %</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-REQ</span>]</td>
+</tr>
+<tr>
+<td>HOST</td>
+<td>I²C host</td>
+<td>USB-to-I²C adapter at 3.3 V, to write the expander and the ADC as in the firmware brief</td>
+<td>—</td>
+<td>[D, <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td>TDM1</td>
+<td>TDM clocks and capture</td>
+<td>The Hub through a motherboard slot, or a TDM interface on SB1 that drives BCLK and WS as the clock source and captures DIN</td>
+<td>—</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>DMM1</td>
+<td>Multimeter, floating inputs (handheld or bench)</td>
+<td>DC voltage, mA range for the leg currents, Ω; a 4-wire low-ohms range for the relay contacts with a test current of 10 mA or less and an open-circuit voltage of 1 V or less, the relay maker's own test condition (a dry-circuit or low-power mode, where the meter has one) [D, Omron G6K]</td>
+<td>at least 4½ digits; DC V ±0.1 %, DC mA ±0.2 %, in calibration. For the 0.4 % match in 3.2c: read both legs on the same mA range with the same leads (1 µA resolution or better)</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>SC1</td>
+<td>Oscilloscope</td>
+<td>4 channels, 100 MHz or more, current probe; a probe rated 100 V or more for TP1007; a differential probe rated 100 V or more for 2.13. Its probe grounds are earthed: clip them only to card GND (<a href="#sec-tp-safety">section 3</a>)</td>
+<td>vertical ±2 %, timebase ±0.01 %, in calibration</td>
+<td>[D, <span class="id">AIN-TST</span>]; FET rating [D, Infineon IRLML0100]</td>
+</tr>
+<tr>
+<td>EL1</td>
+<td>Electronic load</td>
+<td>51 V / 50 mA for the steady loads (2.3, 2.8); 0.6 A at 12 V for 2.12, 5.4a and stage 7. Not for the stability rows 2.10a, 2.10c and 2.17, unless its input capacitance is stated and below 0.1 µF: a load with microfarads of input capacitance would hide ringing on V51 or P48 <span class="vs vs-E" title="estimated">[E]</span></td>
+<td>set point ±1 %; the current is confirmed on DMM1</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>SL1 (new)</td>
+<td>Switched resistive loads</td>
+<td>A MOSFET switch and a resistor, wired at the test pad and its nearest GND with leads of 50 mm or less: V51 step 0 → 45 mA, 1.13 kΩ; V51 step 40 → 46 mA, 1.27 kΩ fixed with 8.5 kΩ switched in; P48 step 1 → 40 mA, 1.2 kΩ switched (the 47 kΩ bleeder R323 gives the 1 mA). Resistors rated 5 W or more (about 2.3 W at 51 V)</td>
+<td>resistors ±1 %; fixture capacitance below 0.1 µF</td>
+<td>values [C, this plan]</td>
+</tr>
+<tr>
+<td>AA1</td>
+<td>Audio analyser</td>
+<td>Balanced generator up to +24 dBu; THD+N, level, frequency response, CMRR and noise; or capture through the Hub with analysis software</td>
+<td>residual THD+N ≤ −90 dB; level ±0.1 dB; in calibration</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>PT1</td>
+<td>Phantom tester</td>
+<td>Open plug (3.2a); 10 mA microphone simulator from XLR pins 2 and 3 together to XLR pin 1: a 10 mA current sink, or about 1.3 kΩ (10 mA at P48 47.15 V <span class="vs vs-C" title="calculated">[C]</span>) (3.2b, 2.9); leads that short one leg at a time to XLR pin 1 through DMM1 (3.2c); 150 Ω and 200 Ω terminations</td>
+<td>simulator current read on DMM1; termination resistors 1 %</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-REV</span> B1]</td>
+</tr>
+<tr>
+<td>XL1</td>
+<td>XLR test leads</td>
+<td>Switch that shorts hot (XLR pin 2) to XLR pin 1; XLR pin 1 linked to card GND on the bench (<a href="#sec-tp-safety">section 3</a>)</td>
+<td>—</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-ORD</span>]</td>
+</tr>
+<tr>
+<td>MIC1</td>
+<td>Microphones</td>
+<td>Condenser microphone of about 10 mV/Pa with a 94 dB SPL calibrator; CTIA TRRS headset</td>
+<td>calibrator class 1, in calibration</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>TH1</td>
+<td>Heat</td>
+<td>Thermocouples or an infrared camera; the closed Hub box in a 35 °C room, or a heated box</td>
+<td>±1 K (thermocouple) or ±2 K (camera, emissivity set)</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>ESD1</td>
+<td>ESD generator</td>
+<td>±8 kV air, ±4 kV contact</td>
+<td>to IEC 61000-4-2, in calibration</td>
+<td>[D, <span class="id">AIN-REQ</span>]</td>
+</tr>
+<tr>
+<td>LOOK</td>
+<td>Inspection</td>
+<td>Magnifier or stereo microscope; the part positions, because 192 of 316 designators are not printed on the silkscreen [D, <span class="id">AIN-GBR</span>]</td>
+<td>—</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+</tbody>
+</table>
+<p>Write the model, serial number and calibration date of each instrument used for a limit (DMM1, SC1, AA1, MIC1's calibrator, ESD1) in the log header. Part positions come from CPL_v3 for fitted parts, and from the full placement file of this release, <code>data/INC-AIN_CPL_full_all_316_parts.csv</code> (all 316 positions, including the test pads and the parts not fitted), for the bare test pads. Its rows for the fitted parts are generated from CPL_v3, so the two agree.</p>
+<p><a href="#fig-setup">Figure 1</a> shows the bench set-up. In words: PS1 (5 V, 200 mA limit, slow ramp and dips) and PS2 (12 V, 0.3 A limit; 0.8–1.0 A only for 2.12, 5.4a and stage 7) feed SB1, which powers the card through J101: 3V3_SLOT, 5 V through a soft start, and 12 V with a ramp of 10 ms or more. SB1 also carries the ID and slot I²C buses with 4.7 kΩ pull-ups, INT_N with a 10 kΩ pull-up, SYNC_400K with an enable, and the TDM clocks BCLK and WS as the clock source. The card's TDM output (DIN) goes to TDM1, the Hub or a breakout with an analyser. The generator of AA1, PT1 with its microphone simulator, and XL1 with its short switch and XLR pin 1 to GND connect at the XLR leads of J501, J601 and J701; the headset connects at J801. DMM1, SC1, EL1, the switched loads SL1 and TH1 connect at the test pads. Set each current limit before you connect the card. All readings use one ground point: card GND at TP1010 or TP1011.</p>
+<figure id="fig-setup"><svg role="img" aria-label="Block diagram of the bench set-up: two bench supplies feed the slot breakout, which powers the card and carries I²C, SYNC and TDM; the generator, phantom tester and XLR leads connect at the inputs; meters and scope connect at the test pads; the text before the figure gives the same content" focusable="false" xmlns="http://www.w3.org/2000/svg" width="670" height="380" viewBox="0 0 670 380" font-family="Inclusia Sans" font-size="11">
+<defs><marker id="f1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b3d5c"/></marker></defs>
+<rect x="0" y="0" width="670" height="380" fill="#ffffff"/>
+<rect x="8" y="20" width="150" height="74" fill="#ffffff" stroke="#0b3d5c" stroke-width="1.4"/>
+<text x="83.0" y="37" text-anchor="middle" fill="#1a1a1a" font-weight="bold">PS1 bench supply</text>
+<text x="83.0" y="51" text-anchor="middle" fill="#1a1a1a">5 V, limit 200 mA</text>
+<text x="83.0" y="65" text-anchor="middle" fill="#1a1a1a">(slow ramp, dips)</text>
+<rect x="8" y="110" width="150" height="74" fill="#ffffff" stroke="#0b3d5c" stroke-width="1.4"/>
+<text x="83.0" y="127" text-anchor="middle" fill="#1a1a1a" font-weight="bold">PS2 bench supply</text>
+<text x="83.0" y="141" text-anchor="middle" fill="#1a1a1a">12 V, limit 0.3 A</text>
+<text x="83.0" y="155" text-anchor="middle" fill="#1a1a1a">(0.6 A for 2.12, 5.4a</text>
+<text x="83.0" y="169" text-anchor="middle" fill="#1a1a1a">and stage 7)</text>
+<rect x="196" y="40" width="160" height="200" fill="#ffffff" stroke="#0b3d5c" stroke-width="1.4"/>
+<text x="276.0" y="57" text-anchor="middle" fill="#1a1a1a" font-weight="bold">SB1 slot breakout</text>
+<text x="276.0" y="71" text-anchor="middle" fill="#1a1a1a">3V3_SLOT; 5 V soft start;</text>
+<text x="276.0" y="85" text-anchor="middle" fill="#1a1a1a">12 V ramp of 10 ms or more;</text>
+<text x="276.0" y="99" text-anchor="middle" fill="#1a1a1a">I²C and ID bus, 4.7 kΩ</text>
+<text x="276.0" y="113" text-anchor="middle" fill="#1a1a1a">pull-ups; INT_N 10 kΩ;</text>
+<text x="276.0" y="127" text-anchor="middle" fill="#1a1a1a">SYNC_400K with enable;</text>
+<text x="276.0" y="141" text-anchor="middle" fill="#1a1a1a">clock source: BCLK, WS;</text>
+<text x="276.0" y="155" text-anchor="middle" fill="#1a1a1a">TDM DIN to the capture</text>
+<rect x="392" y="40" width="120" height="200" fill="#f1f6fa" stroke="#0b3d5c" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="452.0" y="57" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Card under test</text>
+<text x="452.0" y="71" text-anchor="middle" fill="#1a1a1a">J101 slot header</text>
+<text x="452.0" y="85" text-anchor="middle" fill="#1a1a1a"></text>
+<text x="452.0" y="99" text-anchor="middle" fill="#1a1a1a">J501 IN1, J601 IN2,</text>
+<text x="452.0" y="113" text-anchor="middle" fill="#1a1a1a">J701 IN3 (XLR leads)</text>
+<text x="452.0" y="127" text-anchor="middle" fill="#1a1a1a"></text>
+<text x="452.0" y="141" text-anchor="middle" fill="#1a1a1a">J801 headset</text>
+<text x="452.0" y="155" text-anchor="middle" fill="#1a1a1a"></text>
+<text x="452.0" y="169" text-anchor="middle" fill="#1a1a1a">test pads TP10xx</text>
+<rect x="540" y="20" width="124" height="60" fill="#ffffff" stroke="#0b3d5c" stroke-width="1.4"/>
+<text x="602.0" y="37" text-anchor="middle" fill="#1a1a1a" font-weight="bold">AA1 generator</text>
+<text x="602.0" y="51" text-anchor="middle" fill="#1a1a1a">balanced, up to</text>
+<text x="602.0" y="65" text-anchor="middle" fill="#1a1a1a">+24 dBu</text>
+<rect x="540" y="96" width="124" height="60" fill="#ffffff" stroke="#0b3d5c" stroke-width="1.4"/>
+<text x="602.0" y="113" text-anchor="middle" fill="#1a1a1a" font-weight="bold">PT1 phantom</text>
+<text x="602.0" y="127" text-anchor="middle" fill="#1a1a1a">tester and</text>
+<text x="602.0" y="141" text-anchor="middle" fill="#1a1a1a">mic simulator</text>
+<rect x="540" y="172" width="124" height="60" fill="#ffffff" stroke="#0b3d5c" stroke-width="1.4"/>
+<text x="602.0" y="189" text-anchor="middle" fill="#1a1a1a" font-weight="bold">XL1 XLR leads</text>
+<text x="602.0" y="203" text-anchor="middle" fill="#1a1a1a">short switch;</text>
+<text x="602.0" y="217" text-anchor="middle" fill="#1a1a1a">pin 1 to GND</text>
+<rect x="196" y="280" width="160" height="74" fill="#ffffff" stroke="#0b3d5c" stroke-width="1.4"/>
+<text x="276.0" y="297" text-anchor="middle" fill="#1a1a1a" font-weight="bold">TDM1 TDM capture</text>
+<text x="276.0" y="311" text-anchor="middle" fill="#1a1a1a">Hub or breakout,</text>
+<text x="276.0" y="325" text-anchor="middle" fill="#1a1a1a">PC with analyser</text>
+<rect x="392" y="280" width="272" height="88" fill="#ffffff" stroke="#0b3d5c" stroke-width="1.4"/>
+<text x="528.0" y="297" text-anchor="middle" fill="#1a1a1a" font-weight="bold">DMM1, SC1 (4 ch, 100 MHz or more,</text>
+<text x="528.0" y="311" text-anchor="middle" fill="#1a1a1a">current and differential probes),</text>
+<text x="528.0" y="325" text-anchor="middle" fill="#1a1a1a">EL1 electronic load, SL1 switched loads,</text>
+<text x="528.0" y="339" text-anchor="middle" fill="#1a1a1a">TH1 thermocouples or IR camera</text>
+<g stroke="#0b3d5c" stroke-width="1.8" fill="none" marker-end="url(#f1-a)"><path d="M158 57H194"/><path d="M158 147H194"/><path d="M356 100H390"/></g>
+<g stroke="#0b3d5c" stroke-width="1.3" fill="none" stroke-dasharray="5 4" marker-end="url(#f1-a)"><path d="M356 180H390"/><path d="M540 50H526V110H514"/><path d="M540 126H514"/><path d="M540 202H514"/><path d="M276 240V278"/><path d="M452 278V242"/></g>
+<g fill="#3d4a55" font-size="10.5"><text x="282" y="264">TDM DIN</text><text x="458" y="264">probes on test pads</text></g>
+<g font-size="10.5" fill="#3d4a55"><path d="M8 230H40" stroke="#0b3d5c" stroke-width="1.8"/><text x="46" y="234">power</text><path d="M8 252H40" stroke="#0b3d5c" stroke-width="1.3" stroke-dasharray="5 4"/><text x="46" y="256">signal, measurement</text><text x="8" y="290">Set each current limit</text><text x="8" y="304">before you connect.</text><text x="8" y="324">One ground point: card</text><text x="8" y="338">GND at TP1010 or TP1011.</text></g>
+</svg><figcaption><span class="capno">Figure 1.</span> Bench set-up with the slot breakout</figcaption></figure>
+<h3 id="sec-tp-probe"><span class="secno">2.1</span> Where to probe</h3>
+<p>The card has 15 bare test pads: TP1001–TP1016 without TP1008, which was removed [D, <span class="id">AIN-DEC</span> <span class="id">IN-17</span>]. <a href="#tab-probe">Table 5</a> lists them, with positions in mm from the bottom-left corner, top view: x and y are the Mid X and Mid Y columns of the placement files, which <span class="id">INC-AIN-DS</span> calls card y and card z after the slot standard [D, <span class="id">AIN-TST</span>; full placement file <code>data/INC-AIN_CPL_full_all_316_parts.csv</code>]. <a href="#tab-probe-pins">Table 6</a> lists the probe points that have no pad. <a href="#fig-probe">Figure 2</a> shows where the pads are.</p>
+<table id="tab-probe"><caption><span class="capno">Table 5.</span> Test pads (bare pads, no part fitted)</caption>
+<thead>
+<tr>
+<th scope="col">Pad</th>
+<th scope="col">Net</th>
+<th scope="col">Position x, y (mm)</th>
+<th scope="col">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TP1001</td>
+<td>5V_SLOT</td>
+<td>(26.75, 88.50)</td>
+<td>5 V from the slot; relay coil supply</td>
+</tr>
+<tr>
+<td>TP1002</td>
+<td>3V3</td>
+<td>(4.75, 61.50)</td>
+<td>Card 3.3 V rail</td>
+</tr>
+<tr>
+<td>TP1003</td>
+<td>3V3_SLOT</td>
+<td>(53.50, 12.00)</td>
+<td>3.3 V from the slot (ID memory, I²C buffer side A)</td>
+</tr>
+<tr>
+<td>TP1004</td>
+<td>12V_F</td>
+<td>(8.25, 97.25)</td>
+<td>12 V after the eFuse</td>
+</tr>
+<tr>
+<td>TP1005</td>
+<td>V51</td>
+<td>(26.75, 91.50)</td>
+<td>Boost output; load point for 2.10</td>
+</tr>
+<tr>
+<td>TP1006</td>
+<td>P48</td>
+<td>(25.75, 95.50)</td>
+<td>Phantom rail</td>
+</tr>
+<tr>
+<td>TP1007</td>
+<td>BST_SW</td>
+<td>(18.90, 81.00)</td>
+<td>Boost switch node; scope only, up to 80 V peak</td>
+</tr>
+<tr>
+<td>TP1009</td>
+<td>SYNC_400K</td>
+<td>(57.50, 9.25)</td>
+<td>Sync clock from the slot</td>
+</tr>
+<tr>
+<td>TP1010, TP1011</td>
+<td>GND</td>
+<td>(49.75, 76.25), (49.75, 81.25)</td>
+<td>Ground reference for all readings</td>
+</tr>
+<tr>
+<td>TP1012</td>
+<td>12V_SLOT</td>
+<td>(59.50, 13.25)</td>
+<td>12 V from the slot, before the eFuse</td>
+</tr>
+<tr>
+<td>TP1013</td>
+<td>5V_F</td>
+<td>(59.25, 19.00)</td>
+<td>Filtered 5 V</td>
+</tr>
+<tr>
+<td>TP1014</td>
+<td>12V_OK</td>
+<td>(31.75, 88.50)</td>
+<td>12 V sense to the expander</td>
+</tr>
+<tr>
+<td>TP1015</td>
+<td>P48_OK</td>
+<td>(30.75, 92.50)</td>
+<td>Phantom-rail sense to the expander</td>
+</tr>
+<tr>
+<td>TP1016</td>
+<td>EFUSE_FLT_N</td>
+<td>(34.75, 91.50)</td>
+<td>eFuse fault, low = fault</td>
+</tr>
+</tbody>
+</table>
+<table id="tab-probe-pins"><caption><span class="capno">Table 6.</span> Probe points without a test pad (part pins from the netlist)</caption>
+<thead>
+<tr>
+<th scope="col">Signal</th>
+<th scope="col">Probe at</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADC_SHDNZ (TP1008 removed)</td>
+<td>R206 pin 1 or U202 pin 6</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>SUP_SENSE (supervisor input)</td>
+<td>C205, the pad that is not GND</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>INT_N</td>
+<td>U103 pin 4</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>Card-side SDA, SCL</td>
+<td>R103 (SDA end), R104 (SCL end)</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>ADC inputs IN1, IN2, IN3 (+, −)</td>
+<td>R519.2 / R549.2, R619.2 / R649.2, R719.2 / R749.2</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>Node A of IN1, IN2, IN3 (hot, cold)</td>
+<td>D511.1 / D541.1, D611.1 / D641.1, D711.1 / D741.1</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>Phantom switch Q401, Q431, Q461</td>
+<td>pin 1 gate, pin 2 source (P48), pin 3 drain (PH_SWx, also R411.1, R441.1, R471.1)</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>PH1, PH2, PH3 (expander outputs)</td>
+<td>R404.1, R434.1, R464.1</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>MIC1, MIC2, MIC3; relay drive</td>
+<td>R502.1, R602.1, R702.1; K501, K601, K701 pin 8</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>Relay pins (each of K501, K601, K701)</td>
+<td>1 coil + (5V_SLOT); 8 coil −; hot pole: 6 common (node A), 5 direct, 7 padded; cold pole: 3 common, 4 direct, 2 padded</td>
+<td>[D, <span class="id">AIN-NET</span>; <span class="id">AIN-CALC</span>]</td>
+</tr>
+<tr>
+<td>LED1, LED2, LED3 drive</td>
+<td>across R921, R922, R923 (470 Ω); IN3 panel LED at J902 (pin 1 = +, pin 2 = GND)</td>
+<td>[D, <span class="id">AIN-NET</span>; <span class="id">AIN-ORD</span>]</td>
+</tr>
+<tr>
+<td>MICBIAS; headset plug</td>
+<td>R802.1 or C806.1; J801 pin 1 (mic), pin 2 (mic ground), pin 3 (detect)</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>ADC AREG, VREF</td>
+<td>U801 pin 2, pin 3</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>TDM on the card side</td>
+<td>ADC_BCLK R106.2, ADC_WS R107.2, ADC_DOUT R108.1; at the slot: J101 pins 12 (BCLK), 35 (WS), 38 (DIN)</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>Post-regulator U303</td>
+<td>pin 1 OUT (P48); pin 8 IN (V51); pin 5 EN, tied to V51</td>
+<td>[D, <span class="id">AIN-NET</span>; TI TPS7A4001]</td>
+</tr>
+<tr>
+<td>eFuse U301</td>
+<td>pin 5 IN (12V_SLOT), pin 6 OUT (12V_F), pin 4 FLT</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>Slot ground</td>
+<td>J101 pins 6, 9, 14, 20, 25, 30, 34 and 39 (pin 39 also works as the presence pin)</td>
+<td>[D, <span class="id">AIN-NET</span>]</td>
+</tr>
+</tbody>
+</table>
+<figure id="fig-probe"><svg role="img" aria-label="Top-view map of the Audio IN Card, 65 by 100 mm, with the 15 test pads as numbered dots and squares and the main parts as outlines; the key on the left and the table before the figure give the same content" focusable="false" xmlns="http://www.w3.org/2000/svg" width="490" height="480" viewBox="0 0 490 480" font-family="Inclusia Sans" font-size="11">
+<rect x="0" y="0" width="490" height="480" fill="#ffffff"/>
+<text x="335.0" y="18" text-anchor="middle" fill="#3d4a55">Top view; positions in mm from the bottom-left corner</text>
+<rect x="205.0" y="34.0" width="260.0" height="400.0" fill="#f1f6fa" stroke="#0b3d5c" stroke-width="1.6"/>
+<line x1="200.0" y1="434.0" x2="205.0" y2="434.0" stroke="#3d4a55"/>
+<text x="197.0" y="438.0" text-anchor="end" fill="#3d4a55" font-size="10.5">0</text>
+<line x1="200.0" y1="354.0" x2="205.0" y2="354.0" stroke="#3d4a55"/>
+<text x="197.0" y="358.0" text-anchor="end" fill="#3d4a55" font-size="10.5">20</text>
+<line x1="200.0" y1="274.0" x2="205.0" y2="274.0" stroke="#3d4a55"/>
+<text x="197.0" y="278.0" text-anchor="end" fill="#3d4a55" font-size="10.5">40</text>
+<line x1="200.0" y1="194.0" x2="205.0" y2="194.0" stroke="#3d4a55"/>
+<text x="197.0" y="198.0" text-anchor="end" fill="#3d4a55" font-size="10.5">60</text>
+<line x1="200.0" y1="114.0" x2="205.0" y2="114.0" stroke="#3d4a55"/>
+<text x="197.0" y="118.0" text-anchor="end" fill="#3d4a55" font-size="10.5">80</text>
+<line x1="200.0" y1="34.0" x2="205.0" y2="34.0" stroke="#3d4a55"/>
+<text x="197.0" y="38.0" text-anchor="end" fill="#3d4a55" font-size="10.5">100</text>
+<line x1="205.0" y1="434.0" x2="205.0" y2="439.0" stroke="#3d4a55"/>
+<text x="205.0" y="451.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">0</text>
+<line x1="285.0" y1="434.0" x2="285.0" y2="439.0" stroke="#3d4a55"/>
+<text x="285.0" y="451.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">20</text>
+<line x1="365.0" y1="434.0" x2="365.0" y2="439.0" stroke="#3d4a55"/>
+<text x="365.0" y="451.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">40</text>
+<line x1="465.0" y1="434.0" x2="465.0" y2="439.0" stroke="#3d4a55"/>
+<text x="465.0" y="451.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">65</text>
+<text x="335.0" y="465.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">x (mm)</text>
+<text x="175.0" y="234.0" text-anchor="middle" fill="#3d4a55" font-size="10.5" transform="rotate(-90 175.0 234.0)">y (mm)</text>
+<rect x="233.4" y="410.0" width="203.2" height="24.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="335.0" y="426.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J101 slot header</text>
+<rect x="400.4" y="140.8" width="30.0" height="40.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="415.4" y="158.8" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J501</text>
+<text x="415.4" y="171.8" text-anchor="middle" fill="#1a1a1a" font-size="10.5">IN1</text>
+<rect x="400.4" y="186.0" width="30.0" height="40.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="415.4" y="204.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J601</text>
+<text x="415.4" y="217.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">IN2</text>
+<rect x="400.4" y="254.0" width="30.0" height="40.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="415.4" y="272.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J701</text>
+<text x="415.4" y="285.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">IN3</text>
+<rect x="400.4" y="305.2" width="30.0" height="40.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="415.4" y="323.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J801</text>
+<text x="415.4" y="336.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">IN4</text>
+<rect x="303.0" y="92.2" width="40.0" height="26.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="323.0" y="109.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">K501</text>
+<rect x="303.0" y="184.2" width="40.0" height="26.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="323.0" y="201.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">K601</text>
+<rect x="303.0" y="256.2" width="40.0" height="26.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="323.0" y="273.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">K701</text>
+<rect x="222.0" y="61.4" width="49.2" height="49.2" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="246.6" y="90.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">L301</text>
+<rect x="246.0" y="182.4" width="26.0" height="31.2" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="259.0" y="202.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">U901</text>
+<rect x="343.0" y="361.6" width="20.0" height="20.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="353.0" y="393.6" text-anchor="middle" fill="#1a1a1a" font-size="10.5">U801</text>
+<rect x="281.4" y="153.6" width="12.0" height="20.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="296.4" y="167.6" fill="#1a1a1a" font-size="10.5">U303</text>
+<rect x="236.6" y="146.4" width="12.0" height="12.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="242.6" y="170.4" text-anchor="middle" fill="#1a1a1a" font-size="10.5">U302</text>
+<rect x="295.0" y="356.0" width="12.0" height="12.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="301.0" y="353.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">U301</text>
+<rect x="413.6" y="108.0" width="18.0" height="24.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="434.6" y="124.0" fill="#1a1a1a" font-size="10.5">J902</text>
+<rect x="455.4" y="76.0" width="8.0" height="12.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<rect x="455.4" y="56.0" width="8.0" height="12.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="454.2" y="66.0" text-anchor="end" fill="#1a1a1a" font-size="10.5">LED902</text>
+<text x="454.2" y="86.0" text-anchor="end" fill="#1a1a1a" font-size="10.5">LED901</text>
+<circle cx="312.2" cy="80.0" r="4" fill="#0b3d5c"/>
+<text x="305.2" y="84.0" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">01</text>
+<circle cx="224.2" cy="188.0" r="4" fill="#0b3d5c"/>
+<text x="231.2" y="192.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">02</text>
+<circle cx="419.0" cy="386.0" r="4" fill="#0b3d5c"/>
+<text x="412.0" y="390.0" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">03</text>
+<circle cx="237.8" cy="45.2" r="4" fill="#0b3d5c"/>
+<text x="244.8" y="49.2" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">04</text>
+<circle cx="312.2" cy="68.0" r="4" fill="#0b3d5c"/>
+<text x="305.2" y="72.0" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">05</text>
+<circle cx="308.2" cy="52.0" r="4" fill="#0b3d5c"/>
+<text x="301.2" y="56.0" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">06</text>
+<circle cx="280.6" cy="110.0" r="4" fill="#0b3d5c"/>
+<text x="287.6" y="114.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">07</text>
+<circle cx="435.0" cy="397.2" r="4" fill="#0b3d5c"/>
+<text x="442.0" y="401.2" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">09</text>
+<rect x="399.8" y="124.8" width="8" height="8" fill="#0b3d5c"/>
+<text x="396.8" y="132.8" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">10</text>
+<rect x="399.8" y="104.8" width="8" height="8" fill="#0b3d5c"/>
+<text x="396.8" y="112.8" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">11</text>
+<circle cx="443.0" cy="380.8" r="4" fill="#0b3d5c"/>
+<text x="450.0" y="384.8" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">12</text>
+<circle cx="441.8" cy="358.0" r="4" fill="#0b3d5c"/>
+<text x="448.8" y="362.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">13</text>
+<circle cx="332.2" cy="80.0" r="4" fill="#0b3d5c"/>
+<text x="339.2" y="84.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">14</text>
+<circle cx="328.2" cy="64.0" r="4" fill="#0b3d5c"/>
+<text x="328.2" y="56.0" text-anchor="middle" fill="#0b3d5c" font-size="10" font-weight="bold">15</text>
+<circle cx="343.8" cy="68.0" r="4" fill="#0b3d5c"/>
+<text x="350.8" y="72.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">16</text>
+<text x="8" y="40" fill="#1a1a1a" font-weight="bold">Map label nn = TP10nn</text>
+<text x="8" y="58" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">01</tspan>  TP1001  5V_SLOT</text>
+<text x="8" y="73" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">02</tspan>  TP1002  3V3</text>
+<text x="8" y="88" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">03</tspan>  TP1003  3V3_SLOT</text>
+<text x="8" y="103" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">04</tspan>  TP1004  12V_F</text>
+<text x="8" y="118" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">05</tspan>  TP1005  V51</text>
+<text x="8" y="133" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">06</tspan>  TP1006  P48</text>
+<text x="8" y="148" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">07</tspan>  TP1007  BST_SW</text>
+<text x="8" y="163" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">09</tspan>  TP1009  SYNC_400K</text>
+<text x="8" y="178" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">10</tspan>  TP1010  GND</text>
+<text x="8" y="193" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">11</tspan>  TP1011  GND</text>
+<text x="8" y="208" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">12</tspan>  TP1012  12V_SLOT</text>
+<text x="8" y="223" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">13</tspan>  TP1013  5V_F</text>
+<text x="8" y="238" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">14</tspan>  TP1014  12V_OK</text>
+<text x="8" y="253" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">15</tspan>  TP1015  P48_OK</text>
+<text x="8" y="268" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">16</tspan>  TP1016  EFUSE_FLT_N</text>
+<text x="8" y="330" fill="#3d4a55" font-size="10.5">Legend</text>
+<circle cx="14" cy="346" r="4" fill="#0b3d5c"/><text x="24" y="350" fill="#3d4a55" font-size="10.5">bare test pad, signal</text>
+<rect x="10" y="360" width="8" height="8" fill="#0b3d5c"/><text x="24" y="368" fill="#3d4a55" font-size="10.5">bare test pad, GND</text>
+<rect x="9" y="378" width="10" height="8" fill="#ffffff" stroke="#3d4a55"/><text x="24" y="386" fill="#3d4a55" font-size="10.5">part outline (approx.)</text>
+<text x="8" y="406" fill="#3d4a55" font-size="10.5">TP1008 was removed:</text>
+<text x="8" y="420" fill="#3d4a55" font-size="10.5">probe ADC_SHDNZ at</text>
+<text x="8" y="434" fill="#3d4a55" font-size="10.5">R206 pin 1 or U202 pin 6</text>
+</svg><figcaption><span class="capno">Figure 2.</span> Test pads and main parts, top view, drawn from the positions in the full placement file of this release</figcaption></figure>
+<h2 id="sec-tp-safety"><span class="secno">3</span> Safety during tests</h2>
+<ul>
+<li><strong>High voltage on the card.</strong> The boost converter makes about 51 V (window 50.29–51.51 V; test limit 50.2–51.6 V) and the phantom rail 47.15 V nominal (window 45.9–48.4 V; test limit 45.8–48.5 V) [C, <span class="id">INC-AIN-AR</span>]. Both are below 60 V DC in normal operation, but they can drive a pulse into a short: each XLR leg stores about 52 mJ on its 47 µF capacitor, and a 50–100 Ω source draws a 0.47–0.94 A peak [C, <span class="id">AIN-REV</span> B2]. Use insulated probes.</li>
+<li><strong>Open boost feedback.</strong> If R319 (the top of the V51 feedback divider) is open, the boost converter runs open-loop and V51 can rise above 60 V within milliseconds, faster than the PS2 current limit acts [E, <span class="id">INC-AIN-AR</span>]. That is why 0.2d checks the divider before any power, and why phase C watches V51 on SC1 at the first 12 V power-up and switches 12 V off at once above 53 V [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]. Never lift or rework R319 or R320 on a powered card.</li>
+<li><strong>Wait and measure before you touch the input side.</strong> After phantom off, the XLR pins need about 11–13 s to fall below 5 V [C, <span class="id">INC-AIN-AR</span>], not the 10 s of the target. Wait at least 15 s, then measure below 5 V on XLR pins 2 and 3 before you touch a lead or move a probe. If a pin still reads above 5 V, wait longer, or discharge it through about 2.2 kΩ, rated 0.5 W or more, on insulated leads, the value of the review's discharge option [D, <span class="id">AIN-REV</span> B2]. Before any rework near the boost converter or its snubber, measure V51 at TP1005 below 5 V (low energy, about 9 mJ, but measure anyway). After 12 V is removed, P48 falls below 5 V in about 1 s if all phantom is off, but needs about 5–7 s if channels are on [C, <span class="id">INC-AIN-AR</span>] (2.14).</li>
+<li><strong>Switch node.</strong> TP1007 rings up to 80 V peak [D, <span class="id">AIN-TST</span>]. Use only a scope probe rated 100 V or more there, never a meter lead.</li>
+<li><strong>Probe grounds.</strong> A scope probe's ground clip is earthed through the scope and the mains. Clip it only to card GND: TP1010, TP1011 or a GND pad named in the row. A row that reads “pin 1 to pin 2” or “X against Y” with neither point at GND means a floating meter (DMM1) or a differential probe. Never put a scope ground clip on V51, P48, PH_SWx or a switch pin: it shorts that rail to earth, a fault that v1.0.0-rc.1 is not designed to survive (<a href="#sec-tp-diffs">section 14</a>). On the bench, PS1 and PS2 have floating outputs, but the card GND is earthed through the scope and often also through the PC behind the USB-I²C adapter, the audio analyser and the TDM interface; the rule holds either way.</li>
+<li><strong>Phantom into other equipment.</strong> Phantom power can harm some unbalanced line equipment [D, <span class="id">INC-AIN-PB</span>]. Keep phantom off when AA1 drives an input, unless the row says otherwise. Test 3.7 applies phantom to a line output on purpose: use a source that is rated for it, or one you can lose.</li>
+<li><strong>XLR pin 1 on the bench.</strong> In the Hub, pin 1 is bonded to the chassis at the XLR, and the card has only a capacitor from the shield pin to GND (R501, R601, R701 not fitted) [D, <span class="id">AIN-ORD</span>; <span class="id">AIN-NET</span>]. On the bench, link XLR pin 1 of each XLR lead to card GND (TP1010 or TP1011) so that phantom current has its return path. This is the XLR's pin 1 (shield), not header pin 1 of J501/J601/J701, which is hot: linking header pin 1 to GND shorts the hot leg.</li>
+<li><strong>Supply limits.</strong> First power-up: 5 V at a 200 mA limit, 12 V at a 0.3 A limit, which is below the eFuse's 0.42 A [D, <span class="id">AIN-TST</span>]. Raise the 12 V limit to 0.8–1.0 A only for 2.12, 5.4a and the stage 7 fault trip: at 0.6 A the supply could limit before the eFuse (0.56 A maximum) trips.</li>
+<li><strong>Hot-plug.</strong> Never plug the card into a powered slot or breakout. XLR leads may be plugged with phantom on, because that is a design case; outside test 3.9, switch phantom off first.</li>
+<li><strong>ESD.</strong> Wear a wrist strap on a grounded mat. Run the ESD test 3.8 last, on the engineering card only, and repeat stage 7 on that card afterwards.</li>
+<li><strong>Heat.</strong> In stage 6, parts reach about 60–70 °C [C, <span class="id">AIN-TST</span>]. Let the card cool before you touch it.</li>
+<li><strong>Relay fall-back.</strong> If a relay must be fitted by hand: coil + is pin 1 (silk dot); solder at 350 °C or less, 3 s or less per pin [D, <span class="id">AIN-ORD</span>; Omron G6K]. Only a rework technician does this.</li>
+</ul>
+<h2 id="sec-tp-stages-a"><span class="secno">4</span> Bring-up: build, logic power and the I²C bus</h2>
+<h3 id="sec-tp-s0"><span class="secno">4.1</span> Stage 0: unpowered checks</h3>
+<p>Card as delivered, no power. Readings to GND are taken at TP1010 or TP1011, with the meter's + lead on the rail or pin and − on GND. The expected values hold for this polarity only; with the leads reversed, diodes in the ICs and the boost path conduct and a few hundred ohms is normal, so a reversed reading is not used <span class="vs vs-C" title="calculated">[C]</span>.</p>
+<table id="tab-s0"><caption><span class="capno">Table 7.</span> Stage 0 unpowered checks</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>Look under magnification. Six 47 µF capacitors C511, C541, C611, C641, C711, C741: pad 1 (+, silk “+”) toward the input connectors at the right edge. Diode and LED bands; U801 pin 1; J101 pin 1 at the front end; no bridges at U801 (<span class="id">WQFN-24</span>, 0.5 mm) and U301 (<span class="id">VQFN-10</span>, 0.45 mm)</td>
+<td>as the placement preview: 77 polarised parts, 0 fail</td>
+<td>CPL_v3 positions</td>
+<td>[D, <span class="id">AIN-TST</span> 0.1; <span class="id">AIN-JLC</span>]</td>
+</tr>
+<tr>
+<td>0.2a</td>
+<td>5V_SLOT to GND</td>
+<td>≈ 2.2 kΩ in parallel with the loads; not below 1 kΩ, not open</td>
+<td>TP1001</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>0.2b</td>
+<td>3V3 to GND</td>
+<td>≈ 6.8 kΩ; not below 1 kΩ, not open</td>
+<td>TP1002</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>0.2c</td>
+<td>P48 to GND</td>
+<td>≈ 28–30 kΩ <span class="vs vs-C" title="calculated">[C]</span> (47 kΩ bleeder ∥ 107.5 kΩ P48_OK divider ∥ 402 kΩ regulator divider, a little lower through D302); not below 1 kΩ</td>
+<td>TP1006</td>
+<td>[D, <span class="id">AIN-TST</span>]; value [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>0.2d</td>
+<td>V51 to GND</td>
+<td>≈ 509 kΩ (the R319 / R320 feedback divider); not below 1 kΩ. <strong>Above about 550 kΩ or open: stop, apply no 12 V</strong> (R319 open, <a href="#sec-tp-safety">section 3</a>)</td>
+<td>TP1005</td>
+<td>[D, <span class="id">AIN-TST</span>]; guard [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td>0.2e (new)</td>
+<td>12V_SLOT, 12V_F, 5V_F, 3V3_SLOT to GND</td>
+<td>record; not below 1 kΩ. Expected: 12V_SLOT about 530 kΩ (R301 + R302 + R303); 12V_F about 11 kΩ (the 12 kΩ boost UVLO divider R308–R310 in parallel with the 139 kΩ of R306 + R307 and the V51 path); 5V_F about 2.2 kΩ (through R202 to the 5V_SLOT bleeder); 3V3_SLOT very high or open, because it has no bleeder (only U101, U102 and their capacitors), so an open reading passes here</td>
+<td>TP1012, TP1004, TP1013, TP1003</td>
+<td>rule of phase A [D, <span class="id">AIN-TST</span>]; expected values [C, <span class="id">AIN-NET</span>; BOM_v3]</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>XLR hot and cold to GND, phantom off</td>
+<td>starts at about 4.3 kΩ and rises while the meter charges the 47 µF capacitor; read after it settles (about 25–54 kΩ, depending on the meter); never below 2 kΩ</td>
+<td>header pins 1 (hot) and 2 (cold) of J501, J601, J701, = XLR pins 2 and 3</td>
+<td>[C, <span class="id">AIN-TST</span>; <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>Via in the pad of R902: R434 pin 1 (PH2) to GND, against R404 pin 1 (PH1, same circuit without a via in the pad)</td>
+<td>PH2 within 5 % of PH1. Both read the 10 kΩ pull-down in parallel with the transistor's base path, so below 10 kΩ: compare the two, do not use an absolute value. Open or much higher at PH2 means the R902 pin 1 joint is open. Repeat as part of 1.8</td>
+<td>R434.1, R404.1</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-INS</span>]</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>Parts moved in the last layout pass are present and not tombstoned: C105 (28.80, 13.22), R106 (27.76, 14.98), R801 (36.07, 11.00), C804 (39.50, 19.00), R719 (36.58, 28.00) mm</td>
+<td>present, flat</td>
+<td>positions shown</td>
+<td>[D, <span class="id">AIN-TST</span>; CPL_v3]</td>
+</tr>
+<tr>
+<td>0.6 (new)</td>
+<td>Relays K501, K601, K701: fitted, flat, all 8 pins soldered; pin 1 (silk dot) is coil +</td>
+<td>fitted and soldered; continuity from pin 1 of each relay to TP1001 (5V_SLOT)</td>
+<td>relay pin 1, TP1001</td>
+<td>[D, <span class="id">AIN-ORD</span>; <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>0.7 (new)</td>
+<td>Rating of the six 47 µF capacitors as fitted</td>
+<td>the JIERR RV63V47M6X8 of the BOM, a 105 °C part (datasheet: 105 °C, 2000 h)</td>
+<td>can marking or the assembler's part record</td>
+<td>[D, <span class="id">AIN-INS</span>; JIERR RV series data sheet]</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>Relays.</strong> With the revised parts list and placement file (BOM_v3, CPL_v3), JLCPCB fits K501, K601 and K701, either by reflow or by hand after reflow, as the assembly remark asks [D, <span class="id">AIN-ORD</span>]. The bench step is therefore 0.6: check that the relays are fitted, oriented and soldered. The older step “fit the relays by hand after the boost stage” in the bench test plan revision 0.2 no longer applies. A hand fit is a fall-back only, if JLCPCB declined the relays (<a href="#sec-tp-order">section 1.4</a>).</p>
+</aside>
+<h3 id="sec-tp-s1"><span class="secno">4.2</span> Stage 1: 5 V and 3.3 V</h3>
+<p>SB1 gives 3V3_SLOT first, then 5 V from PS1 with a 200 mA limit. 12 V is off: on the motherboard the 12 V jumper is open; on the bench PS2 is off [D, <span class="id">AIN-TST</span>].</p>
+<table class="short" id="tab-s1"><caption><span class="capno">Table 8.</span> Stage 1 logic power</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5</td>
+<td>3V3_SLOT current from the slot</td>
+<td>≤ 5 mA</td>
+<td>SB1 meter; TP1003</td>
+<td>[D, slot standard; <span class="id">AIN-REQ</span>]</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>5 V current: in-rush and steady, before any write</td>
+<td>≤ 166 mA including in-rush; steady ≤ 50 mA; stop above 60 mA steady. Slot rule: ≤ 0.35 A before the Hub's go</td>
+<td>PS1 readout; SC1 current probe on the 5 V lead</td>
+<td>[C, <span class="id">AIN-TST</span> 1.1; <span class="id">AIN-CALC</span>]; slot rule [D, <span class="id">AIN-REQ</span>]</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>3V3 rail</td>
+<td>3.24–3.36 V</td>
+<td>TP1002</td>
+<td>[D, TI TPS7A2033; <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Supervisor: ramp 5 V slowly down, then up; watch RESET</td>
+<td>trips falling at 4.11–4.44 V; releases rising at ≤ 4.57 V</td>
+<td>5 V at TP1001; RESET at R206.1</td>
+<td>[C, <span class="id">INC-AIN-AR</span>: TI ±2 % threshold with the 1 % resistors; <span class="id">AIN-PRE</span> DR4]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-tp-id"><span class="secno">4.3</span> ID memory and I²C</h3>
+<table class="short" id="tab-s1-id"><caption><span class="capno">Table 9.</span> ID memory and I²C bus</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.7a</td>
+<td>Scan the ID bus (J101 pins 27 and 28)</td>
+<td>0x50 (record) and 0x58 (serial) answer</td>
+<td>SB1 ID bus</td>
+<td>[D, <span class="id">AIN-FW</span>; <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>1.7b</td>
+<td>Scan the card bus through the I²C buffer U102 (J101 pins 3 and 5)</td>
+<td>0x24 answers (expander: A2 high, A1 and A0 low [C, <span class="id">AIN-NET</span>]); nothing at 0x4C. 0x4E (ADC) answers only after ADC_SHDNZ is released (1.3)</td>
+<td>SDA at R103, SCL at R104</td>
+<td>[D, <span class="id">AIN-FW</span>; <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>1.9 (new)</td>
+<td>Read the 16-byte serial at device 0x58, word address 0x80, and the record area at 0x50; set the word address with an address-only write when changing regions</td>
+<td>serial reads; record area as shipped (5.6 restores the byte it tests)</td>
+<td>SB1 ID bus</td>
+<td>[D, <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td>5.6</td>
+<td>Last step of phase B, after 5.1 and 1.3. Read one byte of the record area at 0x50 and note it. Write output register 0x03 with bit 6 = 0 first (0x10, as after 1.3), then configuration register 0x07 with bit 6 = 0 (0xAE), so that P1.6 drives low; write the complement of the byte, read it back, then write the noted value back and read it again; set 0x07 back to 0xEE (P1.6 input); try to write the complement again</td>
+<td>the write and the restore work only while P1.6 is low; the last write leaves the noted value in place; no other expander output changes</td>
+<td>SB1 ID bus</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-DEC</span> <span class="id">IN-07</span>]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-tp-default"><span class="secno">4.4</span> Expander and default-OFF states</h3>
+<table class="short" id="tab-s1-exp"><caption><span class="capno">Table 10.</span> Expander and default-OFF states</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.8</td>
+<td>Before any write: all expander outputs</td>
+<td>PH1–PH3, MIC1–MIC3 and LED1–LED3 low (phantom off, pad IN, LEDs off); PH2 low also confirms the R902 joint (0.4)</td>
+<td>PH1–PH3 at R404.1, R434.1, R464.1; MIC1–MIC3 at R502.1, R602.1, R702.1; LED1–LED3 at R921.1, R922.1, R923.1</td>
+<td>design decision D2 of the project lead [D, <span class="id">AIN-REQ</span>; <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td>5.1</td>
+<td>Write the output registers 0x02 = 0x00 and 0x03 = 0x00 first, then the configuration registers 0x06 = 0x00 and 0x07 = 0xEE (P0.0–P1.0 and P1.4 outputs, the rest inputs [C, <span class="id">AIN-FW</span> pin list]); scope PH1 and K501 pin 8 during the writes; read 0x06 and 0x07 back</td>
+<td>no phantom pulse and no relay click at configuration; read-back 0x00 and 0xEE. After a 5 V power cycle they read 0xFF (expander reset)</td>
+<td>PH1 at R404.1; K501 pin 8</td>
+<td>[D, <span class="id">AIN-FW</span> §3 and §6; <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Set P1.4 high (0x03 = 0x10 <span class="vs vs-C" title="calculated">[C]</span>); time ADC_SHDNZ</td>
+<td>ADC_SHDNZ low while P1.4 is low; rises 12–28 ms after P1.4 goes high</td>
+<td>R206.1 or U202.6</td>
+<td>[D, TI TPS3808; <span class="id">AIN-TST</span>]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-tp-stages-b"><span class="secno">5</span> Bring-up: 12 V, boost and phantom</h2>
+<h3 id="sec-tp-efuse"><span class="secno">5.1</span> 12 V and the eFuse</h3>
+<p>PS2 at a 0.3 A limit, all phantom off, unless stated.</p>
+<table class="short" id="tab-s2-efuse"><caption><span class="capno">Table 11.</span> 12 V input and eFuse</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.0 (new)</td>
+<td>First 12 V power-up: ramp slowly from 0 V to 12.0 V only, SC1 on V51 (TP1005); 5 V on, all phantom off</td>
+<td>eFuse turns on at 10.1–10.8 V; V51 never above 53 V (switch 12 V off at once); steady 12 V current at no load ≤ 100 mA, record</td>
+<td>TP1012, TP1004, TP1005; PS2 readout</td>
+<td>[C, <span class="id">INC-AIN-AR</span>]; 53 V watch [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]; current [E, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>Only after 2.3 and 2.4 have passed at 12.0 V: ramp 12 V slowly from 0 V to 17.5 V and back, 5 V on</td>
+<td>eFuse turns on at 10.1–10.8 V and turns off for over-voltage at 15.8–17.0 V; record both (nominal 10.45 V and 16.3 V). 12V_OK (TP1014) stays at 5.0 V or less (at most 4.84 V at 17.0 V <span class="vs vs-C" title="calculated">[C]</span>, inside the expander's 5.5 V input rating [D, TI TCA9535])</td>
+<td>12V_SLOT at TP1012; 12V_F at TP1004; TP1014</td>
+<td>[C, <span class="id">INC-AIN-AR</span>: TI thresholds with the 1 % resistors]; every part on 12V_SLOT and 12V_F is rated above 17.5 V [C, <span class="id">INC-AIN-AR</span> Annex B]</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Boost start voltage during the ramp</td>
+<td>8.4–9.6 V; hidden by the eFuse UVLO, so V51 rises when 12V_F turns on</td>
+<td>TP1005</td>
+<td>[C, <span class="id">AIN-PRE</span> DR3; <span class="id">AIN-CALC</span> §9]</td>
+</tr>
+<tr>
+<td>2.12</td>
+<td>PS2 limit 0.8–1.0 A; EL1 on 12V_F, stepped past the eFuse limit</td>
+<td>limit 0.42–0.56 A; EFUSE_FLT_N low; retries after ≈ 110 ms; in the Hub, the other slot's 12 V is not affected</td>
+<td>TP1004; TP1016; SC1 current probe</td>
+<td>[C, <span class="id">AIN-PRE</span> DR5; <span class="id">AIN-CALC</span> §9]; retry [D, <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td>2.13</td>
+<td>With P48 charged, remove 12 V (boost stops)</td>
+<td>V(OUT) − V(IN) of U303 ≤ 0.3 V (D302 conducts)</td>
+<td>U303 pin 1 (OUT, P48) against pin 8 (IN, V51): DMM1 (floating) in min/max mode, or the SC1 differential probe; never a scope ground clip on either pin, and not two ground-referenced channels subtracted (their ±2 % gain error is about ±1 V at 47 V) <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>[D, <span class="id">AIN-DSR</span>; <span class="id">AIN-TST</span>]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-tp-boost"><span class="secno">5.2</span> Phantom boost with and without SYNC</h3>
+<table id="tab-s2-boost"><caption><span class="capno">Table 12.</span> Boost converter and phantom rail</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.3</td>
+<td>V51 with no load, then with EL1 at 46 mA</td>
+<td>50.2–51.6 V (window 50.29–51.51 V <span class="vs vs-C" title="calculated">[C]</span>)</td>
+<td>TP1005</td>
+<td>[C, <span class="id">AIN-PRE</span> DR1; <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>P48, open circuit; record V51 − P48, the regulator headroom</td>
+<td>45.8–48.5 V (window 45.9–48.4 V, 47.15 V nominal <span class="vs vs-C" title="calculated">[C]</span>); headroom record (at least 1.9 V predicted)</td>
+<td>TP1006; TP1005</td>
+<td>[C, <span class="id">INC-AIN-AR</span>]; headroom accepted [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>SYNC off: switching frequency</td>
+<td>325–450 kHz (388 kHz nominal)</td>
+<td>TP1007 (scope only)</td>
+<td>[C, <span class="id">INC-AIN-AR</span>: TI ±15 % with RT at 1 %]</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>SYNC_400K on; repeat with SYNC enabled before 12 V</td>
+<td>locks at 400 kHz; starts in either order</td>
+<td>TP1007, TP1009</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td>2.19 (new)</td>
+<td>SYNC at 360 kHz and 440 kHz; duty 37 % and 65 %</td>
+<td>locks in each case; P48 45.8–48.5 V</td>
+<td>TP1007, TP1006</td>
+<td>slot SYNC range [D, <span class="id">AIN-REQ</span>]; window [C, <span class="id">AIN-CALC</span> §9]</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>Hold SYNC_400K high for 1 s, then low for 1 s</td>
+<td>boost free-runs at 325–450 kHz; P48 stays 45.8–48.5 V</td>
+<td>TP1007, TP1006</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-REV</span> B8]</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>Efficiency at 11.7 V input, 46 mA on V51</td>
+<td>≥ 85 % (calculated 91 %)</td>
+<td>PS2 readout; TP1005 and EL1</td>
+<td>[C, <span class="id">AIN-TST</span>; <span class="id">AIN-CALC</span> §8.2]</td>
+</tr>
+<tr>
+<td>2.10a1</td>
+<td>SL1 on TP1005, 0 → 45 mA → 0, at 11.7 V and 12.3 V, phantom off; scope AC, averaged over about 10 cycles</td>
+<td>dip ≤ 1.5 V; overshoot at release ≤ 1.0 V (1.5 × 0.65 V = 0.98 V, rounded); back within ±0.25 V in ≤ 4.7 ms (computed 1.01 V, 0.65 V, 3.1 ms)</td>
+<td>TP1005</td>
+<td>[C, <span class="id">AIN-TST</span>; <span class="id">AIN-CALC</span> boost step model]</td>
+</tr>
+<tr>
+<td>2.10a2</td>
+<td>SL1 40 → 46 mA</td>
+<td>dip ≤ 0.11 V (computed 71 mV); no more than 1 overshoot ring</td>
+<td>TP1005</td>
+<td>[C, <span class="id">AIN-TST</span>; <span class="id">AIN-CALC</span>]</td>
+</tr>
+<tr>
+<td>2.10c</td>
+<td>Light load 0–15 mA on V51 (fixed resistors at TP1005, rated 2 W or more, or SL1)</td>
+<td>no tone in the audio band (listen, or use AA1) and no instability</td>
+<td>TP1005; AA1</td>
+<td>[D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>2.11</td>
+<td>Switch-node ringing at full load</td>
+<td>≤ 80 V peak (FET rated 100 V); if above, fit the snubber R317 + C313</td>
+<td>TP1007</td>
+<td>[D, <span class="id">AIN-TST</span>; Infineon IRLML0100]</td>
+</tr>
+<tr>
+<td>2.14</td>
+<td>All phantom off: remove 12 V and time P48 to below 5 V. Then repeat with all three channels on</td>
+<td>phantom off: below 5 V within 1.5 s (predicted about 1.0 s); channels on: record (predicted about 5–7 s)</td>
+<td>TP1006</td>
+<td>[C, <span class="id">AIN-TST</span>, 47 kΩ bleeder]; predictions [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>2.16</td>
+<td>Phantom on, 200 Ω termination (PT1) on the XLR, 20 Hz–20 kHz: P48 noise at the XLR pins</td>
+<td>≤ 30 µVrms common mode; ≤ 10 µVrms differential <span class="vs vs-T" title="target">[T]</span></td>
+<td>XLR pins 2 and 3 to pin 1</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-REV</span> B1]; differential [T, <span class="id">AIN-REQ</span>]</td>
+</tr>
+<tr>
+<td>2.17</td>
+<td>Post-regulator stability: P48 load step 1 → 40 mA with SL1 at TP1006</td>
+<td>no ringing; recovers in &lt; 1 ms</td>
+<td>TP1006</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-REV</span> A1]; fall-back [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>] (gate <span class="id">G-REG</span>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-tp-phantom"><span class="secno">5.3</span> Phantom per channel at the XLR</h3>
+<p>One channel at a time: IN1, then IN2, then IN3. XL1 with pin 1 linked to card GND. Before a channel is switched, its relay is off (line mode) and its ADC channel is powered down [D, <span class="id">AIN-FW</span> §4].</p>
+<table class="short" id="tab-s3-phantom"><caption><span class="capno">Table 13.</span> Phantom switching per channel</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Set PHx; scope the XLR pins and the ADC pins of that channel</td>
+<td>ramp τ ≈ 1.07 s, no overshoot; ADC pins stay 0.97–2.0 V</td>
+<td>XLR pins 2 and 3; ADC pins (<a href="#tab-probe-pins">Table 6</a>)</td>
+<td>[C, <span class="id">AIN-CALC</span> simulation S1, S2; <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>3.2a</td>
+<td>Open circuit (PT1 open plug): XLR pin 2 and XLR pin 3 to XLR pin 1</td>
+<td>45.8–48.5 V, inside 48 ± 4 V of IEC 61938</td>
+<td>XLR pins</td>
+<td>[C, <span class="id">INC-AIN-AR</span>]; [D, IEC 61938]</td>
+</tr>
+<tr>
+<td>3.2b</td>
+<td>10 mA microphone simulator (PT1) on the channel</td>
+<td>P48 rail 45.8–48.5 V; record the XLR pin voltage (about 12–14 V expected <span class="vs vs-C" title="calculated">[C]</span>)</td>
+<td>TP1006; XLR pins</td>
+<td>[D, <span class="id">AIN-TST</span> short-form list]; limit [C, <span class="id">INC-AIN-AR</span>; D, TI TPS7A4001]</td>
+</tr>
+<tr>
+<td>3.2c</td>
+<td>Short each leg to XLR pin 1 in turn, DMM1 in series, the same range and leads for both legs</td>
+<td>≤ 7.2 mA per leg (at most 7.15 mA predicted); hot and cold currents within 0.4 % of each other</td>
+<td>DMM1</td>
+<td>[C, <span class="id">AIN-PRE</span> DR8; <span class="id">INC-AIN-AR</span>]; matching [D, <span class="id">AIN-REQ</span>; IEC 61938]</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Gate-source voltage of the phantom switch when on</td>
+<td>−9.4 V to −10.4 V (calculated −9.5 to −10.4 V over the P48 window)</td>
+<td>Q401, Q431, Q461 pin 1 to pin 2, with DMM1 (floating) only: pin 2 is P48, so never a scope ground clip</td>
+<td>[C, <span class="id">AIN-PRE</span> DR7; <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Phantom off with a microphone connected</td>
+<td>ADC pins 1.1–1.5 V. At these voltages the BAT54S clamps (to GND and to 3.3 V) are far from conducting, so this reading also shows that no clamp current flows</td>
+<td>ADC pins</td>
+<td>[C, <span class="id">AIN-CALC</span> simulation S4]</td>
+</tr>
+<tr>
+<td>2.15</td>
+<td>Phantom off, lead open: time for XLR pins 2 and 3 to fall below 5 V; record the decay curve</td>
+<td>below 5 V within 14 s; target 10 s <span class="vs vs-T" title="target">[T]</span>; predicted 11–13 s <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>XLR pins 2 and 3</td>
+<td>[C, <span class="id">INC-AIN-AR</span>]; target [T, <span class="id">AIN-REV</span> B2]; accepted [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td>12 V current with all three channels on, switched as in 5.2: into 10 mA microphone simulators; then into shorted legs</td>
+<td>≤ 0.25 A in both cases, the slot budget; record both (predicted about 0.179 A and about 0.242 A with the R411, R441, R471 bleeders). Refer a reading above 0.18 A with the simulators to the design team: it is above the ID-record busy value</td>
+<td>DMM1 in the 12 V lead, or a calibrated PS2 readout</td>
+<td>budget [D, <span class="id">AIN-REQ</span>]; predictions [C, <span class="id">INC-AIN-AR</span>]; ID record [D, <span class="id">AIN-CALC</span> §8.4]</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Firmware switches PH1, PH2, PH3 one at a time, the next only after the previous one has settled (at least 1.5 s apart), into shorted legs</td>
+<td>12 V peak ≤ 0.25 A; firmware keeps the order and spacing (a mandatory requirement)</td>
+<td>SC1 current probe on the 12 V lead</td>
+<td>[D, <span class="id">AIN-REQ</span>; <span class="id">AIN-FW</span> §4; <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>Test 2.10b is not run on v1.0.0-rc.1.</strong> The Bode plot needs R319 lifted, which recreates the open-loop case of the review (B7); with only two cards it was dropped [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]. The load steps of 2.10a are the loop evidence for v1.0.0-rc.1.</p>
+</aside>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>Test 3.2b.</strong> The bench test plan puts “≥ 40 V at 10 mA” beside the XLR readings, but its short-form pass list places the 40 V on P48. At the XLR pins the limit cannot hold: the feed pair is about 3.39 kΩ per channel, so 10 mA gives about 12–14 V there <span class="vs vs-C" title="calculated">[C]</span>. On the P48 rail, 40 V would pass a regulator that has dropped out. At about 12 mA in all (the simulator, the channel bleeder and the dividers) the regulator is far inside its 50 mA range, where TI's 2.5 % accuracy holds over line, load and temperature [D, TI TPS7A4001], so this plan applies the regulated window, 45.8–48.5 V, to P48 and records the pin voltage <span class="vs vs-C" title="calculated">[C]</span>.</p>
+</aside>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>Test 2.15.</strong> Each XLR pin discharges through its 47 µF capacitor, the 47 kΩ bleeder, the feed pair and the input network: the time constant is 4.8–5.0 s with nominal capacitors, so the pins need about 11 s to fall below 5 V, and up to about 13 s with capacitors at +20 % [C, <span class="id">INC-AIN-AR</span>]. The 10 s target <span class="vs vs-T" title="target">[T]</span> is not met by the calculation. This was accepted for v1.0.0-rc.1 [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]: the pass limit is 14 s, so that a good card passes, and the safety rule is to wait 15 s and measure (<a href="#sec-tp-safety">section 3</a>). The next version lowers the bleeders to about 33 kΩ.</p>
+</aside>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>Test 2.9.</strong> The three channel bleeders draw about 1 mA each from P48 whenever a channel is on, which adds about 15 mA at 12 V in both cases [C, <span class="id">INC-AIN-AR</span>]. The prediction for all legs shorted, about 0.242 A, leaves about 3 % to the 0.25 A budget; the margin was accepted for v1.0.0-rc.1, with the staggered phantom start as a mandatory firmware requirement [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]. The measured values go into the ID record (<a href="#sec-tp-data">section 12</a>).</p>
+</aside>
+<h3 id="sec-tp-sense"><span class="secno">5.4</span> Supply-sense flags and the rail-sense fault</h3>
+<table class="short" id="tab-sense"><caption><span class="capno">Table 14.</span> Supply-sense flags and fault response</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.18a (new)</td>
+<td>12 V in range: 12V_OK</td>
+<td>3.23–3.51 V at 11.7–12.3 V (3.37 V at 12.0 V); reads 1 at the expander (logic high from 2.31 V)</td>
+<td>TP1014; expander input port P1.1</td>
+<td>[C, <span class="id">INC-AIN-AR</span>: 1 % resistors]</td>
+</tr>
+<tr>
+<td>2.18b (new)</td>
+<td>P48 in range: P48_OK</td>
+<td>3.14–3.45 V (3.29 V nominal); reads 1 at P1.2</td>
+<td>TP1015</td>
+<td>[C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>2.18c (new)</td>
+<td>eFuse not tripped: EFUSE_FLT_N</td>
+<td>high; reads 1 at P1.5</td>
+<td>TP1016</td>
+<td>[D, <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td>2.18d (new)</td>
+<td>Toggle 12 V: INT_N</td>
+<td>low while an input change is unread; releases after the input port is read</td>
+<td>U103 pin 4</td>
+<td>[D, <span class="id">AIN-REQ</span>; TI TCA9535]</td>
+</tr>
+<tr>
+<td>5.4a</td>
+<td>Phantom on, PS2 limit raised to 0.8–1.0 A: a 0.6 A load (EL1) on 12V_F at TP1004, after the eFuse, trips the eFuse</td>
+<td>firmware switches all phantom off and reports a phantom supply fault; no automatic re-enable after the eFuse retries</td>
+<td>TP1016; PH1–PH3 at R404.1, R434.1, R464.1</td>
+<td>[D, <span class="id">AIN-FW</span> §4; <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>5.4b</td>
+<td>Phantom on, P48_OK pulled to GND: link TP1015 to TP1010 (R324, 100 kΩ, limits the current to about 0.47 mA <span class="vs vs-C" title="calculated">[C]</span>). Fit the link only with 12 V off and after TP1005 (V51) and TP1006 (P48) both read below 5 V (they take seconds to discharge; <a href="#sec-tp-safety">section 3</a>), with an insulated micro-hook lead; remove it the same way. TP1015 is 4–6 mm from TP1005 and TP1006 [D, CPL_full], and a slipped hook would put 47–51 V on an expander pin</td>
+<td>same response as 5.4a</td>
+<td>TP1015; PH1–PH3</td>
+<td>[D, <span class="id">AIN-FW</span> §4]</td>
+</tr>
+<tr>
+<td>5.4c</td>
+<td>12 V removed (12V_OK low)</td>
+<td>phantom reported unavailable; it stays off when 12 V returns, until the user re-enables it</td>
+<td>TP1014; PH1–PH3</td>
+<td>[D, <span class="id">AIN-FW</span> §2, §4]</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> P48_OK reads “OK” from about 33 V, because the expander's input threshold is 0.7 × 3.3 V. A sagging rail between 33 V and 44 V is not detected [C, <span class="id">AIN-REV</span> Q8]. The design team accepted this for v1.0.0-rc.1.</p>
+</aside>
+<h2 id="sec-tp-stages-c"><span class="secno">6</span> Bring-up: relays, converter, TDM and audio</h2>
+<h3 id="sec-tp-relay"><span class="secno">6.1</span> Pad relays</h3>
+<table class="short" id="tab-relay"><caption><span class="capno">Table 15.</span> Pad relays</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.9a (new)</td>
+<td>Set MIC1, MIC2, MIC3 high one at a time</td>
+<td>relay pulls in; 5 V current rises by about 21.1 mA (coil 237 Ω); must-operate voltage ≤ 4.0 V</td>
+<td>PS1 readout; K501, K601, K701 pin 8 low</td>
+<td>[D, Omron G6K; <span class="id">AIN-DSR</span>]</td>
+</tr>
+<tr>
+<td>4.9b (new)</td>
+<td>Contact resistance, phantom off and the 15 s wait: first read DC volts across each contact pair (below 0.1 V), then ohms. Common to padded (pins 6–7, 3–2) with the relay off; common to direct (pins 6–5, 3–4) with it on. DMM1 4-wire at 10 mA or less and 1 V or less open circuit. Keep the clips off pin 1 (coil +, 5V_SLOT), which sits next to pin 2</td>
+<td>≤ 100 mΩ each (the maker's rating, measured at 10 mA, 1 V DC). The pairs closed at rest come from Omron's G6K drawing; the netlist confirms 7/2 = padded and 5/4 = direct, and this step shows which pair is closed at rest <span class="vs vs-E" title="estimated">[E]</span></td>
+<td>relay pins, 4-wire</td>
+<td>[D, Omron G6K; <span class="id">AIN-DSR</span>; <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>4.8</td>
+<td>Pad switching with signal present, using the firmware sequence: channel off, relay, gain, channel on</td>
+<td>no click above −60 dBFS; mute ≤ 60 ms</td>
+<td>TDM capture</td>
+<td>[C, <span class="id">AIN-FW</span> §5; <span class="id">AIN-TST</span>]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-tp-tdm"><span class="secno">6.2</span> ADC set-up and TDM output</h3>
+<p>The set-up follows the firmware brief: P1.4 high, wait 2 ms or more, wake write P0_R2 = 0x81, wait 10 ms or more, then the set-up registers with TX_FILL Hi-Z, input impedance 10 kΩ and INCAP_QCHG 50 ms, and PWR_CFG last [D, <span class="id">AIN-FW</span> §3].</p>
+<table class="short" id="tab-tdm"><caption><span class="capno">Table 16.</span> ADC set-up and TDM output</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.10a (new)</td>
+<td>After the wake write: AREG and VREF</td>
+<td>record; nominal 1.8 V and 2.75 V; tolerance OPEN</td>
+<td>U801 pin 2, pin 3</td>
+<td>[D, TI TLV320ADC5140]</td>
+</tr>
+<tr>
+<td>4.10b (new)</td>
+<td>Read back the set-up registers</td>
+<td>as written</td>
+<td>HOST</td>
+<td>[D, <span class="id">AIN-FW</span> §3]</td>
+</tr>
+<tr>
+<td>5.5a</td>
+<td>TDM 8 × 16 bits at BCLK 6.144 MHz, then 8 × 32 bits at 12.288 MHz, a known tone on each input</td>
+<td>0 bit errors in 30 min; DOUT Hi-Z outside slots 0–3</td>
+<td>R108.1; J101 pin 38</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-FW</span>]; error-count method OPEN</td>
+</tr>
+<tr>
+<td>5.5b (new)</td>
+<td>At 12.288 MHz: DOUT output delay after the launching BCLK edge, at the slot pins</td>
+<td>≤ ≈ 49 ns (predicted about 33 ns or less <span class="vs vs-C" title="calculated">[C]</span>)</td>
+<td>J101 pin 38 against pin 12</td>
+<td>[D, <span class="id">AIN-REQ</span>, slot standard]; prediction [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>Test 5.5b.</strong> The motherboard design gives its DIN load at the slot pin as about 10 pF [E, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]. With the card's own pin and trace the analysis report computes about 33 ns or less against the 49 ns budget [C, <span class="id">INC-AIN-AR</span>], so 12.288 MHz is expected to work. Measure in the Hub; 5.5b stays the check before the ID record offers 12.288 MHz. If it fails, the card offers only 8 × 16 at 6.144 MHz (gate <span class="id">G-TDM</span>).</p>
+</aside>
+<h3 id="sec-tp-audio"><span class="secno">6.3</span> Audio performance</h3>
+<p>Phantom off, line mode, 1 kHz, ADC gain 0 dB, unless the row says otherwise. Levels are read from the TDM capture.</p>
+<table id="tab-audio"><caption><span class="capno">Table 17.</span> Audio performance</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>AA1 source 50 Ω or less. +24 dBu at 1 kHz in line mode (pad IN); then a 0 dBu tone at 1 kHz, gain 0 dB, read in both modes</td>
+<td>+24 dBu reads −6 to −10 dBFS (calculated −7.4 to −8.6 dBFS <span class="vs vs-C" title="calculated">[C]</span>); the mic-mode reading minus the line-mode reading is 21.4–22.1 dB <span class="vs vs-C" title="calculated">[C]</span>. The pad divider alone gives 21.9–22.0 dB; the input loads the source more in mic mode, so the source impedance lowers the difference a little (about 21.65–21.8 dB with a 50 Ω source), and a higher source impedance can fail this step. The loss of about 1.5–2.5 dB into the converter pin (as in 4.16) is common to both modes; the −23.2 to −24.4 dB figure is the line-mode loss from the XLR to the pin</td>
+<td>TDM capture</td>
+<td>[C, <span class="id">AIN-PRE</span> DR11; <span class="id">AIN-CALC</span> §9]; mode difference [C, <span class="id">INC-AIN-AR</span>, from the BOM values]</td>
+</tr>
+<tr>
+<td>4.16 (new)</td>
+<td>Mic mode, gain 0 dB, AA1 source 50 Ω or less: input level at the XLR for 0 dBFS</td>
+<td>record; expected about +9.7 to +10.7 dBu [C]: the ADC full scale, 2 Vrms = +8.2 dBu at the pins, plus 1.5–2.5 dB loss in the input chain (R2 into the converter input of 7–13 kΩ per pin). The target is at least +6 dBu before clipping <span class="vs vs-T" title="target">[T]</span></td>
+<td>TDM capture</td>
+<td>[T, <span class="id">AIN-REQ</span>]; [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>THD+N at 1 kHz, +4 dBu, line mode, 20 Hz–20 kHz bandwidth, TDM at 8 × 32, AA1 source 50 Ω or less; repeat at a 600 Ω source and record</td>
+<td>≤ −70 dB at the low-impedance source; 600 Ω record. Then one reading at TDM 8 × 16 (6.144 MHz), the release-1 format, at the 50 Ω source: record it as the release figure; expected about −69.5 to −70.7 dB, at the target with no margin <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>AA1</td>
+<td>[D, <span class="id">AIN-REQ</span>, Phase 2 gate]; method [C, this plan]</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>THD at 20 Hz; THD at 1 kHz with the card at 55 °C; TDM at 8 × 32 as 4.2</td>
+<td>record 20 Hz (predicted −73 dB <span class="vs vs-C" title="calculated">[C]</span>); ≤ −70 dB at 55 °C (predicted −87 dB <span class="vs vs-C" title="calculated">[C]</span>)</td>
+<td>AA1; TH1</td>
+<td>[D, <span class="id">AIN-REQ</span>]; predictions [C, <span class="id">AIN-CALC</span> §8.6]</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Low-frequency response</td>
+<td>−3 dB point ≤ 20 Hz; ≥ −0.8 dB at 40 Hz (predicted about −2.4 dB to −2.6 dB at 20 Hz)</td>
+<td>AA1</td>
+<td>[C, <span class="id">AIN-TST</span>; <span class="id">AIN-CALC</span> §3, §8.2]</td>
+</tr>
+<tr>
+<td>4.12 (new)</td>
+<td>High-frequency response, relative to 1 kHz</td>
+<td>within ±0.5 dB up to 20 kHz</td>
+<td>AA1</td>
+<td>[T, <span class="id">AIN-REQ</span>]</td>
+</tr>
+<tr>
+<td>4.11 (new)</td>
+<td>Gain 0–42 dB in 1 dB steps, each channel</td>
+<td>record each step; channel-to-channel match record (0.1 dB typical <span class="vs vs-D" title="datasheet">[D]</span>); step tolerance OPEN</td>
+<td>TDM capture</td>
+<td>[D, TI TLV320ADC5140]</td>
+</tr>
+<tr>
+<td>4.13 (new)</td>
+<td>CMRR: 1 Vrms common mode at 50 Hz and 1 kHz, in both modes, converter gain 0 dB in both and TDM 8 × 32 (at the mic-mode default of 42 dB the 50 Hz residue could clip the converter)</td>
+<td>mic mode ≥ 60 dB at 1 kHz <span class="vs vs-T" title="target">[T]</span>; line mode ≥ 50 dB at 1 kHz <span class="vs vs-T" title="target">[T]</span>; record 50 Hz (worst case 34 dB in mic mode <span class="vs vs-C" title="calculated">[C]</span>)</td>
+<td>AA1; TDM capture</td>
+<td>targets [T, <span class="id">AIN-REQ</span>; <span class="id">AIN-DEC</span> <span class="id">IN-07</span>]; method and 50 Hz [C, <span class="id">AIN-REV</span> B3]</td>
+</tr>
+<tr>
+<td>4.14 (new)</td>
+<td>Crosstalk: drive one input, read the other three</td>
+<td>≤ −80 dB; test frequency OPEN (record 1 kHz)</td>
+<td>TDM capture</td>
+<td>[T, <span class="id">AIN-REQ</span>]</td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>Noise: inputs terminated with 150 Ω, gain 42 dB, phantom on and synced, then off</td>
+<td>phantom adds ≤ 1 dB; no 400 kHz products in band</td>
+<td>TDM capture</td>
+<td>[C, <span class="id">AIN-CALC</span> §8.3; <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>4.15 (new)</td>
+<td>Equivalent input noise at 42 dB, A-weighted</td>
+<td>record; expected about −111 dBu</td>
+<td>TDM capture</td>
+<td>[D, <span class="id">AIN-REQ</span> decision D1]</td>
+</tr>
+<tr>
+<td>4.6</td>
+<td>Mic mode, phantom on, condenser microphone of 10 mV/Pa at 94 dB SPL</td>
+<td>≈ −6 dBFS at 42 dB; tolerance OPEN</td>
+<td>TDM capture</td>
+<td>[C, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>4.7</td>
+<td>Headset input IN4 with MICBIAS on; then short the mic contact to its ground and release; then read the plug-detect bit HS_DET (expander P1.3) with no plug, and with J801 pin 3 linked to pin 2</td>
+<td>bias at the plug 2.2–2.6 V; audio present; no damage, bias returns after the short; HS_DET reads 1 with nothing on pin 3 (R804 pull-up) and 0 with the link; its meaning with a plug depends on the socket wiring (OPEN)</td>
+<td>J801 pin 1 to pin 2; MICBIAS at R802.1</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-REQ</span> use case 10]</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>Test 4.2.</strong> In line mode a +4 dBu tone reaches the converter at about −27.4 to −28.6 dBFS (pad −23.2 to −24.4 dB, full scale +8.2 dBu) <span class="vs vs-C" title="calculated">[C]</span>. With 16-bit samples the quantisation noise alone is about −98 dBFS, so THD+N could not be better than about −69.5 to −70.7 dB, the limit itself <span class="vs vs-C" title="calculated">[C]</span>. 4.2 and 4.3 are therefore run with TDM at 8 × 32, where the converter's own noise sets the floor: SNR 102 dB minimum, 107 dB typical, A-weighted, at 0 dB gain [D, TI TLV320ADC5140], which gives about −71 to −78 dB THD+N from noise alone [C; about 2 dB added for the unweighted band, E]. The TVS distortion estimate, about −75 dB, holds for a 600 Ω source [C, <span class="id">AIN-CALC</span> §8.6]; a line source of 50 Ω or less is the pass case, and 600 Ω is recorded. The requirement names THD (<span class="id">INC-AIN-DS</span>); this plan keeps the stricter THD+N.</p>
+</aside>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>Test 4.13.</strong> The analysis report's worst case for line mode (pad IN) is about 40 dB (39.1–40.5 dB) with the fitted parts [C, <span class="id">INC-AIN-AR</span>], below the ≥ 50 dB target <span class="vs vs-T" title="target">[T]</span>. The target stays, and the gap was accepted for v1.0.0-rc.1 [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]. A typical card is expected to do about 10 dB better than the worst case [E, <span class="id">AIN-REV</span> B3]. Record the result on both cards; it sets the next-version pad retune (gate <span class="id">G-CMRR</span>).</p>
+</aside>
+<h2 id="sec-tp-stages-d"><span class="secno">7</span> Bring-up: fault cases, heat, LEDs and ESD</h2>
+<h3 id="sec-tp-faults"><span class="secno">7.1</span> Fault cases</h3>
+<table class="short" id="tab-faults"><caption><span class="capno">Table 18.</span> Fault cases</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.3</td>
+<td>Mic mode, phantom on: XL1 shorts hot (XLR pin 2) to XLR pin 1, then releases</td>
+<td>ADC pin ≥ −0.30 V at all times (simulated −0.218 V); on release, record the highest value: no higher than the measured 3V3 at TP1002 + 0.3 V, the converter's absolute maximum (3.6 V at a 3.30 V rail; by calculation the clamp can reach about 3.54 V at 25 °C, <span class="id">INC-AIN-DS</span> limitation 9)</td>
+<td>ADC pins of that channel; probe ground on a short spring to pin 1 (GND) of the BAT54S at that pin (D513 / D543 for IN1, D613 / D643, D713 / D743), not a long lead to TP1010: the 82 mV margin is smaller than the bounce of a long ground lead</td>
+<td>[D, TI absolute maximum; C, <span class="id">AIN-CALC</span> simulation S3]</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Same in line mode (pad IN)</td>
+<td>ADC pin ≥ −0.30 V, and on release no higher than the measured 3V3 + 0.3 V; node A: record the lowest value</td>
+<td>ADC pins, with the short ground spring of 3.3; node A (<a href="#tab-probe-pins">Table 6</a>)</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-CALC</span> §9]; node A limit OPEN</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>Phantom into a line output, in line mode (pad IN): +24 dBu sine at 1 kHz from a phantom-tolerant source, phantom on; then the same with phantom off. Never in mic mode: +24 dBu would drive the input clamps continuously</td>
+<td>no damage; level as in 4.1; record THD+N in both cases: a rise with phantom on points to TVS leakage (the SMBJ58CA sees about 98 % of its standoff [C, <span class="id">INC-AIN-AR</span>])</td>
+<td>TDM capture; AA1</td>
+<td>[D, <span class="id">AIN-REQ</span> use case 7; <span class="id">AIN-TST</span>]; leakage check [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td>3.9 (new)</td>
+<td>Phantom on: plug and unplug, live at the XLR, an open lead, a shorted lead and a lead that shorts XLR pin 2 or 3 to XLR pin 1</td>
+<td>no damage; the other channels stay inside their limits; 12 V ≤ 0.25 A</td>
+<td>PS2 readout; TDM capture</td>
+<td>[D, <span class="id">AIN-REQ</span> use case 6]</td>
+</tr>
+<tr>
+<td>3.10 (new)</td>
+<td>Engineering card: 1,000 hot-to-pin-1 short events in mic mode, at least 3 s apart so that the 47 µF capacitor recharges each time (about five time constants through the feed and the input network, about 2 s <span class="vs vs-C" title="calculated">[C]</span>), then 4.9b again, with the method of 4.9b</td>
+<td>contacts still ≤ 100 mΩ; pulse rating not published by the relay maker (OPEN)</td>
+<td>relay pins, 4-wire</td>
+<td>[D, Omron G6K]; method [D, <span class="id">AIN-REV</span> Q4]</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>Slot power removed while the clocks run: 3V3_SLOT on, 5 V off with 5V_SLOT left open (SB1 switch off, no discharge path: the worst case for back-feed), 12 V off, BCLK at 12.288 MHz and WS clocking; INT_N, SYNC and slot I²C driven</td>
+<td>back-feed ≤ 0.5 mA; card 3V3 stays below 0.3 V; record ID_WP: the slot 3.3 V reaches the unpowered expander through R101 + R102, at most about 0.3 mA <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>TP1002; current into each line; ID_WP at R102 pad 2</td>
+<td>[D, <span class="id">AIN-TST</span>; slot standard; <span class="id">AIN-REV</span> B4]</td>
+</tr>
+<tr>
+<td>1.6b (new)</td>
+<td>As 1.6, with 12 V on and all phantom off (a 5 V fault while 12 V stays on)</td>
+<td>record the card 3V3, 12V_OK and P48_OK; refer a 3V3 above 0.3 V to the design team. The two sense dividers can push at most about 0.12 mA and 0.48 mA into the unpowered expander <span class="vs vs-C" title="calculated">[C]</span>; TI gives no input rating at VCC = 0 (OPEN)</td>
+<td>TP1002, TP1014, TP1015</td>
+<td>[C, <span class="id">INC-AIN-AR</span>]; [D, TI TCA9535]</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Phantom on one channel, off on the others: 5 V dips of 4 ms, 50 ms and 110 ms to 0 V (also to 1 V, 2 V and 3 V); then 5 V off for 3 s</td>
+<td>During each dip: ADC held in shutdown (RESET low); the channel that was on stays on, because its switch gate discharges with a time constant of about 1.1 s (PH_SWx stays at P48 <span class="vs vs-C" title="calculated">[C]</span>); the channels that were off stay off. With the Hub firmware running: within one poll period it detects the converter reset, switches every phantom channel off, sets the converter up again and switches the channel back on from the stored settings with the staggered start; record the time [D, <span class="id">AIN-DEC</span> <span class="id">IN-20</span>]. After each dip, record the card 3V3 minimum, whether the expander was reset (0x06/0x07 read 0xFF) and the state of each channel. With 5 V off for 3 s: phantom off within about 2 s, and it stays off when 5 V returns, until the user re-enables it</td>
+<td>R206.1; R404.1, R434.1, R464.1; R411.1; TP1002</td>
+<td>[D, <span class="id">AIN-TST</span>]; depths [D, <span class="id">AIN-REV</span> B5]; gate time constant [C, <span class="id">INC-AIN-AR</span>]; expander reset [D, TI TCA9535]</td>
+</tr>
+<tr>
+<td>5.3b (new)</td>
+<td>All three channels on, in the order of 5.2. Lower the 5 V slowly to 4.0 V, below the supervisor's lowest trip of 4.11 V, and hold it for 20 s. Then switch PH1–PH3 off through the expander, and only then restore 5.0 V, so that the three channels do not restart together</td>
+<td>while held: RESET low; phantom off on all three channels: XLR pins 2 and 3 below 5 V at the end of the 20 s (the decay takes 11–13 s <span class="vs vs-C" title="calculated">[C]</span>). Record the base of Q402, Q432 and Q462 (about 0.3 V expected: the supervisor's low output plus the BAT46W drop <span class="vs vs-E" title="estimated">[E]</span>) and the bench temperature, and again with the card at 55 °C if the 4.3 run is done; refer any base above 0.45 V to the design team</td>
+<td>base at R404, R434, R464 pin 2; RESET at R206.1; XLR pins 2 and 3</td>
+<td>[D, <span class="id">AIN-DEC</span> <span class="id">IN-21</span>]; decay [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>5.8 (new)</td>
+<td>Fast 5 V loss (SB1 switch off, or the port eFuse trip in the Hub)</td>
+<td>ADC_SHDNZ low at least 100 µs before 3V3 starts to fall</td>
+<td>R206.1 against TP1002</td>
+<td>[D, TI TLV320ADC5140; <span class="id">AIN-REV</span> Q1]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-tp-heat"><span class="secno">7.2</span> Thermal at a 35 °C room</h3>
+<p>Closed Hub box in a 35 °C room, fan on, 1 hour, all phantom legs shorted and all relays on [D, <span class="id">AIN-TST</span>]. Take case temperatures with TH1; estimate junction temperatures from the case temperature and the power, with the datasheet's thermal data.</p>
+<table class="short" id="tab-heat"><caption><span class="capno">Table 19.</span> Stage 6 thermal</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Part</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>U303 TPS7A4001 post-regulator</td>
+<td>Tj ≤ 115 °C (calculated 68 °C)</td>
+<td>U303 case</td>
+<td>[C, <span class="id">AIN-TST</span>]; rule [D, <span class="id">AIN-REQ</span> use case 11]</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Boost FET Q302, diode D301, inductor L301</td>
+<td>at least 10 K below each rating (calculated ≤ 60 °C case)</td>
+<td>case of each</td>
+<td>[C, <span class="id">AIN-TST</span>]; rule [D, <span class="id">AIN-REQ</span>]</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td>47 µF capacitors C511, C541, C611, C641, C711, C741</td>
+<td>≤ 55 °C case (life ≥ 14.6 years at 12 h a day <span class="vs vs-C" title="calculated">[C]</span>)</td>
+<td>case of each</td>
+<td>[C, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>U201 TPS7A2033 3.3 V regulator</td>
+<td>Tj ≤ 115 °C</td>
+<td>U201 case</td>
+<td>[C, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>6.5 (new)</td>
+<td>Every other part, by infrared scan</td>
+<td>at least 10 K below its datasheet rating</td>
+<td>whole card</td>
+<td>[D, <span class="id">AIN-REQ</span> use case 11]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-tp-led"><span class="secno">7.3</span> Light-pipe LEDs</h3>
+<table class="short" id="tab-led"><caption><span class="capno">Table 20.</span> Light-pipe LEDs</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.7</td>
+<td>Set LED1, LED2, LED3 with phantom on each channel; in the Hub, check the panel</td>
+<td>the light of LED901 and LED902 reaches the panel through the light pipes; the IN3 panel LED on J902 lights, + on pin 1</td>
+<td>panel; J902</td>
+<td>[D, <span class="id">AIN-TST</span>; <span class="id">AIN-DEC</span> <span class="id">IN-11</span>; <span class="id">AIN-ORD</span>]</td>
+</tr>
+<tr>
+<td>5.9 (new)</td>
+<td>LED current from the voltage across the 470 Ω resistors; for R923, the IN3 panel LED must be plugged into J902 (pin 1 = +), or R923 reads 0 V</td>
+<td>2–5 mA (the design rule); predicted 2.3–3.2 mA, a little lower (down to about 2.0 mA) with the expander's output drop</td>
+<td>across R921, R922, R923</td>
+<td>[C, <span class="id">AIN-PRE</span> DR9]; output drop [E, TI TCA9535]</td>
+</tr>
+</tbody>
+</table>
+<p>The LEDs show the phantom command, not the measured voltage [D, <span class="id">AIN-PRE</span>]. A phantom supply fault is reported by the firmware (5.4).</p>
+<h3 id="sec-tp-esd"><span class="secno">7.4</span> ESD, last</h3>
+<table class="short" id="tab-esd"><caption><span class="capno">Table 21.</span> ESD</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Where to probe</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.8</td>
+<td>Engineering card in the Hub, after every other test: ±8 kV air and ±4 kV contact on the XLR pins and shells and on the headset jack</td>
+<td>no damage, no latch-up; audio recovers; stage 7 passes afterwards</td>
+<td>ESD1 at the panel connectors</td>
+<td>[D, <span class="id">AIN-REQ</span>; <span class="id">AIN-TST</span>]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-tp-production"><span class="secno">8</span> Production test, every card (stage 7)</h2>
+<p>About 5 minutes per card [E, <span class="id">AIN-TST</span>]. <span class="id">INC-AIN-BG</span> cites this table.</p>
+<table class="short" id="tab-prod"><caption><span class="capno">Table 22.</span> Production test per card</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Check</th>
+<th scope="col">Pass limit</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.2</td>
+<td>Supply rails to GND, unpowered, meter + on the rail: 5V_SLOT, 3V3, P48, V51, 12V_SLOT, 12V_F, 5V_F, 3V3_SLOT</td>
+<td>none below 1 kΩ; none open except 3V3_SLOT, which has no bleeder and may read open; V51 (TP1005) about 509 kΩ, stop above 550 kΩ</td>
+<td>[D, <span class="id">AIN-TST</span>]; V51 guard [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]; 3V3_SLOT [C, <span class="id">AIN-NET</span>]</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>3V3 at TP1002</td>
+<td>3.24–3.36 V</td>
+<td>[D, TI TPS7A2033]</td>
+</tr>
+<tr>
+<td>1.7, 1.9</td>
+<td>After 5.1 and 1.3 (0x03 = 0x10): bus scan; ID record checksum</td>
+<td>0x24, 0x4E, 0x50, 0x58 answer; checksum correct once the Hub firmware has written the record (a new memory reads 0xFF: write the record first, <span class="id">INC-AIN-BG</span>)</td>
+<td>[D, <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td>2.3, 2.4</td>
+<td>V51 at TP1005; P48 at TP1006, no load</td>
+<td>50.2–51.6 V; 45.8–48.5 V</td>
+<td>[C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Phantom per channel, one channel at a time, with the three PT1 fixtures of 3.2a–c: open plug, 10 mA microphone simulator, each leg shorted to XLR pin 1 through DMM1; phantom off and the 15 s wait before each lead change</td>
+<td>XLR pins 45.8–48.5 V open; P48 45.8–48.5 V with the 10 mA simulator; ≤ 7.2 mA into each shorted leg</td>
+<td>[C, <span class="id">INC-AIN-AR</span>; D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>4.1</td>
+<td>One tone per input: +24 dBu at 1 kHz in line mode; 0 dBu at 1 kHz, gain 0 dB, in mic mode</td>
+<td>line mode −6 to −10 dBFS (calculated −7.4 to −8.6 dBFS <span class="vs vs-C" title="calculated">[C]</span>, with about ±1.5 dB for the generator and the converter gain <span class="vs vs-E" title="estimated">[E]</span>); mic mode −8 to −12 dBFS (calculated −9.6 to −10.6 dBFS <span class="vs vs-C" title="calculated">[C]</span>); a silent or open channel fails</td>
+<td>[C, <span class="id">AIN-PRE</span> DR11; <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>eFuse trip with a 0.6 A load on 12V_F (TP1004, after the eFuse), PS2 limit 0.8–1.0 A, on the bench</td>
+<td>all phantom off and reported; no automatic re-enable</td>
+<td>[D, <span class="id">AIN-FW</span>]</td>
+</tr>
+</tbody>
+</table>
+<p>Store the results with the ID serial read at 0x58 [D, <span class="id">AIN-TST</span>], and write the measured 5 V and 12 V currents into the ID record (<a href="#sec-tp-data">section 12</a>).</p>
+<h2 id="sec-tp-gates"><span class="secno">9</span> Bench gates</h2>
+<p>These gates answer what the design files could not. They are run once per design, on at least one card. Each has a fall-back.</p>
+<table id="tab-gates"><caption><span class="capno">Table 23.</span> Bench gates</caption>
+<thead>
+<tr>
+<th scope="col">Gate</th>
+<th scope="col">Steps</th>
+<th scope="col">Pass</th>
+<th scope="col">Fall-back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">G-BUILD</span></td>
+<td>0.4, 0.6, 1.8</td>
+<td>R902 joint good; relays fitted and oriented</td>
+<td>rework the joint or fit the relays by hand (rework technician) [D, <span class="id">AIN-ORD</span>]</td>
+</tr>
+<tr>
+<td><span class="id">G-BOOST</span></td>
+<td>2.3–2.8, 2.10a, 2.10c, 2.11</td>
+<td>as the rows</td>
+<td>snubber R317 + C313 (470 pF 250 V [D, <span class="id">AIN-DEC</span> <span class="id">IN-15</span>]; R317 value OPEN), fitted by a rework technician; compensation change by the design team (next version)</td>
+</tr>
+<tr>
+<td><span class="id">G-REG</span></td>
+<td>2.4, 2.13, 2.17</td>
+<td>as the rows</td>
+<td>a card that rings in 2.17 waits for the next version, or a third party fits more output capacitance; the project does no hand rework [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]. Next version: 390 kΩ top resistor or a higher V51, and the reverse diode across U303 (D302) sized for a V51 short [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td><span class="id">G-SYNC</span></td>
+<td>2.6, 2.7, 2.19</td>
+<td>locks; free-runs when stuck</td>
+<td>card asks for no SYNC in its ID record; it works without SYNC [D, <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td><span class="id">G-EFUSE</span></td>
+<td>2.12</td>
+<td>limit 0.42–0.56 A; the other slot's 12 V not affected</td>
+<td>lower the eFuse limit to about 0.30–0.35 A [T, <span class="id">AIN-REV</span> B9]</td>
+</tr>
+<tr>
+<td><span class="id">G-PHANTOM</span></td>
+<td>3.1, 3.2, 2.9, 2.15, 5.2</td>
+<td>as the rows</td>
+<td>Next version: bleeders of about 33 kΩ for 2.15, with the 12 V budget checked again [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]; the others by design team decision</td>
+</tr>
+<tr>
+<td><span class="id">G-NOISE</span></td>
+<td>2.16, 4.5</td>
+<td>as the rows</td>
+<td>RC filter per channel at PH_SWx, for example 100 Ω + 10 µF 63 V (next version) [D, <span class="id">AIN-REV</span> B1]</td>
+</tr>
+<tr>
+<td><span class="id">G-THD</span></td>
+<td>4.2, 4.3, 3.7</td>
+<td>≤ −70 dB; no THD+N rise with phantom on in 3.7</td>
+<td>node A clamp SMF6.5CA or SMF7.0CA with lower leakage [D, <span class="id">AIN-REV</span> Q2]; next version: 64 V standoff TVS at the connector [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td><span class="id">G-CMRR</span></td>
+<td>4.13</td>
+<td>targets met</td>
+<td>record the measured value; the next version retunes the pad network [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]; the review's options were a 10–22 kΩ discharge resistor and tighter coupling capacitors [D, <span class="id">AIN-REV</span> B3]</td>
+</tr>
+<tr>
+<td><span class="id">G-RELAY</span></td>
+<td>4.9, 3.10</td>
+<td>≤ 100 mΩ after 1,000 events</td>
+<td>ask the relay maker; design team decision [D, <span class="id">AIN-REV</span> Q4]</td>
+</tr>
+<tr>
+<td><span class="id">G-TDM</span></td>
+<td>5.5</td>
+<td>0 errors; delay ≤ 49 ns</td>
+<td>motherboard DIN load about 10 pF [E, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>], so 12.288 MHz is expected to work; 5.5b stays the check before the ID record offers 12.288 MHz. Fall-back, as a note: offer only 8 × 16 at 6.144 MHz (format mask bit 0, not bit 2) [D, <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td><span class="id">G-BROWN</span></td>
+<td>1.6, 1.6b, 5.3, 5.3b, 5.8</td>
+<td>as the rows</td>
+<td>larger 3V3 hold-up or a higher supervisor threshold, which must stay ≤ 4.73 V rising [D, <span class="id">AIN-REV</span> Q1]</td>
+</tr>
+<tr>
+<td><span class="id">G-HEAT</span></td>
+<td>6.1–6.5</td>
+<td>as the rows</td>
+<td>design team decision (none defined yet)</td>
+</tr>
+<tr>
+<td><span class="id">G-ESD</span></td>
+<td>3.8</td>
+<td>no damage</td>
+<td>design team decision (none defined yet)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-tp-coverage"><span class="secno">10</span> Coverage</h2>
+<table id="tab-coverage"><caption><span class="capno">Table 24.</span> What each requirement or risk is tested by</caption>
+<thead>
+<tr>
+<th scope="col">Requirement or risk</th>
+<th scope="col">Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Built as designed: polarity, relays, R902 via in the pad, moved parts</td>
+<td>0.1, 0.4, 0.5, 0.6, 0.7, 1.8</td>
+</tr>
+<tr>
+<td>5 V budget before the go; 3V3_SLOT ≤ 5 mA</td>
+<td>1.1, 1.5</td>
+</tr>
+<tr>
+<td>3.3 V rail and supervisor</td>
+<td>1.2, 1.4, 1.3, 5.3b</td>
+</tr>
+<tr>
+<td>ID memory and write protection</td>
+<td>1.7a, 1.9, 5.6</td>
+</tr>
+<tr>
+<td>Card I²C bus and addresses</td>
+<td>1.7b, 5.1</td>
+</tr>
+<tr>
+<td>Phantom OFF, pad IN and LEDs off after any reset</td>
+<td>1.8, 5.1, 5.3, 5.3b, 5.4</td>
+</tr>
+<tr>
+<td>12 V input protection (a V51 short is not part of this plan for v1.0.0-rc.1: known limitation)</td>
+<td>2.0, 2.1, 2.12, 2.13</td>
+</tr>
+<tr>
+<td>Boost and post-regulator: voltage, headroom, sync, load step, ringing</td>
+<td>2.2–2.11 (without 2.10b), 2.14, 2.17, 2.19</td>
+</tr>
+<tr>
+<td>P48 to IEC 61938 at the XLR, ≤ 10 mA per microphone</td>
+<td>3.1, 3.2, 3.6</td>
+</tr>
+<tr>
+<td>12 V budget 0.25 A with staggered phantom</td>
+<td>2.9, 5.2, 3.9</td>
+</tr>
+<tr>
+<td>Phantom supply faults reported, no automatic re-enable</td>
+<td>2.18, 5.4</td>
+</tr>
+<tr>
+<td>Phantom noise and the 400 kHz boost</td>
+<td>2.16, 4.5</td>
+</tr>
+<tr>
+<td>Pad relays</td>
+<td>4.8, 4.9, 3.10</td>
+</tr>
+<tr>
+<td>TDM formats and timing</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td>Audio: level, gain, response, distortion, CMRR, crosstalk, noise</td>
+<td>4.1–4.7, 4.11–4.16</td>
+</tr>
+<tr>
+<td>Fault cases: short, line source and TVS leakage, live plugging, brown-out, back-feed</td>
+<td>3.3, 3.4, 3.7, 3.9, 1.6, 1.6b, 5.3, 5.8</td>
+</tr>
+<tr>
+<td>Every part 10 K below its rating at a 35 °C room</td>
+<td>6.1–6.5</td>
+</tr>
+<tr>
+<td>Panel indication of phantom</td>
+<td>5.7, 5.9</td>
+</tr>
+<tr>
+<td>ESD at the XLR and the headset jack</td>
+<td>3.8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-tp-charac"><span class="secno">11</span> Characterisation plan</h2>
+<p>Most rows are pass or fail. A few quantities are measured over a range on card 1, and again on card 2 where marked, because they decide a design question rather than a single card. <a href="#tab-charac">Table 25</a> lists them.</p>
+<table class="short" id="tab-charac"><caption><span class="capno">Table 25.</span> Characterisation on the first cards</caption>
+<thead>
+<tr>
+<th scope="col">Quantity</th>
+<th scope="col">Steps</th>
+<th scope="col">Conditions</th>
+<th scope="col">Repeats</th>
+<th scope="col">What it decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P48, V51 and the regulator headroom</td>
+<td>2.3, 2.4</td>
+<td>12 V at 11.7, 12.0 and 12.3 V; no load and 46 mA; room and stage 6</td>
+<td>3 readings each, both cards</td>
+<td>the next-version setpoint (390 kΩ or a higher V51) [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td>Boost load step</td>
+<td>2.10a1, 2.10a2</td>
+<td>11.7 V and 12.3 V; scope averaged over about 10 cycles</td>
+<td>3 steps each</td>
+<td>the loop evidence for v1.0.0-rc.1, without a Bode plot</td>
+</tr>
+<tr>
+<td>Discharge curves</td>
+<td>2.14, 2.15</td>
+<td>phantom off and channels on; each channel</td>
+<td>1 curve per case, both cards</td>
+<td>the next-version bleeder value</td>
+</tr>
+<tr>
+<td>12 V current</td>
+<td>2.9, 5.2</td>
+<td>microphone simulators and shorts; staggered start</td>
+<td>3 readings, both cards</td>
+<td>the ID-record busy and peak values</td>
+</tr>
+<tr>
+<td>CMRR</td>
+<td>4.13</td>
+<td>50 Hz, 1 kHz and 10 kHz; both modes; each channel</td>
+<td>3 readings, both cards</td>
+<td>the next-version pad retune</td>
+</tr>
+<tr>
+<td>THD+N with phantom</td>
+<td>3.7, 4.2, 4.3</td>
+<td>phantom on and off; 20 Hz, 1 kHz; 25 °C and 55 °C</td>
+<td>3 readings</td>
+<td>TVS leakage; the next-version TVS</td>
+</tr>
+<tr>
+<td>TDM delay</td>
+<td>5.5b</td>
+<td>12.288 MHz, in the Hub</td>
+<td>1 reading per slot</td>
+<td>whether the ID record offers 12.288 MHz</td>
+</tr>
+</tbody>
+</table>
+<p>A reading that is repeated is reported as the mean with the lowest and highest value.</p>
+<h2 id="sec-tp-data"><span class="secno">12</span> Data management</h2>
+<ul>
+<li><strong>No results here.</strong> No measurement exists yet. Results go into the test report <span class="id">INC-AIN-TR-001</span> and into the logs of Annex A.</li>
+<li><strong>File names.</strong> Keep scope captures, analyser files and logs as <code>&lt;test number&gt;-&lt;yyyymmdd&gt;-&lt;hhmm&gt;-&lt;card label&gt;</code>, for example <code>2.10a1-20261220-1430-AIN-1</code>, with the test report.</li>
+<li><strong>Sidecar.</strong> Each capture has a short text file with the same name: card label, ID serial, step, instrument model and serial, calibration date, settings (range, probe, averaging, bandwidth), room temperature and the tester's initials.</li>
+<li><strong>Raw data.</strong> Keep the raw export (CSV or the instrument's own format) as well as any picture; the test report quotes the values from the raw data, not from a picture.</li>
+<li><strong>Scripts.</strong> Any script that records or analyses data is kept with the test report and named in its sidecar files, with its version.</li>
+<li><strong>ID record.</strong> After stage 7, write the measured 5 V and 12 V currents into the power fields of the ID record [D, <span class="id">AIN-FW</span> §7].</li>
+</ul>
+<h2 id="sec-tp-exit"><span class="secno">13</span> Entry and exit criteria, deviations, responsibilities</h2>
+<ul>
+<li><strong>Entry.</strong> A card enters stage 1 only after stage 0 has passed, including 0.2d; phase C only after phase B; phase D only after phase C; stage 3.8 only after all other tests.</li>
+<li><strong>Pass per card.</strong> Every row of the phases A–E and of stage 7 inside its limit; rows marked “record” do not decide a pass.</li>
+<li><strong>Gates</strong> are recorded once per design (<a href="#tab-gates">Table 23</a>). A failed gate stops further cards of this revision until the design team decides the fall-back.</li>
+<li><strong>Exit.</strong> The design can be called released when all gates pass and the test report is approved by the project lead. The known limitations accepted for v1.0.0-rc.1 (<a href="#sec-tp-diffs">section 14</a>; <span class="id">INC-AIN-AR</span>) do not block the exit; their bench results are reported.</li>
+<li><strong>Deviations.</strong> A changed limit, a skipped step or a changed order is a deviation: write it in the test report with the reason and the design team's agreement before the result is used.</li>
+<li><strong>Responsibilities.</strong> The tester runs the steps and fills in the logs. The design team reviews every failed row, every deviation and every gate. Kyriakos Liarakos (project lead) approves the test report. Rework is done only by a rework technician.</li>
+</ul>
+<h2 id="sec-tp-diffs"><span class="secno">14</span> Differences from the earlier sources</h2>
+<table id="tab-diffs"><caption><span class="capno">Table 26.</span> Corrections against the bench test plan revision 0.2 and the other sources</caption>
+<thead>
+<tr>
+<th scope="col">Item in the earlier text</th>
+<th scope="col">Value used here</th>
+<th scope="col">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relays fitted by hand after the boost stage (bench test plan 0.1 and phase “hand-fit” [<span class="id">AIN-TST</span>]; order notes §2 [<span class="id">AIN-ORD</span>]; decision <span class="id">IN-05</span> [<span class="id">AIN-DEC</span>])</td>
+<td>0.6: check that JLCPCB fitted them; a hand fit is a fall-back only</td>
+<td>BOM_v3 and CPL_v3 (as from version 2) add the relays for JLCPCB to fit [D, <span class="id">AIN-ORD</span>]</td>
+</tr>
+<tr>
+<td>3.2: “≥ 40 V at 10 mA” next to the XLR readings</td>
+<td>P48 rail 45.8–48.5 V at 10 mA; the XLR pin voltage is recorded</td>
+<td>The bench plan's short-form list puts the 40 V on P48; at the pins only about 12–14 V is possible <span class="vs vs-C" title="calculated">[C]</span>. On P48, 40 V would pass a dropped-out regulator; at 10 mA the regulated window holds <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Bench test plan PT1: “6.81 kΩ shorting plug”; stage 7 3.2 with that plug only</td>
+<td>PT1: open plug, 10 mA microphone simulator, leg-short leads through DMM1; stage 7 names all three</td>
+<td>A 6.81 kΩ plug draws only about 3.5–7 mA, neither the 10 mA of 3.2b nor a short; no row uses it <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Bench test plan 2.1 before 2.3 and 2.4</td>
+<td>2.0 and 2.2 at 12.0 V, then 2.3 and 2.4, then the 17.5 V ramp of 2.1</td>
+<td>The boost stage is proved at its working voltage before the over-voltage ramp <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Bench test plan 4.2 in the first audio phase, at 8 × 16</td>
+<td>4.2 and 4.3 at 8 × 32</td>
+<td>The 16-bit floor sets THD+N at about the −70 dB limit for a +4 dBu line <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Bench test plan 5.3: in every dip, phantom forced off and kept off until the user re-enables it</td>
+<td>short dips: the on channel stays on and the ADC is reset; a 3 s 5 V loss is added for the off case</td>
+<td>Each switch gate discharges with a time constant of about 1.1 s (R401 + R403 into C401), so the supervisor gate turns phantom off only after about 1–2 s; the expander keeps its state through a dip that leaves 3V3 above about 1.5 V [C, <span class="id">INC-AIN-AR</span>; D, TI TCA9535]</td>
+</tr>
+<tr>
+<td>Firmware brief §4 [<span class="id">AIN-FW</span>]: SYNC stuck high puts the boost in standby</td>
+<td>2.7: the boost free-runs</td>
+<td>The sync is AC-coupled since the review (B8) [D, <span class="id">AIN-TST</span>]</td>
+</tr>
+<tr>
+<td>Layout notes [<span class="id">AIN-LAY</span>]: loop injection at R318</td>
+<td>2.10a on every card; no loop injection on v1.0.0-rc.1</td>
+<td>R318 was removed in the review (B7) [D, <span class="id">AIN-TST</span>]; see 2.10b below</td>
+</tr>
+<tr>
+<td>Bench test plan 2.10b: Bode plot on an engineering card, R319 lifted, 20 Ω inserted</td>
+<td>dropped for v1.0.0-rc.1</td>
+<td>Lifting R319 recreates the open-loop case of review B7, and only two cards exist. The guard is 0.2d and the V51 watch at the first power-up [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td>Review B9: V51 short to GND in the Hub (2.20 in the first draft of this plan)</td>
+<td>dropped for v1.0.0-rc.1</td>
+<td>Version v1.0.0-rc.1 need not survive a V51 short: P48 would discharge through D302, the reverse diode already across U303, into the short, with U303's output above its input; D302's rating for that current is not checked. Known limitation; the next version sizes the reverse diode across U303 for this case [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td>Bench test plan 2.9: ≤ 0.18 A with 10 mA loads, ≤ 0.24 A into shorts</td>
+<td>≤ 0.25 A in both cases; record</td>
+<td>The channel bleeders add about 15 mA in both cases; the old limits sat on the prediction [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>Bench test plan 2.15: below 5 V within 10 s</td>
+<td>below 5 V within 14 s; 10 s kept as the target</td>
+<td>Calculated 11–13 s; accepted for v1.0.0-rc.1 with the 15 s wait-and-measure rule [D, <span class="id">AIN-DEC</span> <span class="id">IN-18</span>]</td>
+</tr>
+<tr>
+<td>Bench test plan 2.14: P48 below 5 V within 1.5 s</td>
+<td>the same with all phantom off; channels on recorded</td>
+<td>With channels on, the coupling capacitors hold P48 up for about 5–7 s [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>Bench test plan 2.1: 10.3–10.6 V and 16.0–16.7 V, ramp to 17 V</td>
+<td>10.1–10.8 V and 15.8–17.0 V, ramp to 17.5 V</td>
+<td>TI's threshold tolerance with the 1 % resistors [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>Bench test plan 2.3 and 2.5: 50.3–51.5 V; 388 kHz ± 10 %</td>
+<td>50.2–51.6 V; 325–450 kHz</td>
+<td>The 50.29–51.51 V window rounded outward; TI's ±15 % frequency tolerance [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>Bench test plan 1.4 and review Q1: 4.11–4.41 V</td>
+<td>4.11–4.44 V</td>
+<td>One tolerance set: TI's ±2 % threshold with the 1 % resistors [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>Layout notes [<span class="id">AIN-LAY</span>] list TP1001–TP1011</td>
+<td>15 pads, TP1001–TP1016 without TP1008</td>
+<td>The order set also has TP1012–TP1016 as bare pads; TP1008 was removed (<span class="id">IN-17</span>), and TP1017–TP1020 too (<span class="id">IN-14</span>) [D, <span class="id">AIN-DEC</span>]</td>
+</tr>
+<tr>
+<td>Requirements use case 7: ≤ 14 mA per leg</td>
+<td>≤ 7.2 mA per leg</td>
+<td>48.4 V across 6.77 kΩ is at most 7.15 mA per leg [C, <span class="id">INC-AIN-AR</span>]; about 14 mA is the total of both legs</td>
+</tr>
+<tr>
+<td>Requirements §4: response 20 Hz–20 kHz ±0.5 dB</td>
+<td>−3 dB point ≤ 20 Hz (4.4); ±0.5 dB to 20 kHz kept as a target (4.12)</td>
+<td>The low-frequency requirement was amended in the calculations (§3)</td>
+</tr>
+<tr>
+<td>Review B5: dips of 1, 5, 50 and 110 ms</td>
+<td>4, 50 and 110 ms (bench test plan), at the review's depths of 0–3 V</td>
+<td>The order-set bench plan is the newer source</td>
+</tr>
+<tr>
+<td>Review Q2: THD at 60 °C</td>
+<td class="num">55 °C</td>
+<td>The order-set bench plan is the newer source</td>
+</tr>
+<tr>
+<td>Calculations §3: condenser microphone at −4 dBFS</td>
+<td>≈ −6 dBFS; tolerance OPEN</td>
+<td>The order-set bench plan is the newer source</td>
+</tr>
+<tr>
+<td>Calculations §4: INCAP_QCHG 12.5 ms</td>
+<td class="num">50 ms</td>
+<td>The firmware brief sets the value the bench set-up uses</td>
+</tr>
+<tr>
+<td>Requirements: eFuse about 0.43–0.58 A</td>
+<td>0.42–0.56 A</td>
+<td>Calculated for the fitted 6.8 kΩ limit resistor [C, <span class="id">AIN-CALC</span> §9]</td>
+</tr>
+<tr>
+<td>IEC 61938 window 44–52 V (review B8); bench test plan 45.4–47.9 V</td>
+<td>45.8–48.5 V</td>
+<td>The design window is 45.9–48.4 V, 47.15 V nominal, on TI's typical reference; the bench plan took the minimum reference as the nominal. The pass limit is the design window rounded outward, so a good card passes; it lies inside the IEC window [C, <span class="id">INC-AIN-AR</span>]</td>
+</tr>
+<tr>
+<td>Review A1: P48 step 1 → 45 mA</td>
+<td>1 → 40 mA</td>
+<td>The order-set bench plan is the newer source</td>
+</tr>
+<tr>
+<td>Bench test plan 1.7: one scan for all four addresses</td>
+<td>1.7a ID bus; 1.7b card bus, ADC only after 1.3</td>
+<td>The ID memory is on the ID bus, not behind the buffer [D, <span class="id">AIN-FW</span>]</td>
+</tr>
+<tr>
+<td>Bench test plan: 3.4</td>
+<td>kept, with a note</td>
+<td>The meaning of “node A ≤ −4 V” is not stated (OPEN)</td>
+</tr>
+<tr>
+<td>No CMRR, crosstalk, gain-step or high-frequency test</td>
+<td>4.11–4.16 added</td>
+<td>Requirements §4 and review B3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-annex-a-blank-measurement-logs">Annex A: Blank measurement logs</h2>
+<p>Copy one set of logs per card. Write the card label, the ID serial, date, room temperature and operator above each table. “Measured”, “Pass” and “Instrument / file” say “pending” until the test is done.</p>
+<table id="tab-log0"><caption><span class="capno">Table 27.</span> Log, stage 0 unpowered</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Quantity</th>
+<th scope="col">Predicted</th>
+<th scope="col">Limit</th>
+<th scope="col">Measured</th>
+<th scope="col">Pass</th>
+<th scope="col">Instrument / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">0.1</td>
+<td>Polarity, pin 1, bridges</td>
+<td>as drawn</td>
+<td class="num">0 fail</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.2a</td>
+<td>5V_SLOT to GND</td>
+<td>≈ 2.2 kΩ ∥ loads</td>
+<td>≥ 1 kΩ, not open</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.2b</td>
+<td>3V3 to GND</td>
+<td>≈ 6.8 kΩ</td>
+<td>≥ 1 kΩ, not open</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.2c</td>
+<td>P48 to GND (+ on the rail)</td>
+<td>≈ 28–30 kΩ <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>≥ 1 kΩ</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.2d</td>
+<td>V51 to GND (+ on the rail)</td>
+<td>≈ 509 kΩ</td>
+<td>≥ 1 kΩ; stop above 550 kΩ</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.2e</td>
+<td>12V_SLOT, 12V_F, 5V_F, 3V3_SLOT to GND</td>
+<td>≈ 530 kΩ, ≈ 11 kΩ, ≈ 2.2 kΩ, open <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>≥ 1 kΩ (3V3_SLOT may read open)</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.3</td>
+<td>XLR hot, cold to GND (×3), settled</td>
+<td>25–54 kΩ <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>never below 2 kΩ</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.4</td>
+<td>R434.1 against R404.1</td>
+<td>equal, below 10 kΩ</td>
+<td>within 5 % of each other</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.5</td>
+<td>Moved parts</td>
+<td>present</td>
+<td>present, flat</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.6</td>
+<td>Relays fitted, pin 1 to 5V_SLOT</td>
+<td>yes</td>
+<td>yes</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">0.7</td>
+<td>47 µF rating</td>
+<td class="num">105 °C</td>
+<td class="num">105 °C</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<table id="tab-log1"><caption><span class="capno">Table 28.</span> Log, stage 1 logic power, ID memory and expander</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Quantity</th>
+<th scope="col">Predicted</th>
+<th scope="col">Limit</th>
+<th scope="col">Measured</th>
+<th scope="col">Pass</th>
+<th scope="col">Instrument / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">1.5</td>
+<td>3V3_SLOT current</td>
+<td>below 5 mA</td>
+<td>≤ 5 mA</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.1</td>
+<td>5 V in-rush / steady</td>
+<td>≤ 166 mA / ≤ 50 mA</td>
+<td>≤ 166 mA / ≤ 50 mA</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.2</td>
+<td>3V3</td>
+<td class="num">3.3 V</td>
+<td>3.24–3.36 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.4</td>
+<td>Supervisor falling / rising</td>
+<td>4.27 V nominal</td>
+<td>4.11–4.44 V / ≤ 4.57 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.7a</td>
+<td>ID bus addresses</td>
+<td>0x50, 0x58</td>
+<td>both answer</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.7b</td>
+<td>Card bus addresses</td>
+<td>0x24 (0x4E after 1.3)</td>
+<td>as predicted; none at 0x4C</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.9</td>
+<td>Serial at 0x58</td>
+<td class="num">16 bytes</td>
+<td>reads</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.6</td>
+<td>ID write with P1.6 low / input</td>
+<td>works / refused</td>
+<td>works / refused</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.8</td>
+<td>Expander outputs at reset</td>
+<td>all low</td>
+<td>all low</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.1</td>
+<td>Write order; read-back</td>
+<td>no pulse; 0x00 / 0xEE</td>
+<td>no pulse, no click</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.3</td>
+<td>ADC_SHDNZ delay</td>
+<td>12–28 ms</td>
+<td>12–28 ms</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<table id="tab-log2"><caption><span class="capno">Table 29.</span> Log, stage 2 12 V, eFuse and boost</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Quantity</th>
+<th scope="col">Predicted</th>
+<th scope="col">Limit</th>
+<th scope="col">Measured</th>
+<th scope="col">Pass</th>
+<th scope="col">Instrument / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">2.0</td>
+<td>First ramp to 12.0 V: eFuse on; V51 peak; 12 V current, no load</td>
+<td>10.45 V <span class="vs vs-C" title="calculated">[C]</span>; 50.9 V; tens of mA <span class="vs vs-E" title="estimated">[E]</span></td>
+<td>10.1–10.8 V; ≤ 53 V; stop above 100 mA</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.1</td>
+<td>eFuse on / OV off; 12V_OK at the top of the ramp</td>
+<td>10.45 V / 16.3 V <span class="vs vs-C" title="calculated">[C]</span>; ≤ 4.84 V</td>
+<td>10.1–10.8 V / 15.8–17.0 V; ≤ 5.0 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.2</td>
+<td>Boost start</td>
+<td>8.4–9.6 V</td>
+<td>hidden by UVLO</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.12</td>
+<td>eFuse limit; FLT; retry</td>
+<td>0.42–0.56 A; low; ≈ 110 ms</td>
+<td>same</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.13</td>
+<td>U303 V(OUT) − V(IN)</td>
+<td>≤ 0.3 V</td>
+<td>≤ 0.3 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.3</td>
+<td>V51 no load / 46 mA</td>
+<td>50.9 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>50.2–51.6 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.4</td>
+<td>P48 open circuit; V51 − P48</td>
+<td>47.15 V <span class="vs vs-C" title="calculated">[C]</span>; ≥ 1.9 V</td>
+<td>45.8–48.5 V; record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.5</td>
+<td>Free-run frequency</td>
+<td class="num">388 kHz</td>
+<td>325–450 kHz</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.6</td>
+<td>Lock at 400 kHz, both orders</td>
+<td>locks</td>
+<td>locks</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.19</td>
+<td>Lock at 360 / 440 kHz, 37 / 65 %</td>
+<td>locks</td>
+<td>locks; P48 in range</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.7</td>
+<td>SYNC stuck high / low</td>
+<td>free-run</td>
+<td>P48 45.8–48.5 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.8</td>
+<td>Efficiency</td>
+<td class="num">91 %</td>
+<td>≥ 85 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>2.10a1</td>
+<td>Dip / overshoot / settle</td>
+<td>1.01 V / 0.65 V / 3.1 ms</td>
+<td>≤ 1.5 V / ≤ 1.0 V (0.98 V rounded) / ≤ 4.7 ms</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>2.10a2</td>
+<td>Dip; rings</td>
+<td>71 mV; monotonic</td>
+<td>≤ 0.11 V; ≤ 1 ring</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.10c</td>
+<td>Light-load tone</td>
+<td>none</td>
+<td>none</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.11</td>
+<td>BST_SW peak</td>
+<td>below 80 V</td>
+<td>≤ 80 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.14</td>
+<td>P48 to below 5 V: phantom off / channels on</td>
+<td>about 1.0 s / about 5–7 s <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>≤ 1.5 s / record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.16</td>
+<td>Noise common mode / differential</td>
+<td>–</td>
+<td>≤ 30 µVrms / ≤ 10 µVrms <span class="vs vs-T" title="target">[T]</span></td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.17</td>
+<td>P48 step 1 → 40 mA</td>
+<td>no ringing</td>
+<td>&lt; 1 ms</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<table class="short" id="tab-log3"><caption><span class="capno">Table 30.</span> Log, phantom per channel (fill in for IN1, IN2, IN3)</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Quantity</th>
+<th scope="col">Predicted</th>
+<th scope="col">Limit</th>
+<th scope="col">Measured</th>
+<th scope="col">Pass</th>
+<th scope="col">Instrument / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">3.1</td>
+<td>Ramp τ; ADC pins</td>
+<td>1.07 s; in range</td>
+<td>no overshoot; 0.97–2.0 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.2a</td>
+<td>Open-circuit hot / cold</td>
+<td>47.15 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>45.8–48.5 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.2b</td>
+<td>P48 at 10 mA; XLR pins</td>
+<td>47.15 V; 12–14 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>P48 45.8–48.5 V; pins record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.2c</td>
+<td>Shorted leg hot / cold; match</td>
+<td>≤ 7.15 mA; ≤ 0.2 %</td>
+<td>≤ 7.2 mA; ≤ 0.4 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.6</td>
+<td>VGS</td>
+<td>−9.5 to −10.4 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>−9.4 to −10.4 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.5</td>
+<td>ADC pins, phantom off, mic on</td>
+<td>1.1–1.5 V</td>
+<td>1.1–1.5 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.15</td>
+<td>Time for the XLR pins to fall below 5 V; volts at 10 s</td>
+<td>11–13 s; about 6 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>≤ 14 s (target 10 s <span class="vs vs-T" title="target">[T]</span>); record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.9</td>
+<td>12 V, three simulators / three shorts</td>
+<td>about 0.179 A / about 0.242 A <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>≤ 0.25 A / ≤ 0.25 A; record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.2</td>
+<td>12 V peak, staggered</td>
+<td>–</td>
+<td>≤ 0.25 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<table class="short" id="tab-log4"><caption><span class="capno">Table 31.</span> Log, supply-sense flags and relays</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Quantity</th>
+<th scope="col">Predicted</th>
+<th scope="col">Limit</th>
+<th scope="col">Measured</th>
+<th scope="col">Pass</th>
+<th scope="col">Instrument / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">2.18a</td>
+<td>12V_OK</td>
+<td>3.37 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>3.23–3.51 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.18b</td>
+<td>P48_OK</td>
+<td>3.29 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>3.14–3.45 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.18c</td>
+<td>EFUSE_FLT_N</td>
+<td>high</td>
+<td>high</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">2.18d</td>
+<td>INT_N on a change</td>
+<td>low, then released</td>
+<td>as predicted</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.4a</td>
+<td>eFuse trip response</td>
+<td>all off, reported</td>
+<td>no re-enable</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.4b</td>
+<td>P48_OK low response</td>
+<td>all off, reported</td>
+<td>no re-enable</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.4c</td>
+<td>12V_OK low response</td>
+<td>unavailable</td>
+<td>stays off</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.9a</td>
+<td>Coil current (×3)</td>
+<td class="num">21.1 mA</td>
+<td>pulls in</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.9b</td>
+<td>Contact resistance (×12)</td>
+<td>–</td>
+<td>≤ 100 mΩ</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.8</td>
+<td>Click; mute time</td>
+<td>–</td>
+<td>≤ −60 dBFS; ≤ 60 ms</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<table id="tab-log5"><caption><span class="capno">Table 32.</span> Log, ADC set-up, TDM and audio (fill in per channel)</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Quantity</th>
+<th scope="col">Predicted</th>
+<th scope="col">Limit</th>
+<th scope="col">Measured</th>
+<th scope="col">Pass</th>
+<th scope="col">Instrument / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">4.10a</td>
+<td>AREG / VREF</td>
+<td>1.8 V / 2.75 V</td>
+<td>record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.10b</td>
+<td>Register read-back</td>
+<td>as written</td>
+<td>as written</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.5a</td>
+<td>Bit errors, 8 × 16 / 8 × 32</td>
+<td class="num">0</td>
+<td>0 in 30 min</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.5b</td>
+<td>DOUT delay at 12.288 MHz</td>
+<td>about 33 ns or less <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>≤ 49 ns</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.1</td>
+<td>+24 dBu level; mode difference at 0 dBu (source ≤ 50 Ω)</td>
+<td>−7.4 to −8.6 dBFS; about 21.65–21.8 dB</td>
+<td>−6 to −10 dBFS; 21.4–22.1 dB</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.16</td>
+<td>Level for 0 dBFS at the XLR, mic mode</td>
+<td>+9.7 to +10.7 dBu <span class="vs vs-C" title="calculated">[C]</span>; target ≥ +6 dBu <span class="vs vs-T" title="target">[T]</span></td>
+<td>record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.2</td>
+<td>THD+N, +4 dBu, 8 × 32; 600 Ω source; 8 × 16 release figure</td>
+<td>about −71 to −78 dB from noise <span class="vs vs-C" title="calculated">[C]</span>; –; about −70 dB <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>≤ −70 dB; record; record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.3</td>
+<td>THD 20 Hz / at 55 °C</td>
+<td>−73 dB / −87 dB</td>
+<td>record / ≤ −70 dB</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.4</td>
+<td>−3 dB point; 40 Hz</td>
+<td>−2.4 to −2.6 dB at 20 Hz</td>
+<td>≤ 20 Hz; ≥ −0.8 dB</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.12</td>
+<td>20 kHz relative to 1 kHz</td>
+<td>–</td>
+<td>±0.5 dB <span class="vs vs-T" title="target">[T]</span></td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.11</td>
+<td>Gain steps; match</td>
+<td>1 dB; 0.1 dB</td>
+<td>record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.13</td>
+<td>CMRR mic / line, 1 kHz; 50 Hz</td>
+<td>line about 40 dB worst case <span class="vs vs-C" title="calculated">[C]</span>; typical about 10 dB better <span class="vs vs-E" title="estimated">[E]</span></td>
+<td>≥ 60 dB / ≥ 50 dB <span class="vs vs-T" title="target">[T]</span>; record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.14</td>
+<td>Crosstalk</td>
+<td>–</td>
+<td>≤ −80 dB <span class="vs vs-T" title="target">[T]</span></td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.5</td>
+<td>Noise phantom on / off</td>
+<td>–</td>
+<td>≤ 1 dB more; no 400 kHz</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.15</td>
+<td>EIN, A-weighted</td>
+<td>about −111 dBu</td>
+<td>record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.6</td>
+<td>Condenser at 94 dB SPL</td>
+<td>≈ −6 dBFS</td>
+<td>tolerance OPEN</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">4.7</td>
+<td>IN4 bias; short; HS_DET</td>
+<td>2.2–2.6 V; 1 / 0</td>
+<td>no damage; 1 open, 0 linked</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<table id="tab-log6"><caption><span class="capno">Table 33.</span> Log, fault cases, heat, LEDs and ESD</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Quantity</th>
+<th scope="col">Predicted</th>
+<th scope="col">Limit</th>
+<th scope="col">Measured</th>
+<th scope="col">Pass</th>
+<th scope="col">Instrument / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">3.3</td>
+<td>ADC pin minimum; maximum on release, mic mode</td>
+<td>−0.218 V; about 3.54 V</td>
+<td>≥ −0.30 V; ≤ 3V3 + 0.3 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.4</td>
+<td>ADC pin minimum and maximum; node A minimum</td>
+<td>–</td>
+<td>≥ −0.30 V; ≤ 3V3 + 0.3 V; node A record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.7</td>
+<td>Phantom into a line output; THD+N phantom on / off</td>
+<td>no damage; no rise</td>
+<td>as 4.1; record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.9</td>
+<td>Live plugging, 12 V peak</td>
+<td>–</td>
+<td>no damage; ≤ 0.25 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.10</td>
+<td>Contacts after 1,000 events</td>
+<td>–</td>
+<td>≤ 100 mΩ</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.6</td>
+<td>Back-feed; card 3V3; ID_WP</td>
+<td>–</td>
+<td>≤ 0.5 mA; &lt; 0.3 V; ID_WP record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">1.6b</td>
+<td>As 1.6 with 12 V on: 3V3, 12V_OK, P48_OK</td>
+<td>OPEN</td>
+<td>record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.3</td>
+<td>Dips 4 / 50 / 110 ms; 5 V off for 3 s</td>
+<td>short dips: the on channel stays on, ADC reset <span class="vs vs-C" title="calculated">[C]</span>; 3 s: off within about 2 s</td>
+<td>ADC held; off channels stay off; after a dip: record; 3 s: off, stays off</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.3b</td>
+<td>Supervisor held at 4.0 V: phantom; Q402/Q432/Q462 base; bench temperature</td>
+<td>about 0.3 V <span class="vs vs-E" title="estimated">[E]</span></td>
+<td>XLR &lt; 5 V after 20 s; base recorded, &gt; 0.45 V referred</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.8</td>
+<td>SHDNZ lead over 3V3 fall</td>
+<td>–</td>
+<td>≥ 100 µs</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">6.1</td>
+<td>U303 Tj</td>
+<td class="num">68 °C</td>
+<td>≤ 115 °C</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">6.2</td>
+<td>Q302, D301, L301 case</td>
+<td>≤ 60 °C</td>
+<td>10 K below rating</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">6.3</td>
+<td>47 µF case</td>
+<td>–</td>
+<td>≤ 55 °C</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">6.4</td>
+<td>U201 Tj</td>
+<td>–</td>
+<td>≤ 115 °C</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">6.5</td>
+<td>Other parts</td>
+<td>–</td>
+<td>10 K below rating</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.7</td>
+<td>LEDs at the panel; J902 polarity</td>
+<td>lit; pin 1 +</td>
+<td>as predicted</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">5.9</td>
+<td>LED current (×3; IN3 LED plugged in)</td>
+<td>2.3–3.2 mA (about 2.0 mA with the output drop <span class="vs vs-E" title="estimated">[E]</span>)</td>
+<td>2–5 mA</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td class="num">3.8</td>
+<td>ESD air / contact</td>
+<td>no damage</td>
+<td>no latch-up; stage 7 passes</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-AIN-TP</span> revision 1.6, Preliminary, 2026-12-18.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-AIN-TP.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1. Figure 1 is drawn from the equipment list; Figure 2 from the full placement file of this release, <code>data/INC-AIN_CPL_full_all_316_parts.csv</code> (all 316 positions).</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan</em> (<span class="id">INC-AIN-TP</span>, revision 1.6). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos; a second-model review used Gemini 4 Neon and Gemini 4 Carbon. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; the project lead approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated, from datasheets or design documents, or targets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The board is a prototype for use inside the Inclusia Hub. The card makes up to about 51 V DC; tests with phantom power need care (<a href="#sec-tp-safety">section 3</a>).</li>
+</ul>
+
+</main>
+
+</body></html>

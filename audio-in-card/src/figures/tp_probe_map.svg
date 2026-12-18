@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="480" viewBox="0 0 490 480" font-family="Noto Sans" font-size="11">
+<rect x="0" y="0" width="490" height="480" fill="#ffffff"/>
+<text x="335.0" y="18" text-anchor="middle" fill="#3d4a55">Top view; positions in mm from the bottom-left corner</text>
+<rect x="205.0" y="34.0" width="260.0" height="400.0" fill="#f1f6fa" stroke="#0b3d5c" stroke-width="1.6"/>
+<line x1="200.0" y1="434.0" x2="205.0" y2="434.0" stroke="#3d4a55"/>
+<text x="197.0" y="438.0" text-anchor="end" fill="#3d4a55" font-size="10.5">0</text>
+<line x1="200.0" y1="354.0" x2="205.0" y2="354.0" stroke="#3d4a55"/>
+<text x="197.0" y="358.0" text-anchor="end" fill="#3d4a55" font-size="10.5">20</text>
+<line x1="200.0" y1="274.0" x2="205.0" y2="274.0" stroke="#3d4a55"/>
+<text x="197.0" y="278.0" text-anchor="end" fill="#3d4a55" font-size="10.5">40</text>
+<line x1="200.0" y1="194.0" x2="205.0" y2="194.0" stroke="#3d4a55"/>
+<text x="197.0" y="198.0" text-anchor="end" fill="#3d4a55" font-size="10.5">60</text>
+<line x1="200.0" y1="114.0" x2="205.0" y2="114.0" stroke="#3d4a55"/>
+<text x="197.0" y="118.0" text-anchor="end" fill="#3d4a55" font-size="10.5">80</text>
+<line x1="200.0" y1="34.0" x2="205.0" y2="34.0" stroke="#3d4a55"/>
+<text x="197.0" y="38.0" text-anchor="end" fill="#3d4a55" font-size="10.5">100</text>
+<line x1="205.0" y1="434.0" x2="205.0" y2="439.0" stroke="#3d4a55"/>
+<text x="205.0" y="451.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">0</text>
+<line x1="285.0" y1="434.0" x2="285.0" y2="439.0" stroke="#3d4a55"/>
+<text x="285.0" y="451.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">20</text>
+<line x1="365.0" y1="434.0" x2="365.0" y2="439.0" stroke="#3d4a55"/>
+<text x="365.0" y="451.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">40</text>
+<line x1="465.0" y1="434.0" x2="465.0" y2="439.0" stroke="#3d4a55"/>
+<text x="465.0" y="451.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">65</text>
+<text x="335.0" y="465.0" text-anchor="middle" fill="#3d4a55" font-size="10.5">x (mm)</text>
+<text x="175.0" y="234.0" text-anchor="middle" fill="#3d4a55" font-size="10.5" transform="rotate(-90 175.0 234.0)">y (mm)</text>
+<rect x="233.4" y="410.0" width="203.2" height="24.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="335.0" y="426.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J101 slot header</text>
+<rect x="400.4" y="140.8" width="30.0" height="40.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="415.4" y="158.8" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J501</text>
+<text x="415.4" y="171.8" text-anchor="middle" fill="#1a1a1a" font-size="10.5">IN1</text>
+<rect x="400.4" y="186.0" width="30.0" height="40.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="415.4" y="204.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J601</text>
+<text x="415.4" y="217.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">IN2</text>
+<rect x="400.4" y="254.0" width="30.0" height="40.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="415.4" y="272.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J701</text>
+<text x="415.4" y="285.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">IN3</text>
+<rect x="400.4" y="305.2" width="30.0" height="40.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="415.4" y="323.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">J801</text>
+<text x="415.4" y="336.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">IN4</text>
+<rect x="303.0" y="92.2" width="40.0" height="26.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="323.0" y="109.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">K501</text>
+<rect x="303.0" y="184.2" width="40.0" height="26.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="323.0" y="201.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">K601</text>
+<rect x="303.0" y="256.2" width="40.0" height="26.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="323.0" y="273.2" text-anchor="middle" fill="#1a1a1a" font-size="10.5">K701</text>
+<rect x="222.0" y="61.4" width="49.2" height="49.2" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="246.6" y="90.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">L301</text>
+<rect x="246.0" y="182.4" width="26.0" height="31.2" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="259.0" y="202.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">U901</text>
+<rect x="343.0" y="361.6" width="20.0" height="20.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="353.0" y="393.6" text-anchor="middle" fill="#1a1a1a" font-size="10.5">U801</text>
+<rect x="281.4" y="153.6" width="12.0" height="20.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="296.4" y="167.6" fill="#1a1a1a" font-size="10.5">U303</text>
+<rect x="236.6" y="146.4" width="12.0" height="12.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="242.6" y="170.4" text-anchor="middle" fill="#1a1a1a" font-size="10.5">U302</text>
+<rect x="295.0" y="356.0" width="12.0" height="12.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="301.0" y="353.0" text-anchor="middle" fill="#1a1a1a" font-size="10.5">U301</text>
+<rect x="413.6" y="108.0" width="18.0" height="24.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="434.6" y="124.0" fill="#1a1a1a" font-size="10.5">J902</text>
+<rect x="455.4" y="76.0" width="8.0" height="12.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<rect x="455.4" y="56.0" width="8.0" height="12.0" fill="#ffffff" stroke="#3d4a55" stroke-width="1"/>
+<text x="454.2" y="66.0" text-anchor="end" fill="#1a1a1a" font-size="10.5">LED902</text>
+<text x="454.2" y="86.0" text-anchor="end" fill="#1a1a1a" font-size="10.5">LED901</text>
+<circle cx="312.2" cy="80.0" r="4" fill="#0b3d5c"/>
+<text x="305.2" y="84.0" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">01</text>
+<circle cx="224.2" cy="188.0" r="4" fill="#0b3d5c"/>
+<text x="231.2" y="192.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">02</text>
+<circle cx="419.0" cy="386.0" r="4" fill="#0b3d5c"/>
+<text x="412.0" y="390.0" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">03</text>
+<circle cx="237.8" cy="45.2" r="4" fill="#0b3d5c"/>
+<text x="244.8" y="49.2" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">04</text>
+<circle cx="312.2" cy="68.0" r="4" fill="#0b3d5c"/>
+<text x="305.2" y="72.0" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">05</text>
+<circle cx="308.2" cy="52.0" r="4" fill="#0b3d5c"/>
+<text x="301.2" y="56.0" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">06</text>
+<circle cx="280.6" cy="110.0" r="4" fill="#0b3d5c"/>
+<text x="287.6" y="114.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">07</text>
+<circle cx="435.0" cy="397.2" r="4" fill="#0b3d5c"/>
+<text x="442.0" y="401.2" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">09</text>
+<rect x="399.8" y="124.8" width="8" height="8" fill="#0b3d5c"/>
+<text x="396.8" y="132.8" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">10</text>
+<rect x="399.8" y="104.8" width="8" height="8" fill="#0b3d5c"/>
+<text x="396.8" y="112.8" text-anchor="end" fill="#0b3d5c" font-size="10" font-weight="bold">11</text>
+<circle cx="443.0" cy="380.8" r="4" fill="#0b3d5c"/>
+<text x="450.0" y="384.8" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">12</text>
+<circle cx="441.8" cy="358.0" r="4" fill="#0b3d5c"/>
+<text x="448.8" y="362.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">13</text>
+<circle cx="332.2" cy="80.0" r="4" fill="#0b3d5c"/>
+<text x="339.2" y="84.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">14</text>
+<circle cx="328.2" cy="64.0" r="4" fill="#0b3d5c"/>
+<text x="328.2" y="56.0" text-anchor="middle" fill="#0b3d5c" font-size="10" font-weight="bold">15</text>
+<circle cx="343.8" cy="68.0" r="4" fill="#0b3d5c"/>
+<text x="350.8" y="72.0" text-anchor="start" fill="#0b3d5c" font-size="10" font-weight="bold">16</text>
+<text x="8" y="40" fill="#1a1a1a" font-weight="bold">Map label nn = TP10nn</text>
+<text x="8" y="58" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">01</tspan>  TP1001  5V_SLOT</text>
+<text x="8" y="73" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">02</tspan>  TP1002  3V3</text>
+<text x="8" y="88" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">03</tspan>  TP1003  3V3_SLOT</text>
+<text x="8" y="103" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">04</tspan>  TP1004  12V_F</text>
+<text x="8" y="118" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">05</tspan>  TP1005  V51</text>
+<text x="8" y="133" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">06</tspan>  TP1006  P48</text>
+<text x="8" y="148" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">07</tspan>  TP1007  BST_SW</text>
+<text x="8" y="163" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">09</tspan>  TP1009  SYNC_400K</text>
+<text x="8" y="178" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">10</tspan>  TP1010  GND</text>
+<text x="8" y="193" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">11</tspan>  TP1011  GND</text>
+<text x="8" y="208" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">12</tspan>  TP1012  12V_SLOT</text>
+<text x="8" y="223" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">13</tspan>  TP1013  5V_F</text>
+<text x="8" y="238" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">14</tspan>  TP1014  12V_OK</text>
+<text x="8" y="253" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">15</tspan>  TP1015  P48_OK</text>
+<text x="8" y="268" fill="#1a1a1a"><tspan fill="#0b3d5c" font-weight="bold">16</tspan>  TP1016  EFUSE_FLT_N</text>
+<text x="8" y="330" fill="#3d4a55" font-size="10.5">Legend</text>
+<circle cx="14" cy="346" r="4" fill="#0b3d5c"/><text x="24" y="350" fill="#3d4a55" font-size="10.5">bare test pad, signal</text>
+<rect x="10" y="360" width="8" height="8" fill="#0b3d5c"/><text x="24" y="368" fill="#3d4a55" font-size="10.5">bare test pad, GND</text>
+<rect x="9" y="378" width="10" height="8" fill="#ffffff" stroke="#3d4a55"/><text x="24" y="386" fill="#3d4a55" font-size="10.5">part outline (approx.)</text>
+<text x="8" y="406" fill="#3d4a55" font-size="10.5">TP1008 was removed:</text>
+<text x="8" y="420" fill="#3d4a55" font-size="10.5">probe ADC_SHDNZ at</text>
+<text x="8" y="434" fill="#3d4a55" font-size="10.5">R206 pin 1 or U202 pin 6</text>
+</svg>

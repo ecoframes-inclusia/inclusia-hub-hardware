@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-PWR-TP rev 1.8: Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan</title>
+<meta name="author" content="Power Board documentation session (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-PWR-TP rev 1.8"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Test plan</p>
+  <h1 class="title">Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan</h1>
+  <p class="subtitle">Bench stages, pass limits traced to their calculations, bench gates and a blank measurement log for v1.0.0-rc.1</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-PWR-TP</td></tr>
+    <tr><th scope="row">Revision</th><td>1.8</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>Inclusia Hub Power Board v1.0.0-rc.1 (first 5 boards, all 5 assembled by JLCPCB)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-18</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>How to power up the first Power Boards safely, step by step, and decide whether each one passes. Every limit comes from a calculation, a simulation or a datasheet, named next to it. The board is under development, so this plan has no results yet; the log at the end is blank.</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-PWR-TP rev 1.8</td></tr>
+ <tr><th scope="row">Document type</th><td>Test plan</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub Power Board v1.0.0-rc.1 (first 5 boards, all 5 assembled by JLCPCB)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Power Board documentation session (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Gemini 4 Neon (AI review of the drafts; no number taken from it)</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-06</td><td>Preliminary</td><td>First issue: working plan pcb/TEST_PLAN.md brought up to the 6 Dec 2026 design values</td><td>Power Board documentation session</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-07</td><td>Preliminary</td><td>All 5 boards ordered with assembly by JLCPCB; port clamps D28–D35 now B5819W SL (C8598)</td><td>Power Board design session</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-07</td><td>Preliminary</td><td>Two gates added: G-P1OV (P1 peak during an over-voltage cut-off with the motherboard load) and G-PEAKS (all loads at their peaks together)</td><td>Power Board design session</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-10</td><td>Preliminary</td><td>Stage 0: buzz-out of the J1/J2 input cables (pin 1 to pin 1) and an inspection of the parts rated below the reflow peak; safety: adapter at most 5 A per input (inspector findings P-05, P-06, 2026-12-10)</td><td>Power Board design session</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-11</td><td>Preliminary</td><td>Stage 0 step 0: replace C139 (16 V part on VIN_BUCK) and C140 with 100 nF 50 V X7R before any power-up above 12 V; until then 12 V bench supply only (inspector finding PWR-V1, 2026-12-11)</td><td>Power Board design session</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-15</td><td>Preliminary</td><td>r1.5: names aligned to the Inclusia naming standard 2026-12-14 (former names: Power board, PWR Power Board; files Power_Board_v1.0.0-rc.1_schematic_A3.pdf, power_board_v1.0.0-rc.1_20261206_final6.step, Power_board_v1.0.0-rc.1_STEP.zip); official titles; company name EcoFrames non-profit organisation; related documents at their current revisions. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-15</td><td>Preliminary</td><td>r1.6: Stage 0 step 0 changed from a rework to a parts check; withdrawn before release, because the parts change was not yet proven</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.7</td><td>2026-12-15</td><td>Preliminary</td><td>r1.7: Stage 0 step 0 is now a parts check on delivery: the parts list of the order shows the 50 V parts for C139 and C140 (checked on 15 Dec 2026); both parts are replaced if the final parts list does not show them; log row S0 added; the 12 V bench supply limit is unchanged</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.8</td><td>2026-12-18</td><td>Preliminary</td><td>Source line with the full project name and web address; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-STD-DOC</td><td>Inclusia board documentation standard</td><td>0.1</td></tr><tr><td>INC-PWR-DS</td><td>Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet</td><td>1.6</td></tr><tr><td>INC-PWR-AR</td><td>Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report</td><td>1.4</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-tp-intro"><span class="tnum">1</span> <span class="ttext">Introduction</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-1"><span class="tnum">1.1</span> <span class="ttext">Scope and objectives</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-2"><span class="tnum">1.2</span> <span class="ttext">Rules for every stage</span><span class="tpage">5</span></a></li><li class="toc1"><a href="#sec-tp-equipment"><span class="tnum">2</span> <span class="ttext">Equipment</span><span class="tpage">6</span></a></li><li class="toc1"><a href="#sec-tp-safety"><span class="tnum">3</span> <span class="ttext">Safety during tests</span><span class="tpage">7</span></a></li><li class="toc1"><a href="#sec-tp-stages"><span class="tnum">4</span> <span class="ttext">Bring-up stages</span><span class="tpage">8</span></a></li><li class="toc2"><a href="#sec-4-1"><span class="tnum">4.1</span> <span class="ttext">Stage 0: unpowered checks</span><span class="tpage">8</span></a></li><li class="toc2"><a href="#sec-4-2"><span class="tnum">4.2</span> <span class="ttext">Stage 1: standby, input 1 only</span><span class="tpage">8</span></a></li><li class="toc2"><a href="#sec-4-3"><span class="tnum">4.3</span> <span class="ttext">Stage 2: 5 V converter</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-4-4"><span class="tnum">4.4</span> <span class="ttext">Stage 3: inputs and protection</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-4-5"><span class="tnum">4.5</span> <span class="ttext">Stage 4: ports on dummy loads</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-4-6"><span class="tnum">4.6</span> <span class="ttext">Stage 5: protection and button logic</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-4-7"><span class="tnum">4.7</span> <span class="ttext">Stage 6: hub interface (I²C through J4)</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-4-8"><span class="tnum">4.8</span> <span class="ttext">Stage 7: ride-through bank</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-4-9"><span class="tnum">4.9</span> <span class="ttext">Stage 8: 12 V converter and sync</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-4-10"><span class="tnum">4.10</span> <span class="ttext">Stage 9: thermal and EMC pre-scan</span><span class="tpage">12</span></a></li><li class="toc1"><a href="#sec-tp-gates"><span class="tnum">5</span> <span class="ttext">Bench gates</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-5-1"><span class="tnum">5.1</span> <span class="ttext">Review checks (planned tests, added 6 Dec 2026)</span><span class="tpage">14</span></a></li><li class="toc1"><a href="#sec-tp-record"><span class="tnum">6</span> <span class="ttext">Record per board and pass decision</span><span class="tpage">16</span></a></li><li class="toc1"><a href="#sec-tp-diffs"><span class="tnum">7</span> <span class="ttext">Differences from the working plan</span><span class="tpage">17</span></a></li><li class="toc1"><a href="#u-annex-a-blank-measurement-log"><span class="tnum"></span> <span class="ttext">Annex A: Blank measurement log</span><span class="tpage">18</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">20</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-tp-intro"><span class="secno">1</span> Introduction</h2>
+<aside class="callout important" role="note"><p><strong class="cw">Important:</strong> <strong>No measurements exist yet.</strong> Every “expected” value in this plan is a prediction: <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> simulated, <span class="vs vs-D" title="datasheet">[D]</span> datasheet or <span class="vs vs-T" title="target">[T]</span> target. Results go into a separate test report (<span class="id">INC-PWR-TR-001</span>), never into this plan.</p>
+</aside>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Scope and objectives</h3>
+<p>This plan covers the first five boards of v1.0.0-rc.1, all assembled by JLCPCB. It answers three questions:</p>
+<ol>
+<li>Does each board work as designed (stages 0–9)?</li>
+<li>Do the thirteen bench gates and the review checks confirm the points the models could not settle (<a href="#sec-tp-gates">section 5</a>)?</li>
+<li>Is the design ready to be called v1.0.0, or does it need a change?</li>
+</ol>
+<p>The working plan in the design folder is <code>pcb/TEST_PLAN.md</code>. This document follows it, with the values of 6 Dec 2026. Where the two differ, this document is the newer one; <a href="#sec-tp-diffs">section 7</a> lists the differences.</p>
+<h3 id="sec-1-2"><span class="secno">1.2</span> Rules for every stage</h3>
+<ul>
+<li>Work through the stages in order. Do not connect a real hub, card or screen until stage 6 passes on dummy loads.</li>
+<li>A step fails if a reading is outside its limit. Stop, record, and find the cause before going on.</li>
+<li>Use a current-limited bench supply for every first power-up of a stage.</li>
+<li>Record the board serial number, date, room temperature, instrument and settings for every reading.</li>
+</ul>
+<h2 id="sec-tp-equipment"><span class="secno">2</span> Equipment</h2>
+<table class="short" id="tab-equip"><caption><span class="capno">Table 1.</span> Instruments and set-ups</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bench supply</td>
+<td>0–32 V, 5 A, current limit; a second channel for the dual-input and back-feed tests</td>
+</tr>
+<tr>
+<td>Electronic load</td>
+<td>0–6 A constant current with transient mode, or power resistors 2 Ω / 20 W and 1 Ω / 50 W</td>
+</tr>
+<tr>
+<td>Meters and scope</td>
+<td>Digital multimeter; 4-channel scope, ≥ 100 MHz (≥ 50 MHz for the clamp test), current probe or 10 mΩ shunt, short ground springs</td>
+</tr>
+<tr>
+<td>Loop analyser</td>
+<td>Frequency-response analyser or Bode box; injection across R52 (49.9 Ω) between TP6 and TP5</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>Thermocouples and an infrared camera</td>
+</tr>
+<tr>
+<td>I²C master</td>
+<td>The P4 motherboard with test firmware, or a 3.3 V USB-I²C adapter on a J4 breakout: SDA pin 37, SCL pin 39, 3V3_HUB pin 35, GND pins 36/38/40</td>
+</tr>
+<tr>
+<td>J4 breakout</td>
+<td>2 × 20 male header board with MB_PRES_N (pin 29) tied to GND and the port loads on the port pins (<span class="id">INC-PWR-DS</span>, table “J4 pin map”)</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>Schurter CPS22 on J3, or a push button and three LEDs wired the same way</td>
+</tr>
+</tbody>
+</table>
+<p>Test points and their positions are in <span class="id">INC-PWR-DS</span> (table “Test pads”). GND is any mounting hole.</p>
+<h2 id="sec-tp-safety"><span class="secno">3</span> Safety during tests</h2>
+<ul>
+<li>Every voltage on the board is below 32 V, so there is no shock hazard. The hazard is stored energy: a short across a charged capacitor makes sparks and can burn skin or damage parts.</li>
+<li>The bank (3 × 470 µF, TP3) is charged to about the input voltage. When unplugged it bleeds through 100 kΩ, a time constant of about 141 s [C: 100 kΩ × 1410 µF], so it needs about 12 minutes to fall below 1 % of its voltage. Measure TP3 with a meter before working near the bank; discharge it through a power resistor if you cannot wait.</li>
+<li>Current limits on the bench supply: 100 mA for stage 1, 0.5 A for the reverse-polarity test, 3 A for stage 2, and the stage's load plus a margin for the later stages.</li>
+<li>The 5 V converter U1 can reach about 100–120 °C in the 6 A and heated-box runs [E, <span class="id">PWR-SIM-011</span>]. Use thermocouples, not fingers.</li>
+<li>Short-circuit and clamp tests put large current pulses into the ports. Use a relay or a shorting FET, never a hand-held wire, and wear eye protection.</li>
+<li>Never plug or unplug J4 with power on.</li>
+<li>Do not apply more than 12 V to a board until Stage 0 step 0 is done and recorded for it (C139 and C140 confirmed as the 50 V parts in the final parts list of the order, or replaced).</li>
+<li>Use one adapter of at most 5 A per input, a limited power source (LPS) to IEC 62368-1: the input fuses F1/F2 are 7 A and protect the board wiring, while the HALL barrel jack J605 is rated 5 A, so the adapter itself must stay at or below 5 A.</li>
+<li>Handle the boards at an ESD-safe bench (wrist strap, grounded mat). During the ±8 kV ESD test, disconnect the scope and computer from the board, and keep people clear of the discharge tip.</li>
+</ul>
+<h2 id="sec-tp-stages"><span class="secno">4</span> Bring-up stages</h2>
+<h3 id="sec-4-1"><span class="secno">4.1</span> Stage 0: unpowered checks</h3>
+<p><strong>Step 0, parts check on delivery, before any power-up above 12 V (inspector finding <span class="id">PWR-V1</span>, 2026-12-11).</strong> C139 and C140 must be 50 V parts: <strong>100 nF 0402 X7R 50 V, Samsung CL05B104KB54PNC, LCSC C307331</strong>. The boards were ordered with these parts: the manufacturer's order parts list of 15 Dec 2026 shows C307331 for both [D, order parts list]. The assembled boards are not checked yet. On delivery, confirm that the final parts list still shows C307331 for C139 and C140. On every board, check that both are fitted and that neither has a short to GND. Record this for each board in the measurement log (row S0). The parts carry no marking, so looking at the board does not show which part is fitted. Until this check is recorded for a board, power it from a bench supply at <strong>12 V only</strong>; no 24 V adapter. The reason: the order files of 7 Dec 2026 list a <strong>16 V</strong> part (100 nF 0402, CL05B104KO5NNNC, LCSC C1525) [D: Samsung code “O” = 16 V], so a new order from these files needs the same parts change, and boards from any other order need their own parts-list check. C139 is on VIN_BUCK, the TPS552872 input. A 24 V adapter puts a 16 V part at 150 % of its rating and the 30.2 V over-voltage cut-off at 189 % <span class="vs vs-C" title="calculated">[C]</span>. Its twin C140 on VOUT12 would run at 75 % (12 V), more in a fault.</p>
+<p><strong>Fallback, if the final parts list does not show C307331 for both, or if one of them was replaced by hand with an unknown part:</strong> treat C139 and C140 as 16 V parts. On every board, replace both with the 50 V part above (JLC Basic; checked on lcsc.com and jlcpcb.com 2026-12-11) using an iron or hot tweezers, then check both pads for shorts to GND. Net source: netlist 2026-12-07 (C139.1 on VIN_BUCK, C140.1 on VOUT12, pin 2 on GND).</p>
+<ol>
+<li>Visual check against the 3D view and the assembly drawing: the silkscreen polarity marks at J1, J2 and J3 (on J1 and J2, pin 1 is + and pin 2 is GND), diode bars, and the polarity of the SMD bank capacitors C24, C15 and C45 (“+” on the chamfered side).</li>
+<li>Resistance to GND with a multimeter, both polarities. Each reading must be above the value in <a href="#tab-s0">Table 2</a>.</li>
+<li>No short between neighbouring J4 pins.</li>
+<li>Input cables (owner-made, Micro-Fit 43650-0215 on both ends): buzz each cable before first use. Pin 1 (+) of J1/J2 must reach pin 1 of HALL J606/J608, and pin 2 must reach pin 2; no continuity between the two wires. A crossed J2 cable shorts the <span class="id">USB-C</span> PD source through HALL D691/D692 and the J611 ground pins.</li>
+<li>Parts rated below the JLC Economic reflow peak (255 ± 5 °C), assembled anyway on this order: C8 (235 °C), C15/C24/C45 (245 °C), D2 and R133/R140 (250 °C), L1/L2/L4 (255 °C). Under a magnifier: no bulged top vent, no lifted or leaking seal and no tilt on the four electrolytics; full, shiny fillets on every joint; no crack or discolouration on the inductor bodies. Measure C8 (100 µF) and each bank capacitor (470 µF) with an LCR meter if it has a capacitance range: within −20/+20 %. R133 = 6.8 kΩ and R140 = 1.8 kΩ within 0.2 % (in circuit, the reading may be lower). Any bad part: replace it (electrolytics with an iron; L1/L2/L4 with hot air or a hot plate, bottom preheat about 150 °C, then local hot air until the pads reflow) before stage 1. Source: <code>bom/REFLOW_TABLE_2026-12-10.md</code>.</li>
+</ol>
+<table class="short" id="tab-s0"><caption><span class="capno">Table 2.</span> Stage 0 resistance limits (from <code>pcb/TEST_PLAN.md</code> stage 0)</caption>
+<thead>
+<tr>
+<th scope="col">Net</th>
+<th scope="col">Must be above</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIN_J1, VIN_J2</td>
+<td>100 kΩ</td>
+</tr>
+<tr>
+<td>VIN_PROT</td>
+<td>10 kΩ (over-voltage dividers)</td>
+</tr>
+<tr>
+<td>+5V</td>
+<td>500 Ω (eFuse and logic dividers)</td>
+</tr>
+<tr>
+<td>5V_SB, 3V3_HUB</td>
+<td>1 kΩ</td>
+</tr>
+<tr>
+<td>Each PORTn</td>
+<td>about 10 kΩ (bleeder)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-2"><span class="secno">4.2</span> Stage 1: standby, input 1 only</h3>
+<p>Supply 12 V, limit 100 mA, on J1 (pin 1 +).</p>
+<table class="short" id="tab-s1"><caption><span class="capno">Table 3.</span> Stage 1</caption>
+<thead>
+<tr>
+<th scope="col">Check</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Box turns on by itself (<span class="id">AUTO-ON</span>), then off after a 2 s hold</td>
+<td>On at plug-in; off after 1.36–3.36 s</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-001</span> #87–#89</td>
+</tr>
+<tr>
+<td>Input power, box off, no motherboard</td>
+<td>≤ 0.5 W (≤ 42 mA at 12 V, ≤ 21 mA at 24 V); board alone predicted 8–13 mA</td>
+<td><span class="vs vs-T" title="target">[T]</span> TEST_PLAN; <span class="vs vs-E" title="estimated">[E]</span> schematic page 9</td>
+</tr>
+<tr>
+<td>5V_SB</td>
+<td>4.85–5.15 V</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> LM2936</td>
+</tr>
+<tr>
+<td>TP2 (VIN_A1) ≈ VIN; TP1 (VIN_A2) ≈ 0 V</td>
+<td>No back-feed into input 2</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> LM74800</td>
+</tr>
+</tbody>
+</table>
+<p>Repeat on J2 alone (TP1 and TP2 swap roles). Then reverse the polarity on each input at 24 V, limit 0.5 A: no current, no warm part.</p>
+<h3 id="sec-4-3"><span class="secno">4.3</span> Stage 2: 5 V converter</h3>
+<p>Limit 3 A. No breakout on J4, so every port stays off.</p>
+<table class="short" id="tab-s2"><caption><span class="capno">Table 4.</span> Stage 2</caption>
+<thead>
+<tr>
+<th scope="col">Check</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ramp VIN slowly: converter starts</td>
+<td>9.0–10.5 V (9.85 V nominal); stops at about 7.1 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #7, #8</td>
+</tr>
+<tr>
+<td>+5V at TP4, 12–24 V in</td>
+<td>4.975–5.025 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #1</td>
+</tr>
+<tr>
+<td>PGOOD, and PGOOD on the expander</td>
+<td>High; reads 1</td>
+<td>design</td>
+</tr>
+<tr>
+<td>Switch node</td>
+<td>About 402.5 kHz, spread spectrum (smeared spectrum), no audible noise</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #6</td>
+</tr>
+<tr>
+<td>Load at TP4: 1 / 3 / 5 A, at 12 V and 24 V</td>
+<td>Record efficiency; predicted loss about 2.7 W at 5 A, 24 V</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-006</span></td>
+</tr>
+<tr>
+<td>Load step 0 → 2 A at 1 A/µs</td>
+<td>Record dip and overshoot (working plan expects about 30 mV dip)</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> TEST_PLAN stage 2</td>
+</tr>
+<tr>
+<td>Output ripple at 12 V and 24 V in, full load</td>
+<td>about 5–8 mV peak to peak (L2 ripple current 2.09 A p-p at 24 V in, 1.54 A p-p at 12 V; 4 × 47 µF with 105–158 µF effective at 5 V; switching spikes not modelled). Measure with a 20 MHz bandwidth limit and a tip-and-barrel probe at C32–C35</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> Power Board design session, 6 Dec 2026</td>
+</tr>
+<tr>
+<td>Loop (injection across R52) at 12 / 24 V, 0 / 5 A</td>
+<td>Phase margin ≥ 45°, gain margin ≥ 6 dB on dummy loads</td>
+<td><span class="vs vs-T" title="target">[T]</span> TEST_PLAN; see gate <span class="id">G-LOOP5</span> for the real-load case</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-4"><span class="secno">4.4</span> Stage 3: inputs and protection</h3>
+<table class="short" id="tab-s3"><caption><span class="capno">Table 5.</span> Stage 3</caption>
+<thead>
+<tr>
+<th scope="col">Test</th>
+<th scope="col">Method</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Over-voltage cut-off, each input</td>
+<td>Ramp 24 → 32 V</td>
+<td>Input opens at 29.0–31.5 V and closes below; +5V stays ≤ 5.1 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #14, #15</td>
+</tr>
+<tr>
+<td>Dual input</td>
+<td>24 V on J1, 12 V on J2</td>
+<td>24 V carries the load; the other side &lt; 1 mA</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> LM74800</td>
+</tr>
+<tr>
+<td>Input swap under load</td>
+<td>Remove the active input at 2 A</td>
+<td>+5V stays up, no reset</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-007</span></td>
+</tr>
+<tr>
+<td>In-rush</td>
+<td>Hot-plug 24 V, scope VIN_PROT and current</td>
+<td>Ramp 6.7–15.6 ms; peak ≤ 0.6 A; fuses intact</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-003</span></td>
+</tr>
+<tr>
+<td>TVS</td>
+<td>Thermal camera in normal operation</td>
+<td>D1, D3, D4 cold</td>
+<td>design</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-5"><span class="secno">4.5</span> Stage 4: ports on dummy loads</h3>
+<p>One port at a time, then all, through the J4 breakout (MB_PRES_N grounded).</p>
+<table class="short" id="tab-s4"><caption><span class="capno">Table 6.</span> Stage 4</caption>
+<thead>
+<tr>
+<th scope="col">Test</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output at a load below the port's lowest limit (P1/P6 1.5 A, P7 1.8 A, P2–P5 0.8 A, P8 0.5 A)</td>
+<td>4.9–5.05 V at the socket; P8 ≥ 4.85 V</td>
+<td><span class="vs vs-T" title="target">[T]</span> TEST_PLAN stage 4; loads chosen under the limits of <span class="id">INC-PWR-DS</span></td>
+</tr>
+<tr>
+<td>Current limit</td>
+<td>P1/P6 1.59–2.15 A; P7 1.91–2.58 A; P2–P5 0.85–1.17 A; P8 1.30–1.76 A. Overloads below 2 × limit pass for 1.02–3.51 ms first</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">INC-PWR-DS</span> port table; <span class="vs vs-D" title="datasheet">[D]</span> TPS25947</td>
+</tr>
+<tr>
+<td>Short circuit</td>
+<td>Auto-retry; bus ≥ 4.75 V; other ports stay on; FLTn low</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-001</span></td>
+</tr>
+<tr>
+<td>Presence</td>
+<td>Port on 73–193 ms after MB_PRES_N goes low; off within about 10 ms when opened</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #22, #23</td>
+</tr>
+<tr>
+<td>Start delay after RUN</td>
+<td>P1 0, P7 7.5, P2 16, P3 35, P4 75, P5 160, P6 350 ms (±5 %); P8 0</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #66–#73</td>
+</tr>
+<tr>
+<td>All ports loaded together, 5 A in total, each port below its lowest limit (for example P1, P6, P7 1.0 A each; P2–P5 0.4 A each; P8 0.4 A)</td>
+<td>Bus ≥ 4.75 V while the ports start in sequence</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #74</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-6"><span class="secno">4.6</span> Stage 5: protection and button logic</h3>
+<table class="short" id="tab-s5"><caption><span class="capno">Table 7.</span> Stage 5</caption>
+<thead>
+<tr>
+<th scope="col">Test</th>
+<th scope="col">Method</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eFuse lock-out</td>
+<td>Drive TP9 above 1.25 V through 1 kΩ</td>
+<td>All eight ports off; back on when released</td>
+<td>design</td>
+</tr>
+<tr>
+<td>Bus trip</td>
+<td>Drive TP8 (TRIP_SENSE) with 3.3 V through 1 kΩ</td>
+<td>Both inputs off within 100 µs, latched; red light; first touch clears, second turns on</td>
+<td><span class="vs vs-T" title="target">[T]</span> TEST_PLAN. A direct drive skips the bus rise and the trip filter is the main delay; the 30–105 µs of <span class="id">PWR-CALC-004</span> is for a real converter fault</td>
+</tr>
+<tr>
+<td>Button on / short touch / hold</td>
+<td>Touch; short touch while on; hold</td>
+<td>On at the touch; hub pulse only; off after 1.36–3.36 s, and stays off on release (repeat 10 ×)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #87–#99</td>
+</tr>
+<tr>
+<td>Hub off request</td>
+<td>OFF_REQ (P2.4) high</td>
+<td>Box off</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #99</td>
+</tr>
+<tr>
+<td>Indicator colours</td>
+<td>Off / on / fault</td>
+<td>Blue / green / pure red</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #106</td>
+</tr>
+<tr>
+<td>Button supply</td>
+<td>5V_SB at J3 pin 1</td>
+<td>≥ 4.85 V; the CPS22 still lights and switches there</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #101 note</td>
+</tr>
+<tr>
+<td>Hub unpowered</td>
+<td>Box off, hub absent</td>
+<td>BTN_N idles above 4.5 V (R35)</td>
+<td>TEST_PLAN</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-7"><span class="secno">4.7</span> Stage 6: hub interface (I²C through J4)</h3>
+<ol>
+<li>I²C scan: 0x23 (TCA6424A) and 0x48, 0x49, 0x4A, 0x4B (TMP112).</li>
+<li>Configure as the firmware does: write the output registers to 0 first, then configuration port 0 = <strong>0xEF</strong>, port 1 = 0x00, port 2 = 0xEF.</li>
+<li>Overload each port in turn; only its own fault bit may go to 0 (bit map in <span class="id">INC-PWR-DS</span>, “Firmware interface”).</li>
+<li>Set each kill bit in turn; the right port turns off (P1, the hub, last).</li>
+<li>Port 2: PGOOD = 1, BTN_N follows the touch, IN1_N/IN2_N show the inputs, OFF_REQ is the only output, THERM_N.</li>
+<li>I²C soak: poll every 50 ms for ≥ 30 min, all ports loaded, converter at full load part of the time. Pass: 0 NAK, 0 bus errors, no false fault or button changes.</li>
+<li>Temperature sensors within ±2 °C of a thermocouple at the sensor.</li>
+</ol>
+<h3 id="sec-4-8"><span class="secno">4.8</span> Stage 7: ride-through bank</h3>
+<table class="short" id="tab-s7"><caption><span class="capno">Table 8.</span> Stage 7</caption>
+<thead>
+<tr>
+<th scope="col">Check</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bank charge at 24 V (TP3)</td>
+<td>To about VIN − 1 V in about 1 s; charge current ≤ 0.13 A</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> schematic page 4</td>
+</tr>
+<tr>
+<td>Cut the 24 V input at busy load</td>
+<td>Bus ≥ 4.75 V for ≥ 8.7 ms to the converter stop (model 10.6–11.5 ms new); 5V_SB ≥ 4.5 V</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-007</span>; TEST_PLAN</td>
+</tr>
+<tr>
+<td>Cut the 12 V input at busy load</td>
+<td>Record; model 1.2–2.1 ms</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-007</span></td>
+</tr>
+<tr>
+<td>Box off</td>
+<td>Bank does not discharge into VIN_PROT</td>
+<td>design</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-9"><span class="secno">4.9</span> Stage 8: 12 V converter and sync</h3>
+<table class="short" id="tab-s8"><caption><span class="capno">Table 9.</span> Stage 8</caption>
+<thead>
+<tr>
+<th scope="col">Check</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P9 output, no load</td>
+<td>12.0 V (up to 12.34 V at the tolerance corner)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #236, #237</td>
+</tr>
+<tr>
+<td>Start / stop</td>
+<td>Starts at 9.73 V; stops at 7.38 V; off whenever RUN is off</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #240, #241, #243</td>
+</tr>
+<tr>
+<td>Ripple at 9, 12 and 24 V in, and just below the board's own input cut-off measured in stage 3 (the working plan's 30 V is above the 29.0 V lowest cut-off)</td>
+<td>≤ 5 mV p-p after the ferrite; ≤ 25 mV before it</td>
+<td><span class="vs vs-T" title="target">[T]</span> TEST_PLAN v2 additions</td>
+</tr>
+<tr>
+<td>P9 current limit</td>
+<td>About 1.05–1.39 A. Ramp an electronic load slowly. Do not hard-short P9 in this stage: it has no output clamp; the short test is gate <span class="id">G-P9NEG</span></td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #265; <span class="id">INC-PWR-DS</span> known limitations</td>
+</tr>
+<tr>
+<td>P9 lock-out</td>
+<td>Opens at 15.66 V. Preconditions: check the TPS552872 VOUT, ISP and ISN absolute maximum ratings in its datasheet first; the 12 V converter disabled (box off, RUN_OFF active). Back-drive the eFuse input side (this tests the real divider tolerance) through 10 Ω, supply current limit ≤ 0.2 A, ramp to 17 V at most. Do not drive the OVLO node directly</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #267; Power Board design session, 6 Dec 2026</td>
+</tr>
+<tr>
+<td>Load step 0.1 → 0.5 A at 12 and 24 V, and at the lowest input at which the board still runs (ramp down from 12 V to just above the 7.38 V stop of the 12 V converter)</td>
+<td>One overshoot, settles within 0.5 ms</td>
+<td><span class="vs vs-T" title="target">[T]</span> TEST_PLAN</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-10"><span class="secno">4.10</span> Stage 9: thermal and EMC pre-scan</h3>
+<ul>
+<li>Thermal: see gate <span class="id">G-THERM</span>.</li>
+<li>EMC: near-field probe over L2/U1, inputs and cables; 400 kHz harmonics and 30–200 MHz. With a LISN, conducted emissions against EN 55032 class B. Fit the snubber R163/C148 only if switch-node peaks appear at 50–200 MHz.</li>
+<li>ESD: ±8 kV air on the button and connector shells. No latch-up; an “off” is acceptable only if one touch recovers.</li>
+</ul>
+<h2 id="sec-tp-gates"><span class="secno">5</span> Bench gates</h2>
+<p>These thirteen gates answer what the models could not (<span class="id">INC-PWR-AR</span>, “Open items”). Each has a fallback.</p>
+<table id="tab-gates"><caption><span class="capno">Table 10.</span> Bench gates</caption>
+<thead>
+<tr>
+<th scope="col">Gate</th>
+<th scope="col">Set-up</th>
+<th scope="col">Pass</th>
+<th scope="col">Fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">G-LOOP5</span></td>
+<td>5 V loop with the motherboard and real cards, USB drive on P8, at 12 and 24 V</td>
+<td>Phase margin ≥ 45°, gain margin ≥ 6 dB <span class="vs vs-T" title="target">[T]</span>; model worst case 41.8–42.4° / 10.2–11.3 dB <span class="vs vs-E" title="estimated">[E]</span></td>
+<td>Change the value of the fitted feed-forward capacitor C1 (18 pF) to 15 or 22 pF</td>
+</tr>
+<tr>
+<td><span class="id">G-SYNC</span></td>
+<td>Scope TRIG (U8.2), U8 OUT, DITH/SYNC at 12 and 24 V, at the lowest running input (ramp down from 12 V) and just below the board's measured input cut-off (the 7 V and 30.2 V of the working plan are outside what every board can run at); 5 V at 0 and 4.5 A</td>
+<td>DITH/SYNC high 30–70 % (model 34–63 %); TPS552872 locked; no divide-by-2 or divide-by-3 locking</td>
+<td>Leave U8 unfitted (free-run 395 kHz) and repeat the audio beat check</td>
+</tr>
+<tr>
+<td><span class="id">G-VIA</span></td>
+<td>12 V in, 5 V at 4.5 A, 10 min; infrared camera on L1/C23</td>
+<td>The 2 vias at L1.1 ≤ 15 °C above the board next to them</td>
+<td>Owner decision at the bench (none defined yet)</td>
+</tr>
+<tr>
+<td><span class="id">G-OVLO</span></td>
+<td>Raise +5V with a lab supply on TP4, converter off</td>
+<td>Ports open at 5.64–5.86 V and close at ≥ 5.13 V; note whether all close at once and any bus dip</td>
+<td>Owner decision at the bench (none defined yet)</td>
+</tr>
+<tr>
+<td><span class="id">G-SYNC400</span></td>
+<td>Audio board fitted; ports off</td>
+<td>Phantom boost locked to 400 kHz; current into J4 pin 6 ≤ 1.1 mA</td>
+<td>Owner decision with the audio board design (none defined yet)</td>
+</tr>
+<tr>
+<td><span class="id">G-HDD</span></td>
+<td>2.5-inch drive on the <span class="id">USB-A</span> port</td>
+<td>Spins up first time 10/10; limit minimum 1.30 A [C #144]</td>
+<td>Owner decision (none defined yet)</td>
+</tr>
+<tr>
+<td><span class="id">G-HOTSTART</span></td>
+<td>Board at 85 °C; plug 25.2 V in 10 times</td>
+<td>Ramp 6–16 ms; in-rush ≤ 0.6 A; Q3/Q5 on-resistance unchanged</td>
+<td>Owner decision (none defined yet)</td>
+</tr>
+<tr>
+<td><span class="id">G-CLAMP</span></td>
+<td>Hard short (relay or FET) at the socket pin of P1, P6, P7 at full load; scope OUTn, short ground spring</td>
+<td>Negative peak never below −1.5 V (expected about −1.0 to −1.2 V); eFuse restarts normally</td>
+<td>Owner decision (none defined yet)</td>
+</tr>
+<tr>
+<td><span class="id">G-BROWN</span></td>
+<td>Ramp the input 24 → 2.0 V over 3 s, hold 10 s, back over 3 s; box on, and box switched off</td>
+<td>POR_RC low while 5V_SB &lt; 3.0–3.15 V; released 130–270 ms after; box back on with no fault</td>
+<td>Document “touch the button after a deep brown-out” (the option before the supervisor)</td>
+</tr>
+<tr>
+<td><span class="id">G-THERM</span></td>
+<td>Closed box at 40 °C ambient (harsher than the 35 °C room of the model) or a heated box, fan at its firmware speed (the product state): 5 A for 1 h, then 6 A for 1 h (the cards' coincident radio peaks can reach about 6.2 A, and the 5 V average with two S31 Cards is estimated at 4.3–4.8 A <span class="vs vs-E" title="estimated">[E]</span>). One extra 5 A run with the fan unplugged, for information (pass: no shutdown or reset). Thermocouples on the top copper 1 mm from the U1 package (the glued heatsink covers the case top), on the heatsink base (for model correlation), on L2 and on C24/C15/C45</td>
+<td>No shutdown or reset; U1 junction ≤ 125 °C, estimated as Tj = T(board, 1 mm from U1) + 17 °C/W × U1 loss, with the loss from the measured efficiency (ψJB method, TI SPRA953; ψJB 15–19 °C/W) [C/D]. Fan at its firmware speed for the pass/fail runs. Judge the bank life on the busy closed-box run, not on the 6 A or heated-box runs (in a 70 °C box the cans sit at about 70 °C by construction). Model, 40 °C room: 6 A fan on 98 °C (pessimistic 129 °C); 6 A fan failed 109 °C (140 °C); 5 A fan failed 96 °C (120 °C); 70 °C heated box, 6 A, fan off 120 °C (up to 151 °C). All below the 158 °C shutdown [E, <span class="id">PWR-SIM-011</span>]. The TMP112 next to U1 (U5) reads 11–47 K below the U1 junction; fit the model to the measurement</td>
+<td>More copper or gap pad, bigger converter, or a second 5 V converter</td>
+</tr>
+<tr>
+<td><span class="id">G-P9NEG</span></td>
+<td>After stage 8: a relay- or FET-switched short at the far end of the P9 motherboard copper (or a hot unplug of the 12 V load), at about 1 A; scope OUT9 at the eFuse pin, ≥ 50 MHz, short ground spring</td>
+<td>Record the negative peak and duration; the eFuse restarts normally and nothing else resets. Compare with the 5 V clamp results of <span class="id">G-CLAMP</span></td>
+<td>A clamp on the motherboard side</td>
+</tr>
+<tr>
+<td><span class="id">G-P1OV</span></td>
+<td>Motherboard fitted on J4, its P1 at the busy load; converter off; +5V fed on TP4 from a lab supply through a switch that steps it from 5.5 V to 7 V as fast as the set-up allows; scope P1_MB at the motherboard's TPS62825 input pins, ≥ 200 MHz, short ground spring</td>
+<td>Peak at P1_MB, ringing included, below 6.0 V (TPS62825 absolute maximum <span class="vs vs-D" title="datasheet">[D]</span>); model 5.79–5.89 V for 25–8 µF on P1_MB, without ringing <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>Owner decision with the motherboard design (more capacitance or a clamp on P1_MB); the same step is in the motherboard test plan</td>
+</tr>
+<tr>
+<td><span class="id">G-PEAKS</span></td>
+<td>Motherboard and real cards, S31 Cards at full radio power, 2.5-inch drive spinning up on the <span class="id">USB-A</span> port, P1 at its peak (DMX sending into 54 Ω); 12 and 24 V in; scope +5V</td>
+<td>No port trips, no reset, +5V recovers without a converter hiccup. All peaks together are 6.56 A against the converter's guaranteed 6.55 A <span class="vs vs-C" title="calculated">[C]</span>; this check is waived on paper (owner, 7 Dec 2026) and decided here</td>
+<td>Operating rule: no 2.5-inch drive with full radio power</td>
+</tr>
+</tbody>
+</table>
+<p>The heated-box gate is <strong>must-pass</strong>: its result decides whether the cards may use full radio power.</p>
+<h3 id="sec-5-1"><span class="secno">5.1</span> Review checks (planned tests, added 6 Dec 2026)</h3>
+<p>The design review of 6 Dec 2026 (Power Board design session, with an AI second opinion) added these planned tests. They are not yet run.</p>
+<table class="short" id="tab-review"><caption><span class="capno">Table 11.</span> Review checks</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Test</th>
+<th scope="col">Method</th>
+<th scope="col">Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">R-HOTPLUG</span></td>
+<td>24 V hot-plug with a long adapter cable</td>
+<td>Scope VIN_A1/VIN_A2 and VIN_PROT/VBANK while plugging in</td>
+<td>The bank stays below 35 V (the LM74800 cut-off at about 30 V sits upstream of the bank)</td>
+</tr>
+<tr>
+<td><span class="id">R-SYNCEDGE</span></td>
+<td>Sync clock edge cases</td>
+<td>Scope SYNC and the TPS552872 SW during the LM61460 start-up, during a 5 V overcurrent (hiccup), and with U8 unfitted</td>
+<td>Record the waveforms; compare with gate <span class="id">G-SYNC</span> (no pass limit set yet)</td>
+</tr>
+<tr>
+<td><span class="id">R-SHORT</span></td>
+<td>One port hard-shorted while the others run; all ports switching on together at full load</td>
+<td>Relay- or FET-switched short on one port; then start all ports at full load</td>
+<td>The +5V droop does not reset the other ports or trip anything else</td>
+</tr>
+<tr>
+<td><span class="id">R-SWITCH</span></td>
+<td>Dual-adapter switchover between 12 V and 24 V at full load</td>
+<td>Plug and unplug the second adapter in both directions</td>
+<td>Clean LM74800 reverse blocking; no reset</td>
+</tr>
+<tr>
+<td><span class="id">R-P9SAFE</span></td>
+<td>P9 far-end short and hot-unplug, done carefully</td>
+<td>Start at a low current with a scope on P9 OUT for the negative swing, before any full-current short (then gate <span class="id">G-P9NEG</span>)</td>
+<td>Record the negative peak at low current before the full-current short</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-tp-record"><span class="secno">6</span> Record per board and pass decision</h2>
+<p>A board passes when every row of stages 0–8 is inside its limit. Gates are recorded per design, on at least one board. Keep scope screenshots for: stage 2 load step, stage 3 cut-off, stage 4 short circuit, stage 7 ride-through and every gate. Name raw files <code>PWR-&lt;serial&gt;-&lt;stage or gate&gt;-&lt;yyyymmdd&gt;-&lt;n&gt;</code> and keep them with the test report.</p>
+<h2 id="sec-tp-diffs"><span class="secno">7</span> Differences from the working plan</h2>
+<p>The working plan <code>pcb/TEST_PLAN.md</code> grew from rev I. These items in it are older than the 6 Dec 2026 design; this document uses the newer value.</p>
+<table class="short" id="tab-diffs"><caption><span class="capno">Table 12.</span> Corrections against <code>pcb/TEST_PLAN.md</code></caption>
+<thead>
+<tr>
+<th scope="col">Item in the working plan</th>
+<th scope="col">Value used here</th>
+<th scope="col">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port-0 configuration 0xE7 (stage 6)</td>
+<td class="num">0xEF</td>
+<td>0xE7 hides FLT9 (VERIFICATION_REPORT, item H)</td>
+</tr>
+<tr>
+<td>I²C on J1101</td>
+<td>Through J4 pins 35/37/39</td>
+<td>J1101 was removed in v2</td>
+</tr>
+<tr>
+<td>P8 limit 1.20–1.61 A (R99 2.4 kΩ)</td>
+<td>1.30–1.76 A (2.2 kΩ)</td>
+<td>Decision D9</td>
+</tr>
+<tr>
+<td>Loop: “design predicts PM 52–67°, GM ≥ 8.5 dB”</td>
+<td>Worst case 41.8–42.4° / 10.2–11.3 dB</td>
+<td>7-slot loads and 16 V capacitors</td>
+</tr>
+<tr>
+<td>OVLO cut 5.60–5.90 V</td>
+<td>5.64–5.86 V</td>
+<td>0.1 % divider (decision D6)</td>
+</tr>
+<tr>
+<td>Hold-up “≥ 19 ms at 2 A” (rev I bank)</td>
+<td>≥ 8.7 ms at busy load on 24 V</td>
+<td>7-slot model; the 2 A figure was not re-derived for v2</td>
+</tr>
+<tr>
+<td>Standby “≤ 10 mA at 12 V”</td>
+<td>≤ 0.5 W; predicted 8–13 mA board-only</td>
+<td>The board-only estimate can exceed 10 mA</td>
+</tr>
+<tr>
+<td>S31 expander at 0x20 in the scan</td>
+<td>Not on this board</td>
+<td>Belongs to the card test</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-annex-a-blank-measurement-log">Annex A: Blank measurement log</h2>
+<p>Copy one log per board. Write the board serial number, date, room temperature and operator above the table. “Measured”, “Pass” and “Instrument / file” say “pending” until the test is done.</p>
+<table id="tab-log"><caption><span class="capno">Table 13.</span> Measurement log template</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Quantity</th>
+<th scope="col">Predicted</th>
+<th scope="col">Limit</th>
+<th scope="col">Measured</th>
+<th scope="col">Pass</th>
+<th scope="col">Instrument / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td>C139 and C140: C307331 in the final parts list, both fitted, no short to GND; or both replaced</td>
+<td>yes</td>
+<td>yes, before any input above 12 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Input power, box off, 24 V</td>
+<td>8–13 mA (board)</td>
+<td>≤ 21 mA</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>5V_SB</td>
+<td class="num">5.0 V</td>
+<td>4.85–5.15 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Converter start voltage</td>
+<td class="num">9.85 V</td>
+<td>9.0–10.5 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>+5V at 12 V and 24 V</td>
+<td class="num">5.000 V</td>
+<td>4.975–5.025 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Phase / gain margin, dummy load</td>
+<td>not modelled</td>
+<td>≥ 45° / ≥ 6 dB</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Input cut-off, J1 / J2</td>
+<td class="num">30.1 V</td>
+<td>29.0–31.5 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>In-rush ramp / peak</td>
+<td>10.1 ms / not modelled</td>
+<td>6.7–15.6 ms / ≤ 0.6 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Current limit P1</td>
+<td class="num">1.85 A</td>
+<td>1.59–2.15 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Current limit P2</td>
+<td class="num">1.01 A</td>
+<td>0.85–1.17 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Current limit P3</td>
+<td class="num">1.01 A</td>
+<td>0.85–1.17 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Current limit P4</td>
+<td class="num">1.01 A</td>
+<td>0.85–1.17 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Current limit P5</td>
+<td class="num">1.01 A</td>
+<td>0.85–1.17 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Current limit P6</td>
+<td class="num">1.85 A</td>
+<td>1.59–2.15 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Current limit P7</td>
+<td class="num">2.22 A</td>
+<td>1.91–2.58 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Current limit P8</td>
+<td class="num">1.52 A</td>
+<td>1.30–1.76 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Start delay P1</td>
+<td class="num">0 ms</td>
+<td>±5 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Start delay P2</td>
+<td class="num">16 ms</td>
+<td>±5 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Start delay P3</td>
+<td class="num">35 ms</td>
+<td>±5 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Start delay P4</td>
+<td class="num">75 ms</td>
+<td>±5 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Start delay P5</td>
+<td class="num">160 ms</td>
+<td>±5 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Start delay P6</td>
+<td class="num">350 ms</td>
+<td>±5 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Start delay P7</td>
+<td class="num">7.5 ms</td>
+<td>±5 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Start delay P8</td>
+<td class="num">0 ms</td>
+<td>±5 %</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Hold-to-off time</td>
+<td class="num">1.93 s</td>
+<td>1.36–3.36 s</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Trip: inputs off after TP8 drive</td>
+<td>not modelled for a direct drive (30–105 µs in a real converter fault)</td>
+<td>≤ 100 µs</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>I²C soak errors</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Ride-through, 24 V, busy</td>
+<td>10.6–11.5 ms</td>
+<td>≥ 8.7 ms</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>P9 voltage, no load</td>
+<td class="num">12.0 V</td>
+<td>≤ 12.34 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>12 V ripple after the ferrite</td>
+<td>not modelled</td>
+<td>≤ 5 mV p-p</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-LOOP5</span></td>
+<td>Phase / gain margin, real loads</td>
+<td>41.8–42.4° / 10.2–11.3 dB</td>
+<td>≥ 45° / ≥ 6 dB</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-SYNC</span></td>
+<td>DITH/SYNC duty</td>
+<td>34–63 %</td>
+<td>30–70 %, locked</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-VIA</span></td>
+<td>L1.1 via rise over board</td>
+<td>not modelled</td>
+<td>≤ 15 °C</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-OVLO</span></td>
+<td>Ports open / close</td>
+<td>5.733 V / ≥ 5.133 V</td>
+<td>5.64–5.86 V / ≥ 5.13 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-SYNC400</span></td>
+<td>Current into J4 pin 6</td>
+<td>≤ 1.06 mA</td>
+<td>≤ 1.1 mA</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-HDD</span></td>
+<td>Drive spin-ups</td>
+<td>10 of 10</td>
+<td>10 of 10</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-HOTSTART</span></td>
+<td>Ramp / in-rush at 85 °C</td>
+<td>6.7–15.6 ms</td>
+<td>6–16 ms / ≤ 0.6 A</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-CLAMP</span></td>
+<td>Negative peak at OUTn</td>
+<td>about −1.0 to −1.2 V</td>
+<td>not below −1.5 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-BROWN</span></td>
+<td>Box state after the sag</td>
+<td>running, no fault</td>
+<td>running, no fault</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-P9NEG</span></td>
+<td>Negative peak at OUT9 on a far-end short</td>
+<td>not modelled</td>
+<td>record; eFuse restarts</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">G-THERM</span></td>
+<td>U1 junction (board 1 mm from U1 + ψJB × loss), 6 A, fan at firmware speed</td>
+<td>98 °C (box air 55 °C, fan on); 109 °C (fan failed, 40 °C room); 120 °C (70 °C heated box, fan off)</td>
+<td>≤ 125 °C, no reset</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-PWR-TP</span> revision 1.8, Preliminary, 2026-12-18.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-PWR-TP.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan</em> (<span class="id">INC-PWR-TP</span>, revision 1.8). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon reviewed drafts of this documentation for gaps and clarity; every number was checked against the design files, and none was taken from the AI review. Kyriakos Liarakos reviewed and decided every design choice and approves every release, and takes responsibility for the content. No measurements exist yet; values are calculated, simulated or from datasheets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+</body></html>

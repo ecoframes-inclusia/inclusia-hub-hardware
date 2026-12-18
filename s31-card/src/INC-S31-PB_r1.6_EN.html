@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-S31-PB rev 1.6: Inclusia Hub S31 Card v1.0.0-rc.1 - Product Brief</title>
+<meta name="author" content="Inclusia Hub design team (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-S31-PB rev 1.6"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-brief">
+
+<header class="briefhead">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Product brief</p>
+  <h1 class="title">Inclusia Hub S31 Card v1.0.0-rc.1 - Product Brief</h1>
+  <p class="briefid">INC-S31-PB rev 1.6 · <span class="status st-preliminary">Preliminary</span>
+   · Inclusia Hub S31 Card v1.0.0-rc.1 (silkscreen “INCLUSIA S31 CARD / REV A 2026-12”) · 2026-12-18</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>The S31 Card is the radio card of the Inclusia Hub. It carries two 2.4 GHz radio modules that send the Hub&#x27;s audio channels as Bluetooth LE Audio broadcasts, so that people can listen on their own earbuds, hearing aids or phones. Preliminary: the manufacturing order for five boards was submitted on 2026-12-13; the card is under development, and no value is measured yet.</p></section>
+</header>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-page1"><span class="secno">1</span> Page 1: Name, purpose and features</h2>
+<p><strong>Inclusia Hub S31 Card v1.0.0-rc.1</strong>: the plug-in card that sends the film's sound to the audience's own earbuds, hearing aids and phones by radio. The Hub is an open-source box for accessible cinema screenings.</p>
+<p><strong>Status: Preliminary. Manufacturing order submitted 2026-12-13; under development; no measured values.</strong></p>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Key features</h3>
+<ul>
+<li>Marks: <span class="vs vs-D" title="datasheet">[D]</span> from a datasheet or design document, <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-T" title="target">[T]</span> a design target; OPEN marks a question not settled yet. Nothing is measured yet.</li>
+<li>A Hub holds two S31 Cards. Each card has two module positions; each takes the <strong>Inclusia S31 module</strong> (with a 2.4 GHz amplifier) or the <strong>Espressif <span class="id">ESP32-S31-WROOM-3U</span></strong> (without one): same footprint and pins <span class="vs vs-D" title="datasheet">[D]</span>. The modules are fitted by hand.</li>
+<li>Each module has its own antenna socket; a thin cable runs to an antenna socket on the back of the Hub <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Power from the slot's 5 V: 0.425 A busy, 0.634 A peak per card <span class="vs vs-C" title="calculated">[C]</span>. A <span class="id">USB-C</span> port is for bench work only.</li>
+<li>An ID memory tells the Hub what card sits in the slot and how much power it needs <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ul>
+<h3 id="sec-1-2"><span class="secno">1.2</span> What the card does for a screening</h3>
+<p>Many people hear a film better when the sound goes straight into their ears, without the echo of the hall; others want another language or an audio description track. The S31 Card:</p>
+<ul>
+<li><strong>broadcasts the Hub's audio channels</strong> over Bluetooth LE Audio broadcast (marketed as Auracast™ broadcast audio), which newer hearing aids, earbuds and phones can receive, with no pairing and no limit on listeners;</li>
+<li><strong>carries several programmes at once</strong>: each module takes two channels, eight per Hub with two cards <span class="vs vs-C" title="calculated">[C]</span>;</li>
+<li><strong>is designed to keep the radios quiet until the Hub says “go”</strong> after every start <span class="vs vs-T" title="target">[T]</span> (the firmware is not written yet);</li>
+<li><strong>is open hardware</strong>: a cinema, a school or a community group can build, repair and adapt it.</li>
+</ul>
+<p>Range in a hall is not measured (OPEN); radio approval is OPEN (page 2). Block diagram: page 2.</p>
+<h2 id="sec-page2"><span class="secno">2</span> Page 2: Specifications, status and contacts</h2>
+<table class="short" id="tab-pbspec"><caption><span class="capno">Table 1.</span> Key specifications (from <span class="id">INC-S31-DS</span>; none measured yet)</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radio</td>
+<td>Bluetooth LE, 2402–2480 MHz, LE Audio broadcast; one u.FL antenna socket per module <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Transmit power at the socket</td>
+<td>Inclusia S31 module up to about +19 dBm <span class="vs vs-E" title="estimated">[E]</span>; Espressif module up to 19 dBm <span class="vs vs-D" title="datasheet">[D]</span>; venue setting lower, set by firmware <span class="vs vs-T" title="target">[T]</span></td>
+</tr>
+<tr>
+<td>Audio input</td>
+<td>Two TDM buses from the Hub; first firmware release planned at 8 channels × 16 bit, 6.144 MHz bit clock <span class="vs vs-T" title="target">[T]</span></td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Slot 5 V: 0.425 A busy, 0.634 A peak per card <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Size</td>
+<td>65.0 × 100.0 × 1.6 mm, 4 layers, 116 factory-placed parts plus the 2 modules <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<figure id="fig-pbblock"><svg role="img" aria-label="Simplified block diagram of the S31 Card in two bands, slot interface and radios above, power and USB below; the text version below gives the same content." focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 516" width="760" height="516" font-family="Inclusia Sans" font-size="10">
+  <title>S31 Card block diagram</title>
+  <defs>
+    <marker id="f1-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="516" fill="#ffffff"/>
+  <text x="12" y="20" font-weight="bold" font-size="11">Slot interface and radios</text>
+  <line x1="12" y1="316" x2="748" y2="316" stroke="#999" stroke-dasharray="1,3"/>
+  <text x="12" y="334" font-weight="bold" font-size="11">Power and USB</text>
+
+  
+  <rect x="12" y="30" width="150" height="270" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#000">
+    <text x="20" y="48" font-weight="bold">J101 slot header</text>
+    <text x="20" y="62">2 × 20, to the motherboard</text>
+    <text x="20" y="84">5 V: pins 2, 4</text>
+    <text x="20" y="99">slot 3.3 V: pins 1, 17</text>
+    <text x="20" y="114">I²C: pins 3, 5</text>
+    <text x="20" y="129">ID bus: pins 27, 28</text>
+    <text x="20" y="144">UART: in 8, out 10</text>
+    <text x="20" y="159">RESET_N 11, BOOT_N 13</text>
+    <text x="20" y="174">AUX1 37: module select</text>
+    <text x="20" y="189">INT_N 16: to the hub</text>
+    <text x="20" y="204">TDM A: pins 12, 35, 40</text>
+    <text x="20" y="219">TDM B: pins 18, 22, 29</text>
+    <text x="20" y="234">PRES_N 39: grounded</text>
+    <text x="20" y="249">7 more ground pins</text>
+    <text x="20" y="271">No other pin is used</text>
+  </g>
+
+  
+  <g stroke="#5b2c83" fill="#efe6f6">
+    <rect x="196" y="30" width="190" height="50" rx="4"/>
+    <rect x="196" y="92" width="190" height="62" rx="4"/>
+    <rect x="196" y="166" width="190" height="62" rx="4"/>
+    <rect x="196" y="240" width="190" height="62" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="204" y="47" font-weight="bold">U101 ID EEPROM</text>
+    <text x="204" y="61">AT24CS02, address 0x50</text>
+    <text x="204" y="74">on the ID bus, slot 3.3 V</text>
+    <text x="204" y="109" font-weight="bold">U102 and U103</text>
+    <text x="204" y="123">TCA9517 I²C buffer, then the</text>
+    <text x="204" y="136">TCA9555 expander at 0x24:</text>
+    <text x="204" y="149">module reset and release, D101</text>
+    <text x="204" y="183" font-weight="bold">Reset and boot</text>
+    <text x="204" y="197">U303, U403 open-drain buffers</text>
+    <text x="204" y="210">U302, U402 TPS3839 supervisors</text>
+    <text x="204" y="223">AUX1 picks module 1 or 2</text>
+    <text x="204" y="257" font-weight="bold">Data lines</text>
+    <text x="204" y="271">220 Ω on TDM A, TDM B, UART in</text>
+    <text x="204" y="284">UART out: open-drain AND</text>
+    <text x="204" y="297">INT_N: open-drain FETs</text>
+  </g>
+
+  
+  <rect x="410" y="30" width="330" height="270" rx="4" fill="#f4f8fc" stroke="#1f4e79"/>
+  <text x="418" y="44" font-weight="bold" fill="#1f4e79">Two module positions (modules hand-fitted)</text>
+  <g stroke="#1f4e79" fill="#dbe9f7">
+    <rect x="420" y="50" width="150" height="140" rx="4"/>
+    <rect x="580" y="50" width="150" height="140" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="428" y="66" font-weight="bold">U301: module 1</text>
+    <text x="428" y="80">Inclusia S31 module, or</text>
+    <text x="428" y="93">Espressif ESP32-S31-</text>
+    <text x="428" y="106">WROOM-3U</text>
+    <text x="428" y="122">TDM A and B, UART, EN</text>
+    <text x="428" y="135">power: 3V3_A</text>
+    <text x="428" y="148">status LED D302</text>
+    <text x="428" y="161">runs at power-up</text>
+    <text x="588" y="66" font-weight="bold">U401: module 2</text>
+    <text x="588" y="80">Inclusia S31 module, or</text>
+    <text x="588" y="93">Espressif ESP32-S31-</text>
+    <text x="588" y="106">WROOM-3U</text>
+    <text x="588" y="122">TDM A and B, UART, EN</text>
+    <text x="588" y="135">power: 3V3_B</text>
+    <text x="588" y="148">status LED D402</text>
+    <text x="588" y="161">held in reset until the</text>
+    <text x="588" y="174">expander releases it</text>
+  </g>
+  <g stroke="#b00020" fill="#ffffff" stroke-dasharray="4,2">
+    <rect x="440" y="210" width="130" height="80" rx="4"/>
+    <rect x="600" y="210" width="130" height="80" rx="4"/>
+  </g>
+  <g fill="#000" font-size="9">
+    <text x="447" y="225" font-weight="bold">Off the card</text>
+    <text x="447" y="239">u.FL socket on the module</text>
+    <text x="447" y="252">pigtail, 150 or 200 mm</text>
+    <text x="447" y="265">SMA socket, rear panel</text>
+    <text x="447" y="278">2.4 GHz antenna, 1.9 dBi</text>
+    <text x="607" y="225" font-weight="bold">Off the card</text>
+    <text x="607" y="239">u.FL socket on the module</text>
+    <text x="607" y="252">pigtail, 150 or 200 mm</text>
+    <text x="607" y="265">SMA socket, rear panel</text>
+    <text x="607" y="278">2.4 GHz antenna, 1.9 dBi</text>
+  </g>
+
+  
+  <g stroke="#8a5a00" fill="#fdf0d5">
+    <rect x="12" y="430" width="150" height="70" rx="4"/>
+  </g>
+  <g stroke="#2e6b2e" fill="#e3f1df">
+    <rect x="196" y="340" width="190" height="70" rx="4"/>
+    <rect x="420" y="340" width="150" height="70" rx="4"/>
+    <rect x="580" y="340" width="150" height="70" rx="4"/>
+  </g>
+  <g stroke="#5b2c83" fill="#efe6f6">
+    <rect x="196" y="430" width="190" height="70" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="20" y="447" font-weight="bold">J201 USB-C (bench)</text>
+    <text x="20" y="461">service port, lid off</text>
+    <text x="20" y="474">U201 SRV05-4 ESD array</text>
+    <text x="20" y="487">VBUS and D+/D−</text>
+    <text x="204" y="357" font-weight="bold">U202 TPS2116 power mux</text>
+    <text x="204" y="371">input 1: slot 5 V (priority)</text>
+    <text x="204" y="384">input 2: USB VBUS</text>
+    <text x="204" y="397">output: card 5 V</text>
+    <text x="428" y="357" font-weight="bold">U203 TLV62569 buck</text>
+    <text x="428" y="371">3V3_A, 3.35 V: module 1,</text>
+    <text x="428" y="384">USB hub and card logic</text>
+    <text x="428" y="397">power LED D202</text>
+    <text x="588" y="357" font-weight="bold">U204 TLV62569 buck</text>
+    <text x="588" y="371">3V3_B, 3.35 V: module 2</text>
+    <text x="204" y="447" font-weight="bold">U501 CH334F USB hub</text>
+    <text x="204" y="461">3.3 V mode, on 3V3_A</text>
+    <text x="204" y="474">Y501 12 MHz crystal</text>
+    <text x="204" y="487">ports 1 and 2 to the modules</text>
+  </g>
+
+  
+  <g stroke="#1a1a1a" stroke-width="1.2" fill="none">
+    
+    <line x1="162" y1="55" x2="195" y2="55" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="123" x2="195" y2="123" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="197" x2="195" y2="197" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="271" x2="195" y2="271" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    
+    <line x1="386" y1="123" x2="409" y2="123" marker-end="url(#f1-ah)"/>
+    <line x1="386" y1="197" x2="409" y2="197" marker-end="url(#f1-ah)"/>
+    <line x1="386" y1="271" x2="409" y2="271" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    
+    <line x1="505" y1="190" x2="505" y2="209" marker-end="url(#f1-ah)"/>
+    <line x1="665" y1="190" x2="665" y2="209" marker-end="url(#f1-ah)"/>
+    
+    <polyline points="120,300 120,375 195,375" marker-end="url(#f1-ah)"/>
+    <polyline points="150,430 150,395 195,395" marker-end="url(#f1-ah)"/>
+    <line x1="386" y1="365" x2="419" y2="365" marker-end="url(#f1-ah)"/>
+    <polyline points="386,400 403,400 403,420 655,420 655,411" marker-end="url(#f1-ah)"/>
+    <line x1="430" y1="340" x2="430" y2="191" marker-end="url(#f1-ah)"/>
+    <line x1="590" y1="340" x2="590" y2="191" marker-end="url(#f1-ah)"/>
+    
+    <line x1="162" y1="465" x2="195" y2="465" marker-end="url(#f1-ah)"/>
+    <polyline points="386,480 752,480 752,120 741,120" marker-end="url(#f1-ah)"/>
+  </g>
+  <g fill="#000" font-size="9">
+    <text x="126" y="371">slot 5 V</text>
+    <text x="154" y="391">VBUS</text>
+    <text x="434" y="330">3V3_A</text>
+    <text x="594" y="330">3V3_B</text>
+    <text x="420" y="476">USB data to both modules (hub ports 1 and 2)</text>
+  </g>
+</svg><figcaption><span class="capno">Figure 1.</span> What the S31 Card connects</figcaption></figure>
+<p><strong>Text version.</strong></p>
+<ul>
+<li>The slot header J101 brings 5 V, the slot 3.3 V, control buses, a serial link, reset, boot, module select, an interrupt line and two digital audio buses.</li>
+<li>The ID memory U101 is read by the Hub. An expander (U103) behind a buffer (U102) holds module 1 in reset or releases module 2; supervisors hold each module in reset until its supply is good.</li>
+<li>The audio buses and the serial input reach both modules through 220 Ω resistors.</li>
+<li>Each module's antenna socket feeds a cable to the back panel and an antenna outside the box.</li>
+<li>Power: slot 5 V and <span class="id">USB-C</span> 5 V meet in a power switch (U202) that prefers the slot; two regulators (U203, U204) make a 3.3 V supply for each module.</li>
+<li>USB: the <span class="id">USB-C</span> port feeds a USB hub (U501) linked to both modules for bench programming.</li>
+</ul>
+<table class="short" id="tab-pbfacts"><caption><span class="capno">Table 2.</span> Status, licences, contact and citation</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>v1.0.0-rc.1 prototype. Preliminary. Manufacturing order submitted 2026-12-13; under development; no measured values. Firmware not written. Not for sale.</td>
+</tr>
+<tr>
+<td><strong>Radio approval</strong></td>
+<td>OPEN. The modules do all the transmitting, and neither type has a certificate that covers this use (<span class="id">INC-S31-DS</span>). No unit leaves the project before this is settled.</td>
+</tr>
+<tr>
+<td><strong>Licences and source</strong></td>
+<td>Hardware <span class="id">CERN-OHL-S-2</span>.0; documents CC <span class="id">BY-SA</span> 4.0; scripts MIT. The complete source is the EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk, with the order files. The stencil for hand-fitting the modules is not published yet (OPEN).</td>
+</tr>
+<tr>
+<td><strong>Contact</strong></td>
+<td>EcoFrames non-profit organisation, Greece, through the OSHWLab project page. Entered in EasyEDA Spark 2026.</td>
+</tr>
+<tr>
+<td><strong>How to cite</strong></td>
+<td>EcoFrames (2026). <em>Inclusia Hub S31 Card v1.0.0-rc.1 - Product Brief</em> (<span class="id">INC-S31-PB</span>, revision 1.6). EcoFrames non-profit organisation, Greece.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Words used.</strong> <em>LE Audio broadcast</em>: Bluetooth sound from one transmitter to any number of listeners, with no pairing. <em>Module</em>: a small ready-made radio board soldered onto the card. <em>u.FL</em>: a tiny push-on antenna socket. <em>TDM</em>: one wire set that carries several audio channels in turn. Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc.; the card is not qualified by Bluetooth SIG (OPEN).</p>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> Prototype for use inside the Inclusia Hub only. Fit and remove the card with the box switched off. Use only the antenna of the Hub's kit. Do not transmit with an Inclusia S31 module until the firmware has its transmit-power ceiling: too much drive destroys the module's amplifier. Read <span class="id">INC-S31-BG</span> before fitting the modules and <span class="id">INC-S31-TP</span> before the first power-up.</p>
+</aside>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-S31-PB</span> revision 1.6, Preliminary, 2026-12-18.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-S31-PB.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT. The complete hardware source is the EasyEDA Pro project shared on the OSHWLab page.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub S31 Card v1.0.0-rc.1 - Product Brief</em> (<span class="id">INC-S31-PB</span>, revision 1.6). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Product Brief</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-S31-PB rev 1.6</td></tr>
+ <tr><th scope="row">Document type</th><td>Product brief</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub S31 Card v1.0.0-rc.1 (silkscreen “INCLUSIA S31 CARD / REV A 2026-12”)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Inclusia Hub design team (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Independent AI-assisted review of revision 1.0, 13 Dec 2026 (REVIEW_r1.0.md); every point checked against the design files, Google Gemini 4 Neon and Gemini 4 Carbon: two independent reviews of revision 1.1, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the netlist, BOM and design log</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk (the complete design source)</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review (REVIEW_r1.0.md) applied: shortened toward two pages, firmware behaviour stated as intent, order status wording, complete-source statement</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-13</td><td>Preliminary</td><td>Gemini reviews (REVIEW_r1.2.md) applied: OPEN defined, build note in the warning and related documents, hand-fit stencil not yet published</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-15</td><td>Preliminary</td><td>r1.3: names aligned to the Inclusia naming standard 2026-12-14 (former names: S31 card Rev A, rev A2, INC-S31C). No technical change; schematic PDF re-exported with the new names</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: naming corrections after r1.3 (former names: see 1.3): company name EcoFrames non-profit organisation; Power Board written as its official name; “next board version” as in the other boards; official titles in the related documents. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-18</td><td>Preliminary</td><td>Related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-S31-DS</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet (the source of every number on page 2)</td><td>1.6</td></tr><tr><td>INC-S31-TP</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Bring-up and Test Plan</td><td>1.6</td></tr><tr><td>INC-S31-BG</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note</td><td>1.6</td></tr></tbody></table>
+</section>
+</body></html>

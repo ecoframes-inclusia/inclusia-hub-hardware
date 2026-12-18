@@ -1,0 +1,33 @@
+EcoFrames Inclusia Hub - Audio OUT Card v1.0.0-rc.1
+
+Copyright (C) 2026 EcoFrames non-profit organisation and contributors
+
+This source describes Open Hardware and is licensed under the
+CERN-OHL-S v2 (CERN Open Hardware Licence Version 2 - Strongly Reciprocal).
+The full licence text is in the file LICENSE and at
+https://ohwr.org/cern_ohl_s_v2.txt
+
+Covered Source: the schematic, PCB layout, Gerber and drill files, BOM,
+pick-and-place and 3D files of the Audio OUT Card.
+
+Source Location: https://oshwlab.com/info765/project_vvfmarmk
+(board "Audio OUT Card v1.0.0-rc.1")
+As this Notice specifies under section 4 of the licence, any Product made
+from this source, or from a modified version of it, must visibly and
+securely display this Source Location (or the Source Location of the
+modified source) on the Product, its packaging or its documentation.
+
+You may redistribute and modify this source and make Products using it
+under the terms of the CERN-OHL-S v2. This source is distributed WITHOUT
+ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY,
+SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the
+CERN-OHL-S v2 for applicable conditions.
+
+Names and logos: "Inclusia", "Inclusia Hub" and "EcoFrames" and their
+logos are not licensed by the CERN-OHL-S v2. Modified versions must not use
+them in a way that suggests they are the original design or are endorsed
+by EcoFrames.
+
+Documentation (PDFs, guides) is licensed separately under CC BY-SA 4.0,
+firmware under Apache-2.0 and apps/tools under MIT, as listed on the
+Source Location page.

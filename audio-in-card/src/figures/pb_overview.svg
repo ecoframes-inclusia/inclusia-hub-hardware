@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 252" width="680" height="252" font-family="Noto Sans, Arial, sans-serif" font-size="11">
+  <title>Audio IN Card: block diagram and overall size</title>
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b3d5c"/>
+    </marker>
+    <marker id="pp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a1240"/>
+    </marker>
+    <marker id="pc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a3d8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="252" fill="#ffffff"/>
+  <text x="2" y="14" font-size="12" font-weight="bold" fill="#0b3d5c">Block diagram</text>
+  <text x="540" y="14" font-size="12" font-weight="bold" fill="#0b3d5c">Overall size</text>
+
+  <!-- card edge -->
+  <rect x="82" y="22" width="378" height="226" fill="none" stroke="#3d4a55" stroke-width="1.2" stroke-dasharray="6,4"/>
+
+  <!-- sources outside the card -->
+  <g fill="#fdf0d5" stroke="#8a5a00">
+    <rect x="2" y="30" width="70" height="36" rx="3"/>
+    <rect x="2" y="76" width="70" height="50" rx="3"/>
+    <rect x="2" y="144" width="70" height="44" rx="3"/>
+    <rect x="2" y="196" width="70" height="44" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="8" y="45">Headset</text>
+    <text x="8" y="59">input 4</text>
+    <text x="8" y="91">XLR</text>
+    <text x="8" y="104">inputs 1–3</text>
+    <text x="8" y="117">(panel)</text>
+    <text x="8" y="158">12 V from</text>
+    <text x="8" y="171">slot J101</text>
+    <text x="8" y="184">≤ 0.25 A</text>
+    <text x="8" y="210">5 V from</text>
+    <text x="8" y="223">slot J101</text>
+    <text x="8" y="236">≤ 0.3 A</text>
+  </g>
+
+  <!-- blocks on the card -->
+  <g fill="#dbe9f7" stroke="#1f4e79">
+    <rect x="96" y="30" width="150" height="36" rx="3"/>
+    <rect x="96" y="76" width="150" height="50" rx="3"/>
+    <rect x="280" y="30" width="100" height="96" rx="3" stroke-width="1.6"/>
+  </g>
+  <rect x="96" y="144" width="150" height="44" rx="3" fill="#fbeef3" stroke="#8a1240"/>
+  <rect x="96" y="200" width="150" height="34" rx="3" fill="#e3f1df" stroke="#2e6b2e"/>
+  <rect x="290" y="144" width="124" height="46" rx="3" fill="#efe6f6" stroke="#5a3d8a"/>
+  <rect x="438" y="30" width="64" height="200" rx="3" fill="#fdf0d5" stroke="#8a5a00"/>
+
+  <g fill="#1a1a1a">
+    <text x="104" y="45">Mic bias and</text>
+    <text x="104" y="59">protection</text>
+    <text x="104" y="91">Protection, phantom</text>
+    <text x="104" y="104">feed and pad relay</text>
+    <text x="104" y="117">(× 3)</text>
+    <text x="288" y="47" font-weight="bold">Converter</text>
+    <text x="288" y="61">4 channels</text>
+    <text x="288" y="75">gain 0–42 dB</text>
+    <text x="104" y="162">Fuse and 48 V</text>
+    <text x="104" y="176">phantom supply</text>
+    <text x="104" y="221">3.3 V supply</text>
+    <text x="297" y="159">I/O expander:</text>
+    <text x="297" y="172">phantom, pads,</text>
+    <text x="297" y="185">lights; ID memory</text>
+    <text x="444" y="47" font-weight="bold">Slot</text>
+    <text x="444" y="61" font-weight="bold">header</text>
+    <text x="444" y="75" font-weight="bold">J101</text>
+    <text x="444" y="90">to the</text>
+    <text x="444" y="104">Hub</text>
+  </g>
+
+  <!-- audio and TDM: solid -->
+  <g stroke="#0b3d5c" stroke-width="1.4" fill="none">
+    <line x1="72" y1="48" x2="94" y2="48" marker-end="url(#pa)"/>
+    <line x1="72" y1="100" x2="94" y2="100" marker-end="url(#pa)"/>
+    <line x1="246" y1="48" x2="278" y2="48" marker-end="url(#pa)"/>
+    <line x1="246" y1="100" x2="278" y2="100" marker-end="url(#pa)"/>
+    <line x1="380" y1="86" x2="436" y2="86" marker-end="url(#pa)"/>
+    <line x1="436" y1="118" x2="382" y2="118" marker-end="url(#pa)"/>
+  </g>
+  <g fill="#0b3d5c">
+    <text x="386" y="80">TDM out</text>
+    <text x="386" y="112">clocks in</text>
+  </g>
+
+  <!-- power: thick -->
+  <g stroke="#8a1240" stroke-width="2.6" fill="none">
+    <line x1="72" y1="166" x2="94" y2="166" marker-end="url(#pp)"/>
+    <line x1="72" y1="217" x2="94" y2="217" marker-end="url(#pp)"/>
+    <line x1="171" y1="144" x2="171" y2="128" marker-end="url(#pp)"/>
+    <line x1="246" y1="217" x2="266" y2="217" marker-end="url(#pp)"/>
+  </g>
+  <g fill="#8a1240">
+    <text x="178" y="140">48 V, ≤ 47 mA</text>
+    <text x="270" y="213">3.3 V, ≤ 45 mA, to the</text>
+    <text x="270" y="227">converter and logic</text>
+  </g>
+
+  <!-- control: dashed -->
+  <g stroke="#5a3d8a" stroke-width="1.3" fill="none" stroke-dasharray="5,3">
+    <line x1="436" y1="176" x2="416" y2="176" marker-end="url(#pc)"/>
+    <polyline points="290,156 262,156 262,118 248,118" marker-end="url(#pc)"/>
+  </g>
+  <g fill="#5a3d8a">
+    <text x="444" y="200">I²C and</text>
+    <text x="444" y="213">ID bus in</text>
+  </g>
+
+  <!-- overall size, drawn 1 px per mm -->
+  <rect x="546" y="30" width="65" height="100" fill="#e3f1df" stroke="#2e6b2e" stroke-width="1.4"/>
+  <rect x="553" y="124" width="51" height="6" fill="#fff6e0" stroke="#8a5a00" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="578.5" y="105" text-anchor="middle" fill="#1a1a1a">J101</text>
+  <text x="578.5" y="118" text-anchor="middle" fill="#1a1a1a">slot</text>
+  <g stroke="#1a1a1a" stroke-width="1" fill="none">
+    <line x1="546" y1="142" x2="611" y2="142"/>
+    <line x1="546" y1="137" x2="546" y2="147"/>
+    <line x1="611" y1="137" x2="611" y2="147"/>
+    <line x1="622" y1="30" x2="622" y2="130"/>
+    <line x1="617" y1="30" x2="627" y2="30"/>
+    <line x1="617" y1="130" x2="627" y2="130"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="578.5" y="158" text-anchor="middle">65.0 mm</text>
+    <text x="628" y="78">100.0</text>
+    <text x="628" y="92">mm</text>
+  </g>
+
+  <!-- legend -->
+  <g fill="none">
+    <line x1="520" y1="186" x2="548" y2="186" stroke="#8a1240" stroke-width="2.6"/>
+    <line x1="520" y1="200" x2="548" y2="200" stroke="#0b3d5c" stroke-width="1.4"/>
+    <line x1="520" y1="214" x2="548" y2="214" stroke="#5a3d8a" stroke-width="1.3" stroke-dasharray="5,3"/>
+    <rect x="520" y="223" width="28" height="10" stroke="#3d4a55" stroke-width="1.2" stroke-dasharray="6,4"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="554" y="190">power</text>
+    <text x="554" y="204">audio and TDM</text>
+    <text x="554" y="218">control</text>
+    <text x="554" y="232">card edge</text>
+  </g>
+</svg>

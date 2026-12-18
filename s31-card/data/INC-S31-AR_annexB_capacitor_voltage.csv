@@ -1,0 +1,15 @@
+refs,part,lcsc,rated_v,net,normal_v,worst_case_v,worst_case_basis,ratio_rating_to_worst,result
+"C101 C102",100 nF 0402 X7R (Samsung CL05B104KO5NNNC),C1525,16,SLOT3V3,3.3,5.96,"[C] fault bound: the motherboard's per-slot 3.3 V buck shorted to its slot 5 V input, which reaches 5.96 V only in a 5 V converter failure [D slot standard v0.8.1 5.1]",2.7,PASS
+"C103 C104 C105 C106 C205 C302 C306 C307 C501 C503",100 nF 0402 X7R (Samsung CL05B104KO5NNNC),C1525,16,3V3_A,3.35,5.96,"[C] fault bound: buck U203 high side shorted, so CARD5V (at most 5.96 V) sits on the rail; normal maximum 3.554 V with the light-load offset (calc C2)",2.7,PASS
+"C207 C402 C406 C407",100 nF 0402 X7R (Samsung CL05B104KO5NNNC),C1525,16,3V3_B,3.35,5.96,"[C] fault bound: buck U204 high side shorted, so CARD5V (at most 5.96 V) sits on the rail; normal maximum 3.554 V (calc C2)",2.7,PASS
+C502,1 uF 0402 X5R (Samsung CL05A105KA5NQNC),C52923,25,3V3_A,3.35,5.96,"[C] fault bound as for 3V3_A above; normal maximum 3.554 V (calc C2)",4.2,PASS
+C201,1 uF 0402 X5R (Samsung CL05A105KA5NQNC),C52923,25,SLOT5V,5.06,5.96,"[D] slot 5 V reaches 5.06 V normally and 5.96 V only in a 5 V converter failure (slot standard v0.8.1 5.1)",4.2,PASS
+C202,1 uF 0402 X5R (Samsung CL05A105KA5NQNC),C52923,25,VBUS,5.25,5.8,"[T] USB hot-plug peak not calculated; bench test 1.9 limits it to 5.8 V (TPS2116 6 V absolute maximum) or the snubber R211 + C208 is fitted; even 11 V (twice 5.5 V) would leave 2.3x [C]",4.3,PASS (bench gate 1.9)
+"C203 C204 C206",10 uF 0805 X5R (Samsung CL21A106KAYNNNE),C15850,25,CARD5V,5.06,5.96,"[C] CARD5V is the slot 5 V (at most 5.96 V in a converter failure) or USB VBUS (5.8 V bench limit, test 1.9) through the TPS2116",4.2,PASS
+C301,22 uF 0805 X5R (Samsung CL21A226MAQNNNE),C45783,25,3V3_A,3.35,5.96,"[C] fault bound as for 3V3_A above; normal maximum 3.554 V (calc C2)",4.2,PASS
+C401,22 uF 0805 X5R (Samsung CL21A226MAQNNNE),C45783,25,3V3_B,3.35,5.96,"[C] fault bound as for 3V3_B above; normal maximum 3.554 V (calc C2)",4.2,PASS
+C303,1 uF 0402 X5R (Samsung CL05A105KA5NQNC),C52923,25,M1_EN,3.35,5.96,"[C] EN follows the supervisor output through 10 kOhm, so at most the 3V3_A rail (3.474 V static, 3.554 V with the light-load offset); fault bound 5.96 V as for 3V3_A",4.2,PASS
+C403,1 uF 0402 X5R (Samsung CL05A105KA5NQNC),C52923,25,M2_EN,3.35,5.96,"[C] EN follows the supervisor output through 10 kOhm, so at most the 3V3_B rail; fault bound 5.96 V as for 3V3_B",4.2,PASS
+C208,VBUS snubber capacitor (with R211),C1779 (planned),—,VBUS_SNB,—,—,"not fitted by design; fitted only if bench test 1.9 shows a VBUS peak above 5.8 V; check its rating against VBUS before fitting",—,n/a
+"C209 C210",12 pF feed-forward capacitors (buck U203 / U204),C1547 (planned),—,3V3_A to FB_A / 3V3_B to FB_B,—,—,not fitted by design (footprint only),—,n/a
+"C304 C305 C404 C405",22 pF USB filter capacitors (module USB D+ and D-),C1555 (planned),—,M1_USB_DP M1_USB_DN M2_USB_DP M2_USB_DN,—,—,not fitted by design (footprint only),—,n/a

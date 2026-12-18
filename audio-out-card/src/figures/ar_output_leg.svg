@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Noto Sans, Arial, sans-serif" font-size="11">
+  <title>One output channel of the Audio OUT Card, from the converter to the XLR pins</title>
+  <desc>The converter output pair feeds a filter stage that makes the hot leg; an inverter makes the cold leg. Each leg then passes a 22 ohm build-out resistor, a photorelay mute switch, node X with a clamp diode pair to ground and 12 V and a 100 kilohm bias to VMID, a 47 ohm surge resistor, the DC block of two 4.7 microfarad 100 V capacitors, node Y with a 22 kilohm bleeder to ground, and a ferrite with 1 nF to ground before the XLR pin. A text version is given in the document.</desc>
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b3d5c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="360" fill="#ffffff"/>
+  <text x="4" y="16" font-size="12" font-weight="bold" fill="#0b3d5c">One channel (CH1 shown; CH2 to CH8 are the same), with the reference designators of CH1</text>
+
+  <!-- row 1: converter, filter, inverter -->
+  <g fill="#e8f1f8" stroke="#0b3d5c">
+    <rect x="4" y="30" width="170" height="76" rx="3"/>
+    <rect x="220" y="30" width="200" height="76" rx="3"/>
+    <rect x="466" y="30" width="200" height="76" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="12" y="48" font-weight="bold">Converter U301 PCM1690</text>
+    <text x="12" y="64">outputs VOUT1P / VOUT1M,</text>
+    <text x="12" y="80">differential, 8 V p-p</text>
+    <text x="12" y="96">at full scale (VCC_A 5 V)</text>
+    <text x="228" y="48" font-weight="bold">Filter stage U401A (OPA1612)</text>
+    <text x="228" y="64">differential to single-ended,</text>
+    <text x="228" y="80">gain 0.8, 51 kHz, Q 0.70</text>
+    <text x="228" y="96">output: HOT</text>
+    <text x="474" y="48" font-weight="bold">Inverter U401B (OPA1612)</text>
+    <text x="474" y="64">10 kΩ / 10 kΩ, gain −1</text>
+    <text x="474" y="80">input: HOT</text>
+    <text x="474" y="96">output: COLD</text>
+  </g>
+  <g stroke="#0b3d5c" stroke-width="1.4" fill="none">
+    <line x1="174" y1="68" x2="218" y2="68" marker-end="url(#ar1)"/>
+    <line x1="420" y1="68" x2="464" y2="68" marker-end="url(#ar1)"/>
+    <line x1="320" y1="106" x2="320" y2="122"/>
+    <line x1="320" y1="122" x2="60" y2="122"/>
+    <line x1="60" y1="122" x2="60" y2="136" marker-end="url(#ar1)"/>
+  </g>
+  <text x="330" y="119" fill="#1a1a1a">HOT leg (the COLD leg from U401B runs the same chain)</text>
+
+  <!-- row 2: the leg chain -->
+  <g fill="#f3eefa" stroke="#5a3d8a">
+    <rect x="4" y="138" width="104" height="72" rx="3"/>
+    <rect x="124" y="138" width="104" height="72" rx="3"/>
+    <rect x="244" y="138" width="104" height="72" rx="3"/>
+    <rect x="364" y="138" width="104" height="72" rx="3"/>
+    <rect x="484" y="138" width="104" height="72" rx="3"/>
+    <rect x="604" y="138" width="112" height="72" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="10" y="156" font-weight="bold">Build-out</text>
+    <text x="10" y="172">R409, 22 Ω</text>
+    <text x="130" y="156" font-weight="bold">Mute switch</text>
+    <text x="130" y="172">K401 TLP172AM</text>
+    <text x="130" y="188">open = muted</text>
+    <text x="250" y="156" font-weight="bold">Node X</text>
+    <text x="250" y="172">D401 BAV99 to</text>
+    <text x="250" y="188">GND and 12V_A;</text>
+    <text x="250" y="204">100 kΩ to VMID</text>
+    <text x="370" y="156" font-weight="bold">Surge resistor</text>
+    <text x="370" y="172">R418, 47 Ω</text>
+    <text x="370" y="188">1206</text>
+    <text x="490" y="156" font-weight="bold">DC block</text>
+    <text x="490" y="172">C406 + C407,</text>
+    <text x="490" y="188">2 × 4.7 µF</text>
+    <text x="490" y="204">100 V X7S</text>
+    <text x="610" y="156" font-weight="bold">Node Y to pin</text>
+    <text x="610" y="172">R413 22 kΩ to GND,</text>
+    <text x="610" y="188">FB401, C410 1 nF</text>
+    <text x="610" y="204">→ J1401 pin 1</text>
+  </g>
+  <g stroke="#5a3d8a" stroke-width="1.4" fill="none">
+    <line x1="108" y1="174" x2="122" y2="174" marker-end="url(#ar1)"/>
+    <line x1="228" y1="174" x2="242" y2="174" marker-end="url(#ar1)"/>
+    <line x1="348" y1="174" x2="362" y2="174" marker-end="url(#ar1)"/>
+    <line x1="468" y1="174" x2="482" y2="174" marker-end="url(#ar1)"/>
+    <line x1="588" y1="174" x2="602" y2="174" marker-end="url(#ar1)"/>
+  </g>
+  <text x="4" y="230" fill="#1a1a1a">COLD leg: R410, K402, D402, R419, C408 + C409, R414, FB402, C411 → J1401 pin 2.</text>
+
+  <!-- bottom: supplies and notes -->
+  <rect x="4" y="244" width="210" height="110" rx="3" fill="#ffffff" stroke="#3d4a55" stroke-dasharray="4,3"/>
+  <g fill="#1a1a1a">
+    <text x="12" y="262" font-weight="bold">Supplies</text>
+    <text x="12" y="280">Op amps: 12V_A</text>
+    <text x="12" y="296">(slot 12 V through FB201)</text>
+    <text x="12" y="312">Reference: VMID, about 6 V</text>
+    <text x="12" y="328">(half of 12V_A, buffered)</text>
+    <text x="12" y="344">Converter: VCC_A 5.04 V, 3V3</text>
+  </g>
+  <rect x="226" y="244" width="490" height="110" rx="3" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#1a1a1a">
+    <text x="234" y="262" font-weight="bold">What the parts are for</text>
+    <text x="234" y="280">• Up to node X the leg lies between GND and 12V_A, centred on VMID.</text>
+    <text x="234" y="296">• The photorelay is on the op-amp side of the DC block: it never sees phantom DC.</text>
+    <text x="234" y="312">• Node X is held at VMID while muted, so unmuting gives no DC step.</text>
+    <text x="234" y="328">• Phantom fed back into an output: about 39.8 V across the DC block.</text>
+    <text x="234" y="344">• A short at the pin then: at most about 0.83 A for 0.44 ms, set by the 47 Ω.</text>
+  </g>
+</svg>

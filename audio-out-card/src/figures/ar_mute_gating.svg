@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="Noto Sans, Arial, sans-serif" font-size="11">
+  <title>Mute gating of the Audio OUT Card</title>
+  <desc>The 12 V supervisor U203 watches 12V_A and is also forced low by the global mute line MUTE_ALL_N. Its output SUP_OK drives Q201 and Q202, which switch the LED supply 12V_LED. Each channel's LED string runs from 12V_LED through 1.5 kilohm and the two photorelay LEDs to a transistor switched by that channel's expander output. A channel sounds only when 12 V is good, the global mute is released and its own bit is set. A text version is given in the document.</desc>
+  <defs>
+    <marker id="am1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b3d5c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="280" fill="#ffffff"/>
+  <g fill="#e8f1f8" stroke="#0b3d5c">
+    <rect x="4" y="20" width="150" height="70" rx="3"/>
+    <rect x="4" y="110" width="150" height="70" rx="3"/>
+    <rect x="190" y="50" width="150" height="90" rx="3"/>
+    <rect x="376" y="50" width="150" height="90" rx="3"/>
+    <rect x="562" y="20" width="154" height="150" rx="3"/>
+    <rect x="376" y="190" width="150" height="80" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="12" y="38" font-weight="bold">12V_A sense</text>
+    <text x="12" y="54">220 kΩ / 9.1 kΩ</text>
+    <text x="12" y="70">trip 9.80-10.60 V</text>
+    <text x="12" y="84">release ≤ 10.92 V</text>
+    <text x="12" y="128" font-weight="bold">MUTE_ALL_N</text>
+    <text x="12" y="144">expander P1.0</text>
+    <text x="12" y="160">10 kΩ pull-down:</text>
+    <text x="12" y="174">low = muted at reset</text>
+    <text x="198" y="68" font-weight="bold">Supervisor U203</text>
+    <text x="198" y="84">TPS3808G01, on 3V3</text>
+    <text x="198" y="100">RESET = SUP_OK</text>
+    <text x="198" y="116">release 12-28 ms</text>
+    <text x="198" y="132">after 12 V is good</text>
+    <text x="384" y="68" font-weight="bold">LED supply switch</text>
+    <text x="384" y="84">Q201 MMBT3904,</text>
+    <text x="384" y="100">Q202 SS8550</text>
+    <text x="384" y="116">output 12V_LED</text>
+    <text x="384" y="132">(off = all muted)</text>
+    <text x="570" y="38" font-weight="bold">Per channel (× 9)</text>
+    <text x="570" y="54">12V_LED → 1.5 kΩ →</text>
+    <text x="570" y="70">LED of K hot →</text>
+    <text x="570" y="86">LED of K cold →</text>
+    <text x="570" y="102">MMBT3904 → GND</text>
+    <text x="570" y="118">5.3-6.6 mA per string</text>
+    <text x="570" y="134">8 line channels and</text>
+    <text x="570" y="150">the headphone pair</text>
+    <text x="384" y="208" font-weight="bold">Expander U1301</text>
+    <text x="384" y="224">CH1_ON … CH8_ON (P0.0-P0.7),</text>
+    <text x="384" y="240">HP_ON (P1.4); 100 kΩ or</text>
+    <text x="384" y="256">10 kΩ pull-downs</text>
+  </g>
+  <g stroke="#0b3d5c" stroke-width="1.4" fill="none">
+    <line x1="154" y1="55" x2="188" y2="80" marker-end="url(#am1)"/>
+    <line x1="154" y1="145" x2="188" y2="115" marker-end="url(#am1)"/>
+    <line x1="340" y1="95" x2="374" y2="95" marker-end="url(#am1)"/>
+    <line x1="526" y1="95" x2="560" y2="95" marker-end="url(#am1)"/>
+    <line x1="526" y1="230" x2="600" y2="230"/>
+    <line x1="600" y1="230" x2="600" y2="172" marker-end="url(#am1)"/>
+  </g>
+  <text x="4" y="210" font-weight="bold" fill="#8a1240">A channel sounds only if</text>
+  <text x="4" y="226" fill="#1a1a1a">12 V is above the trip level, AND</text>
+  <text x="4" y="242" fill="#1a1a1a">MUTE_ALL_N = 1, AND its own bit = 1.</text>
+  <text x="4" y="258" fill="#1a1a1a">No power anywhere = no LED current</text>
+  <text x="4" y="274" fill="#1a1a1a">= photorelay open = muted.</text>
+</svg>

@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-HALL-TP rev 1.9: Inclusia Hub HALL Board v1.0.0-rc.1 - Bring-up and Test Plan</title>
+<meta name="author" content="HALL Board documentation session (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-HALL-TP rev 1.9"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Test plan</p>
+  <h1 class="title">Inclusia Hub HALL Board v1.0.0-rc.1 - Bring-up and Test Plan</h1>
+  <p class="subtitle">Bench stages, pass limits traced to their source, bench gates and a blank measurement log for v1.0.0-rc.1</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-HALL-TP</td></tr>
+    <tr><th scope="row">Revision</th><td>1.9</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>HALL Board v1.0.0-rc.1 (order files rev2b, 11 Dec 2026)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-18</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>How to power and test the first HALL Boards, one step at a time: unpowered checks, the USB-C start test that decides whether more boards may be ordered, the barrel input, then the hall-control functions on the motherboard and the power-input gates on the complete box. Every expected value is a prediction with its source; nothing is measured yet.</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub HALL Board v1.0.0-rc.1 - Bring-up and Test Plan</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-HALL-TP rev 1.9</td></tr>
+ <tr><th scope="row">Document type</th><td>Test plan</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>HALL Board v1.0.0-rc.1 (order files rev2b, 11 Dec 2026)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>HALL Board documentation session (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Hardware inspector session (bench bring-up guide of 11 Dec 2026, quoted here), Independent review by a separate Claude session, 13 Dec 2026 (REVIEW_r1.1.md), Google Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the design files, no number taken from a reviewer</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “HALL Board v1.0.0-rc.1”, https://oshwlab.com/info765/project_vvfmarmk</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review (Claude, 49 findings), fixes applied: 12 V limit on every input until the Power Board rework, stage 0/2 expected values for the barrel sense divider and the GND_IN2 link, J611/J610 continuity before power, jumper-swap and bench-supply steps, gate set-ups</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-13</td><td>Preliminary</td><td>Gemini 4 Neon + Gemini 4 Carbon review, fixes applied: wider safety list, USB-C exception to the bench-supply rule, stage 3 current limit, input 2 in EXT mode, relay contact check after the unbaked reflow, stage 8 prerequisite, T-PD-START probe points in two captures, gate list aligned with INC-HALL-AR, complete measurement log</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-14</td><td>Preliminary</td><td>Names aligned to the Inclusia naming standard 2026-12-14 (former names: HALL board, HALL Hall-control board, HALL mezzanine; EasyEDA documents HALL_mezzanine, HALL_PCB, sheets H1_HALL, H2_INPUTS; files as published in r1.2: SCH_HALL_mezzanine_2026-12-13.pdf, 3D_HALL_PCB_2026-12-13.step; the HALL design master inside the motherboard design project keeps these former names until its rename, so the published schematic comes from INC-HALL-SCH in the public project); stage 0 step 7 (Phoenix plug seating, continuity under tug, edge face) and a rear-panel plug check before stage 8</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: naming corrections after r1.3 (former names: see 1.3): this document states its own revision correctly; printed-mark sentence in INC-HALL-DS and INC-HALL-BG; Power Board and HALL Board written as official names; official titles in the citation and the related documents; company name EcoFrames non-profit organisation. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-15</td><td>Preliminary</td><td>r1.5: Power Board 12 V limit: wording aligned with INC-PWR-TP; withdrawn before release, because the parts change was not yet proven</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-15</td><td>Preliminary</td><td>r1.6: Power Board 12 V limit: it ends when C139 and C140 are confirmed as the 50 V parts in the final parts list of the order, or replaced. The parts list shows the 50 V parts (checked on 15 Dec 2026); the check on delivery stays. The limit itself is unchanged. INC-PWR-TP carries this step (revision 1.4 of this document said it did not)</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.7</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.8</td><td>2026-12-17</td><td>Preliminary</td><td>Related documents at their new revisions</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.9</td><td>2026-12-18</td><td>Preliminary</td><td>Related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-HALL-DS</td><td>Inclusia Hub HALL Board v1.0.0-rc.1 - Datasheet</td><td>1.9</td></tr><tr><td>INC-HALL-AR</td><td>Inclusia Hub HALL Board v1.0.0-rc.1 - Design Analysis and Verification Report</td><td>1.7</td></tr><tr><td>INC-PWR-TP</td><td>Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan</td><td>1.8</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-tp-intro"><span class="tnum">1</span> <span class="ttext">Introduction</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-1"><span class="tnum">1.1</span> <span class="ttext">Scope and objectives</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-2"><span class="tnum">1.2</span> <span class="ttext">Order of work in the box</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-3"><span class="tnum">1.3</span> <span class="ttext">Rules for every stage</span><span class="tpage">5</span></a></li><li class="toc1"><a href="#sec-tp-equipment"><span class="tnum">2</span> <span class="ttext">Equipment</span><span class="tpage">6</span></a></li><li class="toc1"><a href="#sec-tp-safety"><span class="tnum">3</span> <span class="ttext">Safety during tests</span><span class="tpage">7</span></a></li><li class="toc1"><a href="#sec-tp-stages"><span class="tnum">4</span> <span class="ttext">Bring-up stages</span><span class="tpage">8</span></a></li><li class="toc2"><a href="#sec-4-1"><span class="tnum">4.1</span> <span class="ttext">Stage 0: unpowered checks</span><span class="tpage">8</span></a></li><li class="toc2"><a href="#sec-4-2"><span class="tnum">4.2</span> <span class="ttext">Stage 1: USB-C start, HALL Board alone (gate T-PD-DB)</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-4-3"><span class="tnum">4.3</span> <span class="ttext">Stage 2: barrel input, HALL Board alone</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-4-4"><span class="tnum">4.4</span> <span class="ttext">Stage 3: on the motherboard, logic and I²C</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-4-5"><span class="tnum">4.5</span> <span class="ttext">Stage 4: relays</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-4-6"><span class="tnum">4.6</span> <span class="ttext">Stage 5: contact inputs</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-4-7"><span class="tnum">4.7</span> <span class="ttext">Stage 6: RS-232</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-4-8"><span class="tnum">4.8</span> <span class="ttext">Stage 7: DMX512</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-4-9"><span class="tnum">4.9</span> <span class="ttext">Stage 8: power inputs in the complete box</span><span class="tpage">12</span></a></li><li class="toc1"><a href="#sec-tp-gates"><span class="tnum">5</span> <span class="ttext">Bench gates</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-5-1"><span class="tnum">5.1</span> <span class="ttext">Review checks (planned)</span><span class="tpage">14</span></a></li><li class="toc1"><a href="#sec-tp-record"><span class="tnum">6</span> <span class="ttext">Record per board and pass decision</span><span class="tpage">15</span></a></li><li class="toc1"><a href="#sec-tp-diffs"><span class="tnum">7</span> <span class="ttext">Differences from the bench bring-up guide</span><span class="tpage">16</span></a></li><li class="toc1"><a href="#u-annex-a-blank-measurement-log"><span class="tnum"></span> <span class="ttext">Annex A: Blank measurement log</span><span class="tpage">17</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">19</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-tp-intro"><span class="secno">1</span> Introduction</h2>
+<aside class="callout important" role="note"><p><strong class="cw">Important:</strong> <strong>No measurements exist yet.</strong> Every “expected” value in this plan is a prediction: <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-D" title="datasheet">[D]</span> datasheet or design document, or <span class="vs vs-T" title="target">[T]</span> target. Results go into a separate test report (<span class="id">INC-HALL-TR-001</span>), never into this plan.</p>
+</aside>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Scope and objectives</h3>
+<p>This plan covers the first two assembled boards of v1.0.0-rc.1 (JLCPCB Standard assembly, all 113 parts fitted). It answers three questions:</p>
+<ol>
+<li>Does a <span class="id">USB-C</span> charger alone start the HALL Board (test <span class="id">T-PD-DB</span>)? <strong>Until it passes, no more HALL Boards are ordered</strong> [D, ORDER_NOTES, inspector <span class="id">H-01</span>].</li>
+<li>Does each board work as designed (stages 0–8)?</li>
+<li>Do the bench gates settle the points the design files could not (<a href="#sec-tp-gates">section 5</a>), so the design can be called v1.0.0?</li>
+</ol>
+<p>This plan collects the HALL Board part of the inspector's bench bring-up guide (11 Dec 2026), the bench tests named in the design decision log and the checks of the order on 13 Dec 2026. <a href="#sec-tp-diffs">section 7</a> lists where it differs from the guide.</p>
+<h3 id="sec-1-2"><span class="secno">1.2</span> Order of work in the box</h3>
+<p>Power Board first (<span class="id">INC-PWR-TP</span>), then the motherboard on the Power Board, then the HALL Board. Stages 0–2 of this plan need only the HALL Board; stages 3–7 need the motherboard with a test firmware; stage 8 needs the complete box.</p>
+<h3 id="sec-1-3"><span class="secno">1.3</span> Rules for every stage</h3>
+<ul>
+<li>Work through the stages in order. A step fails if a reading is outside its limit: stop, switch off, record, and find the cause before going on.</li>
+<li>Use a current-limited bench supply for every first power-up. The one exception is stage 1, which needs a <span class="id">USB-C</span> PD charger because only a PD source can give 20 V; run it only after stage 0 has passed and with nothing connected to J606, J608 or J611.</li>
+<li>Record the board serial number, date, room temperature, instrument and settings for every reading.</li>
+</ul>
+<h2 id="sec-tp-equipment"><span class="secno">2</span> Equipment</h2>
+<table class="short" id="tab-equip"><caption><span class="capno">Table 1.</span> Instruments and set-ups</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bench supply</td>
+<td>0–30 V with a current limit. Set its voltage limit to 24 V or less (the barrel jack and the box input range stop at 24 V), and to 12 V until C139 and C140 on the Power Board are confirmed as the 50 V parts or replaced (<a href="#sec-tp-safety">section 3</a>)</td>
+</tr>
+<tr>
+<td><span class="id">USB-C</span> chargers</td>
+<td>One <span class="id">USB-C</span> PD charger of 60 W or more (20 V, 3 A); one PD charger below 60 W (for example 45 W); one 5 V-only <span class="id">USB-C</span> charger</td>
+</tr>
+<tr>
+<td>Meters and scope</td>
+<td>Digital multimeter; 2-channel scope with short ground springs</td>
+</tr>
+<tr>
+<td>DMX</td>
+<td>A DMX tester, or a 120 Ω resistor across A–B and the scope</td>
+</tr>
+<tr>
+<td><span class="id">RS-232</span></td>
+<td>A loop-back plug (<span class="id">DE-9</span> pins 2–3 joined), or a USB-to-RS-232 adapter on a PC</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>Infrared camera or thermocouples</td>
+</tr>
+<tr>
+<td>Box parts</td>
+<td>Power Board and motherboard that passed their own bring-up; the motherboard test firmware; the two input leads (Micro-Fit 3.0, 2-way)</td>
+</tr>
+</tbody>
+</table>
+<p>Measure every net against the ground of its own domain: GND (motherboard), GND_IN1 (barrel), GND_IN2 (<span class="id">USB-C</span>) or GNDISO (DMX). The test pads TP601–TP615 are listed in <span class="id">INC-HALL-DS</span>.</p>
+<h2 id="sec-tp-safety"><span class="secno">3</span> Safety during tests</h2>
+<ul>
+<li>Every voltage on the HALL Board is 24 V or less (<span class="id">USB-C</span> 20 V), so there is no shock hazard. The hazards are a short or a reversed lead, hot parts (the eFuse U606, the relay coil resistors and any part in a fault can burn a finger), and a stressed electrolytic capacitor: C627 can vent if it is reversed or over-stressed, so keep your face away from it at the first <span class="id">USB-C</span> power-up.</li>
+<li><strong>Never plug or unplug J611 with power on.</strong> J611 has no key: turned by 180° it still plugs in and puts the 12 V line on ground. Screw all four standoff screws in before any power; the HALL Board connectors face the rear panel [D, inspector <span class="id">HP-02</span>].</li>
+<li><strong>Never apply an outside voltage to a contact input that is in INT mode</strong> (internal 12 V wetting fitted): −24 V from outside overloads its two 1 kΩ resistors (about 0.32 W in each 0.25 W part) [C, inspector <span class="id">H-07</span>].</li>
+<li><strong>No input above 12 V may reach the Power Board until C139 and C140 on it are confirmed as the 50 V parts in the final parts list of its order, or replaced.</strong> This covers every source: a 24 V barrel adapter, a bench supply set above 12 V, and <span class="id">USB-C</span> (20 V through J608). C139 sits on the input rail of the Power Board. The order files list a 16 V capacitor there (LCSC C1525), but the boards were ordered with the 50 V part: the manufacturer's order parts list of 15 Dec 2026 shows LCSC C307331 for C139 and C140. The assembled boards are not checked yet. The check on delivery is still needed: confirm that the final parts list still shows C307331 for both, check that both are fitted and that neither has a short to GND, and record it for each board. The parts carry no marking, so looking at the board does not show which part is fitted. If the list does not show C307331 for both, or if one of them was replaced by hand with an unknown part, treat them as 16 V parts and replace both (<span class="id">INC-PWR-TP</span>, stage 0 step 0). Until one of the two is done and recorded, power the box at 12 V only. HALL-alone tests (stages 0–2) do not involve the Power Board. Source: Power Board design record, inspector finding <span class="id">PWR-V1</span> of 11 Dec 2026, which the Power Board test plan carries as its stage 0 step 0 (<span class="id">INC-PWR-TP</span> r1.8) [D, bench guide A0].</li>
+<li>Relay contacts and inputs are for safety extra-low voltage only. Never connect mains.</li>
+<li>ESD: wrist strap and grounded mat.</li>
+</ul>
+<h2 id="sec-tp-stages"><span class="secno">4</span> Bring-up stages</h2>
+<h3 id="sec-4-1"><span class="secno">4.1</span> Stage 0: unpowered checks</h3>
+<ol>
+<li><strong>Look.</strong> The back silkscreen reads “INCLUSIA HUB HALL v1.0.0-rc.1”. C627 (47 µF can): “+” on the silk side marked “+”. K670/K680: pin-1 mark bottom-left (coil side, rotation 0). Diode bands and IC pin-1 dots as in the polarity table of ORDER_NOTES (“Check in JLC's assembly preview”). No solder bridges at U605 (0.4 mm-pitch QFN) and U606 [D, ORDER_NOTES; <span class="id">HALL-CHK-007</span>].</li>
+<li><strong>J611 on the underside</strong>: seated flat and perpendicular to the board, all 16 pins soldered from the top, no tilt [D, order remark J1].</li>
+<li><strong>Parts without a published reflow rating</strong> and the relays (245 °C limit): under a magnifier, no discoloured or cracked body, no lifted lead, full fillets: 1N4148W D630/D640/D670/D680/D690, 2N7002 Q605, C615/C616/C645, RN601–RN605, R662, K670/K680 [D, ORDER_NOTES reflow check]. The relays (MSL 3) and the 1N4148W diodes (listed by JLCPCB as MSL 3) were assembled without a bake: look in particular for cracked or bulged relay bodies [D, <span class="id">HALL-CHK-007</span>].</li>
+<li><strong>Resistance, meter both polarities</strong>, with the HALL Board not fitted to anything:</li>
+</ol>
+<table class="short" id="tab-s0"><caption><span class="capno">Table 2.</span> Stage 0 resistance checks</caption>
+<thead>
+<tr>
+<th scope="col">Between</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J611 pin 15 (PORT9), pins 13/14 (P1_MB), pin 9 (V3V3), each to J611 pin 1 (GND)</td>
+<td>not a short. A limit is OPEN: record the first board's values as the reference</td>
+<td>[D, bench guide D0]</td>
+</tr>
+<tr>
+<td>J605 pin 1 (VIN1) to pins 2/3 (GND_IN1)</td>
+<td>open (above 10 MΩ): the only part between them, D605, is not fitted. The 1 MΩ + 19.6 kΩ sense divider returns to GND (the motherboard ground), not to GND_IN1</td>
+<td>[D, netlist]</td>
+</tr>
+<tr>
+<td>J605 pin 1 (VIN1) to J611 pin 1 (GND)</td>
+<td>about 1.02 MΩ through D690, in one meter polarity only (the sense divider)</td>
+<td>[D, netlist]; <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>GND_IN1 (J606 pin 2) to GND (J611 pin 1)</td>
+<td>open: no link on the board</td>
+<td>[D, netlist]</td>
+</tr>
+<tr>
+<td>GND_IN2 (J608 pin 2) to GND</td>
+<td>below 10 kΩ in both meter polarities, but not 0 Ω: R663 (10 kΩ) in parallel with an anti-parallel Schottky pair (D691/D692), so one diode conducts either way; in diode-test mode a forward drop shows in both directions. C644 makes the reading drift at first</td>
+<td>[D, netlist]; <span class="vs vs-E" title="estimated">[E]</span></td>
+</tr>
+<tr>
+<td>J601 pins 1, 2, 3 (DMX side) to GND</td>
+<td>open: isolated side</td>
+<td>[D, netlist]</td>
+</tr>
+<tr>
+<td>J604 NO–COM of each relay</td>
+<td>open (relay off)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>J604 NC–COM of each relay</td>
+<td>below 1 Ω (contact resistance 100 mΩ maximum)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> HFD4</td>
+</tr>
+</tbody>
+</table>
+<ol start="5">
+<li><strong>Jumpers</strong> in the default INT position: JP630 and JP640 on 2–3, JP631 and JP641 on 2–3, JP632 and JP642 fitted [D, ORDER_NOTES].</li>
+<li><strong>Leads</strong>, buzz each before first use: HALL Board J606 to Power Board J1 and HALL Board J608 to Power Board J2, pin 1 to pin 1 (+), pin 2 to pin 2, no continuity between the two wires. A crossed J608 lead shorts the <span class="id">USB-C</span> source through D691/D692 and the J611 ground pins [D, <span class="id">INC-PWR-TP</span> stage 0]. DMX lead: J601 pin 1 to XLR pin 3, pin 2 to XLR pin 2, pin 3 to XLR pin 1 [D, ORDER_NOTES]. <span class="id">RS-232</span> lead: J602 pin 3 to <span class="id">DE-9</span> pin 2, pin 5 to pin 3, pin 9 to pin 5 (<span class="id">INC-HALL-DS</span>).</li>
+<li><strong>Phoenix plugs and the rear edge</strong> (J603, J604). Before fitting plugs: the board edge face under J603/J604/J605 is free of break-off-tab residue or burr; file it flush if needed. Push each plug (MC 1,5/x-ST-3,5, not -STF) fully home and check continuity from each screw terminal to the matching board net on every pin. With a wired, tightened plug, give a light tug along the cable and a side wiggle: continuity must hold on every pin throughout (beep or DMM min/max). The headers sit 0.13–0.19 mm inboard of the edge, so a plug seats slightly short; contact and grip are not affected [C, inspector phoenix-seat check].</li>
+</ol>
+<h3 id="sec-4-2"><span class="secno">4.2</span> Stage 1: <span class="id">USB-C</span> start, HALL Board alone (gate <span class="id">T-PD-DB</span>)</h3>
+<p>HALL Board on the bench, not on the motherboard, nothing on J606/J608, barrel jack empty. This is the first power test of the HALL Board [D, ORDER_NOTES item 3].</p>
+<table class="short" id="tab-s1"><caption><span class="capno">Table 3.</span> Stage 1</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Plug the 60 W (or larger) <span class="id">USB-C</span> PD charger into J607</td>
+<td>J608 pin 1 to pin 2: 20 V, within 19.0–21.0 V (USB PD fixed supply ±5 %), reached within about 0.1 s of the contract</td>
+<td>[D, bench guide D1; <span class="id">HALL-CALC-001</span>]; <span class="vs vs-C" title="calculated">[C]</span> ramp</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Same, TP611 (VBUS_PD) to TP613 (GND_IN2)</td>
+<td>20 V</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><strong>If J608 stays at 0 V or 5 V</strong></td>
+<td>STOP: the USB-C-only start does not work. Record, keep the board, report. The barrel input still works on its own; the fallback is a rework that feeds U605's VIN_3V3</td>
+<td>[D, inspector <span class="id">H-01</span>]</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>5 V-only <span class="id">USB-C</span> charger instead</td>
+<td>J608 stays at 0 V (eFuse off below 18.0 V)</td>
+<td>[C, <span class="id">HALL-CALC-002</span>]</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>Charger below 60 W (if it offers 20 V)</td>
+<td>J608 may show 20 V: the sink closes and CAP_MIS toggles; the box decides in stage 8</td>
+<td>[D, TPS25730; <span class="id">HALL-DEC-001</span>]</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>60 W charger, 1 minute, no load</td>
+<td>U605, U606 and C627 not warm</td>
+<td><span class="vs vs-E" title="estimated">[E]</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-3"><span class="secno">4.3</span> Stage 2: barrel input, HALL Board alone</h3>
+<p>Bench supply on J605 (centre +, 5.5 × 2.5 mm plug), limit 100 mA, <span class="id">USB-C</span> empty.</p>
+<table class="short" id="tab-s2"><caption><span class="capno">Table 4.</span> Stage 2</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>12 V on J605</td>
+<td>J606 pin 1 to pin 2 = the supply voltage; supply current about 0 (leakage only): the barrel sense divider returns to the motherboard ground, which is not connected in this stage</td>
+<td>[D, bench guide D1]; [D, netlist]</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>24 V on J605</td>
+<td>same, J606 = 24 V; supply current about 0</td>
+<td>[D, netlist]</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>J608 during 2.1/2.2</td>
+<td>0 V (the inputs are not joined on the HALL Board)</td>
+<td>[D, netlist]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-4"><span class="secno">4.4</span> Stage 3: on the motherboard, logic and I²C</h3>
+<p>Box off, Power Board bank discharged (<span class="id">INC-PWR-TP</span>). Fit the HALL Board on its four standoffs, connectors to the rear, all four screws in before power.</p>
+<p><strong>Before power, box unpowered, HALL Board fitted:</strong> measure PORT9 (at TP606, through the 0 Ω link R650), P1_MB (TP601) and V3V3 (TP602) each to GND (TP603): no short through the mated J611/J610 pair. This is the check that catches a J611 fitted turned by 180° [D, bench guide D0 step 3].</p>
+<p>Then power the box from the bench at <strong>12 V into the barrel jack J605</strong> (with the J606 lead fitted to the Power Board J1), with a current limit of 1 A (as for the first motherboard power-up, bench guide B3), <span class="id">USB-C</span> empty, motherboard test firmware running. 12 V keeps the box within the Power Board 12 V limit (<a href="#sec-tp-safety">section 3</a>) and below the VIN1_HI threshold.</p>
+<table class="short" id="tab-s3"><caption><span class="capno">Table 5.</span> Stage 3</caption>
+<thead>
+<tr>
+<th scope="col">Check</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Box supply current with the HALL Board fitted, against the same box without it</td>
+<td>rises by no more than the HALL Board's idle draw; a large rise is a short: stop</td>
+<td><span class="vs vs-T" title="target">[T]</span></td>
+</tr>
+<tr>
+<td>TP601 (P1_MB) to TP603 (GND)</td>
+<td>4.9–5.05 V (Power Board port P1)</td>
+<td>[D, bench guide A6]</td>
+</tr>
+<tr>
+<td>TP602 (V3V3)</td>
+<td>3.24–3.42 V (motherboard 3.3 V)</td>
+<td>[D, bench guide B3]</td>
+</tr>
+<tr>
+<td>TP606 (WET12V)</td>
+<td>12.0–12.34 V (Power Board port P9)</td>
+<td>[D, bench guide A6]</td>
+</tr>
+<tr>
+<td>I²C scan of the main bus</td>
+<td>0x76 and 0x4D now answer, in addition to the motherboard's own devices</td>
+<td>[D, bench guide C5, D2]</td>
+</tr>
+<tr>
+<td>“HALL present” input on the motherboard</td>
+<td>low</td>
+<td>[D, bench guide D2]</td>
+</tr>
+<tr>
+<td>Relays at power-up</td>
+<td>off (no click)</td>
+<td>[D, <span class="id">HALL-CHK-001</span> A4]</td>
+</tr>
+<tr>
+<td>U601 input port 0, contacts open, INT mode</td>
+<td>P02 and P03 read 1</td>
+<td>[C, netlist]</td>
+</tr>
+<tr>
+<td>U601 P12 (VIN1_HI), bench at 12 V on J605</td>
+<td>0 (12 V is below the 19.54 V lower threshold)</td>
+<td>[C, <span class="id">HALL-DEC-001</span> S-69n]</td>
+</tr>
+</tbody>
+</table>
+<p>Write the U601 output registers to 0, then configuration port 0 = 0xEC and port 1 = 0xFD (<span class="id">INC-HALL-DS</span>).</p>
+<h3 id="sec-4-5"><span class="secno">4.5</span> Stage 4: relays</h3>
+<table class="short" id="tab-s4"><caption><span class="capno">Table 6.</span> Stage 4</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>P00 = 1</td>
+<td>K670 clicks; J604 pins 1–2 (NO1–COM1) closed, pins 2–3 (COM1–NC1) open</td>
+<td>[D, netlist]</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>5 V current rise with one relay on</td>
+<td>about 47 mA</td>
+<td>[C, <span class="id">HALL-CALC-002</span>]</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>P00 = 0</td>
+<td>released; NC1–COM1 closed again</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Same with P01 for K680 (J604 pins 4–5–6)</td>
+<td>as 4.1–4.3</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>Both on, then switch the box off</td>
+<td>both relays drop out</td>
+<td>[D, <span class="id">HALL-DEC-001</span>]</td>
+</tr>
+<tr>
+<td>4.6</td>
+<td>Box on again. Switch each relay on and off 10 times, then measure NO–COM (relay on) and NC–COM (relay off) of each</td>
+<td>below 1 Ω each time, and no change between the first and the last reading (the relays were reflowed without a bake, stage 0 step 3)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> HFD4 (100 mΩ maximum contact resistance); record</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-6"><span class="secno">4.6</span> Stage 5: contact inputs</h3>
+<table class="short" id="tab-s5"><caption><span class="capno">Table 7.</span> Stage 5</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>INT mode (default jumpers): short J603 pins 1–2</td>
+<td>IN1_N (P02) reads 0; about 5.4 mA through the short</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Open the short</td>
+<td>P02 reads 1</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Same on J603 pins 3–4 for input 2 (P03)</td>
+<td>as 5.1–5.2</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Box off. Move input 1 to EXT (JP630 1–2, JP631 1–2) and <strong>remove JP632</strong>; check that JP632 is out. Then connect a second bench supply at 24 V, limit 50 mA: + on J603 pin 1, − on pin 2. Box on</td>
+<td>P02 reads 0; supply current about 11.4 mA</td>
+<td>[C, <span class="id">HALL-CALC-002</span>]</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>EXT mode, 5 V</td>
+<td>P02 reads 0 (venue range 5–24 V). The opto margin at 5 V is not checked on paper (<span class="id">INC-HALL-DS</span> limitation 13): a 1 at 5 V is a finding, not a board fault</td>
+<td>[T, ORDER_NOTES]; OPEN</td>
+</tr>
+<tr>
+<td>5.6</td>
+<td>Disconnect the outside supply first; box off; then restore the INT jumpers (JP630/JP631 on 2–3, JP632 fitted)</td>
+<td>never an outside voltage on an input in INT mode</td>
+<td>[C, <span class="id">HALL-CHK-001</span> <span class="id">H-07</span>]</td>
+</tr>
+<tr>
+<td>5.7</td>
+<td>Repeat 5.4–5.6 for input 2: JP640 1–2, JP641 1–2, JP642 removed; supply on J603 pin 3 (+) and pin 4 (−); restore JP640/JP641 on 2–3 and JP642 fitted afterwards</td>
+<td>P03 reads 0; supply current about 11.4 mA at 24 V</td>
+<td>[C, <span class="id">HALL-CALC-002</span>]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-7"><span class="secno">4.7</span> Stage 6: <span class="id">RS-232</span></h3>
+<p>Loop-back plug on the <span class="id">DE-9</span> at the end of the J602 lead. Firmware sends through SC16IS752 channel A at 9600 baud 8N1 [T, <span class="id">HALL-REQ-001</span>].</p>
+<table class="short" id="tab-s6"><caption><span class="capno">Table 8.</span> Stage 6</caption>
+<thead>
+<tr>
+<th scope="col">Check</th>
+<th scope="col">Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bytes sent</td>
+<td>come back unchanged, 100 of 100</td>
+</tr>
+<tr>
+<td>With a USB-to-RS-232 adapter on a PC instead</td>
+<td>text in both directions at 9600 8N1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-8"><span class="secno">4.8</span> Stage 7: DMX512</h3>
+<table class="short" id="tab-s7"><caption><span class="capno">Table 9.</span> Stage 7</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Do</th>
+<th scope="col">Expected</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.1</td>
+<td>DMX_DE = 0 (default)</td>
+<td>J601 A–B: driver off (high impedance)</td>
+<td>[D, <span class="id">HALL-CHK-001</span>]</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td>DMX_DE = 1, no frames</td>
+<td>idle “mark”: A above B</td>
+<td>[D, bench guide D2]</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td>Firmware sends DMX frames, 250 kbit/s 8N2, into a DMX tester or 120 Ω</td>
+<td>the tester shows the channel values that were sent</td>
+<td>[T, <span class="id">HALL-REQ-001</span>]</td>
+</tr>
+<tr>
+<td>7.4</td>
+<td>DC voltage between J601 pin 3 (GNDISO) and GND while running (the resistance check is in stage 0, with power off)</td>
+<td>floating: no fixed DC voltage, reading drifts with the meter</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-4-9"><span class="secno">4.9</span> Stage 8: power inputs in the complete box</h3>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> <strong>Stop before stage 8.</strong> Check, and write in the log (row <span class="id">S8-0</span>), that C139 and C140 on the Power Board are confirmed as the 50 V parts in the final parts list of its order, or replaced. Without this, do not plug <span class="id">USB-C</span>, do not raise the barrel above 12 V and do not set a bench supply above 12 V (<a href="#sec-tp-safety">section 3</a>).</p>
+</aside>
+<p>The HALL Board on the motherboard, both leads to the Power Board, the Power Board's C139 and C140 confirmed as the 50 V parts in the parts list, or replaced. These are the bench gates of <a href="#tab-gates">Table 10</a>.</p>
+<p>Once, with the enclosure rear panel fitted: plug and unplug the barrel adapter and each Phoenix plug. The panel opening must not push a plug off-axis or hold it short. The barrel adapter must be the supplied straight type (<span class="id">INC-HALL-DS</span>, limitation 12).</p>
+<h2 id="sec-tp-gates"><span class="secno">5</span> Bench gates</h2>
+<p>These gates answer what the design files could not (<span class="id">INC-HALL-AR</span>, “Open items and bench gates”). Each has a fallback.</p>
+<table class="short" id="tab-gates"><caption><span class="capno">Table 10.</span> Bench gates</caption>
+<thead>
+<tr>
+<th scope="col">Gate</th>
+<th scope="col">Set-up</th>
+<th scope="col">Pass</th>
+<th scope="col">Fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">T-PD-DB</span></td>
+<td>Stage 1: HALL Board alone, 60 W <span class="id">USB-C</span> charger, barrel empty</td>
+<td>J608 = 19.0–21.0 V</td>
+<td>Barrel only; rework to feed VIN_3V3; no further HALL Board order until solved</td>
+</tr>
+<tr>
+<td><span class="id">T-PD-START</span></td>
+<td>Complete box on <span class="id">USB-C</span> only (Power Board C139 and C140 confirmed in the parts list, or replaced). Two captures with the 2-channel scope, both probes referred to GND_IN2 at TP613 (never to GND): first VBUS (TP611) and PPHV (the + terminal of C627, marked “+” on the silk), then PPHV and VIN2 (TP612), each at plug-in</td>
+<td>the box starts; VBUS ringing stays below 22 V (U606 OVLO level); 28 V is U605's absolute maximum and has no margin, so any peak above 22 V is recorded as a finding</td>
+<td>Owner decision with the design session (none defined yet)</td>
+</tr>
+<tr>
+<td><span class="id">T-PD-EFOFF</span></td>
+<td>Box running on a 24 V barrel with <span class="id">USB-C</span> plugged; firmware sets P11 = 1, then 0</td>
+<td>VIN2 falls towards 0 V (it may decay slowly, because the Power Board's input diode blocks back-feed: record the time); on P11 = 0 it ramps back in about 0.1 s; no reset</td>
+<td>Owner decision (none defined yet)</td>
+</tr>
+<tr>
+<td><span class="id">T-PD-HANDOVER</span></td>
+<td>Box at about 50 W with a <strong>24 V</strong> barrel (VIN1_HI = 1) and <span class="id">USB-C</span> both plugged; pull and re-plug the barrel, then the <span class="id">USB-C</span>. Do not run it with a 12 V barrel: there firmware switches <span class="id">USB-C</span> off by rule 47, and a live change-over from a 12 V barrel is the known eFuse-limit case (<span class="id">INC-HALL-DS</span>, limitation 3)</td>
+<td>no reset, no card restart; the change-over rides on the Power Board bank (about 3.6 ms at 50 W <span class="vs vs-C" title="calculated">[C]</span>)</td>
+<td>Firmware keeps <span class="id">USB-C</span> cold (rule 47)</td>
+</tr>
+<tr>
+<td><span class="id">T-PD-HOT24</span></td>
+<td>24 V barrel and <span class="id">USB-C</span> both live; then a 12 V barrel</td>
+<td>24 V: P12 (VIN1_HI) = 1, <span class="id">USB-C</span> stays live. 12 V: P12 = 0, firmware switches <span class="id">USB-C</span> off. Flag rises at 21.26–22.31 V, falls at ≥ 19.54 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td><span class="id">USB-C</span> as a cold backup only</td>
+</tr>
+<tr>
+<td><span class="id">G-CAPMIS</span></td>
+<td>Box on a <span class="id">USB-C</span> charger below 60 W</td>
+<td>CAP_MIS (P05) toggles; firmware keeps the cards off and shows “charger under 60 W” within the 3 s watch</td>
+<td>Firmware fix</td>
+</tr>
+<tr>
+<td><span class="id">G-J611</span></td>
+<td>HALL Board fitted on the motherboard</td>
+<td>seats flat on all four standoffs; J611 does not bind; no gap at any standoff</td>
+<td>Re-seat J611 (reflow its pins with the HALL Board mated)</td>
+</tr>
+<tr>
+<td><span class="id">G-THERM</span></td>
+<td>Closed box, 1 h, both relays on, <span class="id">USB-C</span> at full load; infrared camera at the end</td>
+<td>U606 and every HALL Board part well below their limits; model 65.7 °C at U606 in a 35 °C room with the fan on [E, <span class="id">HALL-SIM-001</span>]</td>
+<td>Owner decision (none defined yet)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-5-1"><span class="secno">5.1</span> Review checks (planned)</h3>
+<table class="short" id="tab-review"><caption><span class="capno">Table 11.</span> Review checks from the design and order reviews</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Test</th>
+<th scope="col">Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">R-CROSS</span></td>
+<td>Before stage 8: buzz both input leads again after they are fitted in the box</td>
+<td>pin 1 to pin 1 on both; no crossed leads</td>
+</tr>
+<tr>
+<td><span class="id">R-RAILS</span></td>
+<td>After JLCPCB's assembly: look at the board edges where the rails were broken off</td>
+<td>no stub at the <span class="id">USB-C</span> tab or the rear connector faces; the <span class="id">USB-C</span> plug seats fully</td>
+</tr>
+<tr>
+<td><span class="id">R-ALARM</span></td>
+<td>Fire-alarm input (input 1 or 2 as chosen): open the contact</td>
+<td>firmware enters the alarm state within about 0.5 s, latched until staff reset it [T, owner 7 Dec 2026]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-tp-record"><span class="secno">6</span> Record per board and pass decision</h2>
+<p>A board passes when every row of stages 0–7 is inside its limit; rows marked “record only” are kept for the test report and do not decide a pass. Gates are recorded per design, on at least one board; <span class="id">T-PD-DB</span> on both boards. Keep scope screenshots for <span class="id">T-PD-START</span>, <span class="id">T-PD-EFOFF</span> and <span class="id">T-PD-HANDOVER</span>. Name raw files <code>HALL-&lt;serial&gt;-&lt;stage or gate&gt;-&lt;yyyymmdd&gt;-&lt;n&gt;</code> and keep them with the test report.</p>
+<h2 id="sec-tp-diffs"><span class="secno">7</span> Differences from the bench bring-up guide</h2>
+<table class="short" id="tab-diffs"><caption><span class="capno">Table 12.</span> Corrections against the inspector's bench bring-up guide of 11 Dec 2026 (part D, the HALL Board)</caption>
+<thead>
+<tr>
+<th scope="col">Item in the guide</th>
+<th scope="col">Value used here</th>
+<th scope="col">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“JLC does not fit J611 or the two relays”: solder J611 on the motherboard, wick the relay pads</td>
+<td>JLCPCB fits all 113 parts; check J611 squareness (stage 0, gate <span class="id">G-J611</span>)</td>
+<td>Standard assembly chosen on 13 Dec 2026</td>
+</tr>
+<tr>
+<td>D1 <span class="id">USB-C</span> test: expect 20 V</td>
+<td>19.0–21.0 V</td>
+<td>USB PD ±5 %, as used in the capacitor check</td>
+</tr>
+<tr>
+<td>No resistance table</td>
+<td><a href="#tab-s0">Table 2</a></td>
+<td>Netlist-based checks added; limits for the J611 rails stay OPEN</td>
+</tr>
+<tr>
+<td>D0 step 3: J611 to J610 continuity and no short through the mated pair</td>
+<td>Kept, in stage 3 before power</td>
+<td>no change</td>
+</tr>
+<tr>
+<td>A0: no Power Board input above 12 V before the C139/C140 rework</td>
+<td>Applied to every HALL Board test that reaches the Power Board, until C139 and C140 are confirmed as the 50 V parts or replaced (<a href="#sec-tp-safety">section 3</a>)</td>
+<td>The limit is unchanged. The parts list is checked first; the rework follows if the 50 V parts are not confirmed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-annex-a-blank-measurement-log">Annex A: Blank measurement log</h2>
+<p>Copy one log per board. Write the board serial number, date, room temperature and operator above the table. “Measured”, “Pass” and “Instrument / file” say “pending” until the test is done.</p>
+<table id="tab-log"><caption><span class="capno">Table 13.</span> Measurement log template</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Quantity</th>
+<th scope="col">Predicted</th>
+<th scope="col">Limit</th>
+<th scope="col">Measured</th>
+<th scope="col">Pass</th>
+<th scope="col">Instrument / file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td>J611 PORT9 to GND</td>
+<td>not a short</td>
+<td>OPEN: record as reference</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>J611 P1_MB to GND</td>
+<td>not a short</td>
+<td>OPEN: record as reference</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>J611 V3V3 to GND</td>
+<td>not a short</td>
+<td>OPEN: record as reference</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>GND_IN2 to GND</td>
+<td>below 10 kΩ, both polarities</td>
+<td>not 0 Ω</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>VIN1 (J605 pin 1) to GND_IN1</td>
+<td>open</td>
+<td>&gt; 10 MΩ</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>VIN1 to GND (J611 pin 1)</td>
+<td>about 1.02 MΩ, one polarity</td>
+<td>record</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>GND_IN1 to GND</td>
+<td>open</td>
+<td>open</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>J601 to GND</td>
+<td>open</td>
+<td>open</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>Relay NC–COM, both relays</td>
+<td>below 1 Ω</td>
+<td>below 1 Ω</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>Input leads J606/J608 buzzed, pin 1 to pin 1</td>
+<td>no crossing</td>
+<td>no crossing</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>J608, 60 W <span class="id">USB-C</span> charger (<span class="id">T-PD-DB</span>)</td>
+<td class="num">20 V</td>
+<td>19.0–21.0 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>J608, 5 V-only charger</td>
+<td class="num">0 V</td>
+<td>&lt; 1 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>J606 at 12 V / 24 V barrel</td>
+<td>12 V / 24 V</td>
+<td>= supply</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>No short through the mated J611/J610 (box off)</td>
+<td>no short</td>
+<td>no short</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>P1_MB (TP601)</td>
+<td class="num">5.0 V</td>
+<td>4.9–5.05 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>V3V3 (TP602)</td>
+<td class="num">3.3 V</td>
+<td>3.24–3.42 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>WET12V (TP606)</td>
+<td class="num">12.0 V</td>
+<td>12.0–12.34 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>I²C 0x76, 0x4D</td>
+<td>answer</td>
+<td>answer</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Relay 1 / relay 2 switch</td>
+<td>NO closed</td>
+<td>NO closed</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>5 V current per relay</td>
+<td class="num">47 mA</td>
+<td>record only</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Contact resistance after 10 cycles</td>
+<td>below 1 Ω</td>
+<td>below 1 Ω, stable</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Input 1 / input 2, INT short</td>
+<td>reads 0</td>
+<td>reads 0</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Input 1 / input 2, EXT 24 V current</td>
+<td class="num">11.4 mA</td>
+<td>record only</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Input 1, EXT 5 V</td>
+<td>reads 0</td>
+<td>record (OPEN margin)</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><span class="id">RS-232</span> loop-back</td>
+<td>100/100</td>
+<td>100/100</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>DMX frames on the tester</td>
+<td>as sent</td>
+<td>as sent</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td><span class="id">S8-0</span></td>
+<td>Power Board C139 and C140: 50 V parts confirmed in the parts list, or replaced</td>
+<td>yes</td>
+<td>yes, before any input above 12 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>G</td>
+<td><span class="id">T-PD-START</span>: VBUS, PPHV, VIN2 peaks</td>
+<td>below 22 V</td>
+<td>below 22 V; any peak above is a finding</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>G</td>
+<td><span class="id">T-PD-EFOFF</span>: VIN2 off and back on</td>
+<td>ramp about 0.1 s, no reset</td>
+<td>no reset</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>G</td>
+<td><span class="id">T-PD-HANDOVER</span>: pull and re-plug each input</td>
+<td>no reset</td>
+<td>no reset, no card restart</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>G</td>
+<td><span class="id">T-PD-HOT24</span> flag rise / fall</td>
+<td>21.26–22.31 V / ≥ 19.54 V</td>
+<td>21.26–22.31 V / ≥ 19.54 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>G</td>
+<td><span class="id">G-CAPMIS</span>: charger below 60 W</td>
+<td>cards off, message shown</td>
+<td>within the 3 s watch</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>G</td>
+<td><span class="id">G-J611</span>: seating on the standoffs</td>
+<td>flat, no gap</td>
+<td>flat, no gap</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>G</td>
+<td>U606 temperature, closed box (<span class="id">G-THERM</span>)</td>
+<td>65.7 °C (model)</td>
+<td>record only</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>R</td>
+<td><span class="id">R-CROSS</span>, <span class="id">R-RAILS</span>, <span class="id">R-ALARM</span></td>
+<td>as <a href="#tab-review">Table 11</a></td>
+<td>as <a href="#tab-review">Table 11</a></td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-HALL-TP</span> revision 1.9, Preliminary, 2026-12-18.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-HALL-TP.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub HALL Board v1.0.0-rc.1 - Bring-up and Test Plan</em> (<span class="id">INC-HALL-TP</span>, revision 1.9). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon and Gemini 4 Carbon reviewed these documents on 13 Dec 2026; each point was checked against the design files and no number was taken from them. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+</body></html>

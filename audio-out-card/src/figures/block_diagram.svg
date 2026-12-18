@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 640" width="700" height="640" font-family="Noto Sans, Arial, sans-serif" font-size="11">
+  <title>Audio OUT Card block diagram</title>
+  <defs>
+    <marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b3d5c"/>
+    </marker>
+    <marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a1240"/>
+    </marker>
+    <marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a3d8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="640" fill="#ffffff"/>
+
+  <!-- card edge (dashed); ports straddle it -->
+  <rect x="90" y="14" width="508" height="612" fill="none" stroke="#3d4a55" stroke-width="1.2" stroke-dasharray="6,4"/>
+
+  <!-- ===== ports, left: J101 signal and power pins ===== -->
+  <g fill="#fdf0d5" stroke="#8a5a00">
+    <rect x="4" y="24" width="92" height="78" rx="3"/>
+    <rect x="4" y="256" width="92" height="40" rx="3"/>
+    <rect x="4" y="306" width="92" height="40" rx="3"/>
+    <rect x="4" y="366" width="92" height="40" rx="3"/>
+    <rect x="4" y="444" width="92" height="40" rx="3"/>
+    <rect x="4" y="500" width="92" height="40" rx="3"/>
+    <rect x="4" y="566" width="92" height="54" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="10" y="39" font-weight="bold">J101</text>
+    <text x="10" y="53">pins 31, 32, 33</text>
+    <text x="10" y="67">TDM C BCLK,</text>
+    <text x="10" y="81">WS, DOUT in</text>
+    <text x="10" y="95">12.288 MHz</text>
+    <text x="10" y="271" font-weight="bold">pins 3, 5</text>
+    <text x="10" y="285">slot I²C</text>
+    <text x="10" y="321" font-weight="bold">pin 16</text>
+    <text x="10" y="335">INT_N out</text>
+    <text x="10" y="381" font-weight="bold">pins 27, 28</text>
+    <text x="10" y="395">ID bus</text>
+    <text x="10" y="459" font-weight="bold">pins 2, 4</text>
+    <text x="10" y="473">5 V</text>
+    <text x="10" y="515" font-weight="bold">pin 15</text>
+    <text x="10" y="529">12 V (jumper)</text>
+    <text x="10" y="581" font-weight="bold">pins 1, 17</text>
+    <text x="10" y="595">slot 3.3 V</text>
+    <text x="10" y="609">≤ 5 mA</text>
+  </g>
+
+  <!-- ===== ports, right: output and headphone headers ===== -->
+  <g fill="#fdf0d5" stroke="#8a5a00">
+    <rect x="588" y="24" width="108" height="40" rx="3"/>
+    <rect x="588" y="72" width="108" height="40" rx="3"/>
+    <rect x="588" y="120" width="108" height="40" rx="3"/>
+    <rect x="588" y="168" width="108" height="40" rx="3"/>
+    <rect x="588" y="218" width="108" height="54" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="594" y="39" font-weight="bold">J1401</text>
+    <text x="594" y="53">OUT1, OUT2</text>
+    <text x="594" y="87" font-weight="bold">J1402</text>
+    <text x="594" y="101">OUT3, OUT4</text>
+    <text x="594" y="135" font-weight="bold">J1403</text>
+    <text x="594" y="149">OUT5, OUT6</text>
+    <text x="594" y="183" font-weight="bold">J1404</text>
+    <text x="594" y="197">OUT7, OUT8</text>
+    <text x="594" y="233" font-weight="bold">J1201</text>
+    <text x="594" y="247">headphones</text>
+    <text x="594" y="261">L, R, GND</text>
+  </g>
+
+  <!-- ===== audio band ===== -->
+  <g fill="#dbe9f7" stroke="#1f4e79">
+    <rect x="110" y="24" width="68" height="78" rx="3"/>
+    <rect x="190" y="24" width="94" height="126" rx="3" stroke-width="1.6"/>
+    <rect x="296" y="24" width="114" height="126" rx="3"/>
+    <rect x="422" y="24" width="154" height="184" rx="3"/>
+    <rect x="296" y="218" width="190" height="64" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="116" y="39" font-weight="bold">R106–R108</text>
+    <text x="116" y="53">100 Ω</text>
+    <text x="116" y="67">series</text>
+    <text x="196" y="39" font-weight="bold">U301</text>
+    <text x="196" y="53" font-weight="bold">PCM1690</text>
+    <text x="196" y="67">8-channel DAC</text>
+    <text x="196" y="81">I²C 0x4E</text>
+    <text x="196" y="95">SCKI = BCK</text>
+    <text x="196" y="109">VCC_A, 3V3</text>
+    <text x="196" y="123">8 differential</text>
+    <text x="196" y="137">outputs</text>
+    <text x="302" y="39" font-weight="bold">Output stage ×8</text>
+    <text x="302" y="53">U401–U1101</text>
+    <text x="302" y="67">OPA1612</text>
+    <text x="302" y="81">MFB low-pass,</text>
+    <text x="302" y="95">gain 0.8, 51 kHz</text>
+    <text x="302" y="109">inverter makes</text>
+    <text x="302" y="123">the cold leg</text>
+    <text x="302" y="137">→ hot + cold</text>
+    <text x="428" y="39" font-weight="bold">Per leg (×16)</text>
+    <text x="428" y="53">22 Ω build-out</text>
+    <text x="428" y="67">TLP172AM photorelay</text>
+    <text x="428" y="81">mute (open = muted)</text>
+    <text x="428" y="95">BAV99 clamp, 100 kΩ</text>
+    <text x="428" y="109">bias to VMID</text>
+    <text x="428" y="123">47 Ω surge resistor</text>
+    <text x="428" y="137">DC block 2 × 4.7 µF 100 V</text>
+    <text x="428" y="151">22 kΩ bleeder</text>
+    <text x="428" y="165">ferrite + 1 nF to GND</text>
+    <text x="428" y="179">no shield pin: shield</text>
+    <text x="428" y="193">at the XLR only</text>
+    <text x="302" y="233" font-weight="bold">Headphone amp U1201</text>
+    <text x="302" y="247">NJM4556AM, gain −0.513, from</text>
+    <text x="302" y="261">OUT7/OUT8 hot; 47 Ω, photorelay</text>
+    <text x="302" y="275">K1201/K1202, 220 µF</text>
+  </g>
+
+  <!-- audio and TDM links (thin solid) -->
+  <g fill="none" stroke="#0b3d5c" stroke-width="1.2" marker-end="url(#ma)">
+    <line x1="96" y1="63" x2="108" y2="63"/>
+    <line x1="178" y1="63" x2="188" y2="63"/>
+    <line x1="284" y1="87" x2="294" y2="87"/>
+    <line x1="410" y1="87" x2="420" y2="87"/>
+    <line x1="576" y1="44" x2="586" y2="44"/>
+    <line x1="576" y1="92" x2="586" y2="92"/>
+    <line x1="576" y1="140" x2="586" y2="140"/>
+    <line x1="576" y1="188" x2="586" y2="188"/>
+    <line x1="486" y1="245" x2="586" y2="245"/>
+    <line x1="353" y1="150" x2="353" y2="216"/>
+  </g>
+
+  <!-- ===== control band ===== -->
+  <g fill="#ece6f5" stroke="#5a3d8a">
+    <rect x="110" y="256" width="96" height="54" rx="3"/>
+    <rect x="110" y="320" width="96" height="40" rx="3"/>
+    <rect x="110" y="370" width="96" height="40" rx="3"/>
+    <rect x="220" y="290" width="164" height="132" rx="3"/>
+    <rect x="398" y="290" width="178" height="132" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="116" y="271" font-weight="bold">U102</text>
+    <text x="116" y="285">TCA9517A</text>
+    <text x="116" y="299">I²C buffer</text>
+    <text x="116" y="335" font-weight="bold">U103</text>
+    <text x="116" y="349">open-drain INT</text>
+    <text x="116" y="385" font-weight="bold">U101 AT24CS02</text>
+    <text x="116" y="399">ID record 0x50</text>
+    <text x="226" y="305" font-weight="bold">U1301 TCA9535, 0x24</text>
+    <text x="226" y="319">I/O expander</text>
+    <text x="226" y="333">P0.0–P0.7: OUT1–8 on</text>
+    <text x="226" y="347">P1.0: global unmute</text>
+    <text x="226" y="361">P1.1: 12 V present (in)</text>
+    <text x="226" y="375">P1.2, P1.3: status LEDs</text>
+    <text x="226" y="389">P1.4: headphones on</text>
+    <text x="226" y="403">pull-downs = muted</text>
+    <text x="404" y="305" font-weight="bold">Mute drive</text>
+    <text x="404" y="319">U203 TPS3808 watches 12V_A:</text>
+    <text x="404" y="333">below 9.8–10.6 V, or global</text>
+    <text x="404" y="347">unmute = 0 → mute</text>
+    <text x="404" y="361">Q201, Q202 switch 12V_LED</text>
+    <text x="404" y="375">to the photorelay LEDs;</text>
+    <text x="404" y="389">one MMBT3904 per channel</text>
+    <text x="404" y="403">and one for the headphones</text>
+  </g>
+
+  <!-- control links (dashed) -->
+  <g fill="none" stroke="#5a3d8a" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#mc)">
+    <line x1="96" y1="276" x2="108" y2="276"/>
+    <polyline points="206,296 213,296 213,320 218,320"/>
+    <polyline points="158,256 158,166 237,166 237,152"/>
+    <polyline points="220,340 213,340 213,345 208,345"/>
+    <line x1="110" y1="326" x2="98" y2="326"/>
+    <line x1="96" y1="386" x2="108" y2="386"/>
+    <line x1="384" y1="340" x2="396" y2="340"/>
+    <line x1="540" y1="290" x2="540" y2="210"/>
+    <line x1="420" y1="290" x2="420" y2="284"/>
+  </g>
+  <text x="163" y="180" fill="#5a3d8a">I²C</text>
+  <text x="544" y="284" fill="#5a3d8a">mute</text>
+
+  <!-- ===== power band ===== -->
+  <g fill="#fbe3ea" stroke="#8a1240">
+    <rect x="110" y="444" width="140" height="40" rx="3"/>
+    <rect x="110" y="500" width="100" height="40" rx="3"/>
+    <rect x="110" y="566" width="140" height="40" rx="3"/>
+    <rect x="270" y="496" width="150" height="62" rx="3"/>
+    <rect x="270" y="568" width="150" height="48" rx="3"/>
+    <rect x="440" y="444" width="136" height="172" rx="3"/>
+  </g>
+  <g fill="#1a1a1a">
+    <text x="116" y="459" font-weight="bold">U201 AMS1117-3.3</text>
+    <text x="116" y="473">3V3: DAC VDD, logic</text>
+    <text x="116" y="515" font-weight="bold">FB201</text>
+    <text x="116" y="529">→ 12V_A</text>
+    <text x="116" y="581" font-weight="bold">U101, U102 side A</text>
+    <text x="116" y="595">only</text>
+    <text x="276" y="511" font-weight="bold">3 × 100 Ω pre-drop</text>
+    <text x="276" y="525" font-weight="bold">U202 TPS7A4901</text>
+    <text x="276" y="539">VCC_A about 5.04 V</text>
+    <text x="276" y="553">(DAC analogue)</text>
+    <text x="276" y="583" font-weight="bold">VMID: R215/R216,</text>
+    <text x="276" y="597">U204 buffer, about 6 V</text>
+    <text x="276" y="611">(half of 12V_A)</text>
+    <text x="446" y="459" font-weight="bold">12V_A feeds</text>
+    <text x="446" y="473">8 output stages</text>
+    <text x="446" y="487">VMID buffer</text>
+    <text x="446" y="501">headphone amp</text>
+    <text x="446" y="515">BAV99 clamp rail</text>
+    <text x="446" y="529">mute LED supply</text>
+    <text x="446" y="543">(12V_LED)</text>
+    <text x="446" y="557">12 V present divider</text>
+    <text x="446" y="571">supervisor sense</text>
+    <text x="446" y="585">DAC LDO (through</text>
+    <text x="446" y="599">the pre-drop)</text>
+  </g>
+
+  <!-- power links (thick) -->
+  <g fill="none" stroke="#8a1240" stroke-width="3" marker-end="url(#mp)">
+    <line x1="96" y1="464" x2="106" y2="464"/>
+    <line x1="96" y1="520" x2="106" y2="520"/>
+    <line x1="96" y1="586" x2="106" y2="586"/>
+    <line x1="210" y1="520" x2="266" y2="520"/>
+    <polyline points="258,520 258,592 266,592"/>
+    <polyline points="258,520 258,430 436,430 436,440"/>
+  </g>
+
+  <text x="300" y="633" fill="#3d4a55" font-size="10">Thick: power. Thin solid: audio and TDM. Dashed: control.</text>
+</svg>

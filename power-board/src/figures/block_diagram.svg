@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="Noto Sans, Arial, sans-serif" font-size="10">
+  <title>Power Board block diagram</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="470" fill="#ffffff"/>
+  <!-- legend -->
+  <g font-size="10">
+    <rect x="12" y="446" width="14" height="10" fill="#dbe9f7" stroke="#1f4e79"/><text x="31" y="455">Input and protection</text>
+    <rect x="160" y="446" width="14" height="10" fill="#e3f1df" stroke="#2e6b2e"/><text x="179" y="455">Converters</text>
+    <rect x="270" y="446" width="14" height="10" fill="#fdf0d5" stroke="#8a5a00"/><text x="289" y="455">Switched ports (eFuses)</text>
+    <rect x="440" y="446" width="14" height="10" fill="#efe6f6" stroke="#5b2c83"/><text x="459" y="455">Standby, logic and hub link</text>
+    <text x="640" y="455">Arrows: power flow</text>
+  </g>
+  <!-- inputs -->
+  <g stroke="#1f4e79" fill="#dbe9f7">
+    <rect x="12" y="40" width="108" height="56" rx="4"/>
+    <rect x="12" y="120" width="108" height="56" rx="4"/>
+    <rect x="148" y="70" width="130" height="76" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="20" y="58" font-weight="bold">J1 input 1</text><text x="20" y="73">12–24 V adapter</text><text x="20" y="88">7 A fuse, TVS</text>
+    <text x="20" y="138" font-weight="bold">J2 input 2</text><text x="20" y="153">12–24 V adapter</text><text x="20" y="168">7 A fuse, TVS</text>
+    <text x="156" y="88" font-weight="bold">2 × LM74800</text><text x="156" y="103">ideal diodes + switch</text><text x="156" y="118">off above 30.1 V</text><text x="156" y="133">no back-feed</text>
+  </g>
+  <line x1="120" y1="68" x2="146" y2="95" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="120" y1="148" x2="146" y2="122" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- VIN_PROT bus and bank -->
+  <rect x="306" y="70" width="128" height="76" rx="4" fill="#dbe9f7" stroke="#1f4e79"/>
+  <text x="314" y="88" font-weight="bold">VIN_PROT</text><text x="314" y="103">TVS SMAJ28A</text><text x="314" y="118">pi filter to VIN_BUCK</text><text x="314" y="133">slow in-rush ramp</text>
+  <line x1="278" y1="108" x2="304" y2="108" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <rect x="306" y="10" width="128" height="44" rx="4" fill="#dbe9f7" stroke="#1f4e79"/>
+  <text x="314" y="28" font-weight="bold">Ride-through bank</text><text x="314" y="43">3 × 470 µF, on while RUN</text>
+  <line x1="370" y1="54" x2="370" y2="68" stroke="#1a1a1a" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <!-- converters -->
+  <rect x="462" y="40" width="140" height="62" rx="4" fill="#e3f1df" stroke="#2e6b2e"/>
+  <text x="470" y="58" font-weight="bold">LM61460 buck</text><text x="470" y="73">+5V bus 5.00 V, 5 A</text><text x="470" y="88">402.5 kHz, forced PWM</text>
+  <rect x="462" y="118" width="140" height="62" rx="4" fill="#e3f1df" stroke="#2e6b2e"/>
+  <text x="470" y="136" font-weight="bold">TPS552872 buck-boost</text><text x="470" y="151">+12 V, 1 A, 395 kHz</text><text x="470" y="166">synced by TLC555</text>
+  <line x1="434" y1="96" x2="460" y2="76" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="434" y1="122" x2="460" y2="144" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="532" y1="102" x2="532" y2="116" stroke="#5b2c83" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+  <text x="538" y="112" font-size="9">sync</text>
+  <!-- ports -->
+  <rect x="630" y="20" width="120" height="96" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <text x="638" y="38" font-weight="bold">P1–P8 eFuses</text><text x="638" y="53">8 × TPS259470A</text><text x="638" y="68">1.0–2.2 A each (typ.)</text><text x="638" y="83">OVLO 5.73 V, clamps</text><text x="638" y="98">staggered start</text>
+  <rect x="630" y="128" width="120" height="56" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <text x="638" y="146" font-weight="bold">P9 eFuse</text><text x="638" y="161">12 V, 1.23 A (typ.)</text><text x="638" y="176">OVLO 15.7 V</text>
+  <line x1="602" y1="70" x2="628" y2="70" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="602" y1="150" x2="628" y2="150" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- socket -->
+  <rect x="630" y="222" width="120" height="98" rx="4" fill="#f2f2f2" stroke="#333"/>
+  <text x="638" y="240" font-weight="bold">J4 socket 2 × 20</text><text x="638" y="255">to the motherboard:</text><text x="638" y="270">P1–P9, 5V_SB,</text><text x="638" y="285">I²C, INT, presence,</text><text x="638" y="300">SYNC_400K clock</text>
+  <line x1="740" y1="184" x2="740" y2="220" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <polyline points="630,108 620,108 620,270 628,270" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- standby and logic -->
+  <rect x="148" y="230" width="150" height="62" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <text x="156" y="248" font-weight="bold">Standby 5 V (LM2936)</text><text x="156" y="263">5V_SB, always on</text><text x="156" y="278">from either input</text>
+  <line x1="66" y1="176" x2="66" y2="262" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="66" y1="262" x2="146" y2="262" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <rect x="326" y="230" width="190" height="96" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <text x="334" y="248" font-weight="bold">Button and fault logic</text><text x="334" y="263">74HC14, 74HC74, LM2903, TL431</text><text x="334" y="278">bus over-voltage trip 5.61 V</text><text x="334" y="293">→ both inputs latched off</text><text x="334" y="308">TLV803 supervisor on 5V_SB</text>
+  <line x1="298" y1="262" x2="324" y2="262" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="420" y1="230" x2="234" y2="148" stroke="#5b2c83" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+  <text x="300" y="196" font-size="9">RUN_OFF, RUN</text>
+  <rect x="148" y="340" width="150" height="56" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <text x="156" y="358" font-weight="bold">J3 front button</text><text x="156" y="373">touch switch, RGB ring</text><text x="156" y="388">ESD protected</text>
+  <line x1="298" y1="368" x2="380" y2="328" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#ah)"/>
+  <rect x="440" y="350" width="176" height="70" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <text x="448" y="368" font-weight="bold">Hub link</text><text x="448" y="383">TCA6424A expander 0x23</text><text x="448" y="398">4 × TMP112 sensors 0x48–0x4B</text><text x="448" y="413">faults, kills, PGOOD, button</text>
+  <line x1="616" y1="385" x2="690" y2="322" stroke="#5b2c83" stroke-width="1.2" stroke-dasharray="4 3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text x="652" y="370" font-size="9">I²C</text>
+</svg>

@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-PWR-AR rev 1.4: Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report</title>
+<meta name="author" content="Power Board documentation session (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-PWR-AR rev 1.4"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Design analysis report</p>
+  <h1 class="title">Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report</h1>
+  <p class="subtitle">What was checked and simulated before the first order of v1.0.0-rc.1, with every number traced to its source file</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-PWR-AR</td></tr>
+    <tr><th scope="row">Revision</th><td>1.4</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>Inclusia Hub Power Board v1.0.0-rc.1 (order files final7, 7 Dec 2026)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-18</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>Before ordering, the Power Board design was checked file by file and its behaviour was simulated in Python models: loop stability, start-up, ride-through, overloads, faults, brown-outs, heat and copper current. All 305 automated rule checks pass. This report lists each check, its result and the file that holds it. Nothing is measured yet; the bench gates are in INC-PWR-TP.</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-PWR-AR rev 1.4</td></tr>
+ <tr><th scope="row">Document type</th><td>Design analysis report</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub Power Board v1.0.0-rc.1 (order files final7, 7 Dec 2026)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Power Board documentation session (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Gemini 4 Neon (AI review of the drafts; no number taken from it), Independent adversarial design review of 6 Dec 2026 (sub-agent)</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-06</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>Power Board documentation session</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-07</td><td>Preliminary</td><td>final7 addendum: D28–D35 now C8598 B5819W SL, silkscreen labels re-laid out, copper unchanged; related documents at rev 1.1</td><td>Power Board design session</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-09</td><td>Preliminary</td><td>Thermal cross-check and heat-sink figures updated to the thermal report rev 1.1 (box CFD vents corrected for entry loss; enclosure Rev N as drawn): U1 design case 75.3 °C (71.0–94.7), five-sink set 75.3 → 73.7 °C; verdicts unchanged</td><td>Power Board design session</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-15</td><td>Preliminary</td><td>r1.3: names aligned to the Inclusia naming standard 2026-12-14 (former names: Power board, PWR Power Board; files Power_Board_v1.0.0-rc.1_schematic_A3.pdf, power_board_v1.0.0-rc.1_20261206_final6.step, Power_board_v1.0.0-rc.1_STEP.zip); official titles; company name EcoFrames non-profit organisation; related documents at their current revisions. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-18</td><td>Preliminary</td><td>Source line with the full project name and web address; wording of the release changed to rc1; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-STD-DOC</td><td>Inclusia board documentation standard</td><td>0.1</td></tr><tr><td>INC-PWR-DS</td><td>Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet</td><td>1.6</td></tr><tr><td>INC-PWR-TP</td><td>Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan</td><td>1.8</td></tr><tr><td>INC-PWR-BG</td><td>Inclusia Hub Power Board v1.0.0-rc.1 - Build and Ordering Note</td><td>1.5</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-summary"><span class="tnum">1</span> <span class="ttext">Summary</span><span class="tpage">5</span></a></li><li class="toc1"><a href="#sec-scope"><span class="tnum">2</span> <span class="ttext">Scope and method</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-2-1"><span class="tnum">2.1</span> <span class="ttext">Design state</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-2-2"><span class="tnum">2.2</span> <span class="ttext">Markers</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-2-3"><span class="tnum">2.3</span> <span class="ttext">How the tools were checked</span><span class="tpage">6</span></a></li><li class="toc1"><a href="#sec-filechecks"><span class="tnum">3</span> <span class="ttext">Design-file checks</span><span class="tpage">7</span></a></li><li class="toc1"><a href="#sec-analysis"><span class="tnum">4</span> <span class="ttext">Analysis by topic</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-loops"><span class="tnum">4.1</span> <span class="ttext">Control loop stability</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-soa"><span class="tnum">4.2</span> <span class="ttext">Start-up, in-rush and FET safe operating area</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-holdup"><span class="tnum">4.3</span> <span class="ttext">Ride-through</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-budget"><span class="tnum">4.4</span> <span class="ttext">Power budget and port shorts</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-faults"><span class="tnum">4.5</span> <span class="ttext">Fault behaviour</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-windows"><span class="tnum">4.6</span> <span class="ttext">Thresholds and their tolerance windows</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-stress"><span class="tnum">4.7</span> <span class="ttext">Stress and derating</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-thermal"><span class="tnum">4.8</span> <span class="ttext">Thermal</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-copper"><span class="tnum">4.9</span> <span class="ttext">Copper current capacity</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-logic"><span class="tnum">4.10</span> <span class="ttext">Logic and timing</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-sync"><span class="tnum">4.11</span> <span class="ttext">Clock synchronisation</span><span class="tpage">13</span></a></li><li class="toc1"><a href="#sec-decisions"><span class="tnum">5</span> <span class="ttext">Review findings and owner decisions</span><span class="tpage">15</span></a></li><li class="toc1"><a href="#sec-open"><span class="tnum">6</span> <span class="ttext">Open items and bench gates</span><span class="tpage">16</span></a></li><li class="toc1"><a href="#sec-limits"><span class="tnum">7</span> <span class="ttext">Limits of this evidence</span><span class="tpage">17</span></a></li><li class="toc1"><a href="#u-annex-a-evidence-register"><span class="tnum"></span> <span class="ttext">Annex A: Evidence register</span><span class="tpage">18</span></a></li><li class="toc1"><a href="#u-annex-b-the-305-rule-checks"><span class="tnum"></span> <span class="ttext">Annex B: The 305 rule checks</span><span class="tpage">19</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">20</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-summary"><span class="secno">1</span> Summary</h2>
+<p><strong>Result.</strong> The board as ordered (files final7; final6 with the same copper) matches its schematic copper for copper, and every simulation and rule check passes. An independent adversarial review found no defect that would stop the board working. It found one wrong part code, one weak via spot and nine robustness items; all were decided and, where changed, re-checked (<a href="#sec-decisions">section 5</a>).</p>
+<p><strong>What kind of evidence this is.</strong> This is a design freeze before fabrication, not a test report. The board is under development, with no measured values yet. The evidence has three kinds:</p>
+<ol>
+<li><strong>Checks of the design files</strong>: the schematic, the netlist, the bill of materials (BOM), the PCB and the Gerber files compared with each other and with design rules. These are exact.</li>
+<li><strong>Calculations and simulations</strong> with part tolerances and real load data. These are only as good as their models, so each one names its inputs.</li>
+<li><strong>Bench gates</strong>: the questions that only hardware can answer. They are listed in <a href="#sec-open">section 6</a> and are part of the test plan <span class="id">INC-PWR-TP</span>.</li>
+</ol>
+<table id="tab-key"><caption><span class="capno">Table 1.</span> Key results</caption>
+<thead>
+<tr>
+<th scope="col">Topic</th>
+<th scope="col">Result</th>
+<th scope="col">Marker and evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rule checks on the drawn values</td>
+<td>305 of 305 pass</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-001</span></td>
+</tr>
+<tr>
+<td>Mutation test: 8 deliberate errors planted</td>
+<td>8 of 8 caught, each naming the part</td>
+<td><span class="id">PWR-CHK-003</span></td>
+</tr>
+<tr>
+<td>Netlist re-extracted from the Gerbers</td>
+<td>MATCH: 0 opens, 0 shorts</td>
+<td><span class="id">PWR-CHK-006</span></td>
+</tr>
+<tr>
+<td>PCB design-rule check after save and reopen</td>
+<td>0 errors</td>
+<td><span class="id">PWR-CHK-007</span></td>
+</tr>
+<tr>
+<td>5 V loop, worst of the 7-slot load cases</td>
+<td>phase margin 41.8–42.4°, gain margin 10.2–11.3 dB</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-002</span></td>
+</tr>
+<tr>
+<td>12 V loop, all corners</td>
+<td>phase margin ≥ 68.9°, gain margin ≥ 13.3 dB</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-001</span>, <span class="id">PWR-SIM-003</span></td>
+</tr>
+<tr>
+<td>Input filter stability (Middlebrook)</td>
+<td>16.1 dB (≥ 6 dB)</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-001</span></td>
+</tr>
+<tr>
+<td>Input FET start-up SOA, 24 V worst corner</td>
+<td>1.49–1.62× (TI pass mark 1.3×)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-003</span></td>
+</tr>
+<tr>
+<td>Ride-through at 24 V</td>
+<td>about 16 ms typical, 10.6–11.5 ms busy</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-007</span></td>
+</tr>
+<tr>
+<td>Bus over-voltage latch</td>
+<td>inputs cut in about 30–105 µs; boards see ≤ 5.84 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-004</span></td>
+</tr>
+<tr>
+<td>Brown-out Monte Carlo, 180 runs</td>
+<td>all end running, none with a false fault</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-008</span></td>
+</tr>
+<tr>
+<td>Smallest 5 V budget margin</td>
+<td>0.05 A (P6 short, all others busy)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-001</span> #209</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-scope"><span class="secno">2</span> Scope and method</h2>
+<h3 id="sec-2-1"><span class="secno">2.1</span> Design state</h3>
+<ul>
+<li>EasyEDA Pro project “EcoFrames Inclusia Hub — One Screening for Everyone”, Power Board schematic and PCB as saved on 6 Dec 2026.</li>
+<li>Order files <code>gerber_20261206_final6.zip</code>, <code>bom_20261206_final6.csv</code> (110 lines, 105 LCSC codes, 421 assembled parts), <code>cpl_20261206_final6.csv</code> (439 placements including the not-fitted parts and test pads).</li>
+<li>The 6 Dec changes that this report covers: LM2903DR comparator, TLC555IDR one-shot, X7R input capacitors, the C149 filter, re-routing and thermal vias, eight Schottky output clamps (1N5819HW, changed to B5819W SL in final7), the TLV803 standby supervisor, 16 V bus capacitors, and the silkscreen name “v1.0.0-rc.1”.</li>
+</ul>
+<h3 id="sec-2-2"><span class="secno">2.2</span> Markers</h3>
+<p><span class="vs vs-C" title="calculated">[C]</span> calculated from stated inputs, <span class="vs vs-E" title="estimated">[E]</span> estimated by simulation or model, <span class="vs vs-D" title="datasheet">[D]</span> from a part datasheet, <span class="vs vs-T" title="target">[T]</span> a target. A number without a marker is a count or a file fact.</p>
+<h3 id="sec-2-3"><span class="secno">2.3</span> How the tools were checked</h3>
+<ul>
+<li>Each check script was itself tested. The mutation test planted 8 wrong values or connections in a copy of the design; the rule checks caught all 8 (<code>verification_20261206/mutation_test.txt</code>).</li>
+<li>The Gerber netlist tool was given two broken inputs on purpose: without plated holes it found 93 opens; with the top copper grown by 0.1 mm it found shorts. So a MATCH result is meaningful.</li>
+<li>Simulations were re-run on 6 Dec 2026 after the last part changes: 13 scripts, exit code 0, no FAIL lines (<code>validation/rerun_20261206</code>, <code>rerun_20261206b</code>, <code>rerun_20261206c</code>).</li>
+</ul>
+<h2 id="sec-filechecks"><span class="secno">3</span> Design-file checks</h2>
+<table id="tab-filechecks"><caption><span class="capno">Table 2.</span> Checks of the schematic, BOM, PCB and Gerber files</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Check</th>
+<th scope="col">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">PWR-CHK-001</span></td>
+<td>Schematic electrical rule check (EasyEDA)</td>
+<td>0 errors. 19 “attributes do not match” notes on parts swapped to new codes while keeping their drawn symbol; accepted, because swapping the symbol would disconnect wires</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-002</span></td>
+<td>Netlist check: single-pin nets, doubled pins, rail separation, ground pin count</td>
+<td>PASS (<code>netlist_check.txt</code>). 207 nets after the last clean-up</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CALC-001</span></td>
+<td>Design-rule tests on the drawn values (<code>test_schematic.py</code>)</td>
+<td>305/305 pass. Full list: Annex B and <code>data/INC-PWR-AR_annexB_design_rule_checks.csv</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-003</span></td>
+<td>Mutation test of the rule checks</td>
+<td>8/8 planted errors caught</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-004</span></td>
+<td>BOM check: codes, duplicates, units, BOM vs netlist, schematic BOM vs PCB BOM</td>
+<td>PASS, 0 failures. The 18 parts left out are the intended not-fitted parts and test pads</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-005</span></td>
+<td>Value vs LCSC code</td>
+<td>One error found by the review: R6 was drawn as 10 Ω but its code was a 100 Ω part. Fixed (C22859)</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-006</span></td>
+<td>Schematic to PCB netlist, and netlist re-extracted from the Gerber copper and plated drills</td>
+<td>MATCH: 0 opens, 0 shorts, every schematic pin on copper. final5 Gerbers are pixel-identical to the checked final4 on all copper, mask, paste, silk and drill layers; the final6 Gerber netlist was re-extracted and also MATCHes</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-007</span></td>
+<td>PCB design-rule check (EasyEDA), after save, close and reopen</td>
+<td>0 errors</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-008</span></td>
+<td>JLCPCB capability check (<code>jlc_capability_check.py</code>), re-run on final6</td>
+<td>39 pass, 1 accepted: U1 pads 0.249 mm (TI land pattern)</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-009</span></td>
+<td>Gerber review: missing tracks or pads, tenting, silk on copper</td>
+<td>0 missing; 992 vias in final5, all tented (final6: 993 vias, mask unchanged); silk on exposed copper 6.9 mm², all library outlines (JLC clips it)</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-010</span></td>
+<td>Part bodies vs pads and other bodies</td>
+<td>0 overlaps</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-011</span></td>
+<td>Datasheet audit of the new parts; independent adversarial review</td>
+<td>Every IC, transistor and polarised part matches its datasheet pin table. No blocking item; 9 robustness items (<a href="#sec-decisions">section 5</a>)</td>
+</tr>
+<tr>
+<td><span class="id">PWR-CALC-006</span></td>
+<td>JLCPCB stock on 6 Dec 2026, need = quantity × 5 boards</td>
+<td>Every line in stock and ≥ 4× the need. Thinnest: TLC555IDR 269, EMZS 470 µF 386, LM61460 441 pieces. Re-check on order day</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>final6 (6 Dec 2026, after this documentation's review).</strong> The review found 151 vias with a 0.2 mm hole, against the 0.3 mm via class chosen on 20 Oct 2026 to avoid a JLC surcharge, and port P8 changing layer through a single via. The owner decided both by card. In final6 all 151 vias have a 0.3 mm hole (pads unchanged, 0.457 mm) and P8 has a second via at (16.49, 24.01): 993 vias, none below 0.2997 mm. Re-checks: DRC 0 after reopen; Gerber-derived netlist MATCH; only the intended copper and drill changes against final5 (mask, silk and paste identical); BOM and CPL identical; schematic netlist unchanged (207 nets) (<code>VERIFICATION_REPORT_2026-12-06.md</code>, section “final6”).</p>
+</aside>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>final7 (7 Dec 2026).</strong> JLC's placement data for the clamp diode C82544 (1N5819HW) put it the wrong way round, which would have shorted every 5 V port to ground. The owner chose to change D28–D35 to C8598 (B5819W SL, 40 V, 1 A, VF ≤ 0.6 V at 1 A, 0.9 V at 3 A, IFSM 9 A <span class="vs vs-D" title="datasheet">[D]</span>; the same part as D25, which JLC places correctly; same <span class="id">SOD-123</span> footprint). The 424 visible silkscreen labels were also re-laid out (0 labels on pads, outlines or other parts). Copper, drill and outline are unchanged. Re-checks: design-rule tests 323/323 pass; DRC 0 after reopen; Gerber-derived netlist MATCH; every polarised part checked against JLC's 2D placement view of the order.</p>
+</aside>
+<h2 id="sec-analysis"><span class="secno">4</span> Analysis by topic</h2>
+<h3 id="sec-loops"><span class="secno">4.1</span> Control loop stability</h3>
+<p>The 5 V loop was simulated with the real load network: every card, the screen, the USB port and the bus capacitors, with card capacitance bracketed at 0.5× and 1.5× and the output ceramics derated for DC bias.</p>
+<table class="short" id="tab-loops"><caption><span class="capno">Table 3.</span> Loop results</caption>
+<thead>
+<tr>
+<th scope="col">Loop and case</th>
+<th scope="col">Phase margin</th>
+<th scope="col">Gain margin</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 V, 7-slot loads, 6 card/screen cases</td>
+<td>47.4–54.2°</td>
+<td>7.7–8.1 dB</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <code>v2_loop5_slots.py</code></td>
+</tr>
+<tr>
+<td>5 V, USB drive on P8, 6 cases</td>
+<td>44.2–49.1°</td>
+<td>7.7–7.8 dB</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <code>v2_loop5_p8usb.py</code></td>
+</tr>
+<tr>
+<td>5 V, worst case with the 16 V output capacitors (rc1)</td>
+<td>41.8–42.4°</td>
+<td>10.2–11.3 dB</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <code>loop5_16v_out_caps.py</code></td>
+</tr>
+<tr>
+<td>12 V buck and boost modes, 12–30 V</td>
+<td>≥ 78.5°</td>
+<td>≥ 24.1 dB</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <code>v2_loop12.py</code></td>
+</tr>
+<tr>
+<td>12 V with 0–2 boards fitted, 25,600 cases</td>
+<td>≥ 68.9°</td>
+<td>≥ 22.4 dB</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <code>v2_loop12_slots.py</code></td>
+</tr>
+<tr>
+<td>12 V, sync check corners</td>
+<td>69.3°</td>
+<td>13.3 dB (TI target ≥ 10 dB)</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <code>v2_sync_checks.py</code></td>
+</tr>
+<tr>
+<td>Input filter vs both converters (Middlebrook)</td>
+<td>—</td>
+<td>16.1 dB (≥ 6 dB)</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <code>v2_sync_checks.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>The 12 V converter's right-half-plane zero is at least 14.2 times its crossover frequency (common rule: at least 3 times) [E, <code>v2_engineer_review.py</code>].</p>
+<p><strong>Judgement.</strong> The worst 5 V case is below the common 45° phase guide by about 3°. The owner accepted it because the gain margin is ≥ 10 dB and the case needs a USB drive and low card capacitance at once. The bench Bode test is a gate (TP gate <span class="id">G-LOOP5</span>), with a feed-forward capacitor change as the fallback.</p>
+<h3 id="sec-soa"><span class="secno">4.2</span> Start-up, in-rush and FET safe operating area</h3>
+<p>Each input has two back-to-back FETs (CSD19537Q3) driven by an LM74800. The gate ramp is set by C16/C17. The SOA margin was computed with TI's <span class="id">FET-INRUSH-SOA-CALC</span> method (spreadsheet formulas re-run in Python, <code>soa/SOA_Q3Q5_2026-12-06.md</code>), using the FET's datasheet SOA curve, derated with temperature.</p>
+<table class="short" id="tab-soa"><caption><span class="capno">Table 4.</span> Start-up SOA margin of Q3/Q5 (TI marks below 1.1 red, 1.1–1.3 yellow)</caption>
+<thead>
+<tr>
+<th scope="col">C16/C17</th>
+<th scope="col">24 V typical, 55 / 85 °C</th>
+<th scope="col">24 V worst corner</th>
+<th scope="col">30.2 V worst (outside the 12–24 V range)</th>
+<th scope="col">Ramp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 nF (before 6 Dec)</td>
+<td>2.79 / 1.91</td>
+<td>1.33 / 1.03</td>
+<td>0.72</td>
+<td>4.6 ms</td>
+</tr>
+<tr>
+<td><strong>22 nF (as ordered)</strong></td>
+<td><strong>3.98 / 2.73</strong></td>
+<td><strong>1.62 / 1.49</strong></td>
+<td>0.85</td>
+<td>10.1 ms (6.7–15.6 ms)</td>
+</tr>
+</tbody>
+</table>
+<p>At 12 V the margin is 6.4×. Without any dV/dt control, a plug-in would reach 33.5 V and 51.3 A at the input [E, <code>validate_power_board.py</code>]; that is why the ramp exists. With the drawn stagger, the bus never drops below 5.0 V during start-up and the converter never reaches its current limit [C, <span class="id">PWR-CALC-001</span> #74–#77].</p>
+<h3 id="sec-holdup"><span class="secno">4.3</span> Ride-through</h3>
+<p>The 3 × 470 µF bank is switched onto VIN_PROT only while the box is on and the converter is in regulation. Results with the 7-slot loads [E, <code>v2_resim_20261021.py</code>, <code>SIM_RESULTS_2026-10-21.md</code>]:</p>
+<ul>
+<li>24 V adapter: 16 ms typical (13 ms at end of life); busy 10.6–11.5 ms (8.7–9.4 ms at end of life).</li>
+<li>12 V adapter: 1.2–2.1 ms.</li>
+<li>The standby logic is fed through D27 from VIN_PROT, so it outlives the converters.</li>
+</ul>
+<h3 id="sec-budget"><span class="secno">4.4</span> Power budget and port shorts</h3>
+<p>Five load scenarios from the motherboard's estimates <span class="vs vs-E" title="estimated">[E]</span> were checked against the converter's 5 A continuous rating and its lowest current capability of 6.55 A. For each port, a dead short at its highest limit was added to all other ports at busy load.</p>
+<table class="short" id="tab-budget"><caption><span class="capno">Table 5.</span> Budget scenarios (margins from <span class="id">PWR-CALC-001</span> #145–#216)</caption>
+<thead>
+<tr>
+<th scope="col">Scenario</th>
+<th scope="col">Busy total margin to 5 A</th>
+<th scope="col">All peaks margin to 6.55 A</th>
+<th scope="col">Smallest short margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today's cards, full radio power, USB drive</td>
+<td>0.57 A</td>
+<td>0.13 A</td>
+<td>0.09 A (P7 short, #157)</td>
+</tr>
+<tr>
+<td>Today's cards, full radio power, USB stick</td>
+<td>0.97 A</td>
+<td>0.73 A</td>
+<td>0.42 A (P8 short, #177)</td>
+</tr>
+<tr>
+<td>Wi-Fi card, full radio power, USB stick</td>
+<td>0.77 A</td>
+<td>0.38 A</td>
+<td>0.22 A (P8 short, #195)</td>
+</tr>
+<tr>
+<td>Wi-Fi card, capped radio power, USB drive</td>
+<td>0.55 A</td>
+<td>0.20 A</td>
+<td>0.05 A (P6 short, #209)</td>
+</tr>
+<tr>
+<td>Wi-Fi card, full radio power, USB drive</td>
+<td>not allowed</td>
+<td>not allowed</td>
+<td>fails by 0.14 A (P7 short)</td>
+</tr>
+</tbody>
+</table>
+<p>The last case is excluded by an operating rule set by the owner on 23 Oct 2026. A mutation of the rule checks that allows it fails, as it should.</p>
+<p>Copper voltage drop at the limits [C, <code>ir_drop.py</code>, <code>ir_drop_result.json</code>]: converter to all eFuses 20.2 mV at 6.5 A; input FET to L1 21.5 mV at 3.47 A; L1 to the 12 V converter 161 mV at 1.5 A (225 mV hot).</p>
+<h3 id="sec-faults"><span class="secno">4.5</span> Fault behaviour</h3>
+<table class="short" id="tab-faults"><caption><span class="capno">Table 6.</span> Simulated or calculated faults and what the board does</caption>
+<thead>
+<tr>
+<th scope="col">Fault</th>
+<th scope="col">What happens</th>
+<th scope="col">Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 V converter high-side short or open feedback</td>
+<td>Bus trip at 5.61 V latches both inputs off in about 30–105 µs; the bus peaks at 10.44 V for about 15 µs above 10 V (24 V input, worst tolerance); boards behind the eFuses see ≤ 5.84 V (OVLO)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-004</span>, <span class="id">PWR-CALC-005</span></td>
+</tr>
+<tr>
+<td>Same fault: bus capacitors</td>
+<td>C32–C35 and C36 were changed to 16 V parts so the 10.44 V peak stays within their rating (the 10 V parts would have been at 104 %)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> part datasheets; owner decision 6 Dec</td>
+</tr>
+<tr>
+<td>Dead short at a port, others busy</td>
+<td>eFuse fast-trips, then limits; the bus stays up in every allowed scenario (<a href="#tab-budget">Table 5</a>)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-001</span></td>
+</tr>
+<tr>
+<td>Hard short at the far end of a 5 V port</td>
+<td>Without clamps the eFuse output could swing to −1.6…−7.6 V (TI limit −0.8 V); with the 1N5819HW clamps about −1.0…−1.2 V (diode drop at about 10 A plus link inductance; the final7 B5819W SL drops about 0.1 V more at multi-ampere current, so about −1.1…−1.3 V), still slightly beyond TI's limit for under 1 µs, energy-limited</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> review B6 follow-up; bench gate <span class="id">G-CLAMP</span></td>
+</tr>
+<tr>
+<td>Slow, deep adapter brown-out</td>
+<td>Without the supervisor, 64 of 180 runs ended off (safe, no fault). With the TLV803, all 180 end running and none shows a false fault or an unwanted on state</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> <span class="id">PWR-SIM-008</span></td>
+</tr>
+<tr>
+<td>12 V converter fails high</td>
+<td>P9 opens at 15.66 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-001</span> #267</td>
+</tr>
+<tr>
+<td>Sync clock missing (U8 not fitted)</td>
+<td>The 12 V converter free-runs at 395 kHz, still stable</td>
+<td>[C/E] <span class="id">PWR-CALC-001</span> #260, <span class="id">PWR-SIM-001</span></td>
+</tr>
+<tr>
+<td>Hub unpowered</td>
+<td>The button still works: BTN_N idles high through R35 100 kΩ; the expander cannot hold it low</td>
+<td>design fix 13 Oct 2026, <code>SIM_RESULTS_2026-10-13.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-windows"><span class="secno">4.6</span> Thresholds and their tolerance windows</h3>
+<p>Each protection threshold must sit between normal operation and the level it protects. The values include part tolerances.</p>
+<table class="short" id="tab-windows"><caption><span class="capno">Table 7.</span> Ordering of the 5 V thresholds</caption>
+<thead>
+<tr>
+<th scope="col">Level</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 V setpoint, highest</td>
+<td class="num">5.025 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #1</td>
+</tr>
+<tr>
+<td>Highest normal bus including load transients</td>
+<td class="num">5.201 V</td>
+<td><span class="vs vs-E" title="estimated">[E]</span> round 5 model, #79</td>
+</tr>
+<tr>
+<td>eFuse OVLO release, lowest</td>
+<td>5.133 V (≥ setpoint + 50 mV)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #17</td>
+</tr>
+<tr>
+<td>Bus trip, lowest</td>
+<td>5.524 V (0.32 V above normal)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #79</td>
+</tr>
+<tr>
+<td>Bus trip, nominal</td>
+<td class="num">5.614 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #78</td>
+</tr>
+<tr>
+<td>eFuse OVLO, nominal (bench window 5.64–5.86 V)</td>
+<td class="num">5.733 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #16; TEST_PLAN gate 3</td>
+</tr>
+<tr>
+<td>Highest voltage at a board in a converter fault</td>
+<td class="num">5.84 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-004</span></td>
+</tr>
+</tbody>
+</table>
+<p>Other windows: input cut-off 29.0–31.5 V vs the 24 V maximum input; 12 V output up to 12.34 V vs P9 OVLO 15.66 V (2.41 V margin, #268); supervisor threshold 3.08 V ± 2 % is 1.71 V under the lowest 5V_SB and 1.02 V above the 74HC74's 2.0 V minimum (#303, #304).</p>
+<h3 id="sec-stress"><span class="secno">4.7</span> Stress and derating</h3>
+<table class="short" id="tab-stress"><caption><span class="capno">Table 8.</span> Selected stress checks</caption>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">Stress</th>
+<th scope="col">Rating or limit</th>
+<th scope="col">Margin</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q2–Q5 input FETs</td>
+<td>Positive clamp 58.1 V</td>
+<td>100 V VDS <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>41.9 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #110</td>
+</tr>
+<tr>
+<td>Q2/Q4 ideal-diode FETs</td>
+<td>Negative surge 58.1 V + 24 V</td>
+<td>100 V VDS <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>17.9 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #109</td>
+</tr>
+<tr>
+<td>LM61460 VIN</td>
+<td>TVS clamp</td>
+<td>42 V abs. max <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>reached only at ≥ 6.08 A in the TVS</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #115</td>
+</tr>
+<tr>
+<td>5 V bus capacitors C32–C36</td>
+<td>10.44 V fault peak, 15 µs</td>
+<td>16 V</td>
+<td>—</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-005</span></td>
+</tr>
+<tr>
+<td>TPS552872 input ceramics</td>
+<td>DC bias at 30 V</td>
+<td>TI minimum 4.7 µF effective</td>
+<td>4.8 µF effective</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #255</td>
+</tr>
+<tr>
+<td>Port ferrite beads</td>
+<td>eFuse highest limit</td>
+<td>bead rating <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>3.44–4.84 A above</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #117–#135</td>
+</tr>
+<tr>
+<td>P8 0 Ω jumper</td>
+<td>HDD spin-up 1.1 A + 20 %</td>
+<td>2 A <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>0.68 A</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #139</td>
+</tr>
+<tr>
+<td>J4 contacts</td>
+<td>eFuse highest limit per pin</td>
+<td>2.5 A <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>worst 1.62 A (65 %)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> #278–#286</td>
+</tr>
+<tr>
+<td>L4 12 V inductor</td>
+<td>6.5 A peak current limit of the TPS552872</td>
+<td>9 A saturation <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>2.5 A</td>
+<td>schematic page 12 note</td>
+</tr>
+<tr>
+<td>Input FETs, start-up</td>
+<td>SOA</td>
+<td>TI method</td>
+<td>1.49× worst at 24 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">PWR-CALC-003</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-thermal"><span class="secno">4.8</span> Thermal</h3>
+<p>Two models were used. The earlier network model [E, <code>v2_resim_20261021.py</code>] bracketed U1's junction with the board on the wall at 56–107 °C (box air 45–55 °C) and 67–125 °C (box air 60–80 °C, a scaled estimate). The Thermal session rebuilt its finite-difference board model from the final5 Gerbers (all four copper layers; 1,050 plated holes: the 992 vias including the new thermal vias, plus the plated pads and the six mounting holes; gap pad to the 14 mm aluminium wall, 92 mm fan, U1 heatsink) and ran 132 cases: typical, busy, 5 A, 6 A and P9 at its limit, 12 V and 24 V, box air 45–55 °C with the fan on and off, and a failed fan in a 35 °C and a 40 °C room, each with best, nominal and worst corners [E, <span class="id">PWR-SIM-011</span>]. The solver had been checked against a TI evaluation-board thermal image within ±2.5 K. Design case (busy, 24 V, 35 °C room, fan on; box air 50 °C, wall 53 °C):</p>
+<ul>
+<li>Board loss 2.82 W; about 66 % into the wall, the rest into the box air.</li>
+<li>U1 junction 77.8 °C (73.2–97.4 °C); 85.4 °C without its heat sink, so that sink (the earlier 8.8 × 8.8 × 5 mm part, LCSC C5250879) is worth 7.6 K (12.5 K at 6 A).</li>
+<li>U24 62.1 °C, L2 59.5 °C, L4 61.3 °C, hottest eFuse 55.5 °C, U7 60.9 °C, bank capacitors 52.4 °C: about 77,000 h of life, at least 42,000 h in the worst operating corner, against the 24,000 h target.</li>
+<li>Every operating case, pessimistic corner: U1 ≤ 113.5 °C (target 125 °C), all other parts ≤ 77.8 °C. X5R bus ceramics ≤ 64 °C.</li>
+<li>Bench 6 A case: U1 98.3 °C (box air 55 °C, fan on; 129.1 °C worst corner), 108.8 °C (fan failed, 40 °C room; 140.0 °C worst), 120.3 °C in a 70 °C heated box with the fan off (108.1–150.7 °C). The worst corners exceed the 125 °C target but stay below the 158 °C shutdown, so the bench decides.</li>
+<li>The 50 °C part-case target is not met: the wall itself is at 53 °C. This needs a cooler wall or box air, not a board change.</li>
+</ul>
+<p>The October models are superseded: a network model that bracketed U1 at 56–125 °C, and the board model behind the earlier figures, whose run files are no longer available.</p>
+<p>Cross-check: a box CFD of the enclosure as drawn (Rev N, 35 °C room, fan on; vents modelled with their entry loss, which the first issue of this check left out and which had about doubled the airflow) gives air at the board 51.2 °C and wall 49.5 °C. The board model on them gives U1 75.3 °C (71.0–94.7 °C) in the design case against 77.8 °C, and 97.7 °C in the worst operating case at the pessimistic corner; every part stays at least 31 K below its rating, so every verdict is unchanged. The figures above are kept as the conservative side [E, thermal report rev 1.1, section 12; <code>0-esp32/thermal/board_rc1/results/cases_rc1_cfd_v5revN.json</code>].</p>
+<p>Heat sinks: on 7 Dec 2026 the owner chose a five-sink hand-fit set (LCSC C4660 on U1, L4 and U7; C4658 on U24 and two on L2; no Gerber change). The figures above were simulated with the earlier single heat sink on U1 (8.8 × 8.8 × 5 mm, LCSC C5250879). With the five-sink set the board model gives 1.6–2.2 K lower temperatures: in the design case with the box CFD of the enclosure as drawn (Rev N, vents with entry loss), U1 75.3 → 73.7 °C (range 69.7–92.2 °C), and in the worst operating corner 109.6 → 107.9 °C [E, thermal report rev 1.1; <code>board_rc1/results/heatsinks_rc1_r2.json</code>]. LCSC gives no thermal resistance for these sinks, so the gain is a model estimate. Every part passes without the extra sinks: they add margin, they are not a fix, and the published figures are kept as the conservative side.</p>
+<p>These are models. The closed-box runs at 5 A and 6 A are must-pass bench tests (TP gate <span class="id">G-THERM</span>).</p>
+<h3 id="sec-copper"><span class="secno">4.9</span> Copper current capacity</h3>
+<p>A new tool computes the narrowest copper cross-section on every power path (a maximum-flow minimum cut, with vias as barrels) and compares it with <span class="id">IPC-2221</span> [C, <code>current_cut.py</code>]:</p>
+<ul>
+<li>All +5V eFuse inputs land in one +5V plane of 4348 mm², each with 4 vias. The converter output reaches the plane through 7 vias (0.93 A each at the 6.5 A limit).</li>
+<li>Port P8's path to the socket changed layer through a single via at (17.1, 23.4), a waived item until final5. final6 adds a second via at (16.49, 24.01).</li>
+<li>Narrow spots at the converter pins are as wide as the pins (0.25–0.4 mm, under 1.5 mm long, about 3 mΩ); accepted.</li>
+<li>The L1 input joined VIN_PROT through one 0.3 mm via. A second via was added (and 3 vias at the L1 output); the path now carries 3.4 A at a 20 °C rise against a 3.47 A design maximum by the conservative <span class="id">IPC-2221</span> rule. The Thermal session's board model, with the vias tied to the planes, gives 9 mW and 4 mW per via barrel at 3.47 A and a local rise of under 1 K on a board at about 62 °C [E/C, <span class="id">PWR-SIM-011</span>, <code>board_rc1/results/check_l1_mount.json</code>], so no layout change. Bench gate <span class="id">G-VIA</span> (infrared camera) stays for the neck trace, which the model does not cover.</li>
+<li>Mounting: with a nylon washer at MH6, or even with no heat path through the screws, the board temperatures change by under 0.05 K; the gap pad carries the heat into the wall. The MH6 washer is therefore only an electrical bonding decision [E, <span class="id">PWR-SIM-011</span>]; the owner chose brass on 6 Dec 2026, so all six plated holes bond GND to the chassis.</li>
+</ul>
+<h3 id="sec-logic"><span class="secno">4.10</span> Logic and timing</h3>
+<ul>
+<li>Hold-to-off: 1.36–3.36 s (typical 1.93 s); power-on reset 42–120 ms [C, #87–#91].</li>
+<li>Logic Monte Carlo (<code>v2_logic_sim.py</code>, comparator offset ±15 mV): cold plug on after 34.5 ms; touch, off request and over-voltage trip behave as specified; no 10 µs spike trips <span class="vs vs-E" title="estimated">[E]</span>.</li>
+<li>A simulation on 13 Oct 2026 found a real fault in the first logic: after a 2 s hold, a quick release switched the box back on (87 % of simulated boards). The logic was changed so RUN is clocked at the press [E, <code>SIM_RESULTS_2026-10-13.md</code>].</li>
+</ul>
+<h3 id="sec-sync"><span class="secno">4.11</span> Clock synchronisation</h3>
+<p>A TLC555 one-shot, triggered by the 5 V converter's switch node, makes the sync pulse for the 12 V converter and the SYNC_400K clock for the audio card [C/E, <span class="id">PWR-SIM-001</span>]:</p>
+<ul>
+<li>5 V converter 360–440 kHz is within ±30 % of the 12 V converter's free-running 395.3 kHz.</li>
+<li>The trigger reaches below one third of the supply at 7 V input (0.47 V) and recovers in 176 ns, before the shortest pulse ends (914 ns).</li>
+<li>The RC pulse is 0.90 µs, slightly under the TLC555's 1 µs storage-time note, so the real pulse may be longer. The model gives a duty cycle of 34–63 % (TI needs 30–70 %). No resistor value met both the duty window and the note, so the owner kept 8.2 kΩ / 100 pF with a bench gate (<span class="id">G-SYNC</span>) and the fallback “U8 not fitted”.</li>
+</ul>
+<h2 id="sec-decisions"><span class="secno">5</span> Review findings and owner decisions</h2>
+<table id="tab-decisions"><caption><span class="capno">Table 9.</span> Decisions of 6 Dec 2026 (owner, via decision cards)</caption>
+<thead>
+<tr>
+<th scope="col">#</th>
+<th scope="col">Finding</th>
+<th scope="col">Decision</th>
+<th scope="col">Re-check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>R6 code was a 100 Ω part</td>
+<td>Code changed to 10 Ω (C22859)</td>
+<td>BOM PASS</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>L1 input on one via</td>
+<td>+1 via at L1.1, +3 vias at L1.2</td>
+<td>DRC 0, MATCH; bench <span class="id">G-VIA</span></td>
+</tr>
+<tr>
+<td>D3</td>
+<td>12 V converter input caps below TI's 4.7 µF at 24 V</td>
+<td>3 × 10 µF X7R 1206 (C89632); VCC cap 22 µF</td>
+<td>#253–#255</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Sync one-shot duty and 1 µs note</td>
+<td>Keep 8.2 kΩ / 10 kΩ; the proposed values failed the duty model</td>
+<td>bench <span class="id">G-SYNC</span></td>
+</tr>
+<tr>
+<td>D5</td>
+<td>SYNC_400K could push 9.4 mA into an unpowered card</td>
+<td>R32 470 Ω → 4.7 kΩ (≤ 1.06 mA total)</td>
+<td>#264</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>OVLO re-arm margin 5 mV</td>
+<td>R133/R140 0.1 %; C147 4.7 nF</td>
+<td>#17, #293</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Input FET SOA about 1–1.5×</td>
+<td>TI calculator run; C16/C17 10 → 22 nF</td>
+<td>#12, #13</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Negative swing at eFuse outputs</td>
+<td>Schottky clamps on P1–P8 (B5819W SL since final7)</td>
+<td>#294–#301; bench <span class="id">G-CLAMP</span></td>
+</tr>
+<tr>
+<td>D9</td>
+<td>P8 USB drive margin 0.1 A</td>
+<td>R99 2.4 kΩ → 2.2 kΩ</td>
+<td>#144</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>Slow brown-out ends “off, no fault”</td>
+<td>TLV803 supervisor on 5V_SB</td>
+<td><span class="id">PWR-SIM-008</span>; bench <span class="id">G-BROWN</span></td>
+</tr>
+<tr>
+<td>—</td>
+<td>10.44 V fault peak on 10 V bus capacitors</td>
+<td>16 V ceramics and 16 V polymer</td>
+<td>loop re-run: GM 10.2–11.3 dB</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Port loads updated by the motherboard design</td>
+<td>P1 1.0/1.4 A, S31 Card 0.44/0.66 A</td>
+<td>305/305</td>
+</tr>
+</tbody>
+</table>
+<p>The 19 schematic attribute notes and the U1 pad width are accepted waivers. The P8 single via and the 0.2 mm vias were fixed in final6.</p>
+<h2 id="sec-open"><span class="secno">6</span> Open items and bench gates</h2>
+<table id="tab-open"><caption><span class="capno">Table 10.</span> What only hardware can settle (details and pass limits in <span class="id">INC-PWR-TP</span>)</caption>
+<thead>
+<tr>
+<th scope="col">Gate</th>
+<th scope="col">Question</th>
+<th scope="col">Why the model cannot settle it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">G-LOOP5</span></td>
+<td>Real 5 V phase and gain margin</td>
+<td>Card capacitance and capacitor ESR are estimates</td>
+</tr>
+<tr>
+<td><span class="id">G-SYNC</span></td>
+<td>One-shot pulse width and lock at 7–30 V</td>
+<td>TLC555 storage time is not specified as a number</td>
+</tr>
+<tr>
+<td><span class="id">G-VIA</span></td>
+<td>L1 via temperature at 4.5 A</td>
+<td>Via heating depends on plating and the planes around</td>
+</tr>
+<tr>
+<td><span class="id">G-OVLO</span></td>
+<td>Port lock-out window and simultaneous re-close</td>
+<td>Comparator and divider tolerances combined</td>
+</tr>
+<tr>
+<td><span class="id">G-SYNC400</span></td>
+<td>Audio board boost locks; current into pin 6</td>
+<td>Audio board input not yet defined (question open)</td>
+</tr>
+<tr>
+<td><span class="id">G-HDD</span></td>
+<td>P8 spins up a 2.5-inch drive 10/10 times</td>
+<td>Drive in-rush varies by model</td>
+</tr>
+<tr>
+<td><span class="id">G-HOTSTART</span></td>
+<td>Input FETs at 85 °C, 25.2 V, 10 plug-ins</td>
+<td>SOA curve derating is a datasheet extrapolation</td>
+</tr>
+<tr>
+<td><span class="id">G-CLAMP</span></td>
+<td>Negative swing with the clamps</td>
+<td>Link inductance of the motherboard copper is a bracket</td>
+</tr>
+<tr>
+<td><span class="id">G-BROWN</span></td>
+<td>Slow brown-out with the supervisor</td>
+<td>Adapter behaviour during a sag</td>
+</tr>
+<tr>
+<td><span class="id">G-THERM</span></td>
+<td>Closed box at 5 A, then 6 A, 1 h each</td>
+<td>Airflow and wall contact; the worst model corners at 6 A exceed the 125 °C target</td>
+</tr>
+<tr>
+<td><span class="id">G-P9NEG</span></td>
+<td>Negative swing of P9 on a far-end short or hot unplug (P9 has no clamp)</td>
+<td>Link inductance of the motherboard copper is a bracket; fallback: a clamp on the motherboard side</td>
+</tr>
+</tbody>
+</table>
+<p>Also open, outside this board: keying of the J4 connection, if wanted, on the motherboard side (the Power Board socket cannot take a shroud; the standoffs set the mating position); the audio board's answer on the sync pin's rise-time limit. (The MH6 washer is decided: brass, so all six plated holes bond GND to the chassis.)</p>
+<h2 id="sec-limits"><span class="secno">7</span> Limits of this evidence</h2>
+<ul>
+<li>The load figures come from the other boards' designs, not from measurements. A heavier card changes the budgets in <a href="#tab-budget">Table 5</a>.</li>
+<li>The thermal and loop models use estimated parameters (thermal resistances, capacitor ESR and DC bias).</li>
+<li>No EMC, ESD or safety measurement exists. The input pi filter was designed to 7.2 dB under a strict conducted-emission yardstick, by calculation only [C, schematic page 3 note].</li>
+<li>The 5 V output ripple is a hand calculation, about 5–8 mV peak to peak (L2 ripple current 2.09 A p-p at 24 V in, 1.54 A p-p at 12 V; 4 × 47 µF with 105–158 µF effective at 5 V; switching spikes not modelled) <span class="vs vs-C" title="calculated">[C]</span>; the whole-board loss at busy load is 2.43 W at 12 V and 2.82 W at 24 V [E, <span class="id">PWR-SIM-011</span>]. Both are measured in stage 2 of <span class="id">INC-PWR-TP</span>.</li>
+<li>An AI model (Gemini 4 Neon) reviewed the drafts of this documentation for gaps and wording. It did not supply any number.</li>
+</ul>
+<h2 id="u-annex-a-evidence-register">Annex A: Evidence register</h2>
+<table id="tab-register"><caption><span class="capno">Table 11.</span> Evidence IDs and files (paths relative to <code>power-supply-v2/</code> in the design repository unless stated)</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Content</th>
+<th scope="col">File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">PWR-CALC-001</span></td>
+<td>305 rule checks on drawn values</td>
+<td><code>schematic/test_schematic.py</code> → <code>schematic/test_results.json</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-CALC-002</span></td>
+<td>Copper current capacity</td>
+<td><code>verification_20261206/current_cut.py</code>, <code>current_cut_0p05.txt</code>, <code>via_groups.py</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-CALC-003</span></td>
+<td>Input FET SOA</td>
+<td><code>verification_20261206/soa/SOA_Q3Q5_2026-12-06.md</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-CALC-004</span></td>
+<td>Bus trip timing</td>
+<td><code>verification_20261206/trip_time_rerun.py</code>, <code>trip_time_rerun.json</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-CALC-005</span></td>
+<td>Bus peak and duration</td>
+<td><code>verification_20261206/bus_peak_duration.py</code>, <code>bus_peak_duration.json</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-CALC-006</span></td>
+<td>Stock check</td>
+<td><code>bom/stock_check_final4.py</code>, <code>bom/stock_check_final4.json</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-CALC-007</span></td>
+<td>Copper voltage drop</td>
+<td><code>verification_20261206/ir_drop.py</code>, <code>ir_drop_result.json</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-CHK-001</span>…011</td>
+<td>File checks of <a href="#tab-filechecks">Table 2</a></td>
+<td><code>verification_20261206/VERIFICATION_REPORT_2026-12-06.md</code> and the logs it names</td>
+</tr>
+<tr>
+<td><span class="id">PWR-SIM-001</span></td>
+<td>Sync, 12 V loop, Middlebrook</td>
+<td><code>validation/v2_sync_checks.py</code>; re-run <code>validation/rerun_20261206c/summary.txt</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-SIM-002</span></td>
+<td>5 V loop</td>
+<td><code>validation/v2_loop5_slots.py</code>, <code>v2_loop5_p8usb.py</code>, <code>verification_20261206/loop5_16v_out_caps.py</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-SIM-003</span></td>
+<td>12 V loop</td>
+<td><code>validation/v2_loop12.py</code>, <code>v2_loop12_slots.py</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-SIM-004</span></td>
+<td>Power-up and in-rush</td>
+<td><code>validation/validate_power_board.py</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-SIM-006</span></td>
+<td>Start-up stagger and losses</td>
+<td><code>validation/validate_round5.py</code>, <code>validate_round7.py</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-SIM-007</span></td>
+<td>7-slot loads, ride-through, shorts, thermal network</td>
+<td><code>validation/v2_resim_20261021.py</code>, <code>SIM_RESULTS_2026-10-21.md</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-SIM-008</span></td>
+<td>Logic and brown-out Monte Carlo</td>
+<td><code>validation/v2_logic_sim.py</code>, <code>v2_brownout.py</code>, <code>results_v2_brownout.json</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-SIM-009</span></td>
+<td>Engineer review checks</td>
+<td><code>validation/v2_engineer_review.py</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-SIM-011</span></td>
+<td>Board thermal model of v1.0.0-rc.1 (Thermal session, 6 Dec 2026; 132 cases from the final5 Gerbers)</td>
+<td><code>0-esp32/thermal/REPORT_power_board_rc1_thermal_2026-12-06.md</code>; data <code>0-esp32/thermal/board_rc1/results/cases_rc1.json</code>, <code>extras_rc1.json</code></td>
+</tr>
+<tr>
+<td><span class="id">PWR-REV-001</span></td>
+<td>Independent review and part audit</td>
+<td><code>0-esp32-work/power-supply-v2-fanplan-2026-10-26/checks_20261205/INDEPENDENT_REVIEW_2026-12-06.md</code>, <code>PART_AUDIT_2026-12-06.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-annex-b-the-305-rule-checks">Annex B: The 305 rule checks</h2>
+<p>The full table (number, result, check, value, limits, unit, note) is in <code>data/INC-PWR-AR_annexB_design_rule_checks.csv</code>, made from <code>test_results.json</code> of 6 Dec 2026, 18:08. All 305 pass.</p>
+<table class="short" id="tab-groups"><caption><span class="capno">Table 12.</span> Groups of the rule checks</caption>
+<thead>
+<tr>
+<th scope="col">Numbers</th>
+<th scope="col">Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–17</td>
+<td>5 V converter, damper, input dV/dt, input cut-off, eFuse lock-out</td>
+</tr>
+<tr>
+<td>18–73</td>
+<td>Ports P1–P8: enable, limits, soft start, blanking, presence delay, start delays</td>
+</tr>
+<tr>
+<td>74–107</td>
+<td>Start-up, bus trip, bank, standby, button logic and timing, LED drive</td>
+</tr>
+<tr>
+<td>108–144</td>
+<td>Input stress, TVS, port parts, P8 jumper and drive spin-up</td>
+</tr>
+<tr>
+<td>145–216</td>
+<td>Five load scenarios: each port shorted with the others busy; busy and peak totals</td>
+</tr>
+<tr>
+<td>217–235</td>
+<td>Hub link: addresses, pull-ups, fuses, removed connectors</td>
+</tr>
+<tr>
+<td>236–264</td>
+<td>12 V converter, sync stage, clocks</td>
+</tr>
+<tr>
+<td>265–276</td>
+<td>Port P9</td>
+</tr>
+<tr>
+<td>277–287</td>
+<td>J4 pin map and contact currents, standby to the motherboard</td>
+</tr>
+<tr>
+<td>288–305</td>
+<td>Ride-through diode, enable pull-ups, sync parts, OVLO filter, clamps, supervisor, snubber</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-PWR-AR</span> revision 1.4, Preliminary, 2026-12-18.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-PWR-AR.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report</em> (<span class="id">INC-PWR-AR</span>, revision 1.4). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon reviewed drafts of this documentation for gaps and clarity; every number was checked against the design files, and none was taken from the AI review. Kyriakos Liarakos reviewed and decided every design choice and approves every release, and takes responsibility for the content. No measurements exist yet; values are calculated, simulated or from datasheets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+</body></html>

@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-S31-AR rev 1.6: Inclusia Hub S31 Card v1.0.0-rc.1 - Design Analysis and Verification Report</title>
+<meta name="author" content="Inclusia Hub design team (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-S31-AR rev 1.6"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Design analysis report</p>
+  <h1 class="title">Inclusia Hub S31 Card v1.0.0-rc.1 - Design Analysis and Verification Report</h1>
+  <p class="subtitle">What was checked before the first order of v1.0.0-rc.1, with every result traced to its source</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-S31-AR</td></tr>
+    <tr><th scope="row">Revision</th><td>1.6</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>S31 Card v1.0.0-rc.1 (order files of 12 Dec 2026, layout route b19; Gerber archive SHA-256 starts f439533291e6e4d1)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-18</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>Before ordering, the S31 Card was checked file by file: schematic, part list, placement file and Gerber against each other, the module land against the Espressif datasheet, and every capacitor against the worst voltage it can see. No open, short or wrong pin was found; the open questions need the bench. Nothing is measured yet.</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Design Analysis and Verification Report</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-S31-AR rev 1.6</td></tr>
+ <tr><th scope="row">Document type</th><td>Design analysis report</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>S31 Card v1.0.0-rc.1 (order files of 12 Dec 2026, layout route b19; Gerber archive SHA-256 starts f439533291e6e4d1)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Inclusia Hub design team (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Independent design review (AI-assisted, read-only checks of the design files, 10 to 13 Dec 2026, quoted here), Independent pre-layout schematic review, 8 Dec 2026 (findings F1 to F16), Google Gemini 4 Neon and Gemini 4 Carbon: two independent reviews of revision 1.1, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the netlist, BOM and design log</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review r1.0 fixed: rail limit at light load, joint check by function, layer-3 gap decision, order status, no STEP model, plain role names, abbreviations</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-13</td><td>Preliminary</td><td>Gemini reviews (REVIEW_r1.2.md) applied: count note on S31-CHK-001, Espressif module current, U501 ground, slot signal pins on USB-C power, hub supply gate, joint gate, public file list</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-15</td><td>Preliminary</td><td>r1.3: names aligned to the Inclusia naming standard 2026-12-14 (former names: S31 card Rev A, rev A2, INC-S31C). No technical change; schematic PDF re-exported with the new names</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: naming corrections after r1.3 (former names: see 1.3): company name EcoFrames non-profit organisation; Power Board written as its official name; “next board version” as in the other boards; official titles in the related documents. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-18</td><td>Preliminary</td><td>Wording of the release changed to rc1; related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-STD-DOC</td><td>Inclusia board documentation standard</td><td>0.1</td></tr><tr><td>INC-S31-DS</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet</td><td>1.6</td></tr><tr><td>INC-S31-TP</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Bring-up and Test Plan</td><td>1.6</td></tr><tr><td>INC-S31-BG</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note</td><td>1.6</td></tr><tr><td>INC-S31M-RQ</td><td>Inclusia S31 module requirements</td><td>0.3</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-summary"><span class="tnum">1</span> <span class="ttext">Summary</span><span class="tpage">5</span></a></li><li class="toc1"><a href="#sec-scope"><span class="tnum">2</span> <span class="ttext">Scope and method</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-2-1"><span class="tnum">2.1</span> <span class="ttext">Design state</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-2-2"><span class="tnum">2.2</span> <span class="ttext">Markers</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-2-3"><span class="tnum">2.3</span> <span class="ttext">How the checks were made</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-2-4"><span class="tnum">2.4</span> <span class="ttext">Abbreviations</span><span class="tpage">7</span></a></li><li class="toc1"><a href="#sec-filechecks"><span class="tnum">3</span> <span class="ttext">Design-file checks</span><span class="tpage">9</span></a></li><li class="toc1"><a href="#sec-analysis"><span class="tnum">4</span> <span class="ttext">Analysis by topic</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-power"><span class="tnum">4.1</span> <span class="ttext">Power path and rails</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-reset"><span class="tnum">4.2</span> <span class="ttext">Reset, enable and boot</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-thermal"><span class="tnum">4.3</span> <span class="ttext">Power budget and thermal</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-usb"><span class="tnum">4.4</span> <span class="ttext">USB hub, pairs and stack-up</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-interfaces"><span class="tnum">4.5</span> <span class="ttext">Slot buses: I²C, UART and TDM</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-land"><span class="tnum">4.6</span> <span class="ttext">Module land pattern and the centre-pad fix</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-assembly"><span class="tnum">4.7</span> <span class="ttext">Assembly: placement, reflow, paste and hand-fitting</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-rf"><span class="tnum">4.8</span> <span class="ttext">Radio and certification</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-stress"><span class="tnum">4.9</span> <span class="ttext">Component stress</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-sim"><span class="tnum">4.10</span> <span class="ttext">Simulations</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-rel"><span class="tnum">4.11</span> <span class="ttext">Reliability</span><span class="tpage">15</span></a></li><li class="toc1"><a href="#sec-decisions"><span class="tnum">5</span> <span class="ttext">Review findings and decisions</span><span class="tpage">16</span></a></li><li class="toc1"><a href="#sec-results"><span class="tnum">6</span> <span class="ttext">Results against the card requirements</span><span class="tpage">18</span></a></li><li class="toc1"><a href="#sec-open"><span class="tnum">7</span> <span class="ttext">Open items and bench gates</span><span class="tpage">19</span></a></li><li class="toc1"><a href="#sec-limits"><span class="tnum">8</span> <span class="ttext">Limits of this evidence</span><span class="tpage">20</span></a></li><li class="toc1"><a href="#u-annex-a-evidence-register"><span class="tnum"></span> <span class="ttext">Annex A: Evidence register</span><span class="tpage">21</span></a></li><li class="toc1"><a href="#u-annex-b-capacitor-voltage-check"><span class="tnum"></span> <span class="ttext">Annex B: Capacitor voltage check</span><span class="tpage">22</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">23</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-summary"><span class="secno">1</span> Summary</h2>
+<aside class="callout important" role="note"><p><strong class="cw">Important:</strong> <strong>Status: Preliminary. Manufacturing order submitted 2026-12-13; under development; no measured values.</strong> Every value in this report is calculated <span class="vs vs-C" title="calculated">[C]</span>, estimated <span class="vs vs-E" title="estimated">[E]</span>, taken from a datasheet or design document <span class="vs vs-D" title="datasheet">[D]</span>, or a target <span class="vs vs-T" title="target">[T]</span>. Unknowns are marked OPEN.</p>
+</aside>
+<p><strong>What the card is.</strong> The S31 Card v1.0.0-rc.1 is a 65 × 100 mm, 4-layer plug-in card for the Inclusia Hub motherboard. It carries two radio module positions, U301 and U401. They take either <strong>the Inclusia S31 module</strong> (<span class="id">ESP32-S31</span> chip, flash, 40 MHz crystal, <span class="id">SKY66112-11</span> 2.4 GHz amplifier and a u.FL antenna socket on a 22 × 24 mm land-grid module with no metal can) or <strong>the Espressif <span class="id">ESP32-S31-WROOM-3U</span></strong> (same footprint and pinout, no amplifier). Firmware tells the two apart by the IO2 strap. The card makes its own two 3.3 V rails, has a 2-port USB hub (CH334F) so both modules can be flashed over one <span class="id">USB-C</span> socket, and joins the slot buses (I²C, UART and two TDM audio buses).</p>
+<p><strong>Result.</strong> The order files match the schematic: 93 nets and 493 pins in the netlist; 0 open nets and 0 design-rule violations in the route check; 0 connection, netlist and clearance errors in the EasyEDA design-rule check after save and reopen. Every polarised part sits the right way round in JLCPCB's own placement preview (30 of 30). The module land now matches Espressif's land drawing (Fig. 11-2) within 2.2 µm on the centre pads. Every capacitor has at least 2.7× margin to the worst voltage of its net, fault cases included (Annex B). The independent design review found no severity-1 or severity-2 item in the rc1 order set; its severity-3 notes are listed in <a href="#sec-decisions">section 5</a>.</p>
+<p><strong>What kind of evidence this is.</strong> This is a design freeze before fabrication, not a test report. The manufacturing order was submitted on 13 Dec 2026; the board is under development, with no measured values yet. The evidence has three kinds:</p>
+<ol>
+<li><strong>Checks of the design files</strong>: schematic netlist, bill of materials (BOM), placement file (CPL), Gerber and drill files, compared with each other, with the part datasheets and with the slot standard. These are exact.</li>
+<li><strong>Calculations</strong> with part tolerances (voltage windows, timing, currents, junction temperatures). Each names its inputs.</li>
+<li><strong>Bench gates</strong>: the questions only hardware can answer, listed in <a href="#sec-open">section 7</a> and in the test plan <span class="id">INC-S31-TP</span>.</li>
+</ol>
+<table id="tab-key"><caption><span class="capno">Table 1.</span> Key results</caption>
+<thead>
+<tr>
+<th scope="col">Topic</th>
+<th scope="col">Result</th>
+<th scope="col">Marker and evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netlist of the order set</td>
+<td>93 nets, 493 pins; equal to the design model before layout (93 of 93 nets)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">S31-CHK-001</span>, <span class="id">S31-CHK-009</span></td>
+</tr>
+<tr>
+<td>Route check of the rc1 board</td>
+<td>2013 track lines, 643 vias: 0 violations, 0 open nets</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">S31-CHK-003</span></td>
+</tr>
+<tr>
+<td>EasyEDA design-rule check after save and reopen</td>
+<td>0 connection, 0 netlist, 0 clearance errors; 17 part-spacing items and 3 USB pair-length items accepted (<a href="#tab-filechecks">Table 3</a>)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">S31-CHK-002</span></td>
+</tr>
+<tr>
+<td>BOM against CPL</td>
+<td>30 BOM lines, 116 parts; CPL 116 rows, all on the top side; the same 116 designators in both</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">S31-CHK-010</span></td>
+</tr>
+<tr>
+<td>Pin 1 and polarity in JLCPCB's placement preview</td>
+<td>30 of 30 polarised parts PASS (JLCPCB mark 0.03–0.75 mm from our pin 1, at least 2.1 mm from the 180° position)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">S31-CHK-008</span></td>
+</tr>
+<tr>
+<td>Module land against the Espressif drawing</td>
+<td>98 edge and corner pads within 0.002 mm; 9 centre pads within 2.2 µm; mask equal to copper within 2.4 µm; no drill in any pad</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">S31-CHK-006</span></td>
+</tr>
+<tr>
+<td>Module 3.3 V rail</td>
+<td>3.230–3.474 V static; at most 3.554 V at light load, 46 mV under the module's 3.6 V absolute maximum</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">S31-CALC-001</span> (C1, C2)</td>
+</tr>
+<tr>
+<td>5 V current per card</td>
+<td>0.156 A before the motherboard's “go”, 0.425 A busy, 0.634 A peak</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">S31-CALC-002</span></td>
+</tr>
+<tr>
+<td>Capacitor voltage, worst case</td>
+<td>every fitted capacitor at least 2.7× its worst voltage, fault bounds included</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> Annex B</td>
+</tr>
+<tr>
+<td>Buck junction temperature at the 66.9 °C design ambient</td>
+<td>101.2 °C busy (target at most 115 °C)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> <span class="id">S31-CALC-002</span></td>
+</tr>
+<tr>
+<td>Independent design review of the rc1 order set</td>
+<td>PASS, no severity-1 or severity-2; severity-3 notes E3, T1 and E6 accepted</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">S31-REV-008</span></td>
+</tr>
+<tr>
+<td>Radio conformity (EU Radio Equipment Directive)</td>
+<td>OPEN for both module types (<a href="#sec-rf">section 4.8</a>)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">S31-MOD-001</span>, <span class="id">S31-MOD-002</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-scope"><span class="secno">2</span> Scope and method</h2>
+<h3 id="sec-2-1"><span class="secno">2.1</span> Design state</h3>
+<ul>
+<li>EasyEDA Pro project “EcoFrames Inclusia Hub — One Screening for Everyone”: S31 Card schematic (slot, power, module 1, module 2, USB) and PCB, layout route b19.</li>
+<li>Order set of 12 Dec 2026, 22:40: Gerber archive (541,964 bytes, <span class="id">SHA-256</span> starts <code>f439533291e6e4d1</code>), BOM (30 lines, 116 parts), CPL (116 rows) and the netlist (93 nets, 493 pins).</li>
+<li>Board: 65 × 100 mm, 1.6 mm thick, 4 layers, stack-up <span class="id">JLC041611-7628</span>, ENIG finish, green mask, white silk; JLCPCB Economic assembly on the top side only; 5 boards [D, order notes].</li>
+<li>The schematic PDF of the release (<code>Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf</code>, exported from the renamed design; the parts and nets are those of the 13 Dec 2026 export) matches the order set: test pad TP116 is gone (deleted on 12 Dec; the TDM A bit clock is probed at R101 pin 2 instead) and R311/R411 are fitted. An earlier export of 11 Dec 2026 still showed both old states; it is superseded.</li>
+</ul>
+<h3 id="sec-2-2"><span class="secno">2.2</span> Markers</h3>
+<p><span class="vs vs-C" title="calculated">[C]</span> calculated or checked by script from stated inputs, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-D" title="datasheet">[D]</span> from a part datasheet or a design document, <span class="vs vs-T" title="target">[T]</span> a target or limit set by the design team, the slot standard or a requirement. <span class="vs vs-M" title="measured">[M]</span> measured: none yet. A number without a marker is a count or a file fact. OPEN means not known yet.</p>
+<h3 id="sec-2-3"><span class="secno">2.3</span> How the checks were made</h3>
+<ul>
+<li><strong>The design team's own scripts</strong> check the board model independently of EasyEDA: a route checker (clearances, open nets), a checker for the signals on inner layer 3, a read-back of copper, vias, silk and part pins against the plan, a Gerber check of the module land against the Espressif drawing, and Gerber difference checks between order sets.</li>
+<li><strong>The independent design review</strong> is a separate AI-assisted reviewer that only reads the files. It checked the schematic (10 Dec 2026), part values and every pin against the datasheets (11 Dec), the placement (11 Dec), the routing (12 Dec, with a Gerber net check: 0 opens, 0 shorts), the re-check after fixes, the brand silk and the rc1 order set (12 Dec, 23:01). Its findings are graded severity 1 (must fix), 2 (must decide) or 3 (note).</li>
+<li><strong>The JLCPCB placement preview</strong> of the order was checked on 13 Dec 2026 against our pin-1 positions (<a href="#sec-assembly">section 4.7</a>).</li>
+<li><strong>Checks made for this report</strong> (<span class="id">S31-CHK-010</span>, <span class="id">S31-CHK-011</span>): BOM against CPL, the paste and drill layers of the Gerber archive, and the copper of inner layer 3 under the USB pairs.</li>
+<li>Only the design-rule checker was mutation-tested (a planted fault was caught, <span class="id">S31-CHK-001</span>); the other scripts were not.</li>
+</ul>
+<h3 id="sec-2-4"><span class="secno">2.4</span> Abbreviations</h3>
+<table id="tab-abbr"><caption><span class="capno">Table 2.</span> Abbreviations used in this report</caption>
+<thead>
+<tr>
+<th scope="col">Term</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOM</td>
+<td>Bill of materials (part list)</td>
+</tr>
+<tr>
+<td>CPL</td>
+<td>Component placement list (position and rotation of each part)</td>
+</tr>
+<tr>
+<td>DRC, ERC</td>
+<td>Design-rule check, electrical rule check</td>
+</tr>
+<tr>
+<td>eFuse</td>
+<td>One-time programmable fuse bits inside the <span class="id">ESP32-S31</span> chip</td>
+</tr>
+<tr>
+<td>EIRP</td>
+<td>Effective isotropic radiated power (transmitter power plus antenna gain minus cable loss)</td>
+</tr>
+<tr>
+<td>EN</td>
+<td>Enable input of a module; low holds it in reset</td>
+</tr>
+<tr>
+<td>ENIG</td>
+<td>Electroless nickel, immersion gold (pad finish)</td>
+</tr>
+<tr>
+<td>JEDEC</td>
+<td>Electronics standards body; its test board defines the thermal resistance in datasheets</td>
+</tr>
+<tr>
+<td>JTAG</td>
+<td>Debug interface of the chip</td>
+</tr>
+<tr>
+<td>LGA</td>
+<td>Land-grid array: a package with flat pads underneath and no pins</td>
+</tr>
+<tr>
+<td>MSL</td>
+<td>Moisture sensitivity level of a part before reflow</td>
+</tr>
+<tr>
+<td>PSM</td>
+<td>Power-save mode of the buck converter at light load</td>
+</tr>
+<tr>
+<td>RED</td>
+<td>EU Radio Equipment Directive 2014/53/EU</td>
+</tr>
+<tr>
+<td>ROM loader</td>
+<td>The chip's built-in boot program used for flashing</td>
+</tr>
+<tr>
+<td>Strap</td>
+<td>A pin read once at reset to select a mode</td>
+</tr>
+<tr>
+<td>TDM</td>
+<td>Time-division multiplexed audio bus</td>
+</tr>
+<tr>
+<td>u.FL</td>
+<td>Small coaxial antenna socket on the module</td>
+</tr>
+<tr>
+<td>X5R, X7R</td>
+<td>Ceramic capacitor types rated to 85 °C and 125 °C</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-filechecks"><span class="secno">3</span> Design-file checks</h2>
+<table id="tab-filechecks"><caption><span class="capno">Table 3.</span> Checks of the schematic, BOM, CPL, Gerber and drill files</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Check</th>
+<th scope="col">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">S31-CHK-001</span></td>
+<td>Before layout: electrical rule check (ERC), netlist against the design model, part geometry, design rules, BOM, label lint</td>
+<td>ERC 0 errors (7 warnings: 4 attribute-match, 3 off-grid on U201, all reviewed); netlist 93 of 93 nets, 157 parts, 494 pins (before test pad TP116 was removed on 12 Dec 2026; the order netlist has 156 parts and 493 pins, <span class="id">S31-CHK-009</span>); geometry 5 of 5; design rules 44 of 44 with a planted fault caught; BOM PASS; label lint 0 <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-002</span></td>
+<td>EasyEDA design-rule check after save, close and reopen of the rc1 board</td>
+<td>0 connection, 0 netlist, 0 clearance errors. Accepted: 17 “device to device” spacings of 0.07–0.25 mm against a 0.25 mm rule (part outlines only; the bodies do not touch) and 3 USB pair length differences (module 1 pair 9.4 mm, module 2 pair 2.8 mm, upstream pair 1.3 mm): the largest, 9.4 mm, is about 63 ps [C, 6.7 ps/mm], under 0.1 % of the 83 ns full-speed bit time</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-003</span></td>
+<td>Route check of the rc1 board (own checker)</td>
+<td>2013 track lines, 643 vias, 0 violations, 0 open nets <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-004</span></td>
+<td>Signals on inner layer 3 (rule set “decision A”)</td>
+<td>PASS: 99 tracks, 322.3 mm in total; 0 zone violations; 12 approved 90° crossings; 9 approved short passes in the module escape rows; 0 decision-A violations <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-005</span></td>
+<td>Read-back of the board against the plan</td>
+<td>172 copper groups MATCH; 643 vias = 563 of 0.30/0.60 mm + 80 of 0.30/0.45 mm; silk MATCH; part pins: 0 moved, 0 net changes <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-006</span></td>
+<td>Gerber check of the module lands against Espressif Fig. 11-2</td>
+<td>PASS: centre-pad copper within 2.2 µm, mask equal to copper within 2.4 µm, mask web 0.123 mm, 40 ground vias per module between the centre pads, 0 drills in pads <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-007</span></td>
+<td>Gerber difference against the previous order set; distances of changed copper; back-silk orientation</td>
+<td>Only the top solder mask differs; changed copper at least 2.37 mm from the fiducials and 6.2 mm from J101; back silk reads correctly <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-008</span></td>
+<td>JLCPCB placement preview, 13 Dec 2026</td>
+<td>30 of 30 polarised parts PASS; J201 and J101 checked by body; module lands bare <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-009</span></td>
+<td>Order-set manifest</td>
+<td>Gerber archive hash and size, BOM 30 lines, CPL 116 rows, netlist 93 nets and 493 pins, recorded <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-010</span></td>
+<td>Cross-check made for this report</td>
+<td>BOM and CPL hold the same 116 designators, all top side; 26 fitted capacitors; the top paste layer has no opening on either module land; U501 has one centre paste window of 2.24 × 2.24 mm and 24 pin windows; drill files hold 643 vias of 0.30 mm (repeated in the via file), 40 header holes of 1.02 mm, 4 slots of 0.80 mm and 2 non-plated holes of 0.60 mm (<span class="id">USB-C</span> shell and pegs) <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-011</span></td>
+<td>Copper of inner layer 3 under the USB pairs on layer 4 (Gerber rendered at 20 µm per pixel), made for this report</td>
+<td>Gaps found under two pairs; reviewed 2026-12-13, accepted for v1.0.0-rc.1, no change; see <a href="#sec-usb">section 4.4</a> <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">S31-REV-001</span> … 008</td>
+<td>Independent reviews (<a href="#sec-decisions">section 5</a>)</td>
+<td>No severity-1 or severity-2 item open in the rc1 order set</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-analysis"><span class="secno">4</span> Analysis by topic</h2>
+<h3 id="sec-power"><span class="secno">4.1</span> Power path and rails</h3>
+<p><strong>Topology.</strong> The slot 5 V (J101 pins 2 and 4, net SLOT5V) and the <span class="id">USB-C</span> VBUS meet in a TPS2116 priority power mux (U202). The slot always wins while it is on. The mux output CARD5V feeds two TLV62569 buck converters with 2.2 µH inductors: U203 makes 3V3_A (module 1, the hub and the logic) and U204 makes 3V3_B (module 2). The slot 3.3 V (SLOT3V3, pins 1 and 17) only powers the ID EEPROM side; it never meets the card rails (test 0.2 in <span class="id">INC-S31-TP</span>) [D, <span class="id">S31-REQ-001</span>].</p>
+<table class="short" id="tab-power"><caption><span class="capno">Table 4.</span> Power path calculations (PHASE 2 worst case)</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">What</th>
+<th scope="col">Result</th>
+<th scope="col">Limit</th>
+<th scope="col">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Rail set-point, static (feedback 0.588–0.612 V <span class="vs vs-D" title="datasheet">[D]</span>; 110 kΩ / 24 kΩ ±1 %, built as 100 k + 10 k and 22 k + 2 k)</td>
+<td>3.230–3.474 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>module 3.0–3.6 V <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Rail with the light-load (power-save) offset of 0–2.3 % <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>at most 3.554 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>3.6 V absolute maximum <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>PASS, 46 mV</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Start-up overshoot of 0–60 mV <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>at most 3.534 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>3.6 V</td>
+<td>PASS, 66 mV</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Nuisance-reset gap: rail minus load dip minus trace drop minus the supervisor threshold (3.003–3.126 V <span class="vs vs-D" title="datasheet">[D]</span>)</td>
+<td>+34 mV worst with a 60 mV dip <span class="vs vs-E" title="estimated">[E]</span></td>
+<td>above 0</td>
+<td>PASS on paper; the load-step dip must stay at or below 93 mV (bench gate <span class="id">G-STEP</span>)</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Slot-priority threshold (TPS2116 PR1, 100 kΩ / 33 kΩ, reference 0.92–1.08 V <span class="vs vs-D" title="datasheet">[D]</span>)</td>
+<td>3.65–4.42 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>below the 4.78 V slot minimum <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>PASS, 0.36 V</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>Card 5 V input capacitance</td>
+<td>at most 31 µF nominal <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>at most 47 µF [D, slot standard]</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C13</td>
+<td>Buck output network: 22 µF at the module + the module's own capacitance (14.5 µF on the Inclusia S31 module)</td>
+<td>36.5 µF nominal <span class="vs vs-C" title="calculated">[C]</span>; 26.5 µF in the review's lower case</td>
+<td>10–47 µF [D, TI]</td>
+<td>PASS by the vendor table; the loop is checked by the load step (<span class="id">G-STEP</span>)</td>
+</tr>
+<tr>
+<td>C14</td>
+<td>Buck dropout on USB power</td>
+<td>needs at least 3.53 V in <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>USB VBUS at least 4.4 V at the card <span class="vs vs-E" title="estimated">[E]</span></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C15</td>
+<td>TPS2116 loss</td>
+<td>19 mW <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>not applicable</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why the rail sits at 3.35 V.</strong> The TPS3839G33 supervisor resets at 3.003–3.126 V <span class="vs vs-D" title="datasheet">[D]</span>. A 3.3 V rail with a normal load dip could touch that window. The design keeps 3.35 V nominal so the reset gap (C4) stays positive, and accepts the 46 mV margin to the 3.6 V absolute maximum at light load (C2). Both ends have a bench gate: the load-step dip (at most 93 mV) and the release overshoot (at most 3.60 V) [D, review F4; <span class="id">S31-CALC-001</span>].</p>
+<p><strong>The USB hub on 3V3_A.</strong> The CH334F runs in its 3.3 V mode (V5 = VDD33 = 3V3_A, recommended 3.15–3.5 V [D, WCH datasheet V2.91 §4.2]). This removes a 5.5 V-rated pin from the 5 V rail, which can reach 5.96 V in a slot fault. The light-load corner of 3.554 V is 54 mV over WCH's recommended maximum and far under its absolute maximum; it was accepted as a reviewed corner [D, <span class="id">S31-CALC-001</span>].</p>
+<p><strong>3V3_B is never switched alone.</strong> If buck B fails while buck A runs, module 2 loses power while module 1 and the hub stay up. This fault case has no protection on the card (OPEN, recorded in the order notes).</p>
+<h3 id="sec-reset"><span class="secno">4.2</span> Reset, enable and boot</h3>
+<ul>
+<li><strong>Supervisor and delay.</strong> Each module's EN comes from its own TPS3839G33 through 10 kΩ with 1 µF to ground. EN is released 131–367 ms after the rail is up [C, C6], far above the module's 1 ms minimum <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>Slot reset.</strong> The slot's RESET_N drives each EN through an SN74LVC1G07 open-drain buffer (U303, U403) and 220 Ω (R310, R410). With RESET_N low, EN is at most 0.09 V [C, C7] against a 0.485 V limit (0.15 × 3.23 V), and the discharge current is at most 15 mA <span class="vs vs-C" title="calculated">[C]</span>. The open-drain buffers replaced Schottky diodes after the datasheet check (A2).</li>
+<li><strong>Module selection (AUX1, slot pin 37).</strong> High or open selects module 1. Low holds module 1 in reset and connects RESET_N and BOOT_N to module 2 through pass transistors; with AUX1 high their body diodes block a low level, so module 2 is cut off from both lines [D, <span class="id">S31-CALC-001</span>, update of 9–10 Dec 2026].</li>
+<li><strong>I/O expander.</strong> A TCA9555 at address 0x24 behind a TCA9517 buffer: P0.0 resets module 1; P0.1 releases module 2, which is held in reset by default. The slot I²C runs at 100 kHz or less on this card [D, <span class="id">S31-REQ-001</span>; <span class="id">S31-REV-002</span>].</li>
+<li><strong>Straps.</strong> BOOT_N reaches IO61 of both modules (10 kΩ pull-ups on IO60/IO61). R311 and R411 (10 kΩ) pull IO37 low on each module and are fitted in this order. IO2 is the module-type strap on the Inclusia S31 module; the card leaves module pads 6, 8 and 9 (the amplifier controls) open [D, schematic sheets 3 and 4].</li>
+<li><strong>Firmware rules</strong> that protect the hardware: never burn the eFuse that selects JTAG; no eFuse writes on the 3.35 V rail; the ROM boot text appears on the shared UART [D, review F6/F7].</li>
+</ul>
+<h3 id="sec-thermal"><span class="secno">4.3</span> Power budget and thermal</h3>
+<table class="short" id="tab-budget"><caption><span class="capno">Table 5.</span> 5 V current per card (power script, re-run 10 Dec 2026 with the hub at 85 mA on 3V3_A)</caption>
+<thead>
+<tr>
+<th scope="col">Case</th>
+<th scope="col">5 V current</th>
+<th scope="col">Limit</th>
+<th scope="col">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before the “go” (module 1 processor only, module 2 in reset)</td>
+<td>0.156 A <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>0.35 A pre-ID allowance [D, slot standard 5.2]</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Busy (two broadcasts per module, at the transmit cap)</td>
+<td>0.425 A <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>goes into the ID record</td>
+<td>record</td>
+</tr>
+<tr>
+<td>Peak (both modules at about +19 dBm at the u.FL)</td>
+<td>0.634 A <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>goes into the ID record</td>
+<td>record</td>
+</tr>
+<tr>
+<td>Sizing ceiling (0.6 A per module rule)</td>
+<td>1.109 A <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>not applicable</td>
+<td>information</td>
+</tr>
+<tr>
+<td>Two cards at peak on the Power Board 5 V port shared by slots S5 to S7 (port P6)</td>
+<td>1.267 A <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>1.59 A minimum <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>PASS, 20 % margin</td>
+</tr>
+</tbody>
+</table>
+<p>Inputs: module peak 322 mA at 3.3 V [D, module design analysis A4], buck efficiency at least 85 % <span class="vs vs-E" title="estimated">[E]</span>, logic 12 mA <span class="vs vs-E" title="estimated">[E]</span>, hub 85 mA [D, WCH §6.1; for two full-speed devices the datasheet gives 21–25 mA, so 85 mA is conservative], rail 3.474 V, slot input 4.78 V. The proposed ID record is 650 mA peak and 450 mA busy at 5 V [C, <span class="id">S31-CALC-002</span>]; the bench values replace it.</p>
+<p><strong>Thermal.</strong> The design ambient at the card is 66.9 °C, the binding value set by the project lead on 9 Dec 2026 <span class="vs vs-T" title="target">[T]</span>. Buck U203 reaches 101.2 °C busy [C, JEDEC thermal resistance 188.2 K/W; target at most 115 °C]. With both modules held at full power it would reach 115.2 °C; this is not an operating state and is shown for information only, because the card's 1 oz planes conduct heat better than the JEDEC board <span class="vs vs-E" title="estimated">[E]</span>. The tightest other parts are the <span class="id">USB-C</span> socket J201 (rated 80 °C, 13 K above the ambient) and the X5R capacitors (85 °C, 18 K) [C, C11]. At an 85 °C ambient these would fail, so the 66.9 °C limit is binding. Bench gate <span class="id">G-HEAT</span> checks the buck case at most 105 °C.</p>
+<h3 id="sec-usb"><span class="secno">4.4</span> USB hub, pairs and stack-up</h3>
+<ul>
+<li><strong>Hub.</strong> The CH334F (U501) takes the upstream port from J201 through an <span class="id">SRV05-4</span> ESD array (U201). Downstream port 1 goes to module 1 and port 2 to module 2, each through 22 Ω series resistors (R307/R308, R407/R408). The 12 MHz crystal Y501 (C50430, load 10 pF) matches the hub's built-in load [D, WCH §6.1]. The hub reset parts and the self-power sense (Q501, Q502, R502–R505) are not fitted; bench test 2.4d decides whether they are needed [D, <span class="id">S31-REV-001</span> F3].</li>
+<li><strong>Stack-up.</strong> <span class="id">JLC041611-7628</span>, 1.6 mm, 1 oz on all four layers: L1 0.035 mm, prepreg 0.203 mm, L2 0.030 mm, core 1.03 mm, L3 0.030 mm, prepreg 0.203 mm, L4 0.035 mm [D, JLCPCB]. L1 signals and parts; L2 solid ground; L3 power pours (3V3_A, 3V3_B) with slow signals and ground at the <span class="id">USB-C</span> end; L4 signals and ground. No impedance control was ordered [D, decision log 13 Dec 2026]: the module links are full speed, and the short upstream pair, which can run at high speed, is routed to the calculated 90 Ω width and checked on the bench (<span class="id">INC-S31-TP</span> step 2.4e).</li>
+<li><strong>90 Ω pairs.</strong> Width 0.283 mm, gap 0.203 mm, calculated with JLCPCB's tool for L1 over L2 [C, <span class="id">S31-LAY-001</span>]; the stack is symmetric, so the same pair on L4 over L3 copper has the same impedance <span class="vs vs-C" title="calculated">[C]</span>. The pair router reports equal leg lengths within each routed section (skew at most 0.01 mm) and a ground via beside each of the 13 USB signal vias, 0.85–1.70 mm away <span class="vs vs-C" title="calculated">[C]</span>. The upstream pair runs 49.96 mm per leg on L4; the hub-to-resistor links run on L1 (56.98 mm and 40.73 mm); the module pairs run on L4 (47.51 mm and 29.48 mm). The upstream D+ has a third via, which joins the socket's second D+ contact [C, pair-router output].</li>
+<li><strong>Speed.</strong> The module links are full speed (12 Mb/s). The upstream link can run at high speed (480 Mb/s) when the PC port supports it [D, <span class="id">S31-REV-002</span>]. The 1.3 mm length difference of the upstream pair is about 9 ps [C, about 6.7 ps/mm], under 0.5 % of the 2.08 ns high-speed bit time.</li>
+<li><strong>Layer-3 gaps under the USB pairs (<span class="id">S31-CHK-011</span>). Reviewed by the design team 2026-12-13: accepted for v1.0.0-rc.1, no change.</strong> The layer-4 pairs use inner layer 3 as their nearest reference. In the Gerber, layer 3 has no copper under about 11–12.5 mm of the 47 mm module 1 pair: two crossings of the 0.3 mm split between the 3V3_A and 3V3_B pours near (26, 38) mm and one stretch of 5.6–6.6 mm near (32–37, 40–44) mm. The upstream pair crosses the split between the 3V3_A pour and the layer-3 ground near (14, 84) mm over about 0.7 mm. The rest of the missing copper is via clearance.
+<ul>
+<li>Module pairs (full speed, 12 Mb/s, edges of 4 ns or more): the gaps are not significant at this speed <span class="vs vs-E" title="estimated">[E]</span>.</li>
+<li>Upstream pair (high speed, 480 Mb/s): a 0.7 mm crossing is electrically short next to the edge, whose rise length on <span class="id">FR-4</span> is about 10 mm or more <span class="vs vs-E" title="estimated">[E]</span>. The remaining concern is the return current, which must jump between the 3V3_A pour and ground. No 3V3_A-to-ground capacitor sits within 5 mm of the crossing; the nearest are C402 (100 nF, 3V3_B) at 22.5 mm and C501 (100 nF, 3V3_A) at 28.6 mm [C, placement file and netlist].</li>
+<li>Bench: steps 2.4e and 2.4f of <span class="id">INC-S31-TP</span> (gate <span class="id">G-HUB</span>) record the upstream speed and check error-free transfers. If high speed misbehaves, the upstream link is forced to full speed for now.</li>
+<li>Next board version: ground on layer 3 under both pairs, or a 3V3_A-to-ground stitching capacitor at the crossing.</li>
+</ul>
+</li>
+</ul>
+<h3 id="sec-interfaces"><span class="secno">4.5</span> Slot buses: I²C, UART and TDM</h3>
+<ul>
+<li><strong>I²C and ID.</strong> The ID EEPROM (AT24CS02 at 0x50, <span class="id">SOT-23-5</span> pinout confirmed against Microchip DS20006330A Table 2-1) is powered from SLOT3V3 and has no pull-ups on the card (the motherboard has 4.7 kΩ). The card branch (TCA9517 to the TCA9555) is limited to 100 kHz, because 400 kHz is not guaranteed through the buffer [D, <span class="id">S31-REV-002</span>]. INT_N is pulled low by a 2N7002 whose on-resistance is not specified at 3.3 V, so its low level is a bench check (at most 0.3 V) <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>UART.</strong> The slot transmit line (pin 8) reaches both modules' RX0 through 220 Ω (R107) with a 100 kΩ pull-up. Both modules' TX0 lines meet in an open-drain AND of two SN74LVC1G07 buffers (U104, U105) with a 1 kΩ pull-up (R119) on pin 10. A module in reset leaves its TX line high-impedance, so the other module still talks [C, scenario 9]. The rise time at 4 Mbaud must stay at or below 60 ns (gate <span class="id">G-UART</span>) [D, review F1].</li>
+<li><strong>TDM.</strong> Bus A (IO38/39/40, module pads 49–51) and bus B (IO45/46/47, pads 55–57) reach both modules through 220 Ω series resistors R101–R106 at the header. The time constant is 4.8 ns against the 40.7 ns half period at 12.288 MHz [C, C16]. The first release uses 8 × 16 slots at 6.144 MHz; 8 × 24 at 9.216 MHz and 8 × 32 at 12.288 MHz are offered only after the bench (gate <span class="id">G-TDM</span>) [D, <span class="id">S31-REQ-001</span>].</li>
+<li><strong>TDM legs on layer 3.</strong> Four TDM nets use short layer-3 legs (22.5–56.5 mm in total per net, each run at most 25 mm), cross the layer-4 USB pair only at 90°, and have a ground via within 1 mm of every layer change except three reviewed waivers [C, <span class="id">S31-CHK-004</span>].</li>
+</ul>
+<h3 id="sec-land"><span class="secno">4.6</span> Module land pattern and the centre-pad fix</h3>
+<p>The U301/U401 footprint copies the <span class="id">ESP32-S31-WROOM-3U</span> pinout and land exactly, so both module types fit. On 12 Dec 2026 the land was re-checked against Espressif's drawing (datasheet v0.7, pre-release, 3 Sep 2026, Fig. 11-2) and the centre ground pad was corrected (review items E1 and E2):</p>
+<ul>
+<li>9 square centre pads of 1.8 mm, turned 45°, on a 2.35 mm pitch; the pin-1 corner of the first pad is cut by 0.919 mm, as drawn <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>The 9 vias that sat inside the centre pads were removed. 40 ground vias of 0.30/0.45 mm per module now sit in the gaps between the centre pads, tented, outside every pad [C, <span class="id">S31-CHK-006</span>].</li>
+<li>Layer 1 has a 6.5 mm square ground fill under the centre. The centre pads have 0 mask expansion (mask equal to copper); the other 98 pads keep +0.0508 mm <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li>The 98 edge and corner pads match Fig. 11-2 within 0.002 mm <span class="vs vs-C" title="calculated">[C]</span>.</li>
+</ul>
+<p>The datasheet is a pre-release; a change in the final datasheet would need a re-check (OPEN).</p>
+<h3 id="sec-assembly"><span class="secno">4.7</span> Assembly: placement, reflow, paste and hand-fitting</h3>
+<ul>
+<li><strong>Placement file.</strong> 116 parts, all top side. The 40 parts not fitted by design (the two modules, 7 capacitors, 2 transistors, 5 resistors and 24 test pads) are left out of the CPL so JLCPCB cannot place them [C, <span class="id">S31-CHK-010</span>]. Rotations were checked in JLCPCB's preview: all 30 polarised parts PASS, including U501 (<span class="id">QFN-24</span> at 90°, its pin-1 mark at the right corner) and the four LEDs (anode on pad 1) [C, <span class="id">S31-CHK-008</span>]. All capacitors are ceramic and have no polarity.</li>
+<li><strong>Reflow.</strong> JLCPCB Economic assembly uses a fixed 255 ± 5 °C profile. Every fitted part has a published rating of 260 °C or more, except the CH334F, for which WCH publishes no reflow peak or moisture level (JLCPCB lists it as MSL 3) <span class="vs vs-D" title="datasheet">[D]</span>. It is on the order-day question list. The parts are not baked before assembly, by the project lead's decision of 13 Dec 2026 (OPEN until the hub works on the bench).</li>
+<li><strong>U501 vias under the centre pad (review E6, severity 3).</strong> Four 0.30 mm vias sit inside U501's 2.90 mm centre-pad mask opening and under its single 2.24 × 2.24 mm paste window [C, Gerber; the order notes round it to 2.23 mm]; they are open on top and covered on the bottom. Solder may run into them, and small solder bumps under the bottom mask near (38.5, 71) mm are possible; nothing sits there. Pass on the bench: the hub enumerates and the CH334F side fillets look good. Next board version: four paste windows that avoid the vias, or filled and plated-over vias [D, <span class="id">S31-REV-008</span>]. The centre pad is U501's only ground connection [C, netlist], so the joint matters.</li>
+<li><strong>Module lands.</strong> JLCPCB puts no paste on the module lands (review <span class="id">S31-P2</span>; the paste layer has no opening there [C, <span class="id">S31-CHK-010</span>]). The project lead fits both modules by hand with a separate 0.10–0.12 mm land-pattern stencil (centre pads at 50–60 % paste) and hot air or a hot plate [D, <span class="id">S31-LAY-001</span>]. The lands are 5.0 mm apart, so paste is printed on both lands before either module is placed (review <span class="id">S31-P1</span>). Parts keep at least 3.02 mm and 3.04 mm clear around the lands so the stencil lies flat; two alignment dots per land (1.0 mm copper, 2.0 mm mask opening) locate it <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li><strong>Centre pads optional.</strong> The edge and corner pads are soldered; the centre pads may be soldered too (paste or solder on the 9 diamond pads). The gap vias are tented and outside the pads, so they do not take solder. Their mask ring is only 0.11–0.13 mm (review E3, accepted); with hand soldering, use a little more solder [D, order notes].</li>
+<li><strong>Inspection without X-ray.</strong> Each module has test pads for 3V3, EN, IO61 (boot), TX, RX and USB D+/D− (TP301–TP307, TP401–TP407). A resistance or diode test on these pads finds shorts only: each pad's net also reaches other parts on the card (for example EN reaches C303, Q301 and Q302; USB D+ reaches R307 and the hub), so an open module pad still gives a reading [C, netlist]. The joints are proven by looking (module flat, no bridges) and by function: the module boots (ROM boot text on the UART), answers EN and BOOT, and enumerates on USB (<span class="id">INC-S31-TP</span> stages H and 2). The ground and centre pads cannot be proven without X-ray; the heat test (gate <span class="id">G-HEAT</span>) is the indirect check.</li>
+<li><strong>Text size (review T1, severity 3).</strong> The top text is at JLCPCB's minimum height (1.0 mm, 0.15 mm stroke); this affects legibility only.</li>
+</ul>
+<h3 id="sec-rf"><span class="secno">4.8</span> Radio and certification</h3>
+<ul>
+<li><strong>RF path.</strong> The u.FL socket is on each module; the card has no RF track. A pigtail (RG1.13, 200 mm for slot S5, 150 mm for slot S7) runs to a rear-panel SMA socket and a 1.9 dBi antenna (VSWR below 1.5) [D, order notes]. Ground is solid under the u.FL corner of each module position [D, <span class="id">S31-MOD-001</span>].</li>
+<li><strong>Output power.</strong> The EU planning value is 9.5 dBm EIRP including antenna gain and cable loss (cable about 0.5–0.7 dB <span class="vs vs-E" title="estimated">[E]</span>), because broadcast Bluetooth is treated as non-hopping (10 dBm/MHz) [D, <span class="id">S31-MOD-002</span>]. The Espressif module reaches this without an amplifier. The Inclusia S31 module can give up to about +19 dBm at the u.FL <span class="vs vs-E" title="estimated">[E]</span>; its chip setting must stay at or below +3 dBm so the amplifier input stays at or below its +5 dBm absolute maximum [D, <span class="id">S31-MOD-001</span>].</li>
+<li><strong>Module type.</strong> Firmware reads IO2 at boot with the internal pull-up: low means the Inclusia S31 module (pull-down on the module, ratio 0.050–0.097 × VDD against the 0.25 × VDD input-low limit [C, module analysis]), high means the Espressif module [D, <span class="id">S31M-RQ-008</span>]. The transmit-power ceiling and this check must exist in firmware before the first power-up with an amplifier module [D, module risk analysis row 1].</li>
+<li><strong>Amplifier rules.</strong> The amplifier sleeps while the chip is in reset (<span class="id">S31M-RQ-007</span>); the amplifier module is a transmit-only broadcaster (<span class="id">S31M-RQ-027</span>); harmonics at the u.FL must be at or below −32 dBm at 4.8–5.0 and 7.2–7.5 GHz at the highest output (<span class="id">S31M-RQ-041</span>) <span class="vs vs-T" title="target">[T]</span>.</li>
+<li><strong>Conformity (OPEN).</strong> The Inclusia S31 module is our own radio design and has no module certificate [D, <span class="id">S31M-RQ-081</span>], so the radio conformity of the Hub with it under the EU Radio Equipment Directive is OPEN. The Espressif <span class="id">ESP32-S31-WROOM-3U</span> had no S31 certificate in Espressif's list when the module study was written; once certified, its approval covers only antennas of the tested type and gain, and the Hub still needs its own assessment (OPEN) [D, <span class="id">S31-MOD-002</span>]. A test lab must confirm the classification of the broadcast before any box leaves the team <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ul>
+<h3 id="sec-stress"><span class="secno">4.9</span> Component stress</h3>
+<table class="short" id="tab-stress"><caption><span class="capno">Table 6.</span> Voltage and temperature stress of the parts with the smallest margins</caption>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">Stress</th>
+<th scope="col">Rating</th>
+<th scope="col">Margin and note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TPS2116 (U202), TLV62569 (U203, U204)</td>
+<td>Slot 5 V at most 5.96 V in a 5 V converter fault [D, slot standard]; at most 5.82 V with about 31 µF on the card [D, Power Board answer]</td>
+<td>6 V absolute maximum <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>0.18 V with the card's capacitance, 0.04 V at the generic bound; fault case only, normal at most 5.06 V <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td><span class="id">SRV05-4</span> (U201)</td>
+<td>VBUS 5.25–5.5 V <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>working voltage 5.0 V, breakdown at least 6.0 V <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>above the working voltage: more leakage (accepted, as with the earlier part)</td>
+</tr>
+<tr>
+<td>CH334F (U501)</td>
+<td>3V3_A at most 3.554 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>recommended 3.15–3.5 V <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>54 mV over the recommended maximum at light load; accepted corner</td>
+</tr>
+<tr>
+<td>Module (U301, U401)</td>
+<td>rail at most 3.554 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>3.6 V absolute maximum <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>46 mV</td>
+</tr>
+<tr>
+<td>SN74LVC1G07 (U303, U403)</td>
+<td>EN discharge at most 15 mA <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>output low level given up to 16 mA <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>inside the datasheet test point</td>
+</tr>
+<tr>
+<td>J201 <span class="id">USB-C</span> socket</td>
+<td>air at most 66.9 °C <span class="vs vs-T" title="target">[T]</span></td>
+<td>80 °C <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>13 K</td>
+</tr>
+<tr>
+<td>X5R capacitors</td>
+<td>air at most 66.9 °C <span class="vs vs-T" title="target">[T]</span></td>
+<td>85 °C <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>18 K</td>
+</tr>
+<tr>
+<td>TLV62569 junction</td>
+<td>101.2 °C busy <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>115 °C target (125 °C minus 10 K) <span class="vs vs-T" title="target">[T]</span></td>
+<td>13.8 K</td>
+</tr>
+<tr>
+<td>Every fitted capacitor</td>
+<td>worst voltage of its net, fault bounds included</td>
+<td>16 V or 25 V <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>at least 2.7× (Annex B)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-sim"><span class="secno">4.10</span> Simulations</h3>
+<p>Not applicable: no circuit simulation was run for this card. TI gives no usable model of the TLV62569 loop with this load, so the output network is checked against TI's tested capacitor cells and settled by the load-step bench gate (<span class="id">G-STEP</span>) [D, <span class="id">S31-CALC-001</span>].</p>
+<h3 id="sec-rel"><span class="secno">4.11</span> Reliability</h3>
+<p>Not applicable at this stage: no failure-rate prediction was made. Long-term stress is covered by the derating checks above (voltage, junction temperature, ambient against part ratings).</p>
+<h2 id="sec-decisions"><span class="secno">5</span> Review findings and decisions</h2>
+<table id="tab-decisions"><caption><span class="capno">Table 7.</span> Findings and decisions (made by the project lead, or by the AI-assisted technical lead of the Hub acting for him; see CONTRIBUTORS)</caption>
+<thead>
+<tr>
+<th scope="col">ID (severity)</th>
+<th scope="col">Finding</th>
+<th scope="col">Decision</th>
+<th scope="col">Re-check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1–F16 (pre-layout review, 8 Dec)</td>
+<td>16 schematic findings, among them the UART pull-up (F1), hub back-feed (F3), rail level (F4), firmware rules (F6, F7), test pads out of the BOM (F9), the AT24CS02 pinout (F13)</td>
+<td>All resolved before layout: R119 1 kΩ; hub in 3.3 V mode; rail kept at 3.35 V with bench test 1.3b; firmware rules written; pinout confirmed against Microchip DS20006330A</td>
+<td>pre-layout checks <span class="id">S31-CHK-001</span></td>
+</tr>
+<tr>
+<td>A1, A2 (datasheet check, 9 Dec)</td>
+<td>A single gate part (1G09) and B5819W Schottky diodes did not meet the datasheet limits</td>
+<td>Two SN74LVC1G07 as an open-drain AND (UART); SN74LVC1G07 buffers on EN</td>
+<td>C7 <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>B1–B7 (datasheet check, 9 Dec)</td>
+<td>Best-practice items</td>
+<td>Approved by the project lead</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td><span class="id">S31-01</span> (3)</td>
+<td>First flash without a motherboard needs a procedure</td>
+<td>AUX1 link to ground plus test pads TP403/TP402 (<span class="id">INC-S31-TP</span> step 2.0)</td>
+<td>bench</td>
+</tr>
+<tr>
+<td><span class="id">S31-02</span> (3)</td>
+<td>Text in notes drifted from the schematic</td>
+<td>Corrected</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td><span class="id">S31V-1</span> (3)</td>
+<td>Crystal LCSC code differed between files</td>
+<td>BOM uses C50430 (load 10 pF)</td>
+<td>BOM</td>
+</tr>
+<tr>
+<td><span class="id">S31-P1</span> (3)</td>
+<td>Module lands 5.0 mm apart</td>
+<td>Print paste on both lands before placing either module</td>
+<td>build note</td>
+</tr>
+<tr>
+<td><span class="id">S31-P2</span> (3)</td>
+<td>No JLCPCB paste on the module lands</td>
+<td>Lands not fitted; paste layer has no opening there</td>
+<td>Gerber <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>S1 (routing review)</td>
+<td>Single vias on three power feeds</td>
+<td>Second via added at each</td>
+<td>route check</td>
+</tr>
+<tr>
+<td>S2 (routing review)</td>
+<td>Order notes incomplete</td>
+<td>Stack-up, hashes and “upload CPL, not the full CPL” added</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>S3 (routing review)</td>
+<td>Shallow crossings of layer-3 TDM legs with slow layer-4 nets</td>
+<td>Accepted: slow lines, every parallel run below 3 mm</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>S4 (routing review)</td>
+<td>Three tented vias inside fiducial mask windows</td>
+<td>Moved at least 0.5 mm clear</td>
+<td>Gerber difference</td>
+</tr>
+<tr>
+<td>S5 (routing review)</td>
+<td>Ground pour too close to the board edge</td>
+<td>Pour edge 0.50 mm; copper at least 0.60 mm from the edge</td>
+<td>re-check PASS</td>
+</tr>
+<tr>
+<td>S6 (routing review)</td>
+<td><span class="id">USB-C</span> socket overhangs the top edge by 1.01 mm</td>
+<td>Closed: about 10.9 mm free to the lid; the <span class="id">USB-C</span> port is a service port, used with the lid off</td>
+<td>decision log</td>
+</tr>
+<tr>
+<td>N1 (re-check, 12 Dec)</td>
+<td>TDMA_WS and TDMA_DOUT run about 0.65–0.73 mm and 0.95–1.03 mm from the bottom edge (the two sources measure to different edge references)</td>
+<td>Accepted for EMC margin only; at least 1 mm in the next revision</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>B1, I1 (re-check)</td>
+<td>Capacitor part number note; DRC time stamp</td>
+<td>Added to the order notes</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>E1, E2 (12 Dec)</td>
+<td>Module centre land did not match Fig. 11-2; vias inside the centre pads</td>
+<td>Land redrawn; 40 gap vias; mask expansion 0 on the centre pads</td>
+<td><span class="id">S31-CHK-006</span> PASS</td>
+</tr>
+<tr>
+<td>E3 (3)</td>
+<td>Mask ring of the gap vias only 0.11–0.13 mm</td>
+<td>Accepted by design; more solder if the centre is hand-soldered</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>T1 (3)</td>
+<td>Top text at JLCPCB's minimum size</td>
+<td>Accepted: legibility only</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>E6 (3, 13 Dec)</td>
+<td>Four vias inside U501's centre-pad paste window</td>
+<td>No order change; bench check; fix in the next board version</td>
+<td>bench (<span class="id">G-HUB</span>)</td>
+</tr>
+<tr>
+<td>K2 (order day)</td>
+<td>Vias next to pads cannot all be plugged</td>
+<td>Via covering “plugged” stays; JLCPCB leaves the vias near pads as drawn</td>
+<td>not needed</td>
+</tr>
+<tr>
+<td>Finish and quantity</td>
+<td>Surface finish and number of boards</td>
+<td>ENIG (flat pads for the hand-fitted modules); 5 boards, all assembled</td>
+<td>not needed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-results"><span class="secno">6</span> Results against the card requirements</h2>
+<table class="short" id="tab-results"><caption><span class="capno">Table 8.</span> Card requirements and how the design meets them</caption>
+<thead>
+<tr>
+<th scope="col">Requirement</th>
+<th scope="col">Design result</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outline and slot header per slot standard v0.8</td>
+<td>65 × 100 mm; 2 × 20 right-angle header on the bottom edge; slot header pins checked against slots S5 and S7 in the routing review</td>
+<td>PASS <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Never feed the slot 3.3 V or 5 V from the card</td>
+<td>SLOT3V3 separate; TPS2116 blocks reverse current, at most 0.15 µA leakage into the slot pins <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>PASS on paper; bench 0.2 and 1.4</td>
+</tr>
+<tr>
+<td>Pre-ID current at most 0.35 A</td>
+<td>0.156 A <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>PASS on paper; bench 2.2</td>
+</tr>
+<tr>
+<td>Input capacitance at most 47 µF</td>
+<td>at most 31 µF <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ID EEPROM at 0x50 on 3V3_SLOT</td>
+<td>AT24CS02 fitted; write protection pad TP101</td>
+<td>PASS on paper; bench 3.1</td>
+</tr>
+<tr>
+<td>Both modules on both TDM buses</td>
+<td>yes, 220 Ω series per line</td>
+<td>PASS on paper; bench <span class="id">G-TDM</span></td>
+</tr>
+<tr>
+<td>Both modules flashable over one <span class="id">USB-C</span> socket</td>
+<td>2-port hub; each module's own USB-Serial-JTAG</td>
+<td>PASS on paper; bench <span class="id">G-HUB</span></td>
+</tr>
+<tr>
+<td>Module rail inside 3.0–3.6 V</td>
+<td>3.230–3.554 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>PASS on paper; bench <span class="id">G-RAIL</span></td>
+</tr>
+<tr>
+<td>Two module types on one footprint</td>
+<td><span class="id">WROOM-3U</span> land per Fig. 11-2; IO2 strap tells them apart</td>
+<td>PASS on paper; bench stage 4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-open"><span class="secno">7</span> Open items and bench gates</h2>
+<table id="tab-open"><caption><span class="capno">Table 9.</span> What only hardware or a test lab can settle (set-ups and pass limits in <span class="id">INC-S31-TP</span>)</caption>
+<thead>
+<tr>
+<th scope="col">Gate</th>
+<th scope="col">Question</th>
+<th scope="col">Why the files cannot settle it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">G-RAIL</span></td>
+<td>Rails 3.23–3.554 V with no module (light load, C1 + C2), 3.23–3.47 V under load (C1), never above 3.60 V at start-up, at room temperature, hot and cold</td>
+<td>Feedback tolerance is given only at 25 °C; the light-load offset depends on the load</td>
+</tr>
+<tr>
+<td><span class="id">G-STEP</span></td>
+<td>Load-step dip at most 93 mV; release overshoot at most 3.60 V</td>
+<td>No usable vendor model; C4 depends on it</td>
+</tr>
+<tr>
+<td><span class="id">G-HOTPLUG</span></td>
+<td>USB VBUS peak at hot-plug at most 5.8 V</td>
+<td>Cable and charger behaviour; snubber R211 + C208 ready if needed</td>
+</tr>
+<tr>
+<td><span class="id">G-EN</span></td>
+<td>EN at most 0.10 V with RESET_N low, at most 0.3 V hot; release 131–367 ms</td>
+<td>Buffer leakage and timing spread</td>
+</tr>
+<tr>
+<td><span class="id">G-SWITCH</span></td>
+<td>Slot and USB change-over at 3.65–4.42 V without a rail dip</td>
+<td>Mux timing with the real load</td>
+</tr>
+<tr>
+<td><span class="id">G-HUB</span></td>
+<td>Hub enumerates both modules; supply at the hub 3.15–3.50 V with module 1 running (3.50–3.554 V recorded as the accepted corner); crystal starts cold; upstream speed and error-free transfers; U501 joints (E6)</td>
+<td>Unbaked CH334F (MSL 3); vias in the centre pad; layer-3 gaps under the pairs (accepted for v1.0.0-rc.1)</td>
+</tr>
+<tr>
+<td><span class="id">G-BACKFEED</span></td>
+<td>Current into the D+ line of a PC that is off</td>
+<td>Hub without VBUS detection</td>
+</tr>
+<tr>
+<td><span class="id">G-UART</span></td>
+<td>UART_OUT rise time at most 60 ns at 4 Mbaud</td>
+<td>Line capacitance in the slot</td>
+</tr>
+<tr>
+<td><span class="id">G-I2C</span></td>
+<td>10^5 transfers at 100 kHz without error; INT_N at most 0.3 V</td>
+<td>Buffer and transistor behaviour at 3.3 V</td>
+</tr>
+<tr>
+<td><span class="id">G-SLOTPINS</span></td>
+<td>With the card on <span class="id">USB-C</span> in a switched-off Hub, the 3V3_A pull-ups on slot pins 8, 10, 11, 13 and 37 must not drive current into the motherboard</td>
+<td>Motherboard of 10 Dec 2026: per-slot buffers without current when unpowered, about 33 µA in total, no shared line [D, inspector report 2026-12-13]; the final motherboard must keep them (OPEN)</td>
+</tr>
+<tr>
+<td><span class="id">G-TDM</span></td>
+<td>8 × 16 at 6.144 MHz bit-exact for hours; higher formats only if they pass</td>
+<td>Real line lengths and ringing</td>
+</tr>
+<tr>
+<td><span class="id">G-POWER</span></td>
+<td>5 V current before the go, busy and peak; values go into the ID record</td>
+<td>Real module currents</td>
+</tr>
+<tr>
+<td><span class="id">G-HEAT</span></td>
+<td>Buck case at most 105 °C, air at most 66.9 °C, at the transmit cap for 1 h</td>
+<td>Board heat spreading</td>
+</tr>
+<tr>
+<td><span class="id">G-FIT</span></td>
+<td>Module hand-fit: no short at the test pads, side fillets good, every module function proven (TP H.7)</td>
+<td>No X-ray</td>
+</tr>
+<tr>
+<td><span class="id">G-RF</span></td>
+<td>Both module types: transmit-power ceiling, conducted power, harmonics pre-scan, range check</td>
+<td>Needs the module, firmware and instruments</td>
+</tr>
+<tr>
+<td>RED (not a bench gate)</td>
+<td>Radio conformity under the EU Radio Equipment Directive for both module types</td>
+<td>Needs a test lab and the module certificate status</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-limits"><span class="secno">8</span> Limits of this evidence</h2>
+<ul>
+<li>No measurement exists. The rail levels, the load step, the hot-plug peak, the hub and all radio values are design assumptions until the bench gates pass.</li>
+<li>The Espressif datasheet of the <span class="id">ESP32-S31-WROOM-3U</span> is a pre-release (v0.7). The land and the electrical limits used here may change with the final datasheet (OPEN).</li>
+<li>The power budget uses 322 mA per module [D, module analysis A4]; the module requirement <span class="id">S31M-RQ-050</span> states 304 mA worst case at about +19 dBm, so the budget is conservative for the Inclusia S31 module. The Espressif <span class="id">WROOM-3U</span> datasheet lists 340 mA peak at 19 dBm Bluetooth LE <span class="vs vs-D" title="datasheet">[D]</span>. The module study estimates about 347 mA for a module without an amplifier at full chip power, 8 % above the budget value, and about 225 mA at the EU planning EIRP [E, <span class="id">S31-MOD-002</span>]; firmware sets the lower level.</li>
+<li>The CH334F has no published reflow rating and is ordered without a bake (OPEN until stage 2 of the test plan passes).</li>
+<li>The layer-3 gaps under the USB pairs (<a href="#sec-usb">section 4.4</a>) were found while writing this report, after the order; the design team accepted them for v1.0.0-rc.1 on 2026-12-13. Their effect on the high-speed upstream link is known only from the bench (<span class="id">G-HUB</span>).</li>
+<li>If buck B fails while buck A runs, module 2 is unpowered while module 1 and the hub run; the card has no protection for this case (OPEN).</li>
+<li>The 66.9 °C ambient is a design value from the whole-box model, not a measurement. J201 and the X5R capacitors would be out of rating at 85 °C.</li>
+<li>No EMC, ESD or radio test exists; they are done on the complete box with a test lab.</li>
+<li>These documents were written from the design records by the design team with AI assistance; the independent reviews listed in <a href="#sec-decisions">section 5</a> checked the design files, not these documents.</li>
+</ul>
+<h2 id="u-annex-a-evidence-register">Annex A: Evidence register</h2>
+<p>The evidence files are the design repository's internal records and are not part of the public release. The public release carries these documents, the schematic PDF, the order files (Gerber, BOM, CPL), the netlist (ordered as <code>S31_card_netlist_PADS.txt</code>) and <code>data/INC-S31-AR_annexB_capacitor_voltage.csv</code>.</p>
+<table id="tab-register"><caption><span class="capno">Table 10.</span> Evidence IDs and their content</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">S31-REQ-001</span></td>
+<td>Card requirements and decisions, phase 1 (requirements R1–R12, slot standard v0.8 conformance)</td>
+</tr>
+<tr>
+<td><span class="id">S31-CALC-001</span></td>
+<td>Phase 2 worst-case calculations C1–C16 and scenarios 1–9, with the 9–10 Dec 2026 updates (AUX1, part swaps, hub in 3.3 V mode)</td>
+</tr>
+<tr>
+<td><span class="id">S31-CALC-002</span></td>
+<td>Power and junction-temperature script and its output, re-run 10 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-001</span></td>
+<td>Pre-layout verification report, revision A2 (ERC, netlist against the model, geometry, design rules, BOM, label lint)</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-002</span></td>
+<td>EasyEDA design-rule check after save and reopen, with the triage of the accepted items</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-003</span></td>
+<td>Route check output of the rc1 board</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-004</span></td>
+<td>Layer-3 signal check output</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-005</span></td>
+<td>Read-back of copper, vias and silk against the plan; part-pin check</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-006</span></td>
+<td>Gerber check of the module land against Espressif Fig. 11-2</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-007</span></td>
+<td>Gerber difference against the previous set; changed-copper distances; back-silk check</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-008</span></td>
+<td>JLCPCB placement preview check, 13 Dec 2026, with screenshots</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-009</span></td>
+<td>Order-set manifest (file list, hash, counts)</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-010</span></td>
+<td>BOM, CPL, paste and drill cross-check made for this report</td>
+</tr>
+<tr>
+<td><span class="id">S31-CHK-011</span></td>
+<td>Layer-3 copper under the layer-4 USB pairs, rendered from the Gerber, made for this report</td>
+</tr>
+<tr>
+<td><span class="id">S31-LAY-001</span></td>
+<td>Layout handover and preparation: stack-up, 90 Ω calculation, design rules, stencil plan</td>
+</tr>
+<tr>
+<td><span class="id">S31-DEC-001</span></td>
+<td>Design decision log, card entries of 8–13 Dec 2026; card layout decision table</td>
+</tr>
+<tr>
+<td><span class="id">S31-REV-001</span></td>
+<td>Independent pre-layout review (F1–F16) and the design response, 8 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">S31-REV-002</span></td>
+<td>Datasheet check of every part (A1, A2, B1–B7), 9 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">S31-REV-003</span></td>
+<td>Independent schematic inspection, 10 Dec 2026 (<span class="id">S31-01</span>, <span class="id">S31-02</span>)</td>
+</tr>
+<tr>
+<td><span class="id">S31-REV-004</span></td>
+<td>Independent part-value and pin check, 11 Dec 2026 (<span class="id">S31V-1</span>)</td>
+</tr>
+<tr>
+<td><span class="id">S31-REV-005</span></td>
+<td>Independent placement inspection, 11 Dec 2026 (<span class="id">S31-P1</span>, <span class="id">S31-P2</span>)</td>
+</tr>
+<tr>
+<td><span class="id">S31-REV-006</span></td>
+<td>Independent routing inspection and re-check, 12 Dec 2026 (S1–S6, N1, B1, I1)</td>
+</tr>
+<tr>
+<td><span class="id">S31-REV-007</span></td>
+<td>Brand silk check, 12 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">S31-REV-008</span></td>
+<td>Independent inspection of the rc1 order set, 12 Dec 2026, 23:01 (E3, T1), and note E6 of 13 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">S31-MOD-001</span></td>
+<td>Inclusia S31 module requirements (<span class="id">INC-S31M-RQ</span> rev 0.3), carrier notes for the S31 Card, module design and risk documents</td>
+</tr>
+<tr>
+<td><span class="id">S31-MOD-002</span></td>
+<td>Radio study for the S31 modules: EU limits, planning EIRP, range, certification notes</td>
+</tr>
+<tr>
+<td><span class="id">S31-TP-001</span></td>
+<td>Card bench test plan, revision 0.2 (9 Dec 2026)</td>
+</tr>
+<tr>
+<td><span class="id">S31-TP-002</span></td>
+<td>Independent bench bring-up guide, 11 Dec 2026, S31 part</td>
+</tr>
+<tr>
+<td>Datasheets</td>
+<td>Espressif <span class="id">ESP32-S31-WROOM-3U</span> v0.7; TI TPS2116, TLV62569, TPS3839, TCA9517A, TCA9555, SN74LVC1G07; WCH CH334 V2.91; Microchip AT24CS02 DS20006330A; <span class="id">SRV05-4</span> Rev 2.2; HRO <span class="id">TYPE-C-31-M-12</span>; YXC X322512MMB4SI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-annex-b-capacitor-voltage-check">Annex B: Capacitor voltage check</h2>
+<p>The full table, one row per capacitor group with its net, is <code>data/INC-S31-AR_annexB_capacitor_voltage.csv</code>. Nets come from the netlist of the order set. The worst case of each 3.3 V net includes a fault bound: a buck whose high-side switch fails short puts CARD5V (at most 5.96 V) on the rail.</p>
+<table class="short" id="tab-capv"><caption><span class="capno">Table 11.</span> Capacitor voltage summary (26 fitted capacitors; 7 not fitted by design)</caption>
+<thead>
+<tr>
+<th scope="col">Capacitors</th>
+<th scope="col">Rating</th>
+<th scope="col">Net</th>
+<th scope="col">Worst voltage</th>
+<th scope="col">Ratio</th>
+<th scope="col">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C101, C102 (100 nF X7R)</td>
+<td>16 V</td>
+<td>SLOT3V3</td>
+<td>5.96 V, fault bound <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>2.7</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>10 × 100 nF X7R on 3V3_A; C502 1 µF; C301 22 µF</td>
+<td>16 V; 25 V; 25 V</td>
+<td>3V3_A</td>
+<td>5.96 V, fault bound; 3.554 V normal <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>2.7; 4.2; 4.2</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>4 × 100 nF X7R on 3V3_B; C401 22 µF</td>
+<td>16 V; 25 V</td>
+<td>3V3_B</td>
+<td>5.96 V, fault bound; 3.554 V normal <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>2.7; 4.2</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C201 (1 µF X5R)</td>
+<td>25 V</td>
+<td>SLOT5V</td>
+<td>5.96 V in a converter fault <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>4.2</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C202 (1 µF X5R)</td>
+<td>25 V</td>
+<td>VBUS</td>
+<td>5.8 V bench limit <span class="vs vs-T" title="target">[T]</span></td>
+<td>4.3</td>
+<td>PASS (gate <span class="id">G-HOTPLUG</span>)</td>
+</tr>
+<tr>
+<td>C203, C204, C206 (10 µF X5R)</td>
+<td>25 V</td>
+<td>CARD5V</td>
+<td>5.96 V <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>4.2</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C303, C403 (1 µF X5R)</td>
+<td>25 V</td>
+<td>M1_EN, M2_EN</td>
+<td>5.96 V, fault bound; 3.554 V normal <span class="vs vs-C" title="calculated">[C]</span></td>
+<td>4.2</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C208, C209, C210, C304, C305, C404, C405</td>
+<td>not fitted</td>
+<td>VBUS_SNB, feedback, module USB</td>
+<td>not applicable</td>
+<td>not applicable</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>The X5R 22 µF parts lose capacitance under DC bias; that affects the buck loop (C13), not the voltage stress, and is covered by gate <span class="id">G-STEP</span>.</p>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-S31-AR</span> revision 1.6, Preliminary, 2026-12-18.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-S31-AR.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub S31 Card v1.0.0-rc.1 - Design Analysis and Verification Report</em> (<span class="id">INC-S31-AR</span>, revision 1.6). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. The independent design review was a separate AI-assisted reviewer that only read the design files. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated, from datasheets or targets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The board is a prototype for use inside the Inclusia Hub. Radio conformity is not established (<a href="#sec-rf">section 4.8</a>).</li>
+</ul>
+
+</main>
+
+</body></html>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-HALL-PB rev 1.7: Inclusia Hub HALL Board v1.0.0-rc.1 - Product Brief</title>
+<meta name="author" content="HALL Board documentation session (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-HALL-PB rev 1.7"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-brief">
+
+<header class="briefhead">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Product brief</p>
+  <h1 class="title">Inclusia Hub HALL Board v1.0.0-rc.1 - Product Brief</h1>
+  <p class="briefid">INC-HALL-PB rev 1.7 · <span class="status st-preliminary">Preliminary</span>
+   · HALL Board v1.0.0-rc.1 · 2026-12-18</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>The HALL Board connects the Inclusia Hub to the cinema hall and brings its power in. It talks to the house lights, the projector and the fire alarm, and it lets the box run from a normal adapter or a USB-C laptop charger. It is a prototype: the layout is complete and checked against the netlist and the part datasheets, and the first boards are ordered for bench tests.</p></section>
+</header>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-page1"><span class="secno">1</span> Page 1: Name, purpose and features</h2>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Name and one-line role</h3>
+<p><strong>Inclusia Hub HALL Board v1.0.0-rc.1</strong>: the board that links the Inclusia Hub to the cinema hall and brings its power in. The Hub is an open-source box for accessible cinema screenings.</p>
+<h3 id="sec-1-2"><span class="secno">1.2</span> In short</h3>
+<p>The HALL Board sits on top of the Hub's main board, at the back of the box. It talks to the house lights, the projector and the fire alarm. It also takes the box's power from a normal adapter or from a <span class="id">USB-C</span> laptop charger. It is a prototype: the layout is complete and checked against the netlist and the part datasheets, and the first boards are ordered for bench tests.</p>
+<h3 id="sec-1-3"><span class="secno">1.3</span> Picture</h3>
+<p>A block diagram is on page 2, and the outline drawing is in the datasheet <span class="id">INC-HALL-DS</span>. The 3D model of the board is published as <code>Inclusia_HALL_Board_v1.0.0-rc.1_STEP.zip</code> (the <span class="id">USB-C</span> controller U605 has no 3D model and is missing from it); pictures of the board are on the project page.</p>
+<h3 id="sec-1-4"><span class="secno">1.4</span> Key features</h3>
+<ul>
+<li>Numbers marked <span class="vs vs-C" title="calculated">[C]</span> are calculated, <span class="vs vs-D" title="datasheet">[D]</span> come from part datasheets or design documents, and <span class="vs vs-T" title="target">[T]</span> are targets the design aims for. None are measured yet.</li>
+<li>Two ways to power the box: a 12–24 V adapter, or a <span class="id">USB-C</span> charger of 60 W or more [C, <span class="id">INC-HALL-DS</span>]. Starting the box from <span class="id">USB-C</span> alone is the first bench test (<span class="id">T-PD-DB</span>) and is not yet confirmed.</li>
+<li>With a 24 V adapter, a plugged-in <span class="id">USB-C</span> charger stays ready as a live backup.</li>
+<li>House lights over DMX512, through an isolated output (isolator chip rated 5 kVrms for one minute <span class="vs vs-D" title="datasheet">[D]</span>; this rating belongs to the chip, not to the board).</li>
+<li>Projector control over <span class="id">RS-232</span>.</li>
+<li>Two contact inputs, for example the venue's fire alarm (a volt-free contact, or an isolated 5–24 V signal), and two relay contacts for venue signals.</li>
+<li>No processor and no software on the board itself: the Hub's main processor runs everything.</li>
+</ul>
+<h3 id="sec-1-5"><span class="secno">1.5</span> What the board does for a screening</h3>
+<p>The Inclusia Hub lets every person at a screening choose how they follow the film: their own soundtrack language, audio description, subtitles, or sound sent straight to their earbuds or hearing aids. Everyone watches the same screening together.</p>
+<p>A screening is more than the film. The lights go down, the projector starts, and if the fire alarm sounds, everyone must know at once. The HALL Board:</p>
+<ul>
+<li><strong>dims and raises the house lights</strong> with the film, over the standard lighting cable (DMX);</li>
+<li><strong>talks to the projector</strong> over its serial port;</li>
+<li><strong>reacts to the fire alarm</strong>: the Hub is designed to mute the programme sound, bring the house lights to full, pause the film and show a message on the screen and on every phone within about half a second <span class="vs vs-T" title="target">[T]</span>, so that people who cannot hear the alarm are told too. The firmware for this is not written yet. It works alongside the venue's fire safety and never replaces it;</li>
+<li><strong>runs from a laptop charger</strong> when there is no adapter at hand (to be confirmed on the bench);</li>
+<li><strong>is open hardware</strong>: a cinema, a school or a community group can build, repair and adapt it.</li>
+</ul>
+<h2 id="sec-page2"><span class="secno">2</span> Page 2: Specifications, status and contacts</h2>
+<h3 id="sec-2-1"><span class="secno">2.1</span> Key specifications</h3>
+<table class="short" id="tab-pbspec"><caption><span class="capno">Table 1.</span> Key specifications (copied from <span class="id">INC-HALL-DS</span>; none measured yet)</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power inputs</td>
+<td>Barrel jack 12–24 V (5.5 × 2.5 mm, centre +) <span class="vs vs-T" title="target">[T]</span>; <span class="id">USB-C</span> PD, asks for 20 V at 3 A <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td><span class="id">USB-C</span> protection</td>
+<td>On only between 18.0 and 22.0 V; current limit 4.04 A typical <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Hall interfaces</td>
+<td>DMX512 out (isolated), <span class="id">RS-232</span>, 2 contact inputs, 2 relay contacts (1 A at 30 V DC, safety extra-low voltage only) <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Link to the Hub</td>
+<td>One 2 × 8 socket underneath; two chips on the Hub's I²C control bus, at addresses 0x76 and 0x4D <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Size</td>
+<td>104.6 × 56.3 mm, 4 layers, 113 parts, sits 11.04 mm above the main board <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-2-2"><span class="secno">2.2</span> Block diagram</h3>
+<figure id="fig-pbblock"><svg role="img" aria-label="Simplified block diagram of the HALL Board in two bands, hall control and power inputs; the text version below gives the same content." focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" font-family="Inclusia Sans" font-size="10">
+  <title>HALL Board block diagram</title>
+  <defs>
+    <marker id="f1-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="480" fill="#ffffff"/>
+  
+  <text x="12" y="16" font-weight="bold" font-size="11">Hall control (powered by the motherboard)</text>
+  <text x="12" y="318" font-weight="bold" font-size="11">Power inputs of the box (passed on to the Power Board)</text>
+  <line x1="12" y1="297" x2="748" y2="297" stroke="#999" stroke-dasharray="1,3"/>
+
+  
+  <rect x="12" y="30" width="132" height="250" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <g fill="#000">
+    <text x="20" y="48" font-weight="bold">J611 (underside)</text>
+    <text x="20" y="63">2 × 8 socket to the</text>
+    <text x="20" y="77">motherboard J610</text>
+    <text x="20" y="99">5 V (P1_MB)</text>
+    <text x="20" y="114">3.3 V (V3V3)</text>
+    <text x="20" y="129">12 V (PORT9)</text>
+    <text x="20" y="144">I²C SDA, SCL</text>
+    <text x="20" y="159">EXP_INT_N (interrupt)</text>
+    <text x="20" y="174">DMX_TX (UART)</text>
+    <text x="20" y="189">8 × GND</text>
+    <text x="20" y="211">No processor and no</text>
+    <text x="20" y="225">firmware on this board</text>
+  </g>
+
+  
+  <g stroke="#5b2c83" fill="#efe6f6">
+    <rect x="176" y="30" width="150" height="72" rx="4"/>
+    <rect x="176" y="140" width="150" height="62" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="184" y="48" font-weight="bold">U601 TCA9539</text>
+    <text x="184" y="63">I²C I/O expander, 0x76</text>
+    <text x="184" y="78">relays, inputs, DMX enable,</text>
+    <text x="184" y="93">USB-C status and control</text>
+    <text x="184" y="158" font-weight="bold">U604 SC16IS752</text>
+    <text x="184" y="173">I²C-to-UART bridge, 0x4D</text>
+    <text x="184" y="188">14.7456 MHz crystal</text>
+  </g>
+
+  
+  <g stroke="#1f4e79" fill="#dbe9f7">
+    <rect x="360" y="30" width="168" height="56" rx="4"/>
+    <rect x="360" y="100" width="168" height="50" rx="4"/>
+    <rect x="360" y="164" width="168" height="50" rx="4"/>
+    <rect x="360" y="228" width="168" height="56" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="368" y="48" font-weight="bold">U602 CA-IS3092VW</text>
+    <text x="368" y="63">isolated RS-485 driver</text>
+    <text x="368" y="78">with isolated 5 V; SM712 TVS</text>
+    <text x="368" y="118" font-weight="bold">U603 SP3232E</text>
+    <text x="368" y="133">RS-232 line driver</text>
+    <text x="368" y="182" font-weight="bold">U630, U640 LTV-357T</text>
+    <text x="368" y="197">opto inputs, SMBJ28CA TVS</text>
+    <text x="368" y="246" font-weight="bold">K670, K680 HFD4/3-SR</text>
+    <text x="368" y="261">relays, AO3400A drivers,</text>
+    <text x="368" y="276">flyback diodes</text>
+  </g>
+
+  
+  <g stroke="#8a5a00" fill="#fdf0d5">
+    <rect x="562" y="30" width="186" height="56" rx="4"/>
+    <rect x="562" y="100" width="186" height="50" rx="4"/>
+    <rect x="562" y="164" width="186" height="50" rx="4"/>
+    <rect x="562" y="228" width="186" height="56" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="570" y="48" font-weight="bold">J601 DMX512 out</text>
+    <text x="570" y="63">3 pins, isolated ground</text>
+    <text x="570" y="78">lead to the panel XLR-5F</text>
+    <text x="570" y="118" font-weight="bold">J602 RS-232 (2 × 5)</text>
+    <text x="570" y="133">ribbon to the panel DE-9 male</text>
+    <text x="570" y="182" font-weight="bold">J603 two contact inputs</text>
+    <text x="570" y="197">4-pin 3.5 mm pluggable</text>
+    <text x="570" y="246" font-weight="bold">J604 two relay contacts</text>
+    <text x="570" y="261">6-pin 3.5 mm pluggable</text>
+    <text x="570" y="276">NO, COM, NC each; SELV only</text>
+  </g>
+
+  
+  <g stroke="#1a1a1a" stroke-width="1.5" fill="none">
+    <line x1="144" y1="66" x2="174" y2="66" marker-end="url(#f1-ah)"/>
+    <line x1="144" y1="171" x2="174" y2="171" marker-end="url(#f1-ah)"/>
+    <polyline points="144,186 160,186 160,120 340,120 340,62 358,62" marker-end="url(#f1-ah)"/>
+    <line x1="326" y1="48" x2="358" y2="48" marker-end="url(#f1-ah)"/>
+    <line x1="326" y1="160" x2="340" y2="160"/>
+    <polyline points="340,160 340,130 358,130" marker-end="url(#f1-ah)"/>
+    <polyline points="358,189 344,189 344,84 326,84" marker-end="url(#f1-ah)"/>
+    <polyline points="326,96 334,96 334,256 358,256" marker-end="url(#f1-ah)"/>
+    <line x1="528" y1="58" x2="560" y2="58" marker-end="url(#f1-ah)"/>
+    <line x1="528" y1="125" x2="560" y2="125" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="560" y1="189" x2="530" y2="189" marker-end="url(#f1-ah)"/>
+    <line x1="528" y1="256" x2="560" y2="256" marker-end="url(#f1-ah)"/>
+  </g>
+  <text x="208" y="116" font-size="9" fill="#333">DMX_TX</text>
+
+  
+  <g stroke="#2e6b2e" fill="#e3f1df">
+    <rect x="12" y="330" width="132" height="50" rx="4"/>
+    <rect x="176" y="330" width="184" height="50" rx="4"/>
+    <rect x="12" y="400" width="132" height="50" rx="4"/>
+    <rect x="176" y="400" width="184" height="50" rx="4"/>
+    <rect x="378" y="400" width="168" height="50" rx="4"/>
+  </g>
+  <g stroke="#8a5a00" fill="#fdf0d5">
+    <rect x="562" y="330" width="186" height="50" rx="4"/>
+    <rect x="562" y="400" width="186" height="50" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="20" y="348" font-weight="bold">J605 barrel, IN1</text>
+    <text x="20" y="363">12–24 V, centre +</text>
+    <text x="184" y="348" font-weight="bold">Pass-through, own return</text>
+    <text x="184" y="363">TPS3700 flag: barrel ≥ about 21–22 V</text>
+    <text x="570" y="348" font-weight="bold">J606 to Power Board J1</text>
+    <text x="570" y="363">Micro-Fit 3.0, pin 1 = +</text>
+    <text x="20" y="418" font-weight="bold">J607 USB-C, IN2</text>
+    <text x="20" y="433">PD charger, 60 W or more</text>
+    <text x="184" y="418" font-weight="bold">U605 TPS25730D PD sink</text>
+    <text x="184" y="433">asks for 20 V, 3 A; TVS2200</text>
+    <text x="386" y="418" font-weight="bold">U606 TPS259470A eFuse</text>
+    <text x="386" y="433">on 18–22 V, limit 4.04 A</text>
+    <text x="570" y="418" font-weight="bold">J608 to Power Board J2</text>
+    <text x="570" y="433">Micro-Fit 3.0, pin 1 = +</text>
+  </g>
+  <g stroke="#1a1a1a" stroke-width="1.5" fill="none">
+    <line x1="144" y1="355" x2="174" y2="355" marker-end="url(#f1-ah)"/>
+    <line x1="360" y1="355" x2="560" y2="355" marker-end="url(#f1-ah)"/>
+    <line x1="144" y1="425" x2="174" y2="425" marker-end="url(#f1-ah)"/>
+    <line x1="360" y1="425" x2="376" y2="425" marker-end="url(#f1-ah)"/>
+    <line x1="546" y1="425" x2="560" y2="425" marker-end="url(#f1-ah)"/>
+  </g>
+  <g stroke="#5b2c83" stroke-width="1" fill="none" stroke-dasharray="3,2">
+    <polyline points="200,330 200,304 166,304 166,96 174,96" marker-end="url(#f1-ah)"/>
+    <polyline points="462,400 462,392 370,392 370,304 200,304"/>
+  </g>
+  <text x="176" y="292" font-size="9" fill="#5b2c83">dashed: status and USB-C on/off to U601</text>
+
+  
+  <g font-size="10">
+    <rect x="12" y="462" width="14" height="10" fill="#efe6f6" stroke="#5b2c83"/><text x="31" y="471">Logic and motherboard link</text>
+    <rect x="190" y="462" width="14" height="10" fill="#dbe9f7" stroke="#1f4e79"/><text x="209" y="471">Line drivers</text>
+    <rect x="290" y="462" width="14" height="10" fill="#e3f1df" stroke="#2e6b2e"/><text x="309" y="471">Power path</text>
+    <rect x="384" y="462" width="14" height="10" fill="#fdf0d5" stroke="#8a5a00"/><text x="403" y="471">Connectors</text>
+    <text x="490" y="471">Arrows: signal or power direction</text>
+  </g>
+</svg><figcaption><span class="capno">Figure 1.</span> What the HALL Board connects</figcaption></figure>
+<p><strong>Text version.</strong></p>
+<ul>
+<li>Hall control: the link to the main board carries the DMX transmit line straight to the isolated DMX driver; the I/O expander switches that driver on.</li>
+<li>Hall control: a serial bridge drives the <span class="id">RS-232</span> output for the projector.</li>
+<li>Hall control: the I/O expander reads the two contact inputs and drives the two relays.</li>
+<li>Power: the barrel jack is wired straight to input 1 of the Power Board.</li>
+<li>Power: the <span class="id">USB-C</span> port feeds a Power Delivery controller, then an electronic fuse, then input 2 of the Power Board.</li>
+</ul>
+<h3 id="sec-2-3"><span class="secno">2.3</span> Status, licences and contact</h3>
+<table class="short" id="tab-pbfacts"><caption><span class="capno">Table 2.</span> Status, licences, contact and citation</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>v1.0.0-rc.1, release candidate. Design frozen; ordered 2026-12-13; under development; no measured values. Not for sale.</td>
+</tr>
+<tr>
+<td><strong>Licences</strong></td>
+<td>Hardware <span class="id">CERN-OHL-S-2</span>.0; documents CC <span class="id">BY-SA</span> 4.0; scripts MIT.</td>
+</tr>
+<tr>
+<td><strong>Source</strong></td>
+<td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “HALL Board v1.0.0-rc.1”, https://oshwlab.com/info765/project_vvfmarmk.</td>
+</tr>
+<tr>
+<td><strong>Programme</strong></td>
+<td>Entered in EasyEDA Spark 2026.</td>
+</tr>
+<tr>
+<td><strong>Contact</strong></td>
+<td>EcoFrames non-profit organisation, Greece, through the OSHWLab project page.</td>
+</tr>
+<tr>
+<td><strong>How to cite</strong></td>
+<td>EcoFrames (2026). <em>Inclusia Hub HALL Board v1.0.0-rc.1 - Product Brief</em> (<span class="id">INC-HALL-PB</span>, revision 1.7). EcoFrames non-profit organisation, Greece.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-2-4"><span class="secno">2.4</span> Words used</h3>
+<table class="short" id="tab-pbwords"><caption><span class="capno">Table 3.</span> Short glossary</caption>
+<thead>
+<tr>
+<th scope="col">Word</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DMX (DMX512)</td>
+<td>The standard cable signal that controls stage and house lights</td>
+</tr>
+<tr>
+<td><span class="id">RS-232</span></td>
+<td>An older serial cable link, still used to control many projectors</td>
+</tr>
+<tr>
+<td><span class="id">USB-C</span> PD</td>
+<td><span class="id">USB-C</span> Power Delivery: the charger and the device agree on a higher voltage, here 20 V</td>
+</tr>
+<tr>
+<td>I²C</td>
+<td>A short two-wire control bus between chips; each chip has its own address, such as 0x76</td>
+</tr>
+<tr>
+<td>Isolated</td>
+<td>No wire connection across the part, so a fault on one side cannot reach the other</td>
+</tr>
+<tr>
+<td>Electronic fuse (eFuse)</td>
+<td>A chip that switches the power on and off and cuts it on overload</td>
+</tr>
+<tr>
+<td>Volt-free contact</td>
+<td>A switch contact that carries no voltage of its own, such as a fire-alarm relay contact</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-2-5"><span class="secno">2.5</span> Warnings</h3>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> This is a prototype for use inside the Inclusia Hub only. Fit and remove the board only with the box switched off, and screw all four mounting screws in before turning the power on. Relay contacts and inputs are for safety extra-low voltage only: never connect mains. Read the test plan <span class="id">INC-HALL-TP</span> before the first power-up.</p>
+</aside>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-HALL-PB</span> revision 1.7, Preliminary, 2026-12-18.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-HALL-PB.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub HALL Board v1.0.0-rc.1 - Product Brief</em> (<span class="id">INC-HALL-PB</span>, revision 1.7). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon and Gemini 4 Carbon reviewed these documents; each point was checked against the design files and no number was taken from them. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated or from datasheets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub HALL Board v1.0.0-rc.1 - Product Brief</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-HALL-PB rev 1.7</td></tr>
+ <tr><th scope="row">Document type</th><td>Product brief</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>HALL Board v1.0.0-rc.1</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>HALL Board documentation session (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Independent review by a separate Claude session, 13 Dec 2026 (REVIEW_r1.1.md), Google Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the design files, no number taken from a reviewer</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “HALL Board v1.0.0-rc.1”, https://oshwlab.com/info765/project_vvfmarmk</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review (Claude, 49 findings), fixes applied: status wording, USB-C start caveat, isolation rating, fire-alarm timing as a target, block-diagram text, STEP file</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-13</td><td>Preliminary</td><td>Gemini 4 Neon + Gemini 4 Carbon review, fixes applied: readiness wording, [T] marker defined, source markers on the specification table, short glossary, plain screw instruction, block-diagram text as a list, STEP note (U605 missing), approval wording</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-14</td><td>Preliminary</td><td>Names aligned to the Inclusia naming standard 2026-12-14 (former names: HALL board, HALL Hall-control board, HALL mezzanine; EasyEDA documents HALL_mezzanine, HALL_PCB, sheets H1_HALL, H2_INPUTS; files as published in r1.2: SCH_HALL_mezzanine_2026-12-13.pdf, 3D_HALL_PCB_2026-12-13.step; the HALL design master inside the motherboard design project keeps these former names until its rename, so the published schematic comes from INC-HALL-SCH in the public project); source line names the board; renders on the project page</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: naming corrections after r1.3 (former names: see 1.3): this document states its own revision correctly; printed-mark sentence in INC-HALL-DS and INC-HALL-BG; Power Board and HALL Board written as official names; official titles in the citation and the related documents; company name EcoFrames non-profit organisation. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-17</td><td>Preliminary</td><td>Related documents at their new revisions</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.7</td><td>2026-12-18</td><td>Preliminary</td><td>Wording of the note on pictures of the board; related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-HALL-DS</td><td>Inclusia Hub HALL Board v1.0.0-rc.1 - Datasheet (the source of every number on page 2)</td><td>1.9</td></tr><tr><td>INC-HALL-AR</td><td>Inclusia Hub HALL Board v1.0.0-rc.1 - Design Analysis and Verification Report</td><td>1.7</td></tr></tbody></table>
+</section>
+</body></html>

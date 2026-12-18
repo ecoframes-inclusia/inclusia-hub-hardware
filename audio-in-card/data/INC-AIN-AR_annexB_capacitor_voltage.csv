@@ -1,0 +1,39 @@
+refs,part,lcsc,rated_v,net,normal_v,worst_case_v,worst_case_basis,ratio_rating_to_worst,fault_bound_v,fault_bound_basis,ratio_rating_to_fault,marker,result
+C101,1 uF X7R 0805 (Samsung CL21B105KBFNNNE),C28323,50,3V3_SLOT / GND,3.3 V nominal,3.3,slot 3.3 V nominal; the slot standard states no tolerance,15.15,5.96,motherboard 3.3 V buck high side shorted puts the slot 5 V (at most 5.96 V) on the rail,8.39,D/C,PASS
+C102 C103,100 nF X7R 0402 (Samsung CL05B104KB54PNC),C307331,50,3V3_SLOT / GND,3.3 V nominal,3.3,slot 3.3 V nominal; the slot standard states no tolerance,15.15,5.96,motherboard 3.3 V buck high side shorted puts the slot 5 V (at most 5.96 V) on the rail,8.39,D/C,PASS
+C104 C105 C106 C206 C802 C808 C901,100 nF X7R 0402 (Samsung CL05B104KB54PNC),C307331,50,3V3 / GND,3.24-3.36 V,3.36,regulator output tolerance (TPS7A2033),14.88,5.96,"pass element of the card 3.3 V regulator shorted: rail = 5V_F, at most 5.96 V",8.39,D/C,PASS
+C201,10 uF X5R 0805 (Samsung CL21A106KAYNNNE),C15850,25,5V_SLOT / GND,4.73-5.12 V,5.96,slot standard: 5 V converter failure,4.19,-,-,n/a,D,PASS
+C202,100 nF X7R 0402 (Samsung CL05B104KB54PNC),C307331,50,5V_SLOT / GND,4.73-5.12 V,5.96,slot standard: 5 V converter failure,8.39,-,-,n/a,D,PASS
+C203,10 uF X5R 0805 (Samsung CL21A106KAYNNNE),C15850,25,5V_F / GND,4.73-5.12 V,5.96,slot standard: 5 V converter failure (behind the 10 ohm filter),4.19,-,-,n/a,D,PASS
+C204 C801 C902,1 uF X7R 0805 (Samsung CL21B105KBFNNNE),C28323,50,3V3 / GND,3.24-3.36 V,3.36,regulator output tolerance (TPS7A2033),14.88,5.96,"pass element of the card 3.3 V regulator shorted: rail = 5V_F, at most 5.96 V",8.39,D/C,PASS
+C205,1 nF X7R 0402 (FH 0402B102K500NT),C1523,50,SUP_SENSE / GND,divided from 5V_SLOT,5.96,bounded by 5V_SLOT in a converter failure,8.39,-,-,n/a,C,PASS
+C301,10 uF X5R 0805 (Samsung CL21A106KAYNNNE),C15850,25,12V_SLOT / GND,11.7-12.3 V,12.3,slot 12 V tolerance; no higher fault level stated in the slot standard,2.03,-,OPEN: no 12 V fault level in the slot standard (17.0 V would give ratio 1.47),n/a,D,PASS
+C302,1 nF X7R 0402 (FH 0402B102K500NT),C1523,50,EF_ITIM / GND,internally limited,4.0,TI capacitor rating requirement for the ITIMER pin (4 V),12.50,-,-,n/a,D,PASS
+C303,4.7 nF X7R 0603 (FH 0603B472K500NT),C53987,50,EF_DVDT / GND,internally limited,22.0,"TI rating requirement VIN + 5 V, at the 17.0 V cut-off (top of the 15.8-17.0 V window)",2.27,-,-,n/a,D/C,PASS
+C304,10 uF X5R 0805 (Samsung CL21A106KAYNNNE),C15850,25,12V_F / GND,11.7-12.3 V,17.0,"eFuse overvoltage cut-off, top of the 15.8-17.0 V window: above it the eFuse opens",1.47,-,-,n/a,C,PASS
+C305 C306,100 nF X7R 0402 (Samsung CL05B104KB54PNC),C307331,50,12V_F / GND,11.7-12.3 V,17.0,"eFuse overvoltage cut-off, top of the 15.8-17.0 V window: above it the eFuse opens",2.94,-,-,n/a,C,PASS
+C307,4.7 uF X5R 0805 (Samsung CL21A475KAQNNNE),C1779,25,BST_VCC / GND,6.85 V typical,7.0,LM51551 VCC regulation maximum,3.57,-,-,n/a,D,PASS
+C308,not fitted (DNP),-,-,BST_UVLO / GND,-,-,not fitted by design,n/a,-,-,n/a,-,n/a
+C309,470 nF X7R 0603 (Samsung CL10B474KA8NNNC),C1623,25,BST_SS / GND,0-1 V ramp,7.0,bounded by the controller supply VCC (pin absolute maximum 3.8 V),3.57,-,-,n/a,C,PASS
+C310,33 nF X7R 0603 (Samsung CL10B333KB8NNNC),C21117,50,BST_CC / GND,below COMP,2.8,COMP clamp maximum (node between RCOMP and CCOMP),17.86,-,-,n/a,D,PASS
+C311,100 pF C0G 0402 (FH 0402CG101J500NT),C1546,50,BST_COMP / GND,1-2.8 V,2.8,COMP internal clamp maximum,17.86,-,-,n/a,D,PASS
+C312,100 pF C0G 0402 (FH 0402CG101J500NT),C1546,50,BST_CS / GND,0.11 V at the current limit,0.2,1.07 A x 0.10 ohm plus leading-edge spike,250.00,-,-,n/a,E,PASS
+C313,not fitted (DNP),-,-,BST_SNB / GND,-,-,not fitted by design,n/a,-,-,n/a,-,n/a
+C314 C315 C316,2.2 uF X7R 1210 (Murata GRM32ER72A225KA35L),C86054,100,V51 / GND,50.29-51.51 V,58.8,"boost over-voltage protection, 113 % of the 52 V design target (stress table); the drawn divider gives 53.8-58.2 V",1.70,-,OPEN: an open R319 runs the boost open-loop; no independent clamp (review B7),n/a,C,PASS
+C317 C318 C319 C320,2.2 uF X7R 1210 (Murata GRM32ER72A225KA35L),C86054,100,P48 / GND,45.9-48.4 V,48.4,"phantom rail maximum: typical reference 1.173 V, +2.5 % overall accuracy",2.07,51.5,"LDO pass element shorted: P48 = V51, at most 51.5 V",1.94,C,PASS
+C321,10 nF X7R 0603 (Yageo CC0603KRX7R0BB103),C107059,100,P48 / LDO_FB,about 46.0 V,48.4,"P48 maximum less the FB voltage, taken as P48 maximum",2.07,51.5,LDO pass element shorted,1.94,C,PASS
+C322,1 nF X7R 0402 (FH 0402B102K500NT),C1523,50,SYNC_C / SYNC_G,0-3.3 V square wave,3.9,3V3_SLOT high level plus the D303 clamp drop,12.82,6.5,slot 3.3 V at its 5.96 V fault bound plus the clamp drop,7.69,E,PASS
+C401 C431 C461,2.2 uF X7R 1206 (Samsung CL31B225KBHNNNE),C50254,50,PHG1 / P48; PHG2 / P48; PHG3 / P48,9.5-10.4 V gate drive,12.6,"BZT52C12 zener clamp, VZ maximum",3.97,12.6,zener clamp still holds,3.97,D,PASS
+C501 C601 C701,4.7 nF C0G 1206 (Yageo CC1206JRNPO0BN472),C577156,100,IN1_SHLD / GND; IN2_SHLD / GND; IN3_SHLD / GND,about 0 V,OPEN,cable shield to card ground; chassis-to-card-ground difference during ESD not computed,n/a,-,-,n/a,OPEN,OPEN (rating 100 V C0G; ESD bench gate)
+C510 C540 C610 C640 C710 C740,470 pF C0G 0805 (Yageo CC0805JRNPOYBN471),C277525,250,6 nets: IN1_XH / GND; IN1_XC / GND; IN2_XH / GND; IN2_XC / GND; IN3_XH / GND; IN3_XC / GND,0-48.4 V (phantom),93.6,SMBJ58CA clamp voltage at 6.41 A during a surge,2.67,51.5,LDO pass element shorted (below the surge figure),4.85,D,PASS
+C511 C541 C611 C641 C711 C741,47 uF aluminium electrolytic 6.3 x 7.7 mm (JIERR RV63V47M6X8),C48971005,63,6 nets: IN1_XH / IN1_YH; IN1_XC / IN1_YC; IN2_XH / IN2_YH; IN2_XC / IN2_YC; IN3_XH / IN3_YH; IN3_XC / IN3_YC,0-48.4 V (phantom),49.5,"phantom maximum at the switch: input-protection model base 49.5 V, above the 48.4 V window (stress table)",1.27,51.5,"LDO pass element shorted: P48 = V51, at most 51.5 V",1.22,C,PASS; fault bound inside the rating but below the 1.25 derating ratio (NOTE)
+C512 C542 C612 C642 C712 C742,2.2 uF X7R 1206 (Samsung CL31B225KBHNNNE),C50254,50,6 nets: IN1_AH / IN1_CH; IN1_AC / IN1_CC; IN2_AH / IN2_CH; IN2_AC / IN2_CC; IN3_AH / IN3_CH; IN3_AC / IN3_CC,about 1.4 V (ADC input bias),9.2,"node A held by the SMF5.0CA clamp, VC 9.2 V at 21.7 A",5.43,-,-,n/a,D,PASS
+C803,10 uF X5R 0805 (Samsung CL21A106KAYNNNE),C15850,25,ADC_AREG / GND,1.8 V,2.0,pin absolute maximum,12.50,3.36,internal regulator shorted to AVDD,7.44,D,PASS
+C804,100 nF X7R 0402 (Samsung CL05B104KB54PNC),C307331,50,ADC_AREG / GND,1.8 V,2.0,pin absolute maximum,25.00,3.36,internal regulator shorted to AVDD,14.88,D,PASS
+C805,1 uF X7R 0805 (Samsung CL21B105KBFNNNE),C28323,50,ADC_VREF / GND,2.75 V,3.36,bounded by AVDD (3V3 maximum),14.88,-,-,n/a,D/C,PASS
+C806,1 uF X7R 0805 (Samsung CL21B105KBFNNNE),C28323,50,MICBIAS / GND,2.75 V,3.36,bounded by AVDD (3V3 maximum),14.88,-,-,n/a,D/C,PASS
+C807,10 uF X5R 0805 (Samsung CL21A106KAYNNNE),C15850,25,3V3 / GND,3.24-3.36 V,3.36,regulator output tolerance (TPS7A2033),7.44,5.96,"pass element of the card 3.3 V regulator shorted: rail = 5V_F, at most 5.96 V",4.19,D/C,PASS
+C809,10 uF X5R 0805 (Samsung CL21A106KAYNNNE),C15850,25,ADC_DREG / GND,1.5 V,3.36,bounded by IOVDD (3V3 maximum),7.44,-,-,n/a,D/C,PASS
+C810,100 nF X7R 0402 (Samsung CL05B104KB54PNC),C307331,50,ADC_DREG / GND,1.5 V,3.36,bounded by IOVDD (3V3 maximum),14.88,-,-,n/a,D/C,PASS
+C811,2.2 uF X7R 1206 (Samsung CL31B225KBHNNNE),C50254,50,HS_MIC / IN4_P,about 1.4 V (bias 2.2-2.6 V minus ADC bias 1.375 V),3.36,bounded by AVDD (3V3 maximum),14.88,-,-,n/a,C,PASS
+C812,2.2 uF X7R 1206 (Samsung CL31B225KBHNNNE),C50254,50,HS_MGND / IN4_M,about 1.375 V (ADC bias),3.36,bounded by AVDD (3V3 maximum),14.88,-,-,n/a,C,PASS

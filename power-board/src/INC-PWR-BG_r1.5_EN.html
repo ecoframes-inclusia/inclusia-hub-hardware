@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-PWR-BG rev 1.5: Inclusia Hub Power Board v1.0.0-rc.1 - Build and Ordering Note</title>
+<meta name="author" content="Power Board documentation session (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-PWR-BG rev 1.5"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Build guide (ordering part)</p>
+  <h1 class="title">Inclusia Hub Power Board v1.0.0-rc.1 - Build and Ordering Note</h1>
+  <p class="subtitle">Order files, JLCPCB options, hand-fitted parts and checks on arrival for v1.0.0-rc.1</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-PWR-BG</td></tr>
+    <tr><th scope="row">Revision</th><td>1.5</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>Inclusia Hub Power Board v1.0.0-rc.1 (order files final7, 7 Dec 2026)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-18</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>What you need to order the Power Board from JLCPCB with assembly, which options to choose, which parts you fit by hand afterwards, and what to check when the boards arrive. Prices and stock change every day, so check them again on the order day.</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub Power Board v1.0.0-rc.1 - Build and Ordering Note</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-PWR-BG rev 1.5</td></tr>
+ <tr><th scope="row">Document type</th><td>Build guide (ordering part)</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub Power Board v1.0.0-rc.1 (order files final7, 7 Dec 2026)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Power Board documentation session (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Gemini 4 Neon (AI review of the drafts; no number taken from it)</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-06</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>Power Board documentation session</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-07</td><td>Preliminary</td><td>Order files final7 (D28–D35 now C8598 B5819W SL, silkscreen labels re-laid out); options as ordered: plugged vias, TG135, 5 of 5 assembled</td><td>Power Board design session</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-07</td><td>Preliminary</td><td>Fan mounting: four male-female standoffs into the wall thread (enclosure change); the female-female standoffs and rear screws are no longer needed</td><td>Power Board design session</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-07</td><td>Preliminary</td><td>Mounting text: five M2.5 screws plus the four fan standoffs (MH6 is held by a standoff stud)</td><td>Power Board design session</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: names aligned to the Inclusia naming standard 2026-12-14 (former names: Power board, PWR Power Board; files Power_Board_v1.0.0-rc.1_schematic_A3.pdf, power_board_v1.0.0-rc.1_20261206_final6.step, Power_board_v1.0.0-rc.1_STEP.zip); official titles; company name EcoFrames non-profit organisation; related documents at their current revisions. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-18</td><td>Preliminary</td><td>Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README; STEP row: 18 positions in the model are not fitted; parts list as ordered, with the 50 V part for C139 and C140, and a warning about an older list; prices left out; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-PWR-DS</td><td>Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet</td><td>1.6</td></tr><tr><td>INC-PWR-TP</td><td>Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan</td><td>1.8</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-files"><span class="tnum">1</span> <span class="ttext">Order files</span><span class="tpage">5</span></a></li><li class="toc1"><a href="#sec-options"><span class="tnum">2</span> <span class="ttext">JLCPCB options</span><span class="tpage">6</span></a></li><li class="toc1"><a href="#sec-stock"><span class="tnum">3</span> <span class="ttext">Parts and stock</span><span class="tpage">7</span></a></li><li class="toc1"><a href="#sec-dnp"><span class="tnum">4</span> <span class="ttext">Not fitted on purpose</span><span class="tpage">8</span></a></li><li class="toc1"><a href="#sec-handfit"><span class="tnum">5</span> <span class="ttext">Fitted by hand after assembly</span><span class="tpage">9</span></a></li><li class="toc1"><a href="#sec-arrival"><span class="tnum">6</span> <span class="ttext">Checks on arrival</span><span class="tpage">10</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">11</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-files"><span class="secno">1</span> Order files</h2>
+<table class="short" id="tab-files"><caption><span class="capno">Table 1.</span> Files for the order (exported from EasyEDA Pro on 7 Dec 2026)</caption>
+<thead>
+<tr>
+<th scope="col">File</th>
+<th scope="col">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gerber_20261207_final7.zip</code></td>
+<td>Gerbers and drill files: 4 layers, outline 100 × 100 mm</td>
+</tr>
+<tr>
+<td><code>Inclusia_Power_Board_v1.0.0-rc.1_BOM.csv</code></td>
+<td>Bill of materials for JLC assembly, as ordered: 110 lines, 421 parts (JLC matched 104 BOM items)</td>
+</tr>
+<tr>
+<td><code>cpl_20261207_final7.csv</code></td>
+<td>Pick-and-place: 439 positions (includes the 18 not-fitted parts and test pads, which the BOM leaves out)</td>
+</tr>
+<tr>
+<td><code>Inclusia_Power_Board_v1.0.0-rc.1_SCH.pdf</code></td>
+<td>Schematic, A3, for checking and repair</td>
+</tr>
+<tr>
+<td>STEP model</td>
+<td><code>Inclusia_Power_Board_v1.0.0-rc.1_STEP.zip</code> (55.5 MB unzipped; holes not modelled), for the enclosure fit. final7 changes no copper, outline, hole or part footprint, so the final6 model still fits. The model also shows 18 positions that are not fitted on this version: 7 parts and the 11 test pads (<a href="#sec-dnp">section 4</a>)</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> <strong>C139 and C140.</strong> These two parts must be the 50 V type, LCSC C307331. Use only the parts list above. An older list of 7 Dec 2026 has the 16 V part C1525 here.</p>
+</aside>
+<p>final6 differs from the checked final5 set only by the via change (151 vias enlarged to 0.3 mm, one via added on port P8); its Gerber-derived netlist matches the schematic, and the BOM and CPL are identical to final5 (<span class="id">INC-PWR-AR</span>).</p>
+<p>final7 (7 Dec 2026) differs from final6 in two ways, with the copper unchanged (DRC 0, Gerber-derived netlist matches the schematic):</p>
+<ul>
+<li>The eight port clamps D28–D35 are now LCSC C8598 (B5819W SL, 40 V 1 A Schottky, <span class="id">SOD-123</span>, the same part as D25) instead of C82544 (1N5819HW). JLC's placement data for C82544 put the diode the wrong way round, which would have shorted every 5 V port to ground; the C8598 data places it correctly.</li>
+<li>The silkscreen part labels were re-laid out: one pattern per port channel, one line per row, no label on a pad or under a part.</li>
+</ul>
+<h2 id="sec-options"><span class="secno">2</span> JLCPCB options</h2>
+<table class="short" id="tab-options"><caption><span class="capno">Table 2.</span> Order options (from <code>pcb/export/jlc/ORDER_CHECKLIST_v2.md</code>)</caption>
+<thead>
+<tr>
+<th scope="col">Option</th>
+<th scope="col">Choice</th>
+<th scope="col">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layers, thickness</td>
+<td>4 layers, 1.6 mm, stack-up <span class="id">JLC04161H-7628</span></td>
+<td>The design and its current calculations assume it</td>
+</tr>
+<tr>
+<td>Copper</td>
+<td>Outer 1 oz, inner 0.5 oz (the default)</td>
+<td>Do not pay for 1 oz inner layers</td>
+</tr>
+<tr>
+<td>Solder mask, silkscreen</td>
+<td>Green, white</td>
+<td>Economic assembly allows only green on 4-layer 1.6 mm boards</td>
+</tr>
+<tr>
+<td>Surface finish</td>
+<td>Lead-free HASL (decided)</td>
+<td>Default for the Spark-funded order. ENIG is an optional order-time upgrade for the 0.45–0.5 mm pitch QFN packages, at the owner's choice</td>
+</tr>
+<tr>
+<td>Vias</td>
+<td>Plugged (JLC's free default for 4-layer boards; tented is not offered), 0.3 mm via class</td>
+<td>All 993 vias have a 0.3 mm hole and are covered by solder mask in the Gerbers. No via sits in a pad</td>
+</tr>
+<tr>
+<td>Mark on PCB</td>
+<td>Remove mark</td>
+<td>Nothing is printed for an order number</td>
+</tr>
+<tr>
+<td>Base material</td>
+<td><span class="id">FR-4</span> TG135 (JLC default)</td>
+<td>Chosen in the 7 Dec 2026 order</td>
+</tr>
+<tr>
+<td>Assembly</td>
+<td>Economic, top side only, assembly for all 5 boards</td>
+<td>All parts are on the top side</td>
+</tr>
+<tr>
+<td>Confirm parts placement</td>
+<td>Yes</td>
+<td>Check the rotations of the ICs and polarised parts in JLC's preview, especially the diodes D28–D35 (cathode bar to the port output)</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>Via size.</strong> Since final6 every via has a 0.3 mm hole, matching the 0.3 mm via class of the quote of 20 Oct 2026. Check on the quote that no small-via surcharge appears.</p>
+</aside>
+<h2 id="sec-stock"><span class="secno">3</span> Parts and stock</h2>
+<ul>
+<li>JLCPCB stock check on 6 Dec 2026 (live JLC data, need = quantity × 5 boards): every line in stock and at least 4 times the need [C, <span class="id">PWR-CALC-006</span>].</li>
+<li>Thinnest stocks: TLC555IDR (C6987) 269; EMZS 470 µF 35 V (C2164331) 386, 15 needed; LM61460 (C2876600) 441; LM2936 (C2865829) 761; 4.7 µH 24 A inductor (C408521) 768; Micro-Fit 2-pin (C293740) 1417.</li>
+<li>34 of the codes are JLC “Extended” parts, which add a loading fee per code.</li>
+<li>This note states no prices. Check the JLC quote on the order day for the parts, the board and the assembly fees.</li>
+</ul>
+<h2 id="sec-dnp"><span class="secno">4</span> Not fitted on purpose</h2>
+<p>C136, C148, D12, L3, R157, R163 and R63 are drawn but not fitted (spare damper, switch-node snubber, options). TP1–TP11 are bare test pads. The TLC555 (U8) is fitted; if the sync bench gate fails, it can be removed and the 12 V converter free-runs.</p>
+<h2 id="sec-handfit"><span class="secno">5</span> Fitted by hand after assembly</h2>
+<table id="tab-handfit"><caption><span class="capno">Table 3.</span> Hand-fitted parts per board (from <code>HANDFIT_BOM_2026-10-26.md</code>)</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Qty</th>
+<th scope="col">Part</th>
+<th scope="col">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fan</td>
+<td>1</td>
+<td>Noctua NF-A9x14 PWM, 92 mm, 12 V (Noctua or AliExpress)</td>
+<td>On four standoffs, blowing onto the board; cable to the motherboard fan header</td>
+</tr>
+<tr>
+<td>Standoff, male-female</td>
+<td>4</td>
+<td>M2.5, brass, 12 mm, 6 mm stud (LCSC C50377852)</td>
+<td>All four fan corners (13.5, 96), (96, 96), (96, 13.5) and (13.5, 13.5): the stud goes through the board into the wall thread and clamps the board</td>
+</tr>
+<tr>
+<td>Nylon washer</td>
+<td>3</td>
+<td>ID 3, OD 6, 0.8 mm (LCSC C242932)</td>
+<td>Under the standoff bases except MH6, insulating them from the board</td>
+</tr>
+<tr>
+<td>Brass washer</td>
+<td>1</td>
+<td>M2.5 flat, DIN 125-A (ID 2.7, OD 6, 0.5 mm); a 0.3 mm brass shim is optional to match the 0.8 mm nylon height (any supplier)</td>
+<td>MH6 (96, 96) only: keeps the GND-to-chassis bond there, so all six plated holes bond</td>
+</tr>
+<tr>
+<td>Fan screws</td>
+<td>4</td>
+<td>M2.5 × 16 pan head, ISO 7045, A2 stainless (hardware store)</td>
+<td>Through the fan corners</td>
+</tr>
+<tr>
+<td>Heat sink on U1</td>
+<td>1</td>
+<td>6.8 × 12 × 6 mm, 4 fins (LCSC C4660; replaces C5250879 of 27 Oct 2026)</td>
+<td>12 mm side along board x, centre (64.35, 89.60); overhangs the low neighbours with a 0.3 mm gap; top 7.1 mm above the board</td>
+</tr>
+<tr>
+<td>Heat sink on L2</td>
+<td>2</td>
+<td>11 × 7 × 5 mm, 4 fins (LCSC C4658)</td>
+<td>Two side by side (11 × 14 mm), centre (64.10, 78.43); L2 is 5.8 mm tall, so only 5 mm sinks fit (top 11.1 mm, 1.7 mm under the fan frame)</td>
+</tr>
+<tr>
+<td>Heat sink on U24</td>
+<td>1</td>
+<td>11 × 7 × 5 mm (LCSC C4658)</td>
+<td>11 mm side along x, centre (22.15, 12.05); keep it level; at least 0.3 mm from the L4 sink</td>
+</tr>
+<tr>
+<td>Heat sink on L4</td>
+<td>1</td>
+<td>6.8 × 12 × 6 mm (LCSC C4660)</td>
+<td>12 mm side along x, centre (21.90, 20.00): 1 mm towards +y off the L4 centre, to clear the U24 sink</td>
+</tr>
+<tr>
+<td>Heat sink on U7</td>
+<td>1</td>
+<td>6.8 × 12 × 6 mm (LCSC C4660)</td>
+<td>12 mm side along x (across the leads), centre (32.32, 91.40); epoxy only, the tab is GND</td>
+</tr>
+<tr>
+<td>Thermal adhesive</td>
+<td>1 set</td>
+<td>Electrically insulating two-part thermal epoxy, ≥ 1 W/mK, ≥ 150 °C (for example Arctic Alumina Thermal Adhesive)</td>
+<td>For all six heat sinks; not a foil tape. Epoxy is permanent: reworking U1 needs its sink removed with heat</td>
+</tr>
+</tbody>
+</table>
+<p>One adhesive set is enough for several boards. The heat sinks add thermal margin; every part passes the thermal model without the extra sinks (<span class="id">INC-PWR-AR</span>).</p>
+<p><strong>Mounting in the box.</strong> The board lies on the box's aluminium wall with a Henkel TGP 3500ULM gap pad (1.0 mm, compressed to 0.8 mm) over its whole back, with 6 mm cut-outs at every M2.5 hole, held by five metal M2.5 screws and the four fan standoffs; at MH6 (96, 96) the stud of a fan standoff takes the place of the screw. The gap pad and screws belong to the enclosure build; the thermal results depend on them (<code>thermal/REPORT_power_board_rc1_thermal_2026-12-06.md</code>).</p>
+<p>MH6 = (96, 96) gets a brass washer under its fan standoff (owner decision, 6 Dec 2026), so all six plated mounting holes bond GND to the chassis. The washer choice makes no thermal difference (under 0.05 K) [E, <span class="id">PWR-SIM-011</span>].</p>
+<h2 id="sec-arrival"><span class="secno">6</span> Checks on arrival</h2>
+<ol>
+<li>Count the boards and compare the silkscreen “POWER BOARD v1.0.0-rc.1”.</li>
+<li>Look at the polarity of the bank capacitors C24, C15, C45 (“+” on the chamfered side), the diodes and the ICs against the assembly drawing.</li>
+<li>Look for solder bridges at U1 (0.25 mm pads), U24 and the eFuse row.</li>
+<li>Continue with stage 0 of the test plan <span class="id">INC-PWR-TP</span> before any power is applied.</li>
+</ol>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-PWR-BG</span> revision 1.5, Preliminary, 2026-12-18.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-PWR-BG.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub Power Board v1.0.0-rc.1 - Build and Ordering Note</em> (<span class="id">INC-PWR-BG</span>, revision 1.5). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon reviewed drafts of this documentation for gaps and clarity; every number was checked against the design files, and none was taken from the AI review. Kyriakos Liarakos reviewed and decided every design choice and approves every release, and takes responsibility for the content. No measurements exist yet; values are calculated, simulated or from datasheets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+</body></html>

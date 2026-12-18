@@ -1,0 +1,1985 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-S31-DS rev 1.6: Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet</title>
+<meta name="author" content="Inclusia Hub design team (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-S31-DS rev 1.6"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+
+/* related documents table stays on one page */
+table.rel { break-inside: avoid; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Datasheet</p>
+  <h1 class="title">Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet</h1>
+  <p class="subtitle">Two-module Bluetooth LE Audio broadcast card for the Inclusia Hub</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-S31-DS</td></tr>
+    <tr><th scope="row">Revision</th><td>1.6</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>Inclusia Hub S31 Card v1.0.0-rc.1 (silkscreen “INCLUSIA S31 CARD / REV A 2026-12”), order files of 12 Dec 2026 (Gerber zip SHA-256 f439533291e6e4d1…)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-18</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>Datasheet of the S31 Card v1.0.0-rc.1: features, block diagram, the 2 × 20 slot header pinout with signal directions, module positions and the antenna path, ratings, power, RF, thermal and mechanical data, the firmware interface and the known limitations. Preliminary: manufacturing order submitted 2026-12-13, under development, no measured values.</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-S31-DS rev 1.6</td></tr>
+ <tr><th scope="row">Document type</th><td>Datasheet</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub S31 Card v1.0.0-rc.1 (silkscreen “INCLUSIA S31 CARD / REV A 2026-12”), order files of 12 Dec 2026 (Gerber zip SHA-256 f439533291e6e4d1…)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-18</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Inclusia Hub design team (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Independent AI-assisted review of revision 1.0, 13 Dec 2026 (REVIEW_r1.0.md); every point checked against the netlist, BOM and design files. The design itself was checked by independent AI-assisted design reviews, 8–13 Dec 2026, Google Gemini 4 Neon and Gemini 4 Carbon: two independent reviews of revision 1.1, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the netlist, BOM and design log</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-18)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk (the complete design source)</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review (REVIEW_r1.0.md) applied: USB upstream speed, reset-margin wording, firmware behaviour as intent, strapping rule, ESD rating per module type, markers, R502 option, order status, complete-source statement</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-13</td><td>Preliminary</td><td>Gemini reviews (REVIEW_r1.2.md) applied: slot signal pins on USB-C power, slot 5 V normal and fault values, heat figure, Espressif module current, figure axes, limitations 20–22, abbreviations</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-15</td><td>Preliminary</td><td>r1.3: names aligned to the Inclusia naming standard 2026-12-14 (former names: S31 card Rev A, rev A2, INC-S31C). No technical change; schematic PDF re-exported with the new names</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: naming corrections after r1.3 (former names: see 1.3): company name EcoFrames non-profit organisation; Power Board written as its official name; “next board version” as in the other boards; official titles in the related documents. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-18</td><td>Preliminary</td><td>Wording of the release changed to rc1; related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-S31-PB</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Product Brief</td><td>1.6</td></tr><tr><td>INC-S31-AR</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Design Analysis and Verification Report</td><td>1.6</td></tr><tr><td>INC-S31-TP</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Bring-up and Test Plan</td><td>1.6</td></tr><tr><td>INC-S31-BG</td><td>Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note</td><td>1.6</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-overview"><span class="tnum">1</span> <span class="ttext">Overview</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-1"><span class="tnum">1.1</span> <span class="ttext">Description</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-2"><span class="tnum">1.2</span> <span class="ttext">Features</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-3"><span class="tnum">1.3</span> <span class="ttext">Roles in a screening</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-4"><span class="tnum">1.4</span> <span class="ttext">Block diagram</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-compat"><span class="tnum">1.5</span> <span class="ttext">Module compatibility</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-1-6"><span class="tnum">1.6</span> <span class="ttext">Identification</span><span class="tpage">8</span></a></li><li class="toc1"><a href="#sec-connectors"><span class="tnum">2</span> <span class="ttext">Connectors and pinout</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-2-1"><span class="tnum">2.1</span> <span class="ttext">Connector list</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-j101"><span class="tnum">2.2</span> <span class="ttext">J101 slot header</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-2-3"><span class="tnum">2.3</span> <span class="ttext">J201 USB-C port</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-modpads"><span class="tnum">2.4</span> <span class="ttext">Module pads used by the card</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-testpads"><span class="tnum">2.5</span> <span class="ttext">Test pads</span><span class="tpage">11</span></a></li><li class="toc1"><a href="#sec-specs"><span class="tnum">3</span> <span class="ttext">Specifications</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-3-1"><span class="tnum">3.1</span> <span class="ttext">Absolute maximum ratings</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-3-2"><span class="tnum">3.2</span> <span class="ttext">ESD and handling</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-3-3"><span class="tnum">3.3</span> <span class="ttext">Recommended operating conditions</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-3-4"><span class="tnum">3.4</span> <span class="ttext">Tested characteristics</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-bydesign"><span class="tnum">3.5</span> <span class="ttext">Characteristics by design</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-current"><span class="tnum">3.6</span> <span class="ttext">Power consumption</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-3-7"><span class="tnum">3.7</span> <span class="ttext">Timing</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-rf"><span class="tnum">3.8</span> <span class="ttext">RF characteristics</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-3-9"><span class="tnum">3.9</span> <span class="ttext">Audio characteristics</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-3-10"><span class="tnum">3.10</span> <span class="ttext">Typical characteristics</span><span class="tpage">14</span></a></li><li class="toc1"><a href="#sec-power"><span class="tnum">4</span> <span class="ttext">Power</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-4-1"><span class="tnum">4.1</span> <span class="ttext">Rails</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-4-2"><span class="tnum">4.2</span> <span class="ttext">Power-up</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-protect"><span class="tnum">4.3</span> <span class="ttext">Protection</span><span class="tpage">15</span></a></li><li class="toc1"><a href="#sec-thermal"><span class="tnum">5</span> <span class="ttext">Thermal</span><span class="tpage">16</span></a></li><li class="toc1"><a href="#sec-mechanical"><span class="tnum">6</span> <span class="ttext">Mechanical</span><span class="tpage">17</span></a></li><li class="toc1"><a href="#sec-firmware"><span class="tnum">7</span> <span class="ttext">Firmware interface</span><span class="tpage">19</span></a></li><li class="toc1"><a href="#sec-compliance"><span class="tnum">8</span> <span class="ttext">Compliance and environment</span><span class="tpage">20</span></a></li><li class="toc1"><a href="#sec-limitations"><span class="tnum">9</span> <span class="ttext">Known limitations</span><span class="tpage">21</span></a></li><li class="toc1"><a href="#sec-abbr"><span class="tnum">10</span> <span class="ttext">Abbreviations</span><span class="tpage">23</span></a></li><li class="toc1"><a href="#sec-related"><span class="tnum">11</span> <span class="ttext">Related documents and resources</span><span class="tpage">25</span></a></li><li class="toc1"><a href="#u-annex-a-value-sources"><span class="tnum"></span> <span class="ttext">Annex A: Value sources</span><span class="tpage">26</span></a></li><li class="toc1"><a href="#u-annex-b-typical-characteristics"><span class="tnum"></span> <span class="ttext">Annex B: Typical characteristics</span><span class="tpage">27</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">28</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-overview"><span class="secno">1</span> Overview</h2>
+<p><strong>Status: Preliminary. Manufacturing order submitted 2026-12-13; under development; no measured values.</strong> Every number is marked: <span class="vs vs-D" title="datasheet">[D]</span> from a part datasheet or a design document, <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-T" title="target">[T]</span> a target. OPEN marks a value or question the sources do not settle. Annex A lists the sources.</p>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Description</h3>
+<p>The S31 Card v1.0.0-rc.1 is a plug-in card for the Inclusia Hub, an open-source box for accessible cinema screenings. It carries two 2.4 GHz radio modules based on the Espressif <span class="id">ESP32-S31</span> chip. The modules receive audio channels from the Hub over two TDM buses and send them as Bluetooth LE Audio broadcasts, which listeners receive on their own earbuds, hearing aids or phones.</p>
+<p>The card itself has no radio part. It holds the module positions and everything around them: power, reset and boot control, the link to the Hub's slot, a USB hub for programming, and the slot ID memory. Each module has its own u.FL antenna socket; a pigtail cable takes the signal to an SMA socket on the Hub's rear panel.</p>
+<p>The Hub's default build holds two S31 Cards, in slots S5 and S7, so four modules and four rear-panel antennas <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<h3 id="sec-1-2"><span class="secno">1.2</span> Features</h3>
+<ul>
+<li>Two module positions, U301 (module 1) and U401 (module 2), with the land pattern and pinout of the Espressif <span class="id">ESP32-S31-WROOM-3U</span> <span class="vs vs-D" title="datasheet">[D]</span>. Each takes either module type in <a href="#tab-compat">Table 2</a>. The modules are fitted by hand after the factory assembly <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Two TDM audio buses (A and B) from the slot reach both modules, each line through a 220 Ω series resistor <span class="vs vs-D" title="datasheet">[D]</span>. The first firmware release is planned at 8 channels × 16 bit with a 6.144 MHz bit clock <span class="vs vs-T" title="target">[T]</span>; the hardware is laid out for 12.288 MHz <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Shared serial link to the Hub at 4 Mbaud: one input to both modules, the two module outputs joined in an open-drain AND <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Per-module reset: supervisors on each 3.3 V rail, an I²C expander that holds module 1 in reset or releases module 2, and the slot's RESET_N, BOOT_N and AUX1 (module select) lines <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Power from the slot's 5 V through a priority power switch; the <span class="id">USB-C</span> port can power the card on the bench. One 3.35 V buck per module <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><span class="id">USB-C</span> service port with a USB hub, so both modules can be programmed over their built-in USB-Serial-JTAG ports <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Slot ID memory (AT24CS02 at address 0x50), write-protected unless a test pad is grounded <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Four green LEDs: power, one status LED per module, one on the expander <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>24 bare test pads for bring-up <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>65.0 × 100.0 × 1.6 mm, 4 layers, ENIG; 116 parts placed by the factory on the top side, 40 positions not fitted (DNP) <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ul>
+<h3 id="sec-1-3"><span class="secno">1.3</span> Roles in a screening</h3>
+<table class="short" id="tab-roles"><caption><span class="capno">Table 1.</span> What each function does for an accessible screening</caption>
+<thead>
+<tr>
+<th scope="col">Function</th>
+<th scope="col">What it does for the audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two radio modules</td>
+<td>Send the Hub's audio channels as LE Audio broadcasts that any number of listeners can receive without pairing</td>
+</tr>
+<tr>
+<td>Two TDM buses from the Hub</td>
+<td>Bring the soundtrack languages, audio description or clean dialogue channels the Hub has prepared</td>
+</tr>
+<tr>
+<td>Wait for “go” after every start</td>
+<td>Designed so that no module transmits before the Hub allows it, so a restart never sends noise or the wrong channel <span class="vs vs-T" title="target">[T]</span>. The firmware is not written yet</td>
+</tr>
+<tr>
+<td>Slot ID memory</td>
+<td>Tells the Hub what card it is and how much power it needs, so the Hub can budget its power ports <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td><span class="id">USB-C</span> service port</td>
+<td>Lets a technician program or repair the modules on the bench, with the lid off</td>
+</tr>
+<tr>
+<td>Open hardware</td>
+<td>A cinema, school or community group can build, repair and adapt the card</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-1-4"><span class="secno">1.4</span> Block diagram</h3>
+<figure id="fig-block"><svg role="img" aria-label="Block diagram of the S31 Card in two bands, slot interface and radios above, power and USB below; the text version below the figure gives the same content" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 516" width="760" height="516" font-family="Inclusia Sans" font-size="10">
+  <title>S31 Card block diagram</title>
+  <defs>
+    <marker id="f1-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="516" fill="#ffffff"/>
+  <text x="12" y="20" font-weight="bold" font-size="11">Slot interface and radios</text>
+  <line x1="12" y1="316" x2="748" y2="316" stroke="#999" stroke-dasharray="1,3"/>
+  <text x="12" y="334" font-weight="bold" font-size="11">Power and USB</text>
+
+  
+  <rect x="12" y="30" width="150" height="270" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#000">
+    <text x="20" y="48" font-weight="bold">J101 slot header</text>
+    <text x="20" y="62">2 × 20, to the motherboard</text>
+    <text x="20" y="84">5 V: pins 2, 4</text>
+    <text x="20" y="99">slot 3.3 V: pins 1, 17</text>
+    <text x="20" y="114">I²C: pins 3, 5</text>
+    <text x="20" y="129">ID bus: pins 27, 28</text>
+    <text x="20" y="144">UART: in 8, out 10</text>
+    <text x="20" y="159">RESET_N 11, BOOT_N 13</text>
+    <text x="20" y="174">AUX1 37: module select</text>
+    <text x="20" y="189">INT_N 16: to the hub</text>
+    <text x="20" y="204">TDM A: pins 12, 35, 40</text>
+    <text x="20" y="219">TDM B: pins 18, 22, 29</text>
+    <text x="20" y="234">PRES_N 39: grounded</text>
+    <text x="20" y="249">7 more ground pins</text>
+    <text x="20" y="271">No other pin is used</text>
+  </g>
+
+  
+  <g stroke="#5b2c83" fill="#efe6f6">
+    <rect x="196" y="30" width="190" height="50" rx="4"/>
+    <rect x="196" y="92" width="190" height="62" rx="4"/>
+    <rect x="196" y="166" width="190" height="62" rx="4"/>
+    <rect x="196" y="240" width="190" height="62" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="204" y="47" font-weight="bold">U101 ID EEPROM</text>
+    <text x="204" y="61">AT24CS02, address 0x50</text>
+    <text x="204" y="74">on the ID bus, slot 3.3 V</text>
+    <text x="204" y="109" font-weight="bold">U102 and U103</text>
+    <text x="204" y="123">TCA9517 I²C buffer, then the</text>
+    <text x="204" y="136">TCA9555 expander at 0x24:</text>
+    <text x="204" y="149">module reset and release, D101</text>
+    <text x="204" y="183" font-weight="bold">Reset and boot</text>
+    <text x="204" y="197">U303, U403 open-drain buffers</text>
+    <text x="204" y="210">U302, U402 TPS3839 supervisors</text>
+    <text x="204" y="223">AUX1 picks module 1 or 2</text>
+    <text x="204" y="257" font-weight="bold">Data lines</text>
+    <text x="204" y="271">220 Ω on TDM A, TDM B, UART in</text>
+    <text x="204" y="284">UART out: open-drain AND</text>
+    <text x="204" y="297">INT_N: open-drain FETs</text>
+  </g>
+
+  
+  <rect x="410" y="30" width="330" height="270" rx="4" fill="#f4f8fc" stroke="#1f4e79"/>
+  <text x="418" y="44" font-weight="bold" fill="#1f4e79">Two module positions (modules hand-fitted)</text>
+  <g stroke="#1f4e79" fill="#dbe9f7">
+    <rect x="420" y="50" width="150" height="140" rx="4"/>
+    <rect x="580" y="50" width="150" height="140" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="428" y="66" font-weight="bold">U301: module 1</text>
+    <text x="428" y="80">Inclusia S31 module, or</text>
+    <text x="428" y="93">Espressif ESP32-S31-</text>
+    <text x="428" y="106">WROOM-3U</text>
+    <text x="428" y="122">TDM A and B, UART, EN</text>
+    <text x="428" y="135">power: 3V3_A</text>
+    <text x="428" y="148">status LED D302</text>
+    <text x="428" y="161">runs at power-up</text>
+    <text x="588" y="66" font-weight="bold">U401: module 2</text>
+    <text x="588" y="80">Inclusia S31 module, or</text>
+    <text x="588" y="93">Espressif ESP32-S31-</text>
+    <text x="588" y="106">WROOM-3U</text>
+    <text x="588" y="122">TDM A and B, UART, EN</text>
+    <text x="588" y="135">power: 3V3_B</text>
+    <text x="588" y="148">status LED D402</text>
+    <text x="588" y="161">held in reset until the</text>
+    <text x="588" y="174">expander releases it</text>
+  </g>
+  <g stroke="#b00020" fill="#ffffff" stroke-dasharray="4,2">
+    <rect x="440" y="210" width="130" height="80" rx="4"/>
+    <rect x="600" y="210" width="130" height="80" rx="4"/>
+  </g>
+  <g fill="#000" font-size="9">
+    <text x="447" y="225" font-weight="bold">Off the card</text>
+    <text x="447" y="239">u.FL socket on the module</text>
+    <text x="447" y="252">pigtail, 150 or 200 mm</text>
+    <text x="447" y="265">SMA socket, rear panel</text>
+    <text x="447" y="278">2.4 GHz antenna, 1.9 dBi</text>
+    <text x="607" y="225" font-weight="bold">Off the card</text>
+    <text x="607" y="239">u.FL socket on the module</text>
+    <text x="607" y="252">pigtail, 150 or 200 mm</text>
+    <text x="607" y="265">SMA socket, rear panel</text>
+    <text x="607" y="278">2.4 GHz antenna, 1.9 dBi</text>
+  </g>
+
+  
+  <g stroke="#8a5a00" fill="#fdf0d5">
+    <rect x="12" y="430" width="150" height="70" rx="4"/>
+  </g>
+  <g stroke="#2e6b2e" fill="#e3f1df">
+    <rect x="196" y="340" width="190" height="70" rx="4"/>
+    <rect x="420" y="340" width="150" height="70" rx="4"/>
+    <rect x="580" y="340" width="150" height="70" rx="4"/>
+  </g>
+  <g stroke="#5b2c83" fill="#efe6f6">
+    <rect x="196" y="430" width="190" height="70" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="20" y="447" font-weight="bold">J201 USB-C (bench)</text>
+    <text x="20" y="461">service port, lid off</text>
+    <text x="20" y="474">U201 SRV05-4 ESD array</text>
+    <text x="20" y="487">VBUS and D+/D−</text>
+    <text x="204" y="357" font-weight="bold">U202 TPS2116 power mux</text>
+    <text x="204" y="371">input 1: slot 5 V (priority)</text>
+    <text x="204" y="384">input 2: USB VBUS</text>
+    <text x="204" y="397">output: card 5 V</text>
+    <text x="428" y="357" font-weight="bold">U203 TLV62569 buck</text>
+    <text x="428" y="371">3V3_A, 3.35 V: module 1,</text>
+    <text x="428" y="384">USB hub and card logic</text>
+    <text x="428" y="397">power LED D202</text>
+    <text x="588" y="357" font-weight="bold">U204 TLV62569 buck</text>
+    <text x="588" y="371">3V3_B, 3.35 V: module 2</text>
+    <text x="204" y="447" font-weight="bold">U501 CH334F USB hub</text>
+    <text x="204" y="461">3.3 V mode, on 3V3_A</text>
+    <text x="204" y="474">Y501 12 MHz crystal</text>
+    <text x="204" y="487">ports 1 and 2 to the modules</text>
+  </g>
+
+  
+  <g stroke="#1a1a1a" stroke-width="1.2" fill="none">
+    
+    <line x1="162" y1="55" x2="195" y2="55" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="123" x2="195" y2="123" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="197" x2="195" y2="197" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="271" x2="195" y2="271" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    
+    <line x1="386" y1="123" x2="409" y2="123" marker-end="url(#f1-ah)"/>
+    <line x1="386" y1="197" x2="409" y2="197" marker-end="url(#f1-ah)"/>
+    <line x1="386" y1="271" x2="409" y2="271" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    
+    <line x1="505" y1="190" x2="505" y2="209" marker-end="url(#f1-ah)"/>
+    <line x1="665" y1="190" x2="665" y2="209" marker-end="url(#f1-ah)"/>
+    
+    <polyline points="120,300 120,375 195,375" marker-end="url(#f1-ah)"/>
+    <polyline points="150,430 150,395 195,395" marker-end="url(#f1-ah)"/>
+    <line x1="386" y1="365" x2="419" y2="365" marker-end="url(#f1-ah)"/>
+    <polyline points="386,400 403,400 403,420 655,420 655,411" marker-end="url(#f1-ah)"/>
+    <line x1="430" y1="340" x2="430" y2="191" marker-end="url(#f1-ah)"/>
+    <line x1="590" y1="340" x2="590" y2="191" marker-end="url(#f1-ah)"/>
+    
+    <line x1="162" y1="465" x2="195" y2="465" marker-end="url(#f1-ah)"/>
+    <polyline points="386,480 752,480 752,120 741,120" marker-end="url(#f1-ah)"/>
+  </g>
+  <g fill="#000" font-size="9">
+    <text x="126" y="371">slot 5 V</text>
+    <text x="154" y="391">VBUS</text>
+    <text x="434" y="330">3V3_A</text>
+    <text x="594" y="330">3V3_B</text>
+    <text x="420" y="476">USB data to both modules (hub ports 1 and 2)</text>
+  </g>
+</svg><figcaption><span class="capno">Figure 1.</span> Block diagram of the S31 Card</figcaption></figure>
+<p><strong>Text version.</strong></p>
+<ul>
+<li>Slot header J101 brings 5 V (pins 2, 4), the slot 3.3 V (pins 1, 17), the slot I²C bus (pins 3, 5), the ID bus (pins 27, 28), the UART (pin 8 in, pin 10 out), RESET_N (11), BOOT_N (13), AUX1 (37), INT_N (16), TDM A (12, 35, 40) and TDM B (18, 22, 29). Pin 39 (PRES_N) and seven more pins are grounded.</li>
+<li>The ID memory U101 sits on the ID bus and runs from the slot 3.3 V. Only the Hub reads it.</li>
+<li>The slot I²C bus passes the buffer U102 to the expander U103 at address 0x24. The expander holds module 1 in reset, releases module 2 and drives LED D101.</li>
+<li>RESET_N reaches module 1's enable pin through the open-drain buffer U303, and module 2's through U403 when AUX1 selects module 2. The supervisors U302 and U402 hold each enable pin low until its 3.3 V rail is good.</li>
+<li>TDM A, TDM B and the UART input pass 220 Ω resistors and reach both modules. Both module UART outputs drive the open-drain buffers U104 and U105, whose joined outputs form pin 10. Each module can pull INT_N low through its own FET.</li>
+<li>Each module's u.FL socket feeds a pigtail cable, an SMA socket on the rear panel and a 2.4 GHz antenna outside the box. These parts are not on the card.</li>
+<li>Power: the slot 5 V (input 1, priority) and the <span class="id">USB-C</span> VBUS (input 2) enter the power switch U202. Its output, the card 5 V, feeds the buck U203 (3V3_A: module 1, the USB hub and the card logic) and the buck U204 (3V3_B: module 2).</li>
+<li>USB: the <span class="id">USB-C</span> port J201 passes the ESD array U201 to the USB hub U501. Hub ports 1 and 2 go to the USB ports of modules 1 and 2.</li>
+</ul>
+<h3 id="sec-compat"><span class="secno">1.5</span> Module compatibility</h3>
+<p>Both module positions take either module type. The firmware is to tell them apart by the module's IO2 pin (pad 6), which the card leaves open <span class="vs vs-T" title="target">[T]</span>. IO2 reads low on the Inclusia S31 module, which has a 2.2 kΩ pull-down on it, and high on the Espressif module <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<table class="short" id="tab-compat"><caption><span class="capno">Table 2.</span> What this datasheet revision fits</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Inclusia S31 module</th>
+<th scope="col">Espressif <span class="id">ESP32-S31-WROOM-3U</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chip</td>
+<td><span class="id">ESP32-S31</span> with 16 MB flash and 16 MB PSRAM in the package, 40 MHz crystal <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td><span class="id">ESP32-S31</span> with flash, 40 MHz crystal <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>2.4 GHz amplifier</td>
+<td>Skyworks <span class="id">SKY66112-11</span> <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>None <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Size and type</td>
+<td>22.0 × 24.0 mm (± 0.2), LGA, no metal can; up to 3.5 mm tall, 4.0 mm with a mated u.FL plug <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>LGA, same land pattern and pinout <span class="vs vs-D" title="datasheet">[D]</span>; height not taken into this document (OPEN)</td>
+</tr>
+<tr>
+<td>Antenna output</td>
+<td>u.FL socket on the module <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>u.FL-compatible socket (first-generation IPEX type) <span class="vs vs-D" title="datasheet">[D]</span>; the second antenna pad (ANT2, pad 91) is off by default and left open on the card <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Transmit power at the u.FL</td>
+<td>up to about +19 dBm <span class="vs vs-E" title="estimated">[E]</span></td>
+<td>Bluetooth LE −18.5 to 19 dBm <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Supply</td>
+<td>3.3 V; peak current 304 mA worst case <span class="vs vs-D" title="datasheet">[D]</span>; the card is sized for 322 mA <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>3.0–3.6 V, at least 0.6 A supply <span class="vs vs-D" title="datasheet">[D]</span>; 340 mA peak at 19 dBm Bluetooth LE <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>−20 to +85 °C <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>−40 to +85 °C <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Radio certificate</td>
+<td>None (OPEN, see <a href="#sec-compliance">section 8</a>)</td>
+<td>No <span class="id">ESP32-S31</span> entry found in Espressif's certificate list (OPEN, see <a href="#sec-compliance">section 8</a>)</td>
+</tr>
+<tr>
+<td>Firmware rule</td>
+<td>Transmit-power ceiling and module-type check needed before the first transmission (<a href="#sec-firmware">section 7</a>)</td>
+<td>Full chip power allowed by the module, within the venue setting</td>
+</tr>
+</tbody>
+</table>
+<p>The land pattern was re-checked against the <span class="id">WROOM-3U</span> datasheet (Pre-release v0.7) on 12 Dec 2026. The 98 edge and corner pads match within 0.002 mm <span class="vs vs-C" title="calculated">[C]</span>. The centre ground pads follow the datasheet's figure 11-2: nine 1.8 mm squares turned 45°, with 40 ground vias in the gaps <span class="vs vs-D" title="datasheet">[D]</span>. The only deviation is in the solder mask. The centre pads have no mask expansion, so the gap vias stay covered <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<h3 id="sec-1-6"><span class="secno">1.6</span> Identification</h3>
+<ul>
+<li>Top silkscreen: “INCLUSIA S31 CARD”, “REV A 2026-12”, “Designed in Dryopi 2026”, “<span class="id">CERN-OHL-S-2</span>.0”, the EcoFrames mark and the open-hardware gear <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Bottom silkscreen: a QR code to the project's video channel, an identity block and a table of the test points <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Slot ID memory: AT24CS02 at 0x50 on the ID bus; the chip has a factory serial number <span class="vs vs-D" title="datasheet">[D]</span>. The record content is in <a href="#sec-firmware">section 7</a>.</li>
+<li>The silkscreen “INCLUSIA S31 CARD / REV A 2026-12” on the ordered cards marks S31 Card v1.0.0-rc.1.</li>
+</ul>
+<h2 id="sec-connectors"><span class="secno">2</span> Connectors and pinout</h2>
+<h3 id="sec-2-1"><span class="secno">2.1</span> Connector list</h3>
+<table class="short" id="tab-conn"><caption><span class="capno">Table 3.</span> Connectors (from the schematic netlist and the rc1 BOM)</caption>
+<thead>
+<tr>
+<th scope="col">Ref</th>
+<th scope="col">Part</th>
+<th scope="col">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J101</td>
+<td>2 × 20 right-angle male header, 2.54 mm (LCSC C124369) <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>Slot connector to the Hub's main board, on the bottom edge. Through-hole; soldered by hand at the factory <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>J201</td>
+<td><span class="id">USB-C</span> receptacle, 16 contacts (LCSC C165948) <span class="vs vs-D" title="datasheet">[D]</span></td>
+<td>Bench power and programming; a service port usable only with the lid off <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>u.FL (on each module)</td>
+<td>Part of the module</td>
+<td>Antenna output; mates with the pigtail of the antenna kit (<a href="#sec-rf">section 3.8</a>)</td>
+</tr>
+<tr>
+<td>TP101–TP407</td>
+<td>Bare pads (24)</td>
+<td>Bring-up test points (<a href="#sec-testpads">section 2.5</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-j101"><span class="secno">2.2</span> J101 slot header</h3>
+<p>The header follows slot standard v0.8 in the Raspberry Pi 40-pin order. Pin 1 is at the front end of the card; the odd row (row A) is nearer the card plane <span class="vs vs-D" title="datasheet">[D]</span>. Directions are seen from the card: “in” means from the Hub to the card.</p>
+<table id="tab-j101"><caption><span class="capno">Table 4.</span> J101 pin map (netlist; direction from the circuit)</caption>
+<thead>
+<tr>
+<th scope="col">Pin</th>
+<th scope="col">Slot signal</th>
+<th scope="col">Dir</th>
+<th scope="col">On the card</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3.3 V slot (SLOT3V3)</td>
+<td>power in</td>
+<td>ID memory U101, slot side of the I²C buffer U102; test pad TP111. Never connected to the card's own 3.3 V rails</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5 V (SLOT5V)</td>
+<td>power in</td>
+<td>Power switch U202, input 1 (priority); test pad TP110</td>
+</tr>
+<tr>
+<td>3</td>
+<td>I²C SDA</td>
+<td>in/out</td>
+<td>Slot side of the buffer U102</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5 V (SLOT5V)</td>
+<td>power in</td>
+<td>As pin 2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>I²C SCL</td>
+<td>in</td>
+<td>Slot side of the buffer U102</td>
+</tr>
+<tr>
+<td>6</td>
+<td>GND</td>
+<td>–</td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>7</td>
+<td>SYNC</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>8</td>
+<td>UART, Hub to card</td>
+<td>in</td>
+<td>220 Ω (R107) to RX0 (pad 69) of both modules; 100 kΩ pull-up R108; test pads TP119, TP305, TP405</td>
+</tr>
+<tr>
+<td>9</td>
+<td>GND</td>
+<td>–</td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>10</td>
+<td>UART, card to Hub</td>
+<td>out, open drain</td>
+<td>Joined outputs of U104 (module 1 TX0) and U105 (module 2 TX0); 1 kΩ pull-up R119 to 3V3_A; test pad TP118</td>
+</tr>
+<tr>
+<td>11</td>
+<td>RESET_N</td>
+<td>in, open drain</td>
+<td>10 kΩ pull-up R115; through U303 and 220 Ω (R310) to module 1 EN; with AUX1 low, through Q403, U403 and R410 to module 2 EN</td>
+</tr>
+<tr>
+<td>12</td>
+<td>TDM A BCLK</td>
+<td>in</td>
+<td>220 Ω (R101) to IO38 (pad 49) of both modules. No test pad: probe at R101 pin 2</td>
+</tr>
+<tr>
+<td>13</td>
+<td>BOOT_N</td>
+<td>in, open drain</td>
+<td>Module 1 IO61 (pad 71) with 10 kΩ pull-up R305; test pad TP303. With AUX1 low, through Q404 to module 2 IO61</td>
+</tr>
+<tr>
+<td>14</td>
+<td>GND</td>
+<td>–</td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+12 V</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>16</td>
+<td>INT_N</td>
+<td>out, open drain</td>
+<td>FETs Q101 (module 1) and Q102 (module 2), gates on IO49 (pad 59) with 100 kΩ pull-downs; the pull-up is on the Hub</td>
+</tr>
+<tr>
+<td>17</td>
+<td>3.3 V slot (SLOT3V3)</td>
+<td>power in</td>
+<td>As pin 1</td>
+</tr>
+<tr>
+<td>18</td>
+<td>TDM B BCLK</td>
+<td>in</td>
+<td>220 Ω (R104) to IO45 (pad 55) of both modules; test pad TP117</td>
+</tr>
+<tr>
+<td>19</td>
+<td>SPI</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>20</td>
+<td>GND</td>
+<td>–</td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>21</td>
+<td>SPI</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>22</td>
+<td>TDM B WS</td>
+<td>in</td>
+<td>220 Ω (R105) to IO46 (pad 56) of both modules</td>
+</tr>
+<tr>
+<td>23</td>
+<td>SPI</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>24</td>
+<td>SPI</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>25</td>
+<td>GND</td>
+<td>–</td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>26</td>
+<td>SPI</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>27</td>
+<td>ID SDA</td>
+<td>in/out</td>
+<td>ID memory U101; test pad TP114. Pull-ups are on the Hub</td>
+</tr>
+<tr>
+<td>28</td>
+<td>ID SCL</td>
+<td>in</td>
+<td>ID memory U101; test pad TP115</td>
+</tr>
+<tr>
+<td>29</td>
+<td>TDM B DOUT</td>
+<td>in</td>
+<td>220 Ω (R106) to IO47 (pad 57) of both modules</td>
+</tr>
+<tr>
+<td>30</td>
+<td>GND</td>
+<td>–</td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>31</td>
+<td>TDM C</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>32</td>
+<td>TDM C</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>33</td>
+<td>TDM C</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>34</td>
+<td>GND</td>
+<td>–</td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>35</td>
+<td>TDM A WS</td>
+<td>in</td>
+<td>220 Ω (R102) to IO39 (pad 50) of both modules</td>
+</tr>
+<tr>
+<td>36</td>
+<td>TDM C</td>
+<td>–</td>
+<td>Not connected</td>
+</tr>
+<tr>
+<td>37</td>
+<td>AUX1</td>
+<td>in</td>
+<td>10 kΩ pull-up R120 to 3V3_A; inverter Q103. High or open: module 1 selected. Low: module 1 held in reset, module 2 released, RESET_N and BOOT_N passed to module 2 <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>38</td>
+<td>TDM A DIN</td>
+<td>–</td>
+<td>Not connected (the modules send no audio back)</td>
+</tr>
+<tr>
+<td>39</td>
+<td>PRES_N</td>
+<td>out</td>
+<td>Tied to ground: tells the Hub a card is present</td>
+</tr>
+<tr>
+<td>40</td>
+<td>TDM A DOUT</td>
+<td>in</td>
+<td>220 Ω (R103) to IO40 (pad 51) of both modules</td>
+</tr>
+</tbody>
+</table>
+<p>Rules the card keeps [D]: a switched-off card never feeds a slot power pin; on the motherboard of 10 Dec 2026, pins 8, 10, 11, 13 and 37 each land on a buffer of that slot only, so the card shares no signal line with another slot [D, motherboard netlist; inspector report 2026-12-13] (see <a href="#sec-limitations">section 9</a> item 20); the slot 3.3 V reaches only the ID memory and the slot side of the buffer; no slot signal other than BOOT_N touches a module strapping pin (GPIO36, 37, 60, 61). BOOT_N drives IO61 on purpose, to enter the ROM loader.</p>
+<h3 id="sec-2-3"><span class="secno">2.3</span> J201 <span class="id">USB-C</span> port</h3>
+<table class="short" id="tab-j201"><caption><span class="capno">Table 5.</span> J201 contacts</caption>
+<thead>
+<tr>
+<th scope="col">Contacts</th>
+<th scope="col">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VBUS (A4/B9, B4/A9)</td>
+<td>5 V from a USB host or charger to U202 input 2, through the ESD array U201. 0.6 × 1.3 mm power pads <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>D+ (A6, B6), D− (A7, B7)</td>
+<td>USB 2.0 to the hub U501 upstream port, through U201: high speed (480 Mb/s) or full speed, as the PC sets it. The hub links to the modules run at full speed (12 Mb/s) <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>CC1, CC2</td>
+<td>5.1 kΩ to ground (R201, R202): the card is a sink only <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>GND and shell</td>
+<td>Ground; two Ø0.6 mm non-plated locating pegs <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<p>The port takes power only from a 5 V source. It never sends power out, and the slot pins are never fed from it: the power switch blocks reverse current in both directions <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<h3 id="sec-modpads"><span class="secno">2.4</span> Module pads used by the card</h3>
+<table id="tab-modpads"><caption><span class="capno">Table 6.</span> Module pad use (same on U301 and U401 unless stated)</caption>
+<thead>
+<tr>
+<th scope="col">Pad</th>
+<th scope="col">Module pin</th>
+<th scope="col">Card use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 2, 26, 47, 48, 72–90, 92–99, centre pads</td>
+<td>GND</td>
+<td>Ground; centre pads with 40 gap vias <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>3, 4</td>
+<td>3V3</td>
+<td>3V3_A (U301) or 3V3_B (U401); 22 µF at the pads <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>EN</td>
+<td>Supervisor through 10 kΩ, 1 µF to ground; reset paths in <a href="#tab-j101">Table 4</a> <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>6, 8, 9</td>
+<td>IO2, IO0, IO1</td>
+<td>Left open: amplifier control on the Inclusia S31 module; IO2 also tells the module type <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>42, 43</td>
+<td>IO33, IO34</td>
+<td>USB D− and D+ through 22 Ω to hub port 1 (U301) or port 2 (U401); capacitor footprints DNP <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>46</td>
+<td>IO37</td>
+<td>10 kΩ pull-down (R311, R411), fitted <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>49, 50, 51</td>
+<td>IO38, IO39, IO40</td>
+<td>TDM A bit clock, word select, data <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>55, 56, 57</td>
+<td>IO45, IO46, IO47</td>
+<td>TDM B bit clock, word select, data <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>58</td>
+<td>IO48</td>
+<td>Position strap: 10 kΩ to ground on module 1, 10 kΩ to 3V3_B on module 2 <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>59</td>
+<td>IO49</td>
+<td>Interrupt request: high pulls INT_N low <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>60</td>
+<td>IO50</td>
+<td>Status LED (D302, D402) through 220 Ω <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>61</td>
+<td>IO51</td>
+<td>Module 1 only: PWR_USB_N, low when the card runs on USB power (100 kΩ pull-up) <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>68, 69</td>
+<td>TX0, RX0</td>
+<td>Shared UART to the Hub (<a href="#tab-j101">Table 4</a>) <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>70</td>
+<td>IO60</td>
+<td>10 kΩ pull-up <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>71</td>
+<td>IO61</td>
+<td>Boot strap: BOOT_N (module 1); 10 kΩ pull-up R405 and BOOT_N through Q404 (module 2) <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>7, 10–25, 27–41, 44, 45, 52–54, 62–67, 91</td>
+<td>–</td>
+<td>Not connected (91 is the second antenna pad, ANT2); pad 61 is also open on module 2 <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-testpads"><span class="secno">2.5</span> Test pads</h3>
+<p>All test pads are bare top-side pads with no part fitted <span class="vs vs-D" title="datasheet">[D]</span>. Ground: J101 pins 6, 9 or 14.</p>
+<table class="short" id="tab-tp"><caption><span class="capno">Table 7.</span> Test pads (netlist)</caption>
+<thead>
+<tr>
+<th scope="col">Pad</th>
+<th scope="col">Net</th>
+<th scope="col">Pad</th>
+<th scope="col">Net</th>
+<th scope="col">Pad</th>
+<th scope="col">Net</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TP101</td>
+<td>ID write protect (short to GND to write)</td>
+<td>TP301</td>
+<td>3V3_A at module 1</td>
+<td>TP401</td>
+<td>3V3_B at module 2</td>
+</tr>
+<tr>
+<td>TP110</td>
+<td>Slot 5 V</td>
+<td>TP302</td>
+<td>Module 1 EN</td>
+<td>TP402</td>
+<td>Module 2 EN</td>
+</tr>
+<tr>
+<td>TP111</td>
+<td>Slot 3.3 V</td>
+<td>TP303</td>
+<td>BOOT_N, module 1 IO61</td>
+<td>TP403</td>
+<td>Module 2 IO61</td>
+</tr>
+<tr>
+<td>TP112</td>
+<td>3V3_A</td>
+<td>TP304</td>
+<td>Module 1 TX0</td>
+<td>TP404</td>
+<td>Module 2 TX0</td>
+</tr>
+<tr>
+<td>TP113</td>
+<td>3V3_B</td>
+<td>TP305</td>
+<td>UART in, module 1</td>
+<td>TP405</td>
+<td>UART in, module 2</td>
+</tr>
+<tr>
+<td>TP114</td>
+<td>ID SDA</td>
+<td>TP306</td>
+<td>Module 1 USB D+</td>
+<td>TP406</td>
+<td>Module 2 USB D+</td>
+</tr>
+<tr>
+<td>TP115</td>
+<td>ID SCL</td>
+<td>TP307</td>
+<td>Module 1 USB D−</td>
+<td>TP407</td>
+<td>Module 2 USB D−</td>
+</tr>
+<tr>
+<td>TP117</td>
+<td>TDM B BCLK</td>
+<td>TP118</td>
+<td>UART out</td>
+<td>TP119</td>
+<td>UART in</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-specs"><span class="secno">3</span> Specifications</h2>
+<h3 id="sec-3-1"><span class="secno">3.1</span> Absolute maximum ratings</h3>
+<table class="short" id="tab-absmax"><caption><span class="capno">Table 8.</span> Limits that must not be exceeded</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Limit</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slot 5 V (pins 2, 4) and USB VBUS</td>
+<td>6.0 V</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TPS2116 and TLV62569 absolute maximum</td>
+</tr>
+<tr>
+<td>Module supply 3V3_A, 3V3_B</td>
+<td>3.6 V</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">ESP32-S31</span> and <span class="id">WROOM-3U</span> absolute maximum</td>
+</tr>
+<tr>
+<td>Signal pins of J101</td>
+<td>OPEN: the pin limits of the TCA9517A, SN74LVC1G07, AT24CS02 and module inputs are not in the design files used here. Drive them only from a 3.3 V slot</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Ambient air at J201</td>
+<td>80 °C</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">USB-C</span> connector drawing</td>
+</tr>
+<tr>
+<td>Ambient air at the modules</td>
+<td>85 °C</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> module data</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-3-2"><span class="secno">3.2</span> ESD and handling</h3>
+<ul>
+<li>The Espressif <span class="id">ESP32-S31-WROOM-3U</span> is rated ±2000 V HBM and ±500 V CDM [D, <span class="id">WROOM-3U</span> datasheet]. The rating of the Inclusia S31 module is OPEN. Handle the card and the modules at an ESD-safe bench.</li>
+<li>Only the <span class="id">USB-C</span> port has an ESD array (<span class="id">SRV05-4</span> on D+, D−, CC1, CC2 and VBUS) <span class="vs vs-D" title="datasheet">[D]</span>. The slot pins have none; the card is meant to sit inside the closed box.</li>
+<li>The modules and the USB hub CH334F are moisture sensitive, level 3 <span class="vs vs-D" title="datasheet">[D]</span>. See <span class="id">INC-S31-BG</span> for the floor-life rule.</li>
+</ul>
+<h3 id="sec-3-3"><span class="secno">3.3</span> Recommended operating conditions</h3>
+<table class="short" id="tab-roc"><caption><span class="capno">Table 9.</span> Recommended operating conditions</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slot 5 V</td>
+<td>4.78–5.06 V in normal use. In a slot fault the card withstands up to 5.70 V steady and peaks up to 5.82 V for less than 105 µs with its input capacitance; these are fault limits, not operating values</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> slot data, <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>USB VBUS (bench)</td>
+<td>4.4 V or more at the card for the bucks to hold 3.3 V</td>
+<td><span class="vs vs-E" title="estimated">[E]</span></td>
+</tr>
+<tr>
+<td>Air around the card</td>
+<td>up to 66.9 °C, the design ambient taken from the hottest slot (S5) of the box thermal model</td>
+<td><span class="vs vs-T" title="target">[T]</span></td>
+</tr>
+<tr>
+<td>Slot I²C bus</td>
+<td>up to 100 kHz</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TCA9517A branch rule</td>
+</tr>
+<tr>
+<td>UART</td>
+<td>4 Mbaud default</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> slot standard</td>
+</tr>
+<tr>
+<td>TDM bit clock</td>
+<td>6.144 MHz (first release); 12.288 MHz only after a bench test</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-3-4"><span class="secno">3.4</span> Tested characteristics</h3>
+<p>None yet. The card is under development. The bench tests and their limits are in <span class="id">INC-S31-TP</span>.</p>
+<h3 id="sec-bydesign"><span class="secno">3.5</span> Characteristics by design</h3>
+<table id="tab-char"><caption><span class="capno">Table 10.</span> Main electrical characteristics by design</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3V3_A, 3V3_B static</td>
+<td>3.230–3.474 V (nominal 3.35 V)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> 0.6 V reference, 110 kΩ / 24 kΩ ±1 %</td>
+</tr>
+<tr>
+<td>3V3_A, 3V3_B at very light load</td>
+<td>up to 3.554 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Start-up overshoot</td>
+<td>up to 3.534 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Supervisor threshold (TPS3839G33)</td>
+<td>3.003–3.126 V</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Margin between the rail and the reset threshold</td>
+<td>+34 mV worst case with a 60 mV load-step dip <span class="vs vs-E" title="estimated">[E]</span>; it stays above zero up to a dip of 93 mV</td>
+<td><span class="vs vs-C" title="calculated">[C]</span>; the dip is a bench test</td>
+</tr>
+<tr>
+<td>Enable release after the rail is up</td>
+<td>131–367 ms</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Enable level while RESET_N is held low</td>
+<td>0.09 V or less (limit 0.485 V)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Slot-priority threshold of U202</td>
+<td>slot 5 V wins above 3.65–4.42 V</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> 100 kΩ / 33 kΩ</td>
+</tr>
+<tr>
+<td>Switchover between slot and USB</td>
+<td>about 8 µs</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TPS2116</td>
+</tr>
+<tr>
+<td>Card 5 V input capacitance</td>
+<td>31 µF or less (slot limit 47 µF)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Series resistance on Hub-driven lines</td>
+<td>220 Ω; time constant about 4.8 ns with 20 pF, against a 40.7 ns half period at 12.288 MHz</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>UART output rise</td>
+<td>1 kΩ pull-up R119; target 60 ns or less (10–90 %) at 4 Mbaud</td>
+<td><span class="vs vs-T" title="target">[T]</span> bench test</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-current"><span class="secno">3.6</span> Power consumption</h3>
+<table class="short" id="tab-current"><caption><span class="capno">Table 11.</span> Current from the slot 5 V per card</caption>
+<thead>
+<tr>
+<th scope="col">Case</th>
+<th scope="col">Current</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before the Hub's “go” (module 1 running, module 2 held, no radio)</td>
+<td>0.156 A (slot limit 0.35 A)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Busy (both modules broadcasting at the transmit cap)</td>
+<td>0.425 A</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Peak</td>
+<td>0.634 A</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Two S31 Cards on the shared power port of slots S5–S7</td>
+<td>1.267 A of the port's 1.59 A minimum</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+</tbody>
+</table>
+<p>The figures use 322 mA per module at 3.3 V, from the Inclusia S31 module data <span class="vs vs-D" title="datasheet">[D]</span>. The Espressif module lists 340 mA at 19 dBm Bluetooth LE <span class="vs vs-D" title="datasheet">[D]</span>, and the module study estimates about 347 mA for a module without an amplifier at full chip power [E, AR]; the card figures were not re-run for either (OPEN). The ID record carries the power values the Hub budgets with: proposed 650 mA peak and 450 mA busy <span class="vs vs-C" title="calculated">[C]</span>; bench values replace them.</p>
+<h3 id="sec-3-7"><span class="secno">3.7</span> Timing</h3>
+<table class="short" id="tab-timing"><caption><span class="capno">Table 12.</span> Control timing the Hub must keep</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RESET_N low</td>
+<td>5 ms or more</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>BOOT_N low after the RESET_N release</td>
+<td>20 ms or more</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>First transmission after any boot</td>
+<td>only after the Hub's “go” message</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>ID memory read</td>
+<td>at 100 kHz, 100 µs or more after the slot 3.3 V is stable</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-rf"><span class="secno">3.8</span> RF characteristics</h3>
+<p>The radio parts are all on the modules. The card's part of the RF path is the module position and the space around it: solid ground under each u.FL corner, and no tall parts close to the module outline <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<table class="short" id="tab-rf"><caption><span class="capno">Table 13.</span> RF data and antenna path</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequency</td>
+<td>2402–2480 MHz (Bluetooth LE channels)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">WROOM-3U</span> datasheet</td>
+</tr>
+<tr>
+<td>Transmit power at the u.FL</td>
+<td>Inclusia S31 module: up to about +19 dBm. Espressif module: −18.5 to 19 dBm</td>
+<td><span class="vs vs-E" title="estimated">[E]</span>, <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>u.FL socket position on the card</td>
+<td>about x 25.0, y 32.1 mm (U301) and x 25.0, y 58.5 mm (U401)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> from the module drawing (2.0 mm and 2.3 mm from the pin-1 corner) and the placement file</td>
+</tr>
+<tr>
+<td>Pigtail, slot S5</td>
+<td>IPEX Gen 1 to SMA female bulkhead, RG1.13, 200 mm (LCSC C784405)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Pigtail, slot S7</td>
+<td>IPEX Gen 1 to SMA, RG1.13, 150 mm (LCSC C2689498); C784405 as fallback, extra length coiled</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Antenna</td>
+<td>2.4–2.5 GHz rubber antenna, SMA male, foldable, 1.9 dBi, VSWR under 1.5 (LCSC C497017)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Rear-panel hole</td>
+<td>Ø6.5 mm, 10 mm or more clear around each SMA</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Cable loss</td>
+<td>0.5–0.7 dB</td>
+<td><span class="vs vs-E" title="estimated">[E]</span></td>
+</tr>
+<tr>
+<td>Planning value for the EU</td>
+<td>9.5 dBm EIRP; the firmware is to set the transmit power from the antenna gain minus the cable loss</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> module RF study</td>
+</tr>
+</tbody>
+</table>
+<p>The antenna kit per box is four antennas and four pigtails (two of each length) <span class="vs vs-D" title="datasheet">[D]</span>. The pigtail route from the card to the rear panel is set by the enclosure design (OPEN).</p>
+<h3 id="sec-3-9"><span class="secno">3.9</span> Audio characteristics</h3>
+<p>Not applicable: the card carries only digital audio (TDM) and has no analogue audio parts.</p>
+<h3 id="sec-3-10"><span class="secno">3.10</span> Typical characteristics</h3>
+<p>None yet (see Annex B).</p>
+<h2 id="sec-power"><span class="secno">4</span> Power</h2>
+<h3 id="sec-4-1"><span class="secno">4.1</span> Rails</h3>
+<table class="short" id="tab-rails"><caption><span class="capno">Table 14.</span> Power rails</caption>
+<thead>
+<tr>
+<th scope="col">Rail</th>
+<th scope="col">Source</th>
+<th scope="col">Feeds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SLOT5V</td>
+<td>Slot pins 2, 4, through the slot's load switch on the Hub</td>
+<td>U202 input 1</td>
+</tr>
+<tr>
+<td>SLOT3V3</td>
+<td>Slot pins 1, 17</td>
+<td>ID memory U101, slot side of U102 only</td>
+</tr>
+<tr>
+<td>VBUS</td>
+<td><span class="id">USB-C</span> J201</td>
+<td>U202 input 2</td>
+</tr>
+<tr>
+<td>CARD5V</td>
+<td>U202 output</td>
+<td>Both bucks (their enable pins are tied to it)</td>
+</tr>
+<tr>
+<td>3V3_A</td>
+<td>Buck U203 (TLV62569, 2.2 µH)</td>
+<td>Module 1, USB hub, expander, logic, power LED D202</td>
+</tr>
+<tr>
+<td>3V3_B</td>
+<td>Buck U204 (TLV62569, 2.2 µH)</td>
+<td>Module 2 only</td>
+</tr>
+</tbody>
+</table>
+<p>The two module rails are never switched on their own: both bucks run whenever the card 5 V is present, and module 2 is held only through its enable pin <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<h3 id="sec-4-2"><span class="secno">4.2</span> Power-up</h3>
+<ol>
+<li>The slot 5 V ramps up through the Hub's load switch (soft start about 1.9 ms) <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>The bucks start; module enable pins stay low for 131–367 ms after each rail is up <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li>Module 1 starts. Module 2 stays in reset (100 kΩ pull-up on its hold FET) until the expander releases it <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Until the Hub sends “go”, the card may draw at most 0.35 A <span class="vs vs-D" title="datasheet">[D]</span> (0.156 A by calculation <span class="vs vs-C" title="calculated">[C]</span>). The firmware is to keep both modules from transmitting until then <span class="vs vs-T" title="target">[T]</span>.</li>
+</ol>
+<p>With the <span class="id">USB-C</span> cable plugged in and the slot off, the card runs from VBUS. Module 1 sees this on IO51 (PWR_USB_N low). The slot power pins 2 and 4 stay unpowered (reverse leakage 0.15 µA or less <span class="vs vs-D" title="datasheet">[D]</span>). The slot signal pins 8, 10, 11, 13 and 37 are pulled up to 3V3_A on the card and do carry about 3.3 V [C, netlist]: see the caution in <a href="#sec-limitations">section 9</a> item 20.</p>
+<h3 id="sec-protect"><span class="secno">4.3</span> Protection</h3>
+<table class="short" id="tab-prot"><caption><span class="capno">Table 15.</span> Protections</caption>
+<thead>
+<tr>
+<th scope="col">Threat</th>
+<th scope="col">Protection</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overload or short on the card</td>
+<td>None on the card. The only limit is the Hub's Power Board port shared by slots S5, S6 and S7 (1.59–2.15 A); a short on one card power-cycles all three until the firmware switches that slot off</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Back-feed into the slot</td>
+<td>U202 blocks reverse current; slot 3.3 V reaches only the ID memory side; all card outputs are open drain or buffers with power-off protection</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>USB ESD</td>
+<td><span class="id">SRV05-4</span> on VBUS, D+, D−, CC1, CC2</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>USB hot-plug ringing</td>
+<td>Snubber R211 + C208 (DNP); fit if VBUS peaks above 5.8 V in the bench test</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Supply dips</td>
+<td>Supervisors reset each module at 3.003–3.126 V, above the module's 3.0 V minimum supply</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span>, <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-thermal"><span class="secno">5</span> Thermal</h2>
+<p>Nearly all of the card's input power becomes heat: about 2.1 W busy and up to about 3.2 W at peak, from <a href="#tab-current">Table 11</a> at 5 V <span class="vs vs-C" title="calculated">[C]</span>. Most of it comes from the two modules (about 0.75 W each at full transmit power <span class="vs vs-E" title="estimated">[E]</span>) and the two bucks; the earlier figure of 1.5–1.8 W per card <span class="vs vs-E" title="estimated">[E]</span> is a typical value, not the worst case. The heat path is the 1 oz inner copper of the stack-up, the module ground via fields and the ground copper of the guide strips along both card edges <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<table class="short" id="tab-thermal"><caption><span class="capno">Table 16.</span> Box thermal model and card heat checks</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Air at slot S5 (box thermal model of 27 Oct 2026)</td>
+<td>61.5 °C mean, 66.9 °C maximum</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Air at slot S7</td>
+<td>53.6 °C mean, 56.5 °C maximum</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Design ambient for the card</td>
+<td class="num">66.9 °C</td>
+<td><span class="vs vs-T" title="target">[T]</span></td>
+</tr>
+<tr>
+<td>Buck U203 junction, busy</td>
+<td>101 °C (target 115 °C)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span> JEDEC thermal resistance</td>
+</tr>
+<tr>
+<td>Buck U203 junction, both modules transmitting at full power without pause</td>
+<td>115.2 °C; informational, not an operating state</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>J201 (rated 80 °C)</td>
+<td>13 K margin</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Parts rated 85 °C</td>
+<td>about 18 K margin</td>
+<td><span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>every part 10 K or more below its rating at a 35 °C room, fan on</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<p>The JEDEC figures are pessimistic for a 4-layer card with 1 oz planes <span class="vs vs-D" title="datasheet">[D]</span>. The bench heat test (<span class="id">INC-S31-TP</span>) checks the buck case and the air at the card.</p>
+<h2 id="sec-mechanical"><span class="secno">6</span> Mechanical</h2>
+<figure id="fig-outline"><svg role="img" aria-label="Top-view outline drawing of the S31 Card with the slot header, the two module positions, the u.FL socket positions and the main parts; the text description below the figure gives the dimensions" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 613 616" width="613" height="616" font-family="Inclusia Sans" font-size="10">
+<title>S31 Card outline, slot header, module positions and main parts</title>
+<rect x="0" y="0" width="613" height="616" fill="#ffffff"/>
+<polygon points="64.0,516.0 64.0,56.0 363.0,56.0 363.0,516.0 64.0,516.0" fill="#e3f1df" stroke="#2e6b2e" stroke-width="1.5"/>
+<rect x="64.0" y="129.6" width="13.8" height="386.4" fill="#c9d6c4" stroke="#2e6b2e" stroke-width="0.6" stroke-dasharray="2,2"/>
+<rect x="349.2" y="129.6" width="13.8" height="386.4" fill="#c9d6c4" stroke="#2e6b2e" stroke-width="0.6" stroke-dasharray="2,2"/>
+<polygon points="189.6,359.1 189.6,460.3 79.2,460.3 79.2,359.1" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.2" stroke-dasharray="4,2"/>
+<circle cx="179.0" cy="368.3" r="6.0" fill="#ffffff" stroke="#b00020" stroke-width="1.4"/>
+<text x="134.4" y="405.7" text-anchor="middle" font-weight="bold" fill="#8a5a00">U301</text>
+<text x="134.4" y="418.7" text-anchor="middle" fill="#8a5a00">module 1</text>
+<text x="134.4" y="430.7" text-anchor="middle" fill="#8a5a00" font-size="9">(hand-fitted)</text>
+<polygon points="189.6,237.7 189.6,338.9 79.2,338.9 79.2,237.7" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.2" stroke-dasharray="4,2"/>
+<circle cx="179.0" cy="246.9" r="6.0" fill="#ffffff" stroke="#b00020" stroke-width="1.4"/>
+<text x="134.4" y="284.3" text-anchor="middle" font-weight="bold" fill="#8a5a00">U401</text>
+<text x="134.4" y="297.3" text-anchor="middle" fill="#8a5a00">module 2</text>
+<text x="134.4" y="309.3" text-anchor="middle" fill="#8a5a00" font-size="9">(hand-fitted)</text>
+<circle cx="141.7" cy="80.3" r="1.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="0.8"/>
+<circle cx="115.1" cy="80.3" r="1.5" fill="#ffffff" stroke="#1a1a1a" stroke-width="0.8"/>
+<circle cx="102.5" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="102.5" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="114.2" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="114.2" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="125.9" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="125.9" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="137.6" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="137.6" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="149.2" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="149.2" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="160.9" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="160.9" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="172.6" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="172.6" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="184.3" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="184.3" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="196.0" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="196.0" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="207.7" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="207.7" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="219.3" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="219.3" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="231.0" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="231.0" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="242.7" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="242.7" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="254.4" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="254.4" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="266.1" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="266.1" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="277.8" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="277.8" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="289.4" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="289.4" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="301.1" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="301.1" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="312.8" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="312.8" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="324.5" cy="497.4" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<circle cx="324.5" cy="485.7" r="2.3" fill="#ffffff" stroke="#555" stroke-width="0.7"/>
+<rect x="125.4" y="71.8" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="131.4,74.8 363.0,74.8 383.0,74.8" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="77.8" fill="#1f4e79">J201 USB-C (bench use, lid off)</text>
+<rect x="291.0" y="163.4" width="46.5" height="37.8" fill="none" stroke="#1f4e79" stroke-width="0.8"/>
+<polyline points="337.5,182.3 363.0,182.3 383.0,182.3" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="185.3" fill="#1f4e79">D101, D202, D302, D402 LEDs</text>
+<rect x="238.1" y="186.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="244.1,189.4 363.0,189.4 383.0,199.3" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="202.3" fill="#1f4e79">U501 USB hub CH334F</text>
+<rect x="277.3" y="222.8" width="56.3" height="53.5" fill="none" stroke="#1f4e79" stroke-width="0.8"/>
+<polyline points="333.5,249.6 363.0,249.6 383.0,249.6" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="252.6" fill="#1f4e79">TP101–TP119 card test pads</text>
+<rect x="223.6" y="294.0" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="229.6,297.0 363.0,297.0 383.0,297.0" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="300.0" fill="#1f4e79">U204 buck for module 2</text>
+<rect x="291.0" y="370.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="297.0,373.4 363.0,373.4 383.0,373.4" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="376.4" fill="#1f4e79">U202 power mux TPS2116</text>
+<rect x="289.5" y="412.0" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="295.5,415.0 363.0,415.0 383.0,415.0" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="418.0" fill="#1f4e79">U103 expander, 0x24</text>
+<rect x="230.0" y="416.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="236.0,419.4 363.0,419.4 383.0,432.0" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="435.0" fill="#1f4e79">U203 buck for module 1</text>
+<rect x="223.4" y="449.5" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="229.4,452.5 363.0,452.5 383.0,452.5" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="455.5" fill="#1f4e79">U102 I²C buffer TCA9517</text>
+<rect x="300.0" y="450.4" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="306.0,453.4 363.0,453.4 383.0,469.5" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="472.5" fill="#1f4e79">U101 ID EEPROM, 0x50</text>
+<rect x="210.5" y="488.6" width="6" height="6" fill="#1f4e79" stroke="none"/>
+<polyline points="216.5,491.6 363.0,491.6 383.0,491.6" fill="none" stroke="#1f4e79" stroke-width="0.6"/>
+<text x="389.0" y="494.6" fill="#1f4e79">J101 slot header, 2 × 20</text>
+<rect x="82.2" y="129.0" width="103.4" height="43.6" fill="none" stroke="#1f4e79" stroke-width="0.8"/>
+<text x="84.2" y="125.0" fill="#1f4e79" font-size="9">TP301–TP407 module test pads</text>
+<text x="96.5" y="500.4" font-size="9" text-anchor="end">pin 1</text>
+<text x="64.0" y="540.0" font-size="9">FRONT edge</text>
+<text x="363.0" y="540.0" font-size="9" text-anchor="end">REAR edge</text>
+<text x="213.5" y="540.0" font-size="9" text-anchor="middle">bottom edge: plugs into the motherboard</text>
+<line x1="64.0" y1="550.0" x2="363.0" y2="550.0" stroke="#1a1a1a"/>
+<text x="213.5" y="564.0" text-anchor="middle">65.0 mm (x 0.0–65.0)</text>
+<line x1="38.0" y1="516.0" x2="38.0" y2="56.0" stroke="#1a1a1a"/>
+<text x="32.0" y="286.0" transform="rotate(-90 32.0 286.0)" text-anchor="middle">100.0 mm (y 0.0–100.0)</text>
+<text x="24" y="22" font-weight="bold">Component side, card coordinates in mm (origin at the front-bottom corner).</text>
+<text x="24" y="38">Bottom edge with the slot header J101 plugs into the motherboard; the top edge faces the lid.</text>
+<text x="24" y="596">Dashed brown: module outlines. Red circles: u.FL sockets on the modules. Grey strips: guide zones (no parts).</text>
+<text x="24" y="610">Small circles: header holes (Ø1.02) and the two USB-C locating holes (Ø0.6, non-plated). No mounting holes.</text>
+</svg><figcaption><span class="capno">Figure 2.</span> Outline, module positions and main parts, drawn from the order files (outline Gerber, drill files and placement files); card coordinates in mm</figcaption></figure>
+<p><strong>Text description.</strong> The card is a plain 65.0 × 100.0 mm rectangle with no cut-outs and no mounting holes; the slot guides hold it. The origin is the front-bottom corner: x runs 0 to 65 mm from the front edge to the rear edge, y runs 0 to 100 mm from the bottom (slot) edge to the top (<span class="id">USB-C</span>) edge. The slot header J101 sits on the bottom edge with pin 1 at the front end (x 8.37 mm). The two module positions are along the front edge, low: U301 centred at x 15.3, y 23.1 and U401 at x 15.3, y 49.5 (centres 26.4 mm apart, lands 5.0 mm apart), with their u.FL corners towards the rear and top. The <span class="id">USB-C</span> port J201 is on the top edge near the front (centre x 14.0) and sticks out 1.01 mm past it. Strips 3 mm wide along the front and rear edges, up to 84 mm from the bottom edge, carry only ground copper for the slot guides.</p>
+<table id="tab-mech"><caption><span class="capno">Table 17.</span> Mechanical data</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outline</td>
+<td>65.0 × 100.0 mm, 1.6 mm thick; outline tolerance ±0.2 mm</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> Gerber, order</td>
+</tr>
+<tr>
+<td>Layers and stack-up</td>
+<td>4 layers, JLCPCB <span class="id">JLC041611-7628</span>: 0.035 / 0.203 / 0.03 / 1.03 / 0.03 / 0.203 / 0.035 mm; 1 oz copper on all layers; <span class="id">FR-4</span> TG135</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Finish</td>
+<td>ENIG; green solder mask, white silkscreen</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Holes</td>
+<td>643 vias of Ø0.30 mm (563 with 0.60 mm pads, 80 with 0.45 mm pads); 40 header holes Ø1.02 mm; 4 <span class="id">USB-C</span> shell slots 0.80 mm; 2 non-plated Ø0.60 mm pegs</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> drill files</td>
+</tr>
+<tr>
+<td>Mounting holes</td>
+<td>None</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Guide strips</td>
+<td>x 0–3 mm and x 62–65 mm, y 0–84 mm: no parts or tracks, ground copper</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> card rules</td>
+</tr>
+<tr>
+<td>Slot pitch</td>
+<td>17.6 mm; component side up to 12 mm, solder side up to 2 mm</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Tallest parts</td>
+<td>Inclusia module with mated u.FL plug up to 4.0 mm; header body 5.08 mm; <span class="id">USB-C</span> about 3.3 mm</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Header position</td>
+<td>Pin 1 at x 8.37 mm, odd row at y 4.04 mm; the body sits on the bottom edge and the pins point down past it</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> placement file</td>
+</tr>
+<tr>
+<td>Card bottom edge above the main board</td>
+<td>OPEN: 8.5 mm in the design review's 3D check, about 9.4 mm in the early requirements; set by the main-board socket</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Parts</td>
+<td>All on the top side; nothing on the bottom</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Mass</td>
+<td>OPEN</td>
+<td>–</td>
+</tr>
+<tr>
+<td>3D model</td>
+<td>Not published (OPEN)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-firmware"><span class="secno">7</span> Firmware interface</h2>
+<p>The card firmware is not written yet. This section lists what the hardware gives it and the rules the design sets for it.</p>
+<table class="short" id="tab-exp"><caption><span class="capno">Table 18.</span> TCA9555 expander U103 at address 0x24 (A2 high)</caption>
+<thead>
+<tr>
+<th scope="col">Port</th>
+<th scope="col">Name</th>
+<th scope="col">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0.0</td>
+<td>M1_RST_DRV</td>
+<td>1 = hold module 1 in reset</td>
+</tr>
+<tr>
+<td>P0.1</td>
+<td>M2_REL_DRV</td>
+<td>0 = release module 2 (held in reset at power-up)</td>
+</tr>
+<tr>
+<td>P0.2</td>
+<td>EXP_LED</td>
+<td>0 = LED D101 on</td>
+</tr>
+<tr>
+<td>other ports</td>
+<td>–</td>
+<td>Unused; the expander's interrupt output is not connected</td>
+</tr>
+</tbody>
+</table>
+<table class="short" id="tab-tdm"><caption><span class="capno">Table 19.</span> TDM slot map of the first release (bus A data; each module takes two slots)</caption>
+<thead>
+<tr>
+<th scope="col">Card position</th>
+<th scope="col">Module 1</th>
+<th scope="col">Module 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slot S5</td>
+<td>TDM slots 0–1</td>
+<td>TDM slots 2–3</td>
+</tr>
+<tr>
+<td>Slot S7</td>
+<td>TDM slots 4–5</td>
+<td>TDM slots 6–7</td>
+</tr>
+</tbody>
+</table>
+<p>TDM bus B is wired to both modules for later use <span class="vs vs-D" title="datasheet">[D]</span>. The plan is that the Hub assigns each module its slot pair in the start-up handshake <span class="vs vs-T" title="target">[T]</span>; the module can tell whether it is module 1 or 2 from its IO48 strap <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<p><strong>ID record</strong> (AT24CS02 at 0x50, written once on the bench with TP101 grounded) [D]: 5 V peak and busy current (proposed 650 mA and 450 mA <span class="vs vs-C" title="calculated">[C]</span> until bench values exist), 12 V and auxiliary 5 V current 0, TDM formats bit 0 and bit 3, AUX1 supported, slot I²C at 100 kHz at most. The card firmware is to answer the Hub's handshake with the same power and TDM fields <span class="vs vs-T" title="target">[T]</span>.</p>
+<p><strong>Rules for the card firmware</strong> [D]:</p>
+<ol>
+<li>Check the module type on IO2 at every start, then set the transmit-power ceiling, and only then allow transmission. With the Inclusia S31 module the chip setting must keep the amplifier input at +5 dBm or less; the chip ceiling is about +3 dBm, which gives about +19 dBm at the u.FL <span class="vs vs-E" title="estimated">[E]</span>.</li>
+<li>Transmit only after the Hub's “go” message, after every boot.</li>
+<li>Do not write eFuses on this card's 3.35 V rail. Never burn EFUSE_JTAG_SEL_ENABLE.</li>
+<li>Turn on the internal pull-downs of unused TDM inputs.</li>
+<li>The ROM boot messages appear on the shared UART; reset a module only while that bus is idle.</li>
+<li>Opening the USB console must never reset a module (no DTR/RTS auto-reset).</li>
+<li>When PWR_USB_N is low (bench USB power), module 1 runs without transmitting, or with a low cap, and module 2 stays in reset unless asked.</li>
+</ol>
+<h2 id="sec-compliance"><span class="secno">8</span> Compliance and environment</h2>
+<ul>
+<li>Lead-free assembly at JLCPCB, ENIG finish. The RoHS status of each part is on its LCSC part page.</li>
+<li><strong>Radio conformity: OPEN.</strong> The card has no radio of its own; the product's radio conformity (EU Radio Equipment Directive) has to rely on the certification of the module fitted, and the antenna and pigtail must then match an antenna type covered by that certification. Otherwise the product needs its own assessment.
+<ul>
+<li>The Inclusia S31 module has no certificate.</li>
+<li>For the Espressif <span class="id">ESP32-S31-WROOM-3U</span>, Espressif's certificate list held no <span class="id">ESP32-S31</span> entry when checked on 27 Oct 2026; no later source says otherwise.</li>
+<li>Espressif's datasheet names a monopole antenna (gain 2.33 dBi or less) for its certification and says a different antenna type or gain may need more testing <span class="vs vs-D" title="datasheet">[D]</span>. The Hub's kit antenna is a different type, at 1.9 dBi.</li>
+<li>The project lead's decision is to run laboratory tests before any box goes to someone else <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ul>
+</li>
+<li>Bluetooth SIG qualification of the product: OPEN. Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc.; the card carries no Bluetooth or Auracast logos <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>EMC, ESD and safety tests are done on the complete box. A harmonics pre-scan is planned before any box leaves the project <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>The card works on safety extra-low voltage only (5 V).</li>
+</ul>
+<h2 id="sec-limitations"><span class="secno">9</span> Known limitations</h2>
+<ol>
+<li><strong>No measured values yet.</strong> Every value is <span class="vs vs-C" title="calculated">[C]</span>, <span class="vs vs-E" title="estimated">[E]</span>, <span class="vs vs-D" title="datasheet">[D]</span> or <span class="vs vs-T" title="target">[T]</span>.</li>
+<li><strong>No firmware yet.</strong> In particular, the module-type check and the transmit-power ceiling must exist before the first transmission with an Inclusia S31 module fitted; too much drive destroys its amplifier <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>Radio conformity is OPEN</strong> (<a href="#sec-compliance">section 8</a>). No unit may be given to anyone outside the project before it is settled.</li>
+<li><strong>Espressif module current not re-checked.</strong> The power figures use 322 mA per module; the Espressif module lists 340 mA at 19 dBm <span class="vs vs-D" title="datasheet">[D]</span>, and the module study estimates about 347 mA at full chip power <span class="vs vs-E" title="estimated">[E]</span> (OPEN).</li>
+<li><strong>Buck A heat at the limit.</strong> With both modules transmitting at full power without pause, the buck U203 junction reaches the 115 °C target by the JEDEC calculation <span class="vs vs-C" title="calculated">[C]</span>. The bench heat test decides.</li>
+<li><strong>J201 is rated 80 °C.</strong> Its 13 K margin holds only at the 66.9 °C design ambient <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li><strong>3V3_A at very light load (3.554 V)</strong> is 54 mV above the USB hub's recommended 3.5 V maximum, and far below its absolute maximum; accepted as a reviewed corner <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li><strong>Reset margin depends on the load step.</strong> The margin is +34 mV with a 60 mV load-step dip <span class="vs vs-E" title="estimated">[E]</span> and falls to zero at a 93 mV dip <span class="vs vs-C" title="calculated">[C]</span>. If the bench shows more than 93 mV, the fix is a parts change (0.1 % divider resistors or more output capacitance).</li>
+<li><strong>TDM at 12.288 MHz is not proven.</strong> The S31 needs an internal clock of about 98.3 MHz for it and offers 96 MHz <span class="vs vs-D" title="datasheet">[D]</span>; the first release uses 6.144 MHz.</li>
+<li><strong>No reset or boot buttons.</strong> The first programming without a Hub uses the AUX1 link and test pads (<span class="id">INC-S31-BG</span>).</li>
+<li><strong>TDM A bit clock has no test pad</strong> (no room near the line); probe it at R101 pin 2 <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>USB hub ground-pad vias.</strong> Four vias sit inside the paste opening of the CH334F centre pad; some solder may wick into them and small bumps may form under the bottom mask <span class="vs vs-E" title="estimated">[E]</span>. Planned change for the next board version.</li>
+<li><strong>Module 2 rail fault not protected.</strong> If buck U204 fails while 3V3_A is up, module 2's input pins can be back-fed to about 3 V <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>Two TDM tracks run near the bottom edge</strong> (0.725 mm and 1.025 mm from the nominal edge), accepted as an EMC exception <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li><strong>Design-rule notes left open:</strong> 17 part-to-part spacings of 0.07–0.25 mm (the bodies do not touch) and 3 USB pair length differences, acceptable at full speed <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>USB pull-up into a PC that is off.</strong> The hub-reset parts Q501, Q502 and R503–R505 are DNP; fit them only if the bench test shows a problem <span class="vs vs-D" title="datasheet">[D]</span>. R502 is a separate DNP option on the hub's PSELF pin: left open, the hub reports itself as self-powered <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><strong>Pigtail route</strong> through the enclosure is not fixed yet (OPEN).</li>
+<li><strong>Card height above the main board</strong> differs between sources (<a href="#tab-mech">Table 17</a>, OPEN).</li>
+<li><strong>Schematic text errata</strong> in <code>Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf</code> (text only; parts and nets are right): the module symbols read “<span class="id">ESP32-S31-WROOM-3U</span> (DNP, owner fits)”, but each position takes either module type; several notes cite internal calculation and decision references (for example “PHASE2 C5”, “MB <span class="id">S-52</span>”) that are not published. The LED footprint name <span class="id">LED0805-R-RD</span> in the netlist is the library's generic 0805 LED land; the fitted LEDs are green <span class="id">KT-0805G</span> [D, BOM].</li>
+<li><strong><span class="id">USB-C</span> power in a switched-off Hub.</strong> On <span class="id">USB-C</span> power the card pulls slot pins 8 (UART_IN_H, 100 kΩ), 10 (UART_OUT, 1 kΩ R119), 11 (RESET_N), 13 (BOOT_N) and 37 (AUX1) (10 kΩ each) up to 3V3_A [C, netlist]. On the motherboard of 10 Dec 2026 each of these pins lands on a buffer of that slot only, of a type that draws no current when unpowered; the only path is about 33 µA through R119 and a 100 kΩ pull-up into the switched-off slot supply [D, motherboard netlist; inspector report 2026-12-13]. That the final motherboard keeps these parts is OPEN until the motherboard team confirms it. As good practice, do not power the card from <span class="id">USB-C</span> while it sits in a Hub that is switched off. BOOT_N reaches module 1's IO61 directly, without a buffer <span class="vs vs-C" title="calculated">[C]</span>. Optional for the next board version: R119 of 4.7–10 kΩ, if the UART rise time allows.</li>
+<li><strong>Pass transistors at 3.3 V.</strong> The 2N7002 transistors Q403 and Q404, which pass RESET_N and BOOT_N to module 2, have no on-resistance specified at a 3.2 V gate drive <span class="vs vs-D" title="datasheet">[D]</span>; they carry only logic signals. Planned for the next board version: a logic-level transistor rated at that drive.</li>
+<li><strong>Expander interrupt unused.</strong> Pin 1 of U103 (TCA9555) is its open-drain interrupt output; it is left unconnected on purpose. The TCA9555 has no reset pin [D, TI TCA9555 pin table].</li>
+</ol>
+<h2 id="sec-abbr"><span class="secno">10</span> Abbreviations</h2>
+<table id="tab-abbr"><caption><span class="capno">Table 20.</span> Abbreviations</caption>
+<thead>
+<tr>
+<th scope="col">Abbreviation</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BCLK</td>
+<td>bit clock of a TDM bus</td>
+</tr>
+<tr>
+<td>BIG</td>
+<td>broadcast isochronous group (one LE Audio broadcast)</td>
+</tr>
+<tr>
+<td>BOM</td>
+<td>bill of materials</td>
+</tr>
+<tr>
+<td>CC</td>
+<td>configuration channel (<span class="id">USB-C</span>)</td>
+</tr>
+<tr>
+<td>CPL</td>
+<td>component placement list (pick-and-place file)</td>
+</tr>
+<tr>
+<td>dBi</td>
+<td>antenna gain compared with an ideal antenna that radiates equally in all directions</td>
+</tr>
+<tr>
+<td>dBm</td>
+<td>power in decibels relative to 1 mW</td>
+</tr>
+<tr>
+<td>DNP</td>
+<td>do not place: a footprint left empty</td>
+</tr>
+<tr>
+<td>DOUT, DIN</td>
+<td>data out of, or into, the Hub on a TDM bus</td>
+</tr>
+<tr>
+<td>eFuse</td>
+<td>one-time programmable fuse bits inside the chip</td>
+</tr>
+<tr>
+<td>EIRP</td>
+<td>equivalent isotropically radiated power</td>
+</tr>
+<tr>
+<td>EN</td>
+<td>enable (reset) pin of a module</td>
+</tr>
+<tr>
+<td>ENIG</td>
+<td>electroless nickel immersion gold</td>
+</tr>
+<tr>
+<td>EP</td>
+<td>exposed (centre) pad</td>
+</tr>
+<tr>
+<td>ESD</td>
+<td>electrostatic discharge</td>
+</tr>
+<tr>
+<td><span class="id">FR-4</span></td>
+<td>glass-epoxy board material</td>
+</tr>
+<tr>
+<td>FET</td>
+<td>field-effect transistor</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>ground</td>
+</tr>
+<tr>
+<td>HBM, CDM</td>
+<td>human-body model, charged-device model (ESD ratings)</td>
+</tr>
+<tr>
+<td>ID</td>
+<td>identification</td>
+</tr>
+<tr>
+<td>IPEX</td>
+<td>a maker of u.FL-type connectors; “IPEX Gen 1” is the same size as u.FL</td>
+</tr>
+<tr>
+<td>I²C</td>
+<td>inter-integrated circuit, a two-wire control bus</td>
+</tr>
+<tr>
+<td>JEDEC</td>
+<td>the standards body whose test board defines package thermal resistance</td>
+</tr>
+<tr>
+<td>JTAG</td>
+<td>a debug and programming interface; the modules have it built into their USB port</td>
+</tr>
+<tr>
+<td>LCSC</td>
+<td>the parts distributor that supplies JLCPCB</td>
+</tr>
+<tr>
+<td>LE Audio</td>
+<td>Bluetooth Low Energy Audio</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>light-emitting diode</td>
+</tr>
+<tr>
+<td>LGA</td>
+<td>land grid array: a package with flat pads underneath</td>
+</tr>
+<tr>
+<td>MSL</td>
+<td>moisture sensitivity level</td>
+</tr>
+<tr>
+<td>OPEN</td>
+<td>a value or question not settled by the sources; listed for a later check</td>
+</tr>
+<tr>
+<td>PCB</td>
+<td>printed circuit board</td>
+</tr>
+<tr>
+<td>power-save mode</td>
+<td>light-load mode of the buck regulators, which raises the output slightly</td>
+</tr>
+<tr>
+<td>PSRAM</td>
+<td>pseudo-static RAM, extra working memory in the chip package</td>
+</tr>
+<tr>
+<td>QFN</td>
+<td>quad flat no-lead package</td>
+</tr>
+<tr>
+<td>RF</td>
+<td>radio frequency</td>
+</tr>
+<tr>
+<td>RG1.13</td>
+<td>a thin 50 Ω coaxial cable type, 1.13 mm across</td>
+</tr>
+<tr>
+<td>RoHS</td>
+<td>EU restriction of hazardous substances</td>
+</tr>
+<tr>
+<td>ROM loader</td>
+<td>the chip’s built-in program that receives new firmware</td>
+</tr>
+<tr>
+<td>SMA</td>
+<td>threaded coaxial connector used on the rear panel</td>
+</tr>
+<tr>
+<td>strap</td>
+<td>a pin read at reset that sets how the chip starts, or which module it is</td>
+</tr>
+<tr>
+<td>TDM</td>
+<td>time-division multiplexing (audio bus)</td>
+</tr>
+<tr>
+<td>TG</td>
+<td>glass-transition temperature of the board material (TG135 = 135 °C)</td>
+</tr>
+<tr>
+<td>u.FL</td>
+<td>miniature push-on coaxial connector</td>
+</tr>
+<tr>
+<td>UART</td>
+<td>universal asynchronous receiver-transmitter (serial port)</td>
+</tr>
+<tr>
+<td>USB</td>
+<td>universal serial bus</td>
+</tr>
+<tr>
+<td>VSWR</td>
+<td>voltage standing wave ratio, a measure of antenna match</td>
+</tr>
+<tr>
+<td>_N (suffix)</td>
+<td>a signal that is active when low, for example RESET_N</td>
+</tr>
+<tr>
+<td>VBUS</td>
+<td>the 5 V supply line of a USB port</td>
+</tr>
+<tr>
+<td>WS</td>
+<td>word select (frame clock) of a TDM bus</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-related"><span class="secno">11</span> Related documents and resources</h2>
+<ul>
+<li><span class="id">INC-S31-PB</span>: product brief.</li>
+<li><span class="id">INC-S31-AR</span>: the checks and calculations behind these numbers.</li>
+<li><span class="id">INC-S31-TP</span>: bring-up stages, bench tests and limits.</li>
+<li><span class="id">INC-S31-BG</span>: order files, JLCPCB options, module fitting, checks on arrival, polarity table.</li>
+<li>Schematic: <code>Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf</code> (slot, power, module 1, module 2, USB).</li>
+<li>Inclusia S31 module documents (<span class="id">INC-S31M</span> series), for the module itself.</li>
+<li>Espressif: <em><span class="id">ESP32-S31-WROOM-3</span> &amp; <span class="id">WROOM-3U</span> Datasheet</em>, Pre-release v0.7; <em><span class="id">ESP32-S31</span> Series Datasheet</em> v0.5 (preliminary).</li>
+</ul>
+<h2 id="u-annex-a-value-sources">Annex A: Value sources</h2>
+<p>The files below are the design repository's internal records; they are not part of the public release. The public release carries these documents, the schematic PDF and the order files (Gerber zip, BOM, CPL, netlist). The complete design source is the EasyEDA Pro project shared on the OSHWLab page.</p>
+<table class="short" id="tab-sources"><caption><span class="capno">Table 21.</span> Sources used in this datasheet (paths relative to the S31 Card folder of the design repository)</caption>
+<thead>
+<tr>
+<th scope="col">Source</th>
+<th scope="col">What</th>
+<th scope="col">File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements</td>
+<td>Card requirements, slot data, power and heat rules, rev E, approved 8 Dec 2026</td>
+<td><code>PHASE1.md</code></td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td>Rails, reset, enable timing, slot priority, current, heat, scenarios, firmware rules</td>
+<td><code>phase2/PHASE2.md</code></td>
+</tr>
+<tr>
+<td>Netlist</td>
+<td>Schematic netlist export of the order set (93 nets)</td>
+<td>ordered as <code>order/2026-12-12_2240_ep-mask0/S31_card_netlist_PADS.txt</code></td>
+</tr>
+<tr>
+<td>BOM and CPL</td>
+<td>rc1 order files: 30 lines, 116 parts; full placement export (156 parts)</td>
+<td><code>order/2026-12-12_2240_ep-mask0/</code></td>
+</tr>
+<tr>
+<td>Gerber and drill</td>
+<td>Outline, drill files, layer stack of the order zip</td>
+<td>ordered as <code>order/2026-12-12_2240_ep-mask0/S31_card_Gerber.zip</code></td>
+</tr>
+<tr>
+<td>Order notes</td>
+<td>Antenna kit, JLCPCB options, land-pattern re-check, accepted exceptions, next-version list</td>
+<td><code>ORDER_NOTES.md</code></td>
+</tr>
+<tr>
+<td>Placement check</td>
+<td>JLCPCB placement preview against the CPL, 30/30 polarised parts</td>
+<td><code>order/2026-12-12_2240_ep-mask0/jlc_evidence/S31_JLC_PLACEMENT_CHECK_2026-12-13.md</code></td>
+</tr>
+<tr>
+<td>Test plan</td>
+<td>Bench test stages and limits, rev 0.2</td>
+<td><code>schematic/TEST_PLAN.md</code></td>
+</tr>
+<tr>
+<td>Design reviews</td>
+<td>Independent reviews of the schematic (8 and 10 Dec), parts and pins (11 Dec), placement (11 Dec) and order files (12 Dec 2026)</td>
+<td>internal records</td>
+</tr>
+<tr>
+<td>Module data</td>
+<td>Inclusia S31 module carrier notes, firmware brief and RF study; Espressif <span class="id">WROOM-3U</span> datasheet v0.7</td>
+<td>module design folder</td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-annex-b-typical-characteristics">Annex B: Typical characteristics</h2>
+<p>None yet. Curves will be added from the bench measurements of <span class="id">INC-S31-TP</span>.</p>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-S31-DS</span> revision 1.6, Preliminary, 2026-12-18.</li>
+<li><strong>Source</strong>: <code>docs_oshwlab/src/INC-S31-DS.md</code>, built with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1. The outline figure is drawn by <code>src/make_outline_svg.py</code> from the order files.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT. The complete hardware source is the EasyEDA Pro project shared on the OSHWLab page.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet</em> (<span class="id">INC-S31-DS</span>, revision 1.6). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+</body></html>

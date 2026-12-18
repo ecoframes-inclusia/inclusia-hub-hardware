@@ -1,0 +1,306 @@
+﻿check_no,result,check,value,lower_limit,upper_limit,unit,note
+1,PASS,output voltage (1.0 V x (1 + Rtop/Rbot)),5,4.975,5.025,V,R3/R5
+2,PASS,feedback divider = loop-sweep model (120k / 30k),"[120000.0, 30000.0]","[120000.0, 30000.0]","[120000.0, 30000.0]",,
+3,PASS,CFF = loop-sweep model (18 pF),1.8e-11,1.8e-11,1.8e-11,,C1
+4,PASS,CFF series resistor = loop-sweep model (1 k),1000,1000,1000,,R2
+5,PASS,loop injection resistor,49.9,20,100,ohm,R52
+6,PASS,switching frequency (RT),402.5,395,410,kHz,R4
+7,PASS,converter starts at,9.851,9,10.5,V,R1/R8
+8,PASS,converter stops at,7.098,6.3,8,V,must stay above the 6.3-8.0 V the bank model assumes
+9,PASS,output ceramics 47 uF,4,4,4,pcs,
+10,PASS,"damper (v2): 470 uF + 2 x 0.1 ohm in series = 0.2 ohm (remedy_v2: PM 48.0 deg, GM 7.6 dB)","[0.00047, 0.2]","[0.00047, 0.2]","[0.00047, 0.2]",,
+11,PASS,"spare damper drawn and not fitted (470 uF + 0.1 ohm, DNP)","[[""C136"", false], [""R157"", false]]","[[""C136"", false], [""R157"", false]]","[[""C136"", false], [""R157"", false]]",,
+12,PASS,"input 1 HGATE dV/dt capacitor (Q3 SOA, >= 22 nF)",22,21.9,22.1,nF,['C16']
+13,PASS,"input 2 HGATE dV/dt capacitor (Q5 SOA, >= 22 nF)",22,21.9,22.1,nF,['C17']
+14,PASS,input 1 over-voltage cut-off (LM74800 OV),30.13,29,31.5,V,R20/R15
+15,PASS,input 2 over-voltage cut-off (LM74800 OV),30.13,29,31.5,V,R21/R22
+16,PASS,eFuse OVLO,5.733,5.723,5.743,V,R133/R140
+17,PASS,eFuse OVLO release minimum vs 5.025 V setpoint max + 50 mV,5.133,5.075,5.6,V,tol 0.1%
+18,PASS,P1 EN at 5.0 V bus (on above 1.2 V),1.351,1.25,1.6,V,R115/R116
+19,PASS,P1 current limit,1.852,1.8,1.9,A,R117
+20,PASS,P1 dV/dt cap (soft start 1.2 ms),470,469.9,470.1,pF,
+21,PASS,P1 ITIMER cap,2.2,2.199,2.201,nF,
+22,PASS,P1 presence on-delay min,72.6,60,90,ms,
+23,PASS,P1 presence on-delay max,192.8,150,220,ms,
+24,PASS,P2 EN at 5.0 V bus (on above 1.2 V),1.351,1.25,1.6,V,R118/R119
+25,PASS,P2 current limit,1.01,0.95,1.07,A,R120
+26,PASS,P2 dV/dt cap (soft start 1.2 ms),470,469.9,470.1,pF,
+27,PASS,P2 ITIMER cap,2.2,2.199,2.201,nF,
+28,PASS,P2 presence on-delay min,72.6,60,90,ms,
+29,PASS,P2 presence on-delay max,192.8,150,220,ms,
+30,PASS,P3 EN at 5.0 V bus (on above 1.2 V),1.351,1.25,1.6,V,R109/R110
+31,PASS,P3 current limit,1.01,0.95,1.07,A,R111
+32,PASS,P3 dV/dt cap (soft start 1.2 ms),470,469.9,470.1,pF,
+33,PASS,P3 ITIMER cap,2.2,2.199,2.201,nF,
+34,PASS,P3 presence on-delay min,72.6,60,90,ms,
+35,PASS,P3 presence on-delay max,192.8,150,220,ms,
+36,PASS,P4 EN at 5.0 V bus (on above 1.2 V),1.351,1.25,1.6,V,R112/R113
+37,PASS,P4 current limit,1.01,0.95,1.07,A,R114
+38,PASS,P4 dV/dt cap (soft start 1.2 ms),470,469.9,470.1,pF,
+39,PASS,P4 ITIMER cap,2.2,2.199,2.201,nF,
+40,PASS,P4 presence on-delay min,72.6,60,90,ms,
+41,PASS,P4 presence on-delay max,192.8,150,220,ms,
+42,PASS,P5 EN at 5.0 V bus (on above 1.2 V),1.351,1.25,1.6,V,R103/R104
+43,PASS,P5 current limit,1.01,0.95,1.07,A,R105
+44,PASS,P5 dV/dt cap (soft start 1.2 ms),470,469.9,470.1,pF,
+45,PASS,P5 ITIMER cap,2.2,2.199,2.201,nF,
+46,PASS,P5 presence on-delay min,72.6,60,90,ms,
+47,PASS,P5 presence on-delay max,192.8,150,220,ms,
+48,PASS,P6 EN at 5.0 V bus (on above 1.2 V),1.351,1.25,1.6,V,R106/R107
+49,PASS,P6 current limit,1.852,1.8,1.9,A,R108
+50,PASS,P6 dV/dt cap (soft start 1.2 ms),470,469.9,470.1,pF,
+51,PASS,P6 ITIMER cap,2.2,2.199,2.201,nF,
+52,PASS,P6 presence on-delay min,72.6,60,90,ms,
+53,PASS,P6 presence on-delay max,192.8,150,220,ms,
+54,PASS,P7 EN at 5.0 V bus (on above 1.2 V),1.351,1.25,1.6,V,R100/R101
+55,PASS,P7 current limit,2.223,2.17,2.28,A,R102
+56,PASS,P7 dV/dt cap (soft start 1.2 ms),470,469.9,470.1,pF,
+57,PASS,P7 ITIMER cap,2.2,2.199,2.201,nF,
+58,PASS,P7 presence on-delay min,72.6,60,90,ms,
+59,PASS,P7 presence on-delay max,192.8,150,220,ms,
+60,PASS,P8 EN at 5.0 V bus (on above 1.2 V),1.351,1.25,1.6,V,R97/R98
+61,PASS,P8 current limit,1.515,1.47,1.56,A,R99
+62,PASS,P8 dV/dt cap (soft start 1.2 ms),470,469.9,470.1,pF,
+63,PASS,P8 ITIMER cap,2.2,2.199,2.201,nF,
+64,PASS,P8 presence on-delay min,72.6,60,90,ms,
+65,PASS,P8 presence on-delay max,192.8,150,220,ms,
+66,PASS,P1 start delay (note says 0 ms),0,0,0.01,ms,
+67,PASS,P2 start delay (note says 16 ms),15.98,15.2,16.81,ms,
+68,PASS,P3 start delay (note says 35 ms),35.15,33.25,36.76,ms,
+69,PASS,P4 start delay (note says 75 ms),75.09,71.25,78.76,ms,
+70,PASS,P5 start delay (note says 160 ms),159.8,152,168,ms,
+71,PASS,P6 start delay (note says 350 ms),351.5,332.5,367.5,ms,
+72,PASS,P7 start delay (note says 7.5 ms),7.509,7.125,7.885,ms,
+73,PASS,P8 start delay (note says 0 ms),0,0,0.01,ms,
+74,PASS,start-up with the drawn stagger: lowest bus,5,4.75,5.1,V,
+75,PASS,start-up with the drawn stagger: converter never at its current limit,False,False,False,,
+76,PASS,start-up with the drawn stagger: no port dropped out,{},{},{},,
+77,PASS,start-up with the drawn stagger: every port came up,True,True,True,,
+78,PASS,bus over-voltage trip,5.614,5.55,5.67,V,"R28/R37, TL431 2.495 V"
+79,PASS,"lowest trip point vs highest normal bus (5.201 V, round 5)",0.3232,0.2,1,V,trip_min 5.524 V: no nuisance trips
+80,PASS,CJ431 cathode and REF tied to VREF,"[""VREF"", ""VREF"", ""GND""]","[""VREF"", ""VREF"", ""GND""]","[""VREF"", ""VREF"", ""GND""]",,
+81,PASS,bank charge resistors = model (2 x 120 ohm = 240 ohm),240,240,240,,
+82,PASS,bank capacitance (v2: 3 x 470 uF; round-7 model had 2),0.00141,0.00141,0.00141,,
+83,PASS,"5V_SB 10 uF capacitors are tantalum (LM2936 needs 0.3-8 ohm ESR; 2nd one = C146, engineer review)","[""C7171"", ""C7171""]","[""C7171"", ""C7171""]","[""C7171"", ""C7171""]",,
+84,PASS,debounce time constant,1,0.5,2,ms,
+85,PASS,hold comparator is the fitted part (LM2903DR C7549 since 2026-12-05),"[""LM2903DR"", ""C7549""]","[""LM2903DR"", ""C7549""]","[""LM2903DR"", ""C7549""]",,
+86,PASS,LM393 B compares X_LP with VREF and drives LP_N,"[""X_LP"", ""VREF"", ""LP_N""]","[""X_LP"", ""VREF"", ""LP_N""]","[""X_LP"", ""VREF"", ""LP_N""]",,
+87,PASS,"2 s hold, shortest (C -35 %, thresholds worst)",1.36,1.2,2,s,
+88,PASS,"2 s hold, typical",1.931,1.7,2.6,s,
+89,PASS,"2 s hold, longest (C +10 %, comparator bias 500 nA, offset 15 mV)",3.361,2,3.5,s,
+90,PASS,"power-on reset, shortest",42.46,30,200,ms,
+91,PASS,"power-on reset, longest",119.7,30,200,ms,
+92,PASS,"AUTO-ON fitted, MANUAL not fitted","[true, false]","[true, false]","[true, false]",,
+93,PASS,power applied -> ON (auto-on): the first touch finds the box already on,"[""release while ON: no change, hub told about the touch""]","[""release while ON: no change, hub told about the touch""]","[""release while ON: no change, hub told about the touch""]",,
+94,PASS,no OFF during power-up,False,False,False,,
+95,PASS,"short touch while ON -> hub asked, stays ON",True,True,True,,
+96,PASS,hold from 5.0 s -> OFF after,2.248,1.4,3.2,s,
+97,PASS,bus fault -> FAULT set and OFF,True,True,True,,
+98,PASS,next touch clears the fault light,True,True,True,,
+99,PASS,hub OFF_REQ -> OFF,True,True,True,,
+100,PASS,"J3 pins = button wires 1-8 (Vin, GND, OUT1, OUT2, red, green, blue, GND)","[""5V_SB"", ""GND"", ""BTN_IN"", ""GND"", ""LED_FLT_K"", ""LED_ON_K"", ""LED_SB_K"", ""GND""]","[""5V_SB"", ""GND"", ""BTN_IN"", ""GND"", ""LED_FLT_K"", ""LED_ON_K"", ""LED_SB_K"", ""GND""]","[""5V_SB"", ""GND"", ""BTN_IN"", ""GND"", ""LED_FLT_K"", ""LED_ON_K"", ""LED_SB_K"", ""GND""]",,
+101,PASS,"button supply 5V_SB, typical (CPS: 5-28 V)",5,5,28,V,worst case 4.85 V is 3 % under Schurter's 5 V minimum: bench-check the button at 4.85 V
+102,PASS,BTN_N while touched vs 74HC14 lowest falling threshold,0.525,0.3,5,V,BTN_N = 0.47 V
+103,PASS,green input low level (470 ohm in series),0.3029,0,0.5445,V,half the CMOS VIL of a 3.3 V input
+104,PASS,blue input low level (470 ohm in series),0.3029,0,0.5445,V,half the CMOS VIL of a 3.3 V input
+105,PASS,red input low level (470 ohm in series),0.3029,0,0.5445,V,half the CMOS VIL of a 3.3 V input
+106,PASS,blue (standby) switched off by FAULT_N: a fault shows pure red,"[[""FAULT_N"", ""GND""]]","[[""FAULT_N"", ""GND""]]","[[""FAULT_N"", ""GND""]]",,
+107,PASS,button connector: 100 nF 5V_SB-GND drawn at the SRV05-4 VCC pin (pin 5 = 5V_SB),"[""5V_SB"", true]","[""5V_SB"", true]","[""5V_SB"", true]",,['C70']
+108,PASS,input 1: LM74800 A pin has >= 0.1 uF rated >= 100 V to GND (TI 7.3 ROC),True,True,True,,['C5']
+109,PASS,input 1: ideal-diode FET VDS margin over a negative surge (SMAJ36CA 58.1 V + 24 V out),17.9,0,100,V,['Q2']
+110,PASS,input 1: switch FET VDS margin over the positive clamp (58.1 V),41.9,5,100,V,"['Q2', 'Q3']"
+111,PASS,input 2: LM74800 A pin has >= 0.1 uF rated >= 100 V to GND (TI 7.3 ROC),True,True,True,,['C6']
+112,PASS,input 2: ideal-diode FET VDS margin over a negative surge (SMAJ36CA 58.1 V + 24 V out),17.9,0,100,V,['Q4']
+113,PASS,input 2: switch FET VDS margin over the positive clamp (58.1 V),41.9,5,100,V,"['Q4', 'Q5']"
+114,PASS,VIN_PROT TVS: breakdown (min) above the input cut-off (worst high),0.3623,0,10,V,D1 SMAJ28A
+115,PASS,VIN_PROT TVS: clamp current at which VIN reaches the LM61460 42 V absolute maximum,6.08,5,1000,A,linear Rdyn estimate; upstream the OV cut-off and D3 limit the current
+116,PASS,P1 RILM inside TI's range,1800,549,6650,ohm,TPS25947 6.3
+117,PASS,P1 port bead rating over ILIM max,3.87,0,100,A,['FB6']
+118,PASS,"P1: >= 1 uF ceramic at the eFuse OUT, before the bead (TI 8.4.1)",True,True,True,,['C102']
+119,PASS,P2 RILM inside TI's range,3300,549,6650,ohm,TPS25947 6.3
+120,PASS,P2 port bead rating over ILIM max,4.838,0,100,A,['FB7']
+121,PASS,"P2: >= 1 uF ceramic at the eFuse OUT, before the bead (TI 8.4.1)",True,True,True,,['C103']
+122,PASS,P3 RILM inside TI's range,3300,549,6650,ohm,TPS25947 6.3
+123,PASS,P3 port bead rating over ILIM max,4.838,0,100,A,['FB4']
+124,PASS,"P3: >= 1 uF ceramic at the eFuse OUT, before the bead (TI 8.4.1)",True,True,True,,['C100']
+125,PASS,P4 RILM inside TI's range,3300,549,6650,ohm,TPS25947 6.3
+126,PASS,P4 port bead rating over ILIM max,4.838,0,100,A,['FB5']
+127,PASS,"P4: >= 1 uF ceramic at the eFuse OUT, before the bead (TI 8.4.1)",True,True,True,,['C101']
+128,PASS,P5 RILM inside TI's range,3300,549,6650,ohm,TPS25947 6.3
+129,PASS,P5 port bead rating over ILIM max,4.838,0,100,A,['FB2']
+130,PASS,"P5: >= 1 uF ceramic at the eFuse OUT, before the bead (TI 8.4.1)",True,True,True,,['C98']
+131,PASS,P6 RILM inside TI's range,1800,549,6650,ohm,TPS25947 6.3
+132,PASS,P6 port bead rating over ILIM max,3.87,0,100,A,['FB3']
+133,PASS,"P6: >= 1 uF ceramic at the eFuse OUT, before the bead (TI 8.4.1)",True,True,True,,['C99']
+134,PASS,P7 RILM inside TI's range,1500,549,6650,ohm,TPS25947 6.3
+135,PASS,P7 port bead rating over ILIM max,3.444,0,100,A,['FB1']
+136,PASS,"P7: >= 1 uF ceramic at the eFuse OUT, before the bead (TI 8.4.1)",True,True,True,,['C97']
+137,PASS,P8 RILM inside TI's range,2200,549,6650,ohm,TPS25947 6.3
+138,PASS,P8 series part to the socket is a 0 ohm jumper with a datasheet rating,[true],[true],[true],,['FB8']
+139,PASS,P8 jumper rated current vs the HDD spin-up (1.1 A) + 20 % (0805 jumper: 2 A),0.68,0,100,A,['FB8']
+140,PASS,P8 jumper rated current vs the eFuse limit max (only until thermal shutdown),0.2398,0,100,A,1.760 A
+141,PASS,P8 jumper overload rating minus 2 x ILIM max (eFuse blanking region; 0805 jumper: 5 A),1.48,1,100,A,
+142,PASS,P8 jumper drop at the HDD spin-up 1.1 A (< 50 mohm),55,0,60,mV,
+143,PASS,"P8: >= 1 uF ceramic at the eFuse OUT, before the bead (TI 8.4.1)",True,True,True,,"['C95', 'C96']"
+144,PASS,"P8 minimum current limit vs a 2.5 in HDD spin-up (1.1 A + 5 %; one USB-A port, 2026-10-22)",1.305,1.155,2,A,RILM 2200
+145,PASS,[today: full TX + USB drive] P1 dead short + others busy vs the converter's 6.55 A,0.3686,0,10,A,short 2.15 A + others 4.03 A
+146,PASS,[today: full TX + USB drive] P1 minimum limit over its peak load (1.4 A),0.1947,0.05,10,A,
+147,PASS,[today: full TX + USB drive] P2 dead short + others busy vs the converter's 6.55 A,0.4965,0,10,A,short 1.17 A + others 4.88 A
+148,PASS,[today: full TX + USB drive] P2 minimum limit over its peak load (0.15 A),0.7198,0.05,10,A,
+149,PASS,[today: full TX + USB drive] P3 dead short + others busy vs the converter's 6.55 A,0.5965,0,10,A,short 1.17 A + others 4.78 A
+150,PASS,[today: full TX + USB drive] P3 minimum limit over its peak load (0.25 A),0.6198,0.05,10,A,
+151,PASS,[today: full TX + USB drive] P4 dead short + others busy vs the converter's 6.55 A,0.3465,0,10,A,short 1.17 A + others 5.03 A
+152,PASS,[today: full TX + USB drive] P4 minimum limit over its peak load (0.0 A),0.8698,0.05,10,A,
+153,PASS,[today: full TX + USB drive] P5 dead short + others busy vs the converter's 6.55 A,0.8465,0,10,A,short 1.17 A + others 4.53 A
+154,PASS,[today: full TX + USB drive] P5 minimum limit over its peak load (0.7 A),0.1698,0.05,10,A,
+155,PASS,[today: full TX + USB drive] P6 dead short + others busy vs the converter's 6.55 A,0.2486,0,10,A,short 2.15 A + others 4.15 A
+156,PASS,[today: full TX + USB drive] P6 minimum limit over its peak load (1.32 A),0.2747,0.05,10,A,
+157,PASS,[today: full TX + USB drive] P7 dead short + others busy vs the converter's 6.55 A,0.08837,0,10,A,short 2.58 A + others 3.88 A
+158,PASS,[today: full TX + USB drive] P7 minimum limit over its peak load (1.5 A),0.4136,0.05,10,A,
+159,PASS,[today: full TX + USB drive] P8 dead short + others busy vs the converter's 6.55 A,0.4198,0,10,A,short 1.76 A + others 4.37 A
+160,PASS,[today: full TX + USB drive] P8 minimum limit over its peak load (1.1 A),0.2047,0.05,10,A,
+161,PASS,[today: full TX + USB drive] busy 5 V total within the 5 A rating,0.57,0,5,A,
+162,PASS,[today: full TX + USB drive] all peaks together vs the converter's 6.55 A,0.13,0,5,A,
+163,PASS,[today: full TX + USB stick] P1 dead short + others busy vs the converter's 6.55 A,0.9286,0,10,A,short 2.15 A + others 3.47 A
+164,PASS,[today: full TX + USB stick] P1 minimum limit over its peak load (1.4 A),0.1947,0.05,10,A,
+165,PASS,[today: full TX + USB stick] P2 dead short + others busy vs the converter's 6.55 A,1.057,0,10,A,short 1.17 A + others 4.32 A
+166,PASS,[today: full TX + USB stick] P2 minimum limit over its peak load (0.15 A),0.7198,0.05,10,A,
+167,PASS,[today: full TX + USB stick] P3 dead short + others busy vs the converter's 6.55 A,1.157,0,10,A,short 1.17 A + others 4.22 A
+168,PASS,[today: full TX + USB stick] P3 minimum limit over its peak load (0.25 A),0.6198,0.05,10,A,
+169,PASS,[today: full TX + USB stick] P4 dead short + others busy vs the converter's 6.55 A,0.9065,0,10,A,short 1.17 A + others 4.47 A
+170,PASS,[today: full TX + USB stick] P4 minimum limit over its peak load (0.0 A),0.8698,0.05,10,A,
+171,PASS,[today: full TX + USB stick] P5 dead short + others busy vs the converter's 6.55 A,1.407,0,10,A,short 1.17 A + others 3.97 A
+172,PASS,[today: full TX + USB stick] P5 minimum limit over its peak load (0.7 A),0.1698,0.05,10,A,
+173,PASS,[today: full TX + USB stick] P6 dead short + others busy vs the converter's 6.55 A,0.8486,0,10,A,short 2.15 A + others 3.55 A
+174,PASS,[today: full TX + USB stick] P6 minimum limit over its peak load (1.32 A),0.2747,0.05,10,A,
+175,PASS,[today: full TX + USB stick] P7 dead short + others busy vs the converter's 6.55 A,0.6484,0,10,A,short 2.58 A + others 3.32 A
+176,PASS,[today: full TX + USB stick] P7 minimum limit over its peak load (1.5 A),0.4136,0.05,10,A,
+177,PASS,[today: full TX + USB stick] P8 dead short + others busy vs the converter's 6.55 A,0.4198,0,10,A,short 1.76 A + others 4.37 A
+178,PASS,[today: full TX + USB stick] P8 minimum limit over its peak load (0.5 A),0.8047,0.05,10,A,
+179,PASS,[today: full TX + USB stick] busy 5 V total within the 5 A rating,0.97,0,5,A,
+180,PASS,[today: full TX + USB stick] all peaks together vs the converter's 6.55 A,0.73,0,5,A,
+181,PASS,[Wi-Fi card: full TX + USB stick] P1 dead short + others busy vs the converter's 6.55 A,0.7286,0,10,A,short 2.15 A + others 3.67 A
+182,PASS,[Wi-Fi card: full TX + USB stick] P1 minimum limit over its peak load (1.4 A),0.1947,0.05,10,A,
+183,PASS,[Wi-Fi card: full TX + USB stick] P2 dead short + others busy vs the converter's 6.55 A,0.8565,0,10,A,short 1.17 A + others 4.52 A
+184,PASS,[Wi-Fi card: full TX + USB stick] P2 minimum limit over its peak load (0.15 A),0.7198,0.05,10,A,
+185,PASS,[Wi-Fi card: full TX + USB stick] P3 dead short + others busy vs the converter's 6.55 A,0.9565,0,10,A,short 1.17 A + others 4.42 A
+186,PASS,[Wi-Fi card: full TX + USB stick] P3 minimum limit over its peak load (0.25 A),0.6198,0.05,10,A,
+187,PASS,[Wi-Fi card: full TX + USB stick] P4 dead short + others busy vs the converter's 6.55 A,0.9065,0,10,A,short 1.17 A + others 4.47 A
+188,PASS,[Wi-Fi card: full TX + USB stick] P4 minimum limit over its peak load (0.35 A),0.5198,0.05,10,A,
+189,PASS,[Wi-Fi card: full TX + USB stick] P5 dead short + others busy vs the converter's 6.55 A,1.207,0,10,A,short 1.17 A + others 4.17 A
+190,PASS,[Wi-Fi card: full TX + USB stick] P5 minimum limit over its peak load (0.7 A),0.1698,0.05,10,A,
+191,PASS,[Wi-Fi card: full TX + USB stick] P6 dead short + others busy vs the converter's 6.55 A,0.6486,0,10,A,short 2.15 A + others 3.75 A
+192,PASS,[Wi-Fi card: full TX + USB stick] P6 minimum limit over its peak load (1.32 A),0.2747,0.05,10,A,
+193,PASS,[Wi-Fi card: full TX + USB stick] P7 dead short + others busy vs the converter's 6.55 A,0.4484,0,10,A,short 2.58 A + others 3.52 A
+194,PASS,[Wi-Fi card: full TX + USB stick] P7 minimum limit over its peak load (1.5 A),0.4136,0.05,10,A,
+195,PASS,[Wi-Fi card: full TX + USB stick] P8 dead short + others busy vs the converter's 6.55 A,0.2198,0,10,A,short 1.76 A + others 4.57 A
+196,PASS,[Wi-Fi card: full TX + USB stick] P8 minimum limit over its peak load (0.5 A),0.8047,0.05,10,A,
+197,PASS,[Wi-Fi card: full TX + USB stick] busy 5 V total within the 5 A rating,0.77,0,5,A,
+198,PASS,[Wi-Fi card: full TX + USB stick] all peaks together vs the converter's 6.55 A,0.38,0,5,A,
+199,PASS,[Wi-Fi card: TX capped + USB drive] P1 dead short + others busy vs the converter's 6.55 A,0.3486,0,10,A,short 2.15 A + others 4.05 A
+200,PASS,[Wi-Fi card: TX capped + USB drive] P1 minimum limit over its peak load (1.4 A),0.1947,0.05,10,A,
+201,PASS,[Wi-Fi card: TX capped + USB drive] P2 dead short + others busy vs the converter's 6.55 A,0.4765,0,10,A,short 1.17 A + others 4.90 A
+202,PASS,[Wi-Fi card: TX capped + USB drive] P2 minimum limit over its peak load (0.15 A),0.7198,0.05,10,A,
+203,PASS,[Wi-Fi card: TX capped + USB drive] P3 dead short + others busy vs the converter's 6.55 A,0.5765,0,10,A,short 1.17 A + others 4.80 A
+204,PASS,[Wi-Fi card: TX capped + USB drive] P3 minimum limit over its peak load (0.25 A),0.6198,0.05,10,A,
+205,PASS,[Wi-Fi card: TX capped + USB drive] P4 dead short + others busy vs the converter's 6.55 A,0.5265,0,10,A,short 1.17 A + others 4.85 A
+206,PASS,[Wi-Fi card: TX capped + USB drive] P4 minimum limit over its peak load (0.35 A),0.5198,0.05,10,A,
+207,PASS,[Wi-Fi card: TX capped + USB drive] P5 dead short + others busy vs the converter's 6.55 A,0.8265,0,10,A,short 1.17 A + others 4.55 A
+208,PASS,[Wi-Fi card: TX capped + USB drive] P5 minimum limit over its peak load (0.7 A),0.1698,0.05,10,A,
+209,PASS,[Wi-Fi card: TX capped + USB drive] P6 dead short + others busy vs the converter's 6.55 A,0.04864,0,10,A,short 2.15 A + others 4.35 A
+210,PASS,[Wi-Fi card: TX capped + USB drive] P6 minimum limit over its peak load (0.9 A),0.6947,0.05,10,A,
+211,PASS,[Wi-Fi card: TX capped + USB drive] P7 dead short + others busy vs the converter's 6.55 A,0.06837,0,10,A,short 2.58 A + others 3.90 A
+212,PASS,[Wi-Fi card: TX capped + USB drive] P7 minimum limit over its peak load (1.5 A),0.4136,0.05,10,A,
+213,PASS,[Wi-Fi card: TX capped + USB drive] P8 dead short + others busy vs the converter's 6.55 A,0.4398,0,10,A,short 1.76 A + others 4.35 A
+214,PASS,[Wi-Fi card: TX capped + USB drive] P8 minimum limit over its peak load (1.1 A),0.2047,0.05,10,A,
+215,PASS,[Wi-Fi card: TX capped + USB drive] busy 5 V total within the 5 A rating,0.55,0,5,A,
+216,PASS,[Wi-Fi card: TX capped + USB drive] all peaks together vs the converter's 6.55 A,0.2,0,5,A,
+217,PASS,"P8 10 uH filter not fitted, both pins on OUT8 (copper bridge)","[[false, ""OUT8"", ""OUT8""]]","[[false, ""OUT8"", ""OUT8""]]","[[false, ""OUT8"", ""OUT8""]]",,
+218,PASS,TCA6424A ADDR high -> 0x23,3V3_HUB,3V3_HUB,3V3_HUB,,
+219,PASS,"TMP112A addresses 0x48-0x4B, all different","[72, 73, 74, 75]","[72, 73, 74, 75]","[72, 73, 74, 75]",,
+220,PASS,FLT1 pulled up to 3V3_HUB,True,True,True,,
+221,PASS,FLT2 pulled up to 3V3_HUB,True,True,True,,
+222,PASS,FLT3 pulled up to 3V3_HUB,True,True,True,,
+223,PASS,FLT4 pulled up to 3V3_HUB,True,True,True,,
+224,PASS,FLT5 pulled up to 3V3_HUB,True,True,True,,
+225,PASS,FLT6 pulled up to 3V3_HUB,True,True,True,,
+226,PASS,FLT7 pulled up to 3V3_HUB,True,True,True,,
+227,PASS,FLT8 pulled up to 3V3_HUB,True,True,True,,
+228,PASS,FLT9 pulled up to 3V3_HUB,True,True,True,,
+229,PASS,"THERM_N, IN1_N, IN2_N pulled up to 3V3_HUB",True,True,True,,
+230,PASS,F1 is the 7 A 0451007.MRL (Phase 2 section 7),"[""C99548"", ""7A fast""]","[""C99548"", ""7A fast""]","[""C99548"", ""7A fast""]",,
+231,PASS,F2 is the 7 A 0451007.MRL (Phase 2 section 7),"[""C99548"", ""7A fast""]","[""C99548"", ""7A fast""]","[""C99548"", ""7A fast""]",,
+232,PASS,"TCA6424A P0.3 = FLT9 (input), P0.4 = KILL9 (output)","[""FLT9"", ""KILL9""]","[""FLT9"", ""KILL9""]","[""FLT9"", ""KILL9""]",,
+233,PASS,"TCA6424A INT -> EXP_INT_N, pulled up to 3V3_HUB","[""EXP_INT_N"", true]","[""EXP_INT_N"", true]","[""EXP_INT_N"", true]",,
+234,PASS,J1101 removed (hub link through the socket),False,False,False,,
+235,PASS,Micro-Fit P1-P8 removed,[],[],[],,
+236,PASS,12 V output (1.2 V x (1 + Rtop/Rbot)),12,11.8,12.2,V,R154/R152
+237,PASS,"12 V output with 1 % resistors and 1 % reference, high",12.34,11.9,12.5,V,the audio board 11 V LDO needs about 1 V headroom
+238,PASS,12 V converter frequency (TPS552872 eq. 3),395.3,380,410,kHz,RFSW 49900
+239,PASS,sync window: LM61460 360-440 kHz within +/-30 % of the RFSW frequency,0.1132,0,0.3,,
+240,PASS,12 V converter starts at (EN/UVLO 1.23 V),9.731,9,10.2,V,
+241,PASS,12 V converter stops at (5 uA hysteresis),7.381,6.8,8,V,
+242,PASS,EN/UVLO pin at 30.2 V input (abs max 20 V),3.817,0,6,V,
+243,PASS,EN12 pulled low by a 2N7002 on RUN_OFF (off with the box),"[[""RUN_OFF"", ""GND""]]","[[""RUN_OFF"", ""GND""]]","[[""RUN_OFF"", ""GND""]]",,
+244,PASS,"COMP network = loop-check model (10k + 22 nF, 47 pF)","[10000, 22000, 47]","[10000, 22000, 47]","[10000, 22000, 47]",,
+245,PASS,"MODE and EXTVCC tied to VCC (forced PWM, internal LDO)","[""VCC12"", ""VCC12""]","[""VCC12"", ""VCC12""]","[""VCC12"", ""VCC12""]",,
+246,PASS,ISP/ISN tied to VOUT (output-current limit off),"[""VOUT12"", ""VOUT12"", ""VOUT12""]","[""VOUT12"", ""VOUT12"", ""VOUT12""]","[""VOUT12"", ""VOUT12"", ""VOUT12""]",,
+247,PASS,CDC and CC not connected,"[null, null]","[null, null]","[null, null]",,
+248,PASS,VCC capacitor (TI: more than 4.7 uF),22,4.7,22,uF,
+249,PASS,"boot capacitors 100 nF (BOOT1-SW1, BOOT2-SW2)","[100, 100]","[100, 100]","[100, 100]",,
+250,PASS,12 V inductor 4.7 uH MWSA0603S-4R7MT (TI: 4.7 uH at 400 kHz),"[""C408447"", 4.7e-06]","[""C408447"", 4.7e-06]","[""C408447"", 4.7e-06]",,
+251,PASS,TI layout rule 1: 100 nF 0402 at VIN and at VOUT,"[""C1525"", ""C1525""]","[""C1525"", ""C1525""]","[""C1525"", ""C1525""]",,
+252,PASS,12 V output ceramics (4 x 22 uF 25 V),88.1,87,89,uF,4 x 22 uF + 100 nF
+253,PASS,12 V input ceramics at the TPS552872 (nominal; TI wants 4.7-22 uF effective),30.1,29,31,uF,"['C137', 'C138', 'C139', 'C143']"
+254,PASS,12 V input bulk = 3 x CL31B106KBHNNNE (C89632),3,3,3,,
+255,PASS,12 V input ceramics effective at 30 V (3 x 10 uF x 0.16),4.8,4.7,22,uF,
+256,PASS,ferrite post-filter VOUT12 -> +12V (2 A bead),1,1,1,,
+257,PASS,"sync stage: 2N7002 gate SYNC_CLK, drain DITH/SYNC","[[""SYNC_CLK"", ""GND""]]","[[""SYNC_CLK"", ""GND""]]","[[""SYNC_CLK"", ""GND""]]",,
+258,PASS,DITH/SYNC pulled up to the TPS VCC (10k) and gate pulled down (100k),"[10000.0, 100000.0]","[10000.0, 100000.0]","[10000.0, 100000.0]",,
+259,PASS,TPS552872 DITH/SYNC pin on DITH12,DITH12,DITH12,DITH12,,
+260,PASS,"one-shot 1.1 R C (8.2k x 100 pF; duty 34-63 %; below the TLC555 1 us storage-time note -> bench gate, fallback U8 unfitted)",0.902,0.85,0.95,us,
+261,PASS,"trigger coupling 22 pF, 50 V C0G from the LM61460 SW through 1k (R162 -> SWTAP, engineer review)","[22, true, 1000.0]","[22, true, 1000.0]","[22, true, 1000.0]",,
+262,PASS,BAV99 clamp on TRIG555 (to GND and +5V),"[[""GND"", ""+5V""]]","[[""GND"", ""+5V""]]","[[""GND"", ""+5V""]]",,
+263,PASS,BAV99 clamp on SYNC_400K (to GND and +5V),"[[""GND"", ""+5V""]]","[[""GND"", ""+5V""]]","[[""GND"", ""+5V""]]",,
+264,PASS,"SYNC_400K source 4.7k (2026-12-06: <= 1 mA into an unpowered audio board), SYNC_CLK source 4.7k","[4700.0, 4700.0]","[4700.0, 4700.0]","[4700.0, 4700.0]",,
+265,PASS,P9 current limit,1.235,1.15,1.3,A,R146
+266,PASS,P9 RILM inside TI range,2700,549,6650,ohm,
+267,PASS,P9 OVLO (audio board cut off if the converter fails high),15.66,14,17,V,
+268,PASS,P9 OVLO lowest vs highest normal 12 V (12.5 V),2.414,1,5,V,
+269,PASS,P9 enables once +12V is above,9.36,9,10.5,V,
+270,PASS,"P9 dV/dt 1 nF, ITIMER 2.2 nF","[1000, 2200]","[1000, 2200]","[1000, 2200]",,
+271,PASS,"P9 EN9 filter: one 10 nF from EN9 to GND (C149, C15195)","[[10.0, ""C15195""]]","[[10.0, ""C15195""]]","[[10.0, ""C15195""]]",,
+272,PASS,P9 EN9 filter time constant (divider source x C149),87.18,20,1000,us,<< 73-193 ms start delay
+273,PASS,P9 EN threshold unchanged by the filter (DC),9.36,9,10.5,V,
+274,PASS,P9 presence on-delay min,72.6,60,90,ms,
+275,PASS,P9 KILL9 2N7002 on EN9,"[[""KILL9"", ""GND""]]","[[""KILL9"", ""GND""]]","[[""KILL9"", ""GND""]]",,
+276,PASS,P9 >= 1 uF at the eFuse output,1,1,10,uF,
+277,PASS,J4 pin map = pcb/MB_CONNECTOR.md (40 pins),"{""1"": ""GND"", ""2"": ""GND"", ""3"": ""PORT9"", ""4"": ""PORT9"", ""5"": ""GND"", ""6"": ""SYNC_400K"", ""7"": ""PORT8"", ""8"": ""GND"", ""9"": ""PORT7"", ""10"": ""PORT7"", ""11"": ""PORT7"", ""12"": ""GND"", ""13"": ""PORT5"", ""14"": ""GND"", ""15"": ""PORT6"", ""16"": ""PORT6"", ""17"": ""PORT6"", ""18"": ""GND"", ""19"": ""PORT3"", ""20"": ""GND"", ""21"": ""PORT4"", ""22"": ""GND"", ""23"": ""PORT1"", ""24"": ""PORT1"", ""25"": ""PORT1"", ""26"": ""GND"", ""27"": ""PORT2"", ""28"": ""GND"", ""29"": ""MB_PRES_N"", ""30"": ""GND"", ""31"": ""EXP_INT_N"", ""32"": ""5V_SB_MB"", ""33"": ""GND"", ""34"": ""GND"", ""35"": ""3V3_HUB"", ""36"": ""GND"", ""37"": ""SDA"", ""38"": ""GND"", ""39"": ""SCL"", ""40"": ""GND""}","{""1"": ""GND"", ""2"": ""GND"", ""3"": ""PORT9"", ""4"": ""PORT9"", ""5"": ""GND"", ""6"": ""SYNC_400K"", ""7"": ""PORT8"", ""8"": ""GND"", ""9"": ""PORT7"", ""10"": ""PORT7"", ""11"": ""PORT7"", ""12"": ""GND"", ""13"": ""PORT5"", ""14"": ""GND"", ""15"": ""PORT6"", ""16"": ""PORT6"", ""17"": ""PORT6"", ""18"": ""GND"", ""19"": ""PORT3"", ""20"": ""GND"", ""21"": ""PORT4"", ""22"": ""GND"", ""23"": ""PORT1"", ""24"": ""PORT1"", ""25"": ""PORT1"", ""26"": ""GND"", ""27"": ""PORT2"", ""28"": ""GND"", ""29"": ""MB_PRES_N"", ""30"": ""GND"", ""31"": ""EXP_INT_N"", ""32"": ""5V_SB_MB"", ""33"": ""GND"", ""34"": ""GND"", ""35"": ""3V3_HUB"", ""36"": ""GND"", ""37"": ""SDA"", ""38"": ""GND"", ""39"": ""SCL"", ""40"": ""GND""}","{""1"": ""GND"", ""2"": ""GND"", ""3"": ""PORT9"", ""4"": ""PORT9"", ""5"": ""GND"", ""6"": ""SYNC_400K"", ""7"": ""PORT8"", ""8"": ""GND"", ""9"": ""PORT7"", ""10"": ""PORT7"", ""11"": ""PORT7"", ""12"": ""GND"", ""13"": ""PORT5"", ""14"": ""GND"", ""15"": ""PORT6"", ""16"": ""PORT6"", ""17"": ""PORT6"", ""18"": ""GND"", ""19"": ""PORT3"", ""20"": ""GND"", ""21"": ""PORT4"", ""22"": ""GND"", ""23"": ""PORT1"", ""24"": ""PORT1"", ""25"": ""PORT1"", ""26"": ""GND"", ""27"": ""PORT2"", ""28"": ""GND"", ""29"": ""MB_PRES_N"", ""30"": ""GND"", ""31"": ""EXP_INT_N"", ""32"": ""5V_SB_MB"", ""33"": ""GND"", ""34"": ""GND"", ""35"": ""3V3_HUB"", ""36"": ""GND"", ""37"": ""SDA"", ""38"": ""GND"", ""39"": ""SCL"", ""40"": ""GND""}",,
+278,PASS,"J4 PORT1: current per pin at the eFuse maximum (2.5 A contacts, <= 80 % in an overload)",0.72,0,2,A,3 pins
+279,PASS,"J4 PORT6: current per pin at the eFuse maximum (2.5 A contacts, <= 80 % in an overload)",0.72,0,2,A,3 pins
+280,PASS,"J4 PORT7: current per pin at the eFuse maximum (2.5 A contacts, <= 80 % in an overload)",0.8633,0,2,A,3 pins
+281,PASS,"J4 PORT2: current per pin at the eFuse maximum (2.5 A contacts, <= 80 % in an overload)",1.11,0,2,A,1 pins
+282,PASS,"J4 PORT3: current per pin at the eFuse maximum (2.5 A contacts, <= 80 % in an overload)",1.11,0,2,A,1 pins
+283,PASS,"J4 PORT4: current per pin at the eFuse maximum (2.5 A contacts, <= 80 % in an overload)",1.11,0,2,A,1 pins
+284,PASS,"J4 PORT5: current per pin at the eFuse maximum (2.5 A contacts, <= 80 % in an overload)",1.11,0,2,A,1 pins
+285,PASS,"J4 PORT8: current per pin at the eFuse maximum (2.5 A contacts, <= 80 % in an overload)",1.62,0,2,A,1 pins
+286,PASS,"J4 PORT9: current per pin at the eFuse maximum (2.5 A contacts, <= 80 % in an overload)",0.68,0,2,A,2 pins
+287,PASS,"5V_SB to the motherboard through a Schottky (anode 5V_SB, cathode socket)","[[""5V_SB"", ""5V_SB_MB""]]","[[""5V_SB"", ""5V_SB_MB""]]","[[""5V_SB"", ""5V_SB_MB""]]",,
+288,PASS,"A1 ride-through: diode from VIN_PROT (held by the bank) into VSB_IN, cathode VSB_IN","[[""VSB_IN"", ""VIN_PROT""]]","[[""VSB_IN"", ""VIN_PROT""]]","[[""VSB_IN"", ""VIN_PROT""]]",,
+289,PASS,A2 input 1: LM74800 EN pulled up from its own VIN_A1 (an idle channel can't enable itself),"[1, ""EN_IN1"", true]","[1, ""EN_IN1"", true]","[1, ""EN_IN1"", true]",,
+290,PASS,A2 input 2: LM74800 EN pulled up from its own VIN_A2 (an idle channel can't enable itself),"[1, ""EN_IN2"", true]","[1, ""EN_IN2"", true]","[1, ""EN_IN2"", true]",,
+291,PASS,"sync one-shot is TLC555IDR (C6987, swap 2026-12-05)",C6987,C6987,C6987,,
+292,PASS,TLC555 RESET on PGOOD (sync clock only after the 5 V is good),PGOOD,PGOOD,PGOOD,,
+293,PASS,"OVLO node filtered (4.7 nF to GND since 2026-12-06, review B2)",[4.7],[4.7],[4.7],,
+294,PASS,"P1: 1N5819HW clamp OUT1 -> GND (K on OUT, A on GND, fitted)","[[""GND"", true]]","[[""GND"", true]]","[[""GND"", true]]",,
+295,PASS,"P2: 1N5819HW clamp OUT2 -> GND (K on OUT, A on GND, fitted)","[[""GND"", true]]","[[""GND"", true]]","[[""GND"", true]]",,
+296,PASS,"P3: 1N5819HW clamp OUT3 -> GND (K on OUT, A on GND, fitted)","[[""GND"", true]]","[[""GND"", true]]","[[""GND"", true]]",,
+297,PASS,"P4: 1N5819HW clamp OUT4 -> GND (K on OUT, A on GND, fitted)","[[""GND"", true]]","[[""GND"", true]]","[[""GND"", true]]",,
+298,PASS,"P5: 1N5819HW clamp OUT5 -> GND (K on OUT, A on GND, fitted)","[[""GND"", true]]","[[""GND"", true]]","[[""GND"", true]]",,
+299,PASS,"P6: 1N5819HW clamp OUT6 -> GND (K on OUT, A on GND, fitted)","[[""GND"", true]]","[[""GND"", true]]","[[""GND"", true]]",,
+300,PASS,"P7: 1N5819HW clamp OUT7 -> GND (K on OUT, A on GND, fitted)","[[""GND"", true]]","[[""GND"", true]]","[[""GND"", true]]",,
+301,PASS,"P8: 1N5819HW clamp OUT8 -> GND (K on OUT, A on GND, fitted)","[[""GND"", true]]","[[""GND"", true]]","[[""GND"", true]]",,
+302,PASS,"5V_SB supervisor TLV803EA30DBZR: VDD 5V_SB, RESET# POR_RC, GND","[[""5V_SB"", ""POR_RC"", ""GND""]]","[[""5V_SB"", ""POR_RC"", ""GND""]]","[[""5V_SB"", ""POR_RC"", ""GND""]]",,
+303,PASS,supervisor threshold (3.08 V +-2 %) below 5V_SB minimum (5.0 V -3 %) with margin,1.708,1,5,V,
+304,PASS,supervisor threshold above the 74HC74 lowest reliable supply (2.0 V),1.018,0.5,5,V,
+305,PASS,"switch-node snubber drawn, not fitted (DNP 10R + 1 nF)","[[false, [""GND"", ""SNB5""]], [false, [""SNB5"", ""SW""]]]","[[false, [""GND"", ""SNB5""]], [false, [""SNB5"", ""SW""]]]","[[false, [""GND"", ""SNB5""]], [false, [""SNB5"", ""SW""]]]",,
