@@ -46,7 +46,9 @@ Every board is a design made in EasyEDA Pro for JLCPCB assembly with LCSC parts.
 | Audio IN Card | INC-AIN | 3 balanced XLR inputs with 48 V phantom power, headset microphone input | [`audio-in-card/`](audio-in-card/) |
 | Audio OUT Card | INC-AOUT | 8 balanced XLR line outputs, operator headphones, hardware mute | [`audio-out-card/`](audio-out-card/) |
 
-The Motherboard is under development and not part of this release. The enclosure files follow later.
+The Motherboard is under development and not part of this release.
+
+**Enclosure:** the case (Rev O, release candidate v1.0.0-rc.1, under development) has its own folder with drawings, CAD files, print files, bill of purchased parts and assembly guide: [`enclosure/`](enclosure/).
 
 ### Power Board
 ![Two labelled views of the Power Board, shown from its order files (December 2026)](images/power-board.jpg)

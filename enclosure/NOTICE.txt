@@ -1,0 +1,1 @@
+Inclusia Hub Enclosure, Rev O, v1.0.0-rc.1. Release candidate, under development. Checked against Motherboard layout SL7a; to be re-checked against the released Motherboard before anyone orders parts. No CE marking, no electrical or fire safety assessment. Licence: CERN-OHL-S-2.0. EcoFrames non-profit organisation.

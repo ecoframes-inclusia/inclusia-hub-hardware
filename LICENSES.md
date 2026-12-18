@@ -4,7 +4,7 @@ How each part of this repository is licensed.
 
 | Path | Licence | Licence text |
 |---|---|---|
-| `*/manufacturing`, `*/schematic`, `*/3d` (design files we made: Gerber, BOM, CPL, schematics, STEP of our boards) | CERN-OHL-S-2.0 | `LICENSE` in each board folder (official text) |
+| `*/manufacturing`, `*/schematic`, `*/3d`, `enclosure/` (design files we made: Gerber, BOM, CPL, schematics, STEP of our boards) | CERN-OHL-S-2.0 | `LICENSE` in each board folder (official text) |
 | `*.md`, PDFs and images | CC BY-SA 4.0 | `LICENSES/CC-BY-SA-4.0.txt` (official text from creativecommons.org) |
 | scripts in `*/src` | MIT | `LICENSES/MIT.txt` |
 
