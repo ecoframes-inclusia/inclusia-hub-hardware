@@ -2,7 +2,7 @@
 
 # Inclusia Hub: open hardware
 
-**An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences. Field-tested over 10 days at the 12th Peloponnisos International Documentary Film Festival across 137 films for a hall of up to 250 people. A world first: one open-source box in the projection booth that serves every audience in the same screening and runs the hall too.**
+**An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences. The idea was field-tested over 10 days at the 12th Peloponnisos International Documentary Film Festival across 137 films for a hall of up to 250 people. A world first: one open-source box in the projection booth that serves every audience in the same screening and runs the hall too.**
 
 By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for EasyEDA Spark 2026.
 
