@@ -8,8 +8,8 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 
 > ## WARNING: project under development. Release candidates, not yet delivered
 > This project is **under development**. Files, documents and numbers can still change.
-> All six boards are **release candidates (v1.0.0-rc.1)**. The Power Board and HALL Board are in production at the manufacturer; the S31, P4,
-> Audio IN and Audio OUT cards are in file review. **None has been delivered. None is CE-marked or
+> All six boards are **release candidates (v1.0.0-rc.1)**. The six boards were ordered from the board maker on or before 18 December 2026;
+> the Motherboard is still in layout. **None has been delivered. None is CE-marked or
 > certified.** The Power Board is connected to mains power: do not build or power it without qualified supervision.
 > We make no claim of Bluetooth or Auracast certification. You use these files at your own risk (see the licence).
 
