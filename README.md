@@ -34,8 +34,6 @@ We compared the Hub with the cinema accessibility systems on the market and with
 
 ## Who Benefits
 
-The film plays once, and everyone in the hall follows it together: each person gets the sound, subtitles or language they need on their own smartphone, earbuds or hearing aids, at their own volume, from any seat.
-
 - **Blind and low-vision people:** audio description in their own headphones, through the app or over the hall speakers; dubbing; and a listener app that works with Android TalkBack and has a high-contrast mode (≥ 7:1).
 - **Deafblind people:** subtitles and description text, line by line, on a **refreshable braille display** through Android's TalkBack.
 - **Deaf and hard-of-hearing people:** SDH subtitles on the big screen or on their smartphone; a clearer "clean audio" dialogue mix; mono downmix for single-sided hearing; personal volume; and Bluetooth® LE Audio broadcasts designed for Auracast™-ready hearing aids and cochlear-implant sound processors.
@@ -55,7 +53,7 @@ Worldwide, **1 in 6 people** (about 1.3 billion) live with a significant disabil
 
 Even in commercial cinemas, the standard Digital Cinema Package (DCP) carries at most two fixed assistive audio channels (one for hearing-impaired audio, one for audio description) and closed captions for special seat displays or caption glasses. It has no way to send several dubbed languages, plain-language or children's versions, spoken subtitles, or braille feeds to people's own devices.
 
-Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs with these assistive channels filled—or DCPs at all. The access systems on the market each solve one part of this: caption or description receivers on loan, smartphone apps for description and subtitles, Wi-Fi listening servers, or hearing-aid broadcasts. A venue that wants to serve every audience has to combine several of them, and many still depend on borrowed receivers.
+Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs with these assistive channels filled—or DCPs at all. The access systems on the market each solve only one part of this, so a venue that wants to serve every audience has to combine several of them, and many still depend on borrowed receivers.
 
 ![Eight accessibility tools, each crossed out with a red X: no SDH subtitles, no audio description, no link to hearing aids, no devices to borrow, no dubbing in your language, no subtitles read aloud, no easier version, no volume of your own](images/missing-tools-1row-white.png)
 
@@ -119,7 +117,7 @@ Every circuit board in the Hub is a custom EasyEDA Pro design. The boards sit in
 
 [![Moving preview of the video Meet the seven boards: the closed Inclusia Hub with its four antennas opens, the cards rise out of their slots and every part floats apart, ending on an exploded view of the whole Hub. Opens the video on YouTube.](images/meet-the-seven-boards.gif)](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo)
 
-**Video:** [Meet the seven boards](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo) (2:44), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
+**Video:** [Meet the seven boards](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo) (2:44), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in the same 14 languages as the main video, each also with audio description. Captions in 25 languages.
 
 ### Power Board v1.0.0-rc.1
 
@@ -127,15 +125,15 @@ Every circuit board in the Hub is a custom EasyEDA Pro design. The boards sit in
 
 - A safeguard for uninterrupted screenings, built to professional broadcast-equipment practice
 - Dual redundant 12–24 V DC inputs, with ride-through capacitors
-- Protected rails of 5 V / 5 A and 12 V / 1 A, with eFuse isolation per card, designed so that a fault on one card does not stop the show
+- Protected rails of 5 V / 5 A and 12 V / 1 A continuous, with eFuse isolation per card, designed so that a fault on one card does not stop the show
 - 24 V / 60 W adapter recommended
 
-The Power Board gives every board in the Inclusia Hub clean, protected power. It takes two power inputs, so one can back up the other, and it keeps the switching noise of its converters far above the audio band. If a card has a short circuit, only that card is switched off and the rest of the Hub keeps playing (calculated).
+The Power Board gives every board in the Inclusia Hub clean, protected power. If a card has a short circuit, only that card is switched off and the rest of the Hub keeps playing (calculated).
 
 - Board: 100 × 100 mm, **4 layers**, **lead-free HASL**, **JLCPCB PCBA**; mounts on the finned aluminium side wall of the case; one 2 × 20 header carries all power rails and control lines to the Motherboard
-- 2 DC inputs, 12–24 V, each with a 7 A fuse, a 36 V surge-protection diode and an ideal-diode controller (TI LM74800-Q1): safe against reversed polarity and back-feed, without a diode's voltage loss
-- 5 V rail, 5 A continuous: TI LM61460-Q1 buck converter for the Motherboard and the P4, S31 and audio cards; both inputs switch off if the rail rises to about 5.6 V
-- 12 V rail, 1 A continuous: TI TPS552872-Q1 buck-boost converter that holds 12.0 V from any 12–24 V input, for the analogue audio cards and the fan
+- Each DC input has a 7 A fuse, a 36 V surge-protection diode and an ideal-diode controller (TI LM74800-Q1): safe against reversed polarity and back-feed, without a diode's voltage loss
+- 5 V rail: TI LM61460-Q1 buck converter for the Motherboard and the P4, S31 and audio cards; both inputs switch off if the rail rises to about 5.6 V
+- 12 V rail: TI TPS552872-Q1 buck-boost converter that holds 12.0 V from any 12–24 V input, for the analogue audio cards and the fan
 - The two converters switch in step at about 400 kHz: no beat tones, and the switching noise stays far above the audio band
 - Ride-through: three 470 µF capacitors keep the Hub running for about 16 ms on a 24 V adapter at typical load, about 11 ms when busy and 1.2–2.1 ms on 12 V (simulated)
 - 9 outputs, each with its own electronic fuse (TI TPS259470A), current limit, over-voltage cut-off and fault flag, for the Motherboard, the card slots, the 8-inch screen, a USB port, the audio cards and the fan
@@ -160,8 +158,8 @@ The Power Board gives every board in the Inclusia Hub clean, protected power. It
 The HALL Board links the Inclusia Hub to the cinema hall and brings its power in. It lets the Hub dim and raise the house lights with the film and talk to the projector. It also lets the Hub react to the venue's fire alarm, so that everyone in the hall is told at once, including people listening on headphones and Deaf and hard-of-hearing people.
 
 - Board: 104.6 × 56.3 mm, **4 layers**, **ENIG**, 113 parts assembled on both sides (**JLCPCB PCBA**); sits 11.04 mm above the Motherboard and joins it through one 2 × 8 socket
-- House lights over DMX512 through an isolated output (the isolator chip is rated 5 kVrms for one minute; the rating belongs to the chip, not to the board)
-- 2 contact inputs, for example the venue's fire alarm (a volt-free contact or an isolated 5–24 V signal), and 2 relay contacts for venue signals such as a "show running" lamp
+- DMX512 isolation: the isolator chip is rated 5 kVrms for one minute; the rating belongs to the chip, not to the board
+- Each contact input takes a volt-free contact or an isolated 5–24 V signal
 - The relays switch control signals only (max. 30 V DC, 1 A); never connect 230 V mains
 - Designed to react to the fire alarm within about half a second: mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it
 - Power entry: a 12–24 V barrel jack, or a USB-C charger of 60 W or more (calculated)
@@ -178,16 +176,15 @@ The HALL Board links the Inclusia Hub to the cinema hall and brings its power in
 
 **Key Specifications**
 
-- Bluetooth® LE Audio broadcast for Auracast™-ready receivers: **8 named broadcasts with the standard two S31 Cards; more S31 Cards add more**
+- Bluetooth® LE Audio broadcast for Auracast™-ready receivers: **8 named broadcasts with the standard two S31 Cards (calculated); more S31 Cards add more**
 - 2 named broadcasts per ESP32-S31, 2 S31 modules per S31 Card, LC3 24 kHz mono, individual QR codes
 - Measured on the prototype (ESP32 development boards): 4 versions as Bluetooth® LE Audio broadcasts at the same time (international mix, Greek dub, audio description, children's version) from a single ESP32-S31 radio, in 2 broadcasts with 2 versions each
 
 The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to the audience's own earbuds, hearing aids and smartphones, so that each person chooses their own language or the audio description track, or hears the film more clearly without the echo of the hall. There is no pairing and no limit on listeners.
 
 - Board: 65.0 × 100.0 × 1.6 mm, **4 layers**, **ENIG**, 116 parts placed by **JLCPCB PCBA** plus 2 radio modules; plugs into a Hub slot
-- Sends the Hub's audio channels as Bluetooth® LE Audio broadcasts (2402–2480 MHz) for Auracast™-ready earbuds, hearing aids and smartphones
-- 2 radio modules per card, fitted by hand: the Inclusia S31 module (with a 2.4 GHz amplifier) or the Espressif ESP32-S31-WROOM-3U, with the same footprint and pins
-- Each module carries 2 channels: 8 channels per Hub with two cards (calculated)
+- Radio band: 2402–2480 MHz, for Auracast™-ready earbuds, hearing aids and smartphones
+- The 2 radio modules are fitted by hand: the Inclusia S31 module (with a 2.4 GHz amplifier) or the Espressif ESP32-S31-WROOM-3U, with the same footprint and pins
 - Each module has its own u.FL antenna socket; a thin cable runs to an antenna socket on the back of the Hub
 - Audio from the Hub over two TDM buses; 8 channels × 16 bit, 6.144 MHz bit clock
 - Power from the slot's 5 V: 0.425 A busy, 0.634 A peak per card (calculated); the USB-C port is for bench work only
@@ -210,7 +207,7 @@ The P4 Card is one plug-in card design with two jobs in the Inclusia Hub. As the
 
 - Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, **ENIG**, **controlled impedance** (DSI and USB pairs), **via-in-pad (POFV)**, 188 parts fitted by **JLCPCB PCBA** plus 1 or 2 hand-fitted modules; plugs into a Hub slot
 - One bare board and one parts list for both variants; the modules the builder adds decide the variant
-- Encoder variant (slot S4): 2 Waveshare ESP32-P4-Core-32MB modules; compresses up to 16 audio streams to Opus for smartphones and passes them to the Hub's main processor over SPI (about 2.05 Mbit/s, calculated)
+- Encoder variant (slot S4): 2 Waveshare ESP32-P4-Core-32MB modules; passes the Opus streams to the Hub's main processor over SPI (about 2.05 Mbit/s, calculated)
 - Screen variant (slot S3): 1 module, a 2-lane MIPI DSI flat cable to the screen, touch over I²C, an infrared receiver lead and a switched 5 V feed for the panel
 - Audio from the Hub over two TDM buses; 8 channels × 16 bit, 6.144 MHz bit clock
 - Power from the slot's 5 V: encoder about 0.53 A busy and 0.7 A peak; screen variant about 0.3–0.4 A plus the panel's own feed (estimated)
@@ -232,8 +229,8 @@ The P4 Card is one plug-in card design with two jobs in the Inclusia Hub. As the
 The Audio IN Card brings live voices and line sound into the Inclusia Hub. An audio describer for blind and partially sighted people, an interpreter or a presenter speaks into a microphone, or a mixing desk sends its sound; the card passes it to the Hub, which sends it to every listener's headphones, hearing aids or earbuds.
 
 - Board: 65.0 × 100.0 × 1.6 mm, **4 layers**, **ENIG**, top-side **JLCPCB PCBA**, plugs vertically into a motherboard slot
-- 3 balanced XLR inputs (back panel) for microphones or line sound up to +24 dBu, with a relay-switched pad per input
-- 48 V phantom power per input, switched on one input at a time by the Hub; the firmware turns it off after any reset
+- The XLR inputs are on the back panel, for microphones or line sound up to +24 dBu, with a relay-switched pad per input
+- Phantom power is switched on per input, one input at a time, by the Hub; the firmware turns it off after any reset
 - 1 headset microphone input with microphone bias
 - TI TLV320ADC5140 four-channel converter; TDM digital audio out to the motherboard
 - Power from the slot: 5 V, plus 12 V for phantom power only, behind its own electronic fuse
@@ -254,7 +251,7 @@ The Audio IN Card brings live voices and line sound into the Inclusia Hub. An au
 The Audio OUT Card sends the sound of the Inclusia Hub out of the box. It turns eight channels from the Hub into eight balanced line outputs for amplifiers, hearing-loop drivers, assistive-listening transmitters or a mixing desk, so audio description, interpretation and the film sound each reach the people who use them; the operator checks the sound on headphones. Every output stays muted by hardware until the Hub switches it on, and the Hub also mutes digitally for full silence.
 
 - Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, gold-flash (**ENIG**) finish, **via-in-pad (POFV)**, 422 parts, top-side **JLCPCB PCBA**, plugs vertically into a motherboard slot (S1–S4, default S2)
-- 8 balanced XLR line outputs (back panel): target +15 dBu at full digital level into a 10 kΩ line input (calculated +15.24 dBu into 10 kΩ, +15.39 dBu unloaded)
+- Line outputs on the back panel: target +15 dBu at full digital level into a 10 kΩ line input (calculated +15.24 dBu into 10 kΩ, +15.39 dBu unloaded)
 - 1 operator headphone output to the headset jack on the left wall, same sound as outputs 7 and 8; volume set by the Hub: starts at −12 dB, at most −3 dB
 - TI PCM1690 eight-channel digital-to-analogue converter; TDM digital audio in from the motherboard (8 channels, 24-bit, 48 kHz)
 - Muted by hardware: 18 photorelay switches, open (muted) without power; all outputs mute again if the 12 V supply falls below 9.80–10.60 V
