@@ -97,10 +97,6 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 - **Hub Screen & Web UI:** live 16-channel level meters, stream health, QR codes, and booth control on the 8" screen or remotely from any browser.
 - **EcoFrames Listen (Android):** our open-source listener app; joins the venue's 5 GHz Wi-Fi via QR code; works with wired headphones (lowest delay), and screen readers (TalkBack), which can also drive a braille display; keeps audio playing with the screen locked; and provides fine sync adjustment, a dark "Cinema" theme and a high-contrast theme (text at least 7:1).
 
-[![Moving preview of the video Meet the seven boards: the closed Inclusia Hub with its four antennas opens, the cards rise out of their slots and every part floats apart, ending on an exploded view of the whole Hub. Opens the video on YouTube.](images/meet-the-seven-boards.gif)](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo)
-
-**Video:** [Meet the seven boards](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo) (2:44), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
-
 ---
 
 ## Design Details: Modular Hardware (Designed in EasyEDA Pro)
@@ -120,6 +116,10 @@ Every circuit board in the Hub is a custom EasyEDA Pro design. The boards sit in
 - **Ethernet (RJ45):** the smartphone streams leave the Hub over wired Ethernet to the venue's 5 GHz Wi-Fi AP (no internal Wi-Fi radio).
 - **Operator interface:** 8" front touch screen, remote browser UI, HTTP control API, local stream monitoring, and microSD storage for show profiles and logs.
 - **Live-show resilience:** continuous silence transmission if the laptop sleeps or USB disconnects; watchdogs and persistent broadcast names/IDs across reboots; confirmation lock against accidental mid-film restarts; rollback-capable frozen festival firmware images.
+
+[![Moving preview of the video Meet the seven boards: the closed Inclusia Hub with its four antennas opens, the cards rise out of their slots and every part floats apart, ending on an exploded view of the whole Hub. Opens the video on YouTube.](images/meet-the-seven-boards.gif)](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo)
+
+**Video:** [Meet the seven boards](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo) (2:44), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
 
 ### Power Board v1.0.0-rc.1
 
