@@ -9,7 +9,7 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 > ## WARNING: project under development. Release candidates, not yet delivered
 > This project is **under development**. Files, documents and numbers can still change.
 > All six boards are **release candidates (v1.0.0-rc.1)**. The six boards were ordered from the board maker on or before 18 December 2026;
-> the Motherboard is still in layout. **None has been delivered. None is CE-marked or
+> the Motherboard design is frozen and its documents are in [`motherboard/`](motherboard/); its order files are still to come. **None has been delivered. None is CE-marked or
 > certified.** The Power Board is connected to mains power: do not build or power it without qualified supervision.
 > We make no claim of Bluetooth or Auracast certification. You use these files at your own risk (see the licence).
 
@@ -387,7 +387,7 @@ Design professional PCBs directly in your browser with EasyEDA! https://easyeda.
 EasyEDA Spark: $85,000 PCB Design Competition: https://oshwlab.com/activities/easyeda-spark-2026
 
 ## Related
-The firmware (Apache-2.0) follows in a separate repository.
+The firmware (Apache-2.0) is in a separate repository: [inclusia-hub-firmware](https://github.com/ecoframes-inclusia/inclusia-hub-firmware).
 
 ## Help and contact
 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CITATION.cff](CITATION.cff).
