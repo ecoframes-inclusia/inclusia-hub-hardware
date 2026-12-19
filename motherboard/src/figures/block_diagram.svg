@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540" font-family="Noto Sans, Arial, sans-serif" font-size="10">
+  <title>Motherboard block diagram</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="540" fill="#ffffff"/>
+
+  <!-- power column -->
+  <g stroke="#7a4b00" fill="#fbefd9">
+    <rect x="12" y="30" width="160" height="112" rx="4"/>
+    <rect x="12" y="170" width="160" height="50" rx="4"/>
+    <rect x="12" y="234" width="160" height="50" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="12" y="18" font-weight="bold" font-size="11">Power</text>
+    <text x="20" y="48" font-weight="bold">J101 from the Power Board</text>
+    <text x="20" y="63">40-pin right-angle header</text>
+    <text x="20" y="78">Ports P1–P8: 5 V</text>
+    <text x="20" y="93">Port P9: 12 V</text>
+    <text x="20" y="108">I²C, interrupt, 400 kHz sync</text>
+    <text x="20" y="123">18 ground pins</text>
+    <text x="20" y="188" font-weight="bold">VMOD 3.39 V (U101)</text>
+    <text x="20" y="203">buck: processor, console</text>
+    <text x="20" y="252" font-weight="bold">V3V3 3.33 V (U102)</text>
+    <text x="20" y="267">buck: logic, Ethernet</text>
+  </g>
+
+  <!-- processor -->
+  <rect x="214" y="110" width="170" height="110" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <g fill="#000">
+    <text x="222" y="128" font-weight="bold">U201 ESP32-P4 module</text>
+    <text x="222" y="143">Waveshare ESP32-P4-Core</text>
+    <text x="222" y="158">fitted by the owner</text>
+    <text x="222" y="178">3 audio buses (TDM A, B, C)</text>
+    <text x="222" y="193">UARTs, SPI, 2 × I²C</text>
+    <text x="222" y="208">Ethernet RMII, USB, microSD</text>
+  </g>
+  <line x1="172" y1="195" x2="212" y2="165" stroke="#1a1a1a" marker-end="url(#ah)"/>
+
+  <!-- peripherals column -->
+  <g stroke="#1f4e79" fill="#dbe9f7">
+    <rect x="430" y="30" width="318" height="56" rx="4"/>
+    <rect x="430" y="96" width="318" height="70" rx="4"/>
+    <rect x="430" y="176" width="318" height="40" rx="4"/>
+    <rect x="430" y="226" width="318" height="84" rx="4"/>
+    <rect x="430" y="320" width="318" height="40" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="430" y="18" font-weight="bold" font-size="11">Interfaces</text>
+    <text x="438" y="48" font-weight="bold">Ethernet switch U501 (KSZ8863, 3 ports)</text>
+    <text x="438" y="63">RJ45 J501 at the rear; second port to the card in slot S7</text>
+    <text x="438" y="78">(J502); third port to the processor</text>
+    <text x="438" y="114" font-weight="bold">USB-C service port J403 at the rear</text>
+    <text x="438" y="129">USB hub U408: processor high-speed USB,</text>
+    <text x="438" y="144">console bridge U406 (USB to UART) and the</text>
+    <text x="438" y="159">processor's USB serial/JTAG port (via U412)</text>
+    <text x="438" y="194" font-weight="bold">microSD card J702 at the front</text>
+    <text x="438" y="207">switched 3.3 V supply</text>
+    <text x="438" y="244" font-weight="bold">I²C control tree</text>
+    <text x="438" y="259">2 multiplexers, 9 I/O expanders,</text>
+    <text x="438" y="274">6 current monitors, 3 temperature sensors,</text>
+    <text x="438" y="289">fan controller (fan header J703),</text>
+    <text x="438" y="304">sensor plug J301 (current-limited 3.3 V)</text>
+    <text x="438" y="338" font-weight="bold">Front panel J801 and HALL Board link J610</text>
+    <text x="438" y="352">buttons, encoder, LEDs; hall control and inputs</text>
+  </g>
+  <g stroke="#1a1a1a">
+    <line x1="384" y1="130" x2="428" y2="60" marker-end="url(#ah)"/>
+    <line x1="384" y1="140" x2="428" y2="130" marker-end="url(#ah)" marker-start="url(#ah)"/>
+    <line x1="384" y1="175" x2="428" y2="196" marker-end="url(#ah)"/>
+    <line x1="384" y1="195" x2="428" y2="262" marker-end="url(#ah)"/>
+    <line x1="384" y1="210" x2="428" y2="336" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- slots -->
+  <line x1="12" y1="380" x2="748" y2="380" stroke="#999" stroke-dasharray="1,3"/>
+  <text x="400" y="400" font-weight="bold" font-size="11">Seven card slots S1–S7 (J1101–J1701)</text>
+  <g stroke="#2e6b2e" fill="#e3f2e3">
+    <rect x="12" y="410" width="226" height="118" rx="4"/>
+    <rect x="252" y="410" width="236" height="118" rx="4"/>
+    <rect x="502" y="410" width="246" height="118" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="20" y="428" font-weight="bold">Power per slot</text>
+    <text x="20" y="443">5 V load switch from its own port,</text>
+    <text x="20" y="458">current read by a monitor</text>
+    <text x="20" y="473">own 3.3 V regulator</text>
+    <text x="20" y="488">12 V switch and jumper on</text>
+    <text x="20" y="503">S1, S2, S4 and S6</text>
+    <text x="260" y="428" font-weight="bold">Signals per slot</text>
+    <text x="260" y="443">buffers stay off until the processor</text>
+    <text x="260" y="458">enables the card (CARD_DIS)</text>
+    <text x="260" y="473">audio buses, UART, SPI as the slot</text>
+    <text x="260" y="488">table says; own I²C branch for the</text>
+    <text x="260" y="503">card's ID memory</text>
+    <text x="510" y="428" font-weight="bold">Control per slot</text>
+    <text x="510" y="443">one I/O expander: power enables,</text>
+    <text x="510" y="458">card present, interrupt,</text>
+    <text x="510" y="473">reset, boot and AUX lines</text>
+    <text x="510" y="488">Slot S6 carries every bus of the</text>
+    <text x="510" y="503">slot standard</text>
+  </g>
+  <line x1="300" y1="220" x2="300" y2="406" stroke="#1a1a1a" marker-end="url(#ah)"/>
+  <line x1="92" y1="284" x2="92" y2="406" stroke="#1a1a1a" marker-end="url(#ah)"/>
+</svg>

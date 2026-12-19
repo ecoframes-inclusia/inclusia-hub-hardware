@@ -342,7 +342,7 @@ Every board folder holds the order files (Gerber, BOM, placement), the schematic
 
 - **Enclosure:** [`enclosure/`](enclosure/): the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development.
 - **Test report:** [INC-HUB-TR-001](docs/INC-HUB-TR-001_r1.0_EN.pdf) (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.
-- **Motherboard:** its design files are not published yet.
+- **Motherboard:** [`motherboard/`](motherboard/): the five documents (product brief, datasheet, design analysis, test plan, build and ordering note), the schematic (PDF) and the 3D model (STEP). Release candidate v1.0.0-rc.1, under development. The order files (Gerber, BOM, placement) are still to come.
 
 **Schematics, PCB layouts and parts lists** of the competition entry are also in the EasyEDA Spark project on OSHWLab. The editable EasyEDA project follows in a later update.
 

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 734 540" width="734" height="540" font-family="Noto Sans, Arial, sans-serif" font-size="9">
+<title>Motherboard outline, holes and main connectors</title>
+<rect x="0" y="0" width="734" height="540" fill="#ffffff"/>
+<defs><marker id="d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+<path d="M46.0,460.0 L675.7,460.0 L675.7,52.0 L650.9,52.0 A1.7,1.7 0 0 0 649.2,50.3 L649.2,35.7 A1.7,1.7 0 0 1 647.5,34.0 L530.2,34.0 A1.7,1.7 0 0 1 528.5,35.7 L528.5,50.3 A1.7,1.7 0 0 0 526.8,52.0 L46.0,52.0 Z" fill="#f4f8f1" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="133.1" y="259.8" width="17.3" height="172.7" fill="#e3f2e3" stroke="#2e6b2e"/>
+<text x="141.7" y="274.7" text-anchor="middle" font-weight="bold">S1</text>
+<rect x="192.9" y="259.8" width="17.3" height="172.7" fill="#e3f2e3" stroke="#2e6b2e"/>
+<text x="201.5" y="274.7" text-anchor="middle" font-weight="bold">S2</text>
+<rect x="252.8" y="259.8" width="17.3" height="172.7" fill="#e3f2e3" stroke="#2e6b2e"/>
+<text x="261.4" y="274.7" text-anchor="middle" font-weight="bold">S3</text>
+<rect x="312.6" y="259.8" width="17.3" height="172.7" fill="#e3f2e3" stroke="#2e6b2e"/>
+<text x="321.2" y="274.7" text-anchor="middle" font-weight="bold">S4</text>
+<rect x="372.4" y="259.8" width="17.3" height="172.7" fill="#e3f2e3" stroke="#2e6b2e"/>
+<text x="381.1" y="274.7" text-anchor="middle" font-weight="bold">S5</text>
+<rect x="432.3" y="259.8" width="17.3" height="172.7" fill="#e3f2e3" stroke="#2e6b2e"/>
+<text x="440.9" y="274.7" text-anchor="middle" font-weight="bold">S6</text>
+<rect x="492.1" y="259.8" width="17.3" height="172.7" fill="#e3f2e3" stroke="#2e6b2e"/>
+<text x="500.8" y="274.7" text-anchor="middle" font-weight="bold">S7</text>
+<rect x="645.4" y="259.8" width="17.1" height="171.0" fill="#fbefd9" stroke="#7a4b00"/>
+<text x="653.9" y="254.0" text-anchor="middle" font-weight="bold">J101</text>
+<rect x="552.6" y="244.1" width="68.0" height="81.6" fill="none" stroke="#5b2c83" stroke-dasharray="4,2"/>
+<text x="586.6" y="284.9" text-anchor="middle" fill="#5b2c83" font-weight="bold">U201</text>
+<rect x="390.1" y="199.6" width="73.4" height="17.7" fill="#efe6f6" stroke="#5b2c83"/>
+<text x="426.8" y="191.4" text-anchor="middle" font-weight="bold">J610</text>
+<rect x="102.3" y="283.9" width="17.7" height="73.4" fill="#dbe9f7" stroke="#1f4e79"/>
+<text x="111.1" y="276.4" text-anchor="middle" font-weight="bold">J801</text>
+<rect x="558.5" y="397.2" width="8" height="8" fill="#1f4e79"/>
+<text x="569.5" y="404.2">J102</text>
+<rect x="210.0" y="154.6" width="8" height="8" fill="#1f4e79"/>
+<text x="221.0" y="161.6">J301</text>
+<rect x="618.8" y="45.7" width="8" height="8" fill="#1f4e79"/>
+<text x="622.8" y="42.7" text-anchor="middle">J403</text>
+<rect x="524.8" y="143.2" width="8" height="8" fill="#1f4e79"/>
+<text x="535.8" y="150.2">J405</text>
+<rect x="554.7" y="63.7" width="8" height="8" fill="#1f4e79"/>
+<text x="558.7" y="83.7" text-anchor="middle">J501</text>
+<rect x="536.7" y="380.4" width="8" height="8" fill="#1f4e79"/>
+<text x="547.7" y="387.4">J502</text>
+<rect x="567.3" y="429.5" width="8" height="8" fill="#1f4e79"/>
+<text x="578.3" y="436.5">J702</text>
+<rect x="628.5" y="131.3" width="8" height="8" fill="#1f4e79"/>
+<text x="625.5" y="138.3" text-anchor="end">J703</text>
+<rect x="657.4" y="55.8" width="8" height="8" fill="#1f4e79"/>
+<text x="661.4" y="75.8" text-anchor="middle">SW101</text>
+<rect x="513.8" y="63.3" width="8" height="8" fill="#1f4e79"/>
+<text x="510.79999999999995" y="70.3" text-anchor="end">SW201</text>
+<rect x="154.3" y="285.0" width="6" height="10" fill="#7a4b00"/>
+<rect x="214.2" y="285.0" width="6" height="10" fill="#7a4b00"/>
+<rect x="333.9" y="285.0" width="6" height="10" fill="#7a4b00"/>
+<rect x="453.6" y="285.0" width="6" height="10" fill="#7a4b00"/>
+<circle cx="59.6" cy="446.4" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="59.6" cy="446.4" r="4.6" fill="#1a1a1a"/>
+<text x="68.6" y="440.4" text-anchor="start" font-size="8">MH1</text>
+<circle cx="256.8" cy="446.4" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="256.8" cy="446.4" r="4.6" fill="#1a1a1a"/>
+<text x="265.8" y="440.4" text-anchor="start" font-size="8">MH2</text>
+<circle cx="460.8" cy="446.4" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="460.8" cy="446.4" r="4.6" fill="#1a1a1a"/>
+<text x="469.8" y="440.4" text-anchor="start" font-size="8">MH3</text>
+<circle cx="644.4" cy="446.4" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="644.4" cy="446.4" r="4.6" fill="#1a1a1a"/>
+<text x="635.4" y="440.4" text-anchor="end" font-size="8">MH4</text>
+<circle cx="59.6" cy="249.2" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="59.6" cy="249.2" r="4.6" fill="#1a1a1a"/>
+<text x="68.6" y="243.2" text-anchor="start" font-size="8">MH5</text>
+<circle cx="256.8" cy="247.5" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="256.8" cy="247.5" r="4.6" fill="#1a1a1a"/>
+<text x="265.8" y="241.5" text-anchor="start" font-size="8">MH6</text>
+<circle cx="464.2" cy="249.2" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="464.2" cy="249.2" r="4.6" fill="#1a1a1a"/>
+<text x="473.2" y="243.2" text-anchor="start" font-size="8">MH7</text>
+<circle cx="603.6" cy="344.4" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="603.6" cy="344.4" r="4.6" fill="#1a1a1a"/>
+<text x="612.6" y="338.4" text-anchor="start" font-size="8">MH8</text>
+<circle cx="59.6" cy="65.6" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="59.6" cy="65.6" r="4.6" fill="#1a1a1a"/>
+<text x="68.6" y="59.599999999999994" text-anchor="start" font-size="8">MH9</text>
+<circle cx="372.4" cy="211.8" r="8.5" fill="#efe6f6" stroke="#1a1a1a"/>
+<circle cx="372.4" cy="211.8" r="4.6" fill="#1a1a1a"/>
+<text x="363.4" y="205.8" text-anchor="end" font-size="8">MH10</text>
+<circle cx="484.6" cy="211.8" r="8.5" fill="#efe6f6" stroke="#1a1a1a"/>
+<circle cx="484.6" cy="211.8" r="4.6" fill="#1a1a1a"/>
+<text x="493.6" y="205.8" text-anchor="start" font-size="8">MH11</text>
+<circle cx="647.8" cy="222.0" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="647.8" cy="222.0" r="4.6" fill="#1a1a1a"/>
+<text x="638.8" y="216.0" text-anchor="end" font-size="8">MH12</text>
+<circle cx="273.8" cy="113.2" r="8.5" fill="#efe6f6" stroke="#1a1a1a"/>
+<circle cx="273.8" cy="113.2" r="4.6" fill="#1a1a1a"/>
+<text x="282.8" y="107.2" text-anchor="start" font-size="8">MH13</text>
+<circle cx="467.6" cy="118.3" r="8.5" fill="#efe6f6" stroke="#1a1a1a"/>
+<circle cx="467.6" cy="118.3" r="4.6" fill="#1a1a1a"/>
+<text x="476.6" y="112.3" text-anchor="start" font-size="8">MH14</text>
+<circle cx="661.4" cy="92.8" r="8.5" fill="#ffffff" stroke="#1a1a1a"/>
+<circle cx="661.4" cy="92.8" r="4.6" fill="#1a1a1a"/>
+<text x="652.4" y="86.8" text-anchor="end" font-size="8">MH15</text>
+<line x1="46.0" y1="486.0" x2="675.7" y2="486.0" stroke="#1a1a1a" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="360.8" y="482.0" text-anchor="middle">185.2</text>
+<line x1="22.0" y1="460.0" x2="22.0" y2="52.0" stroke="#1a1a1a" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="18.0" y="256.0" text-anchor="middle" transform="rotate(-90 18.0 256.0)">120.0</text>
+<text x="588.8" y="28.0" text-anchor="middle">rear tab to y 125.3 (x 141.9–177.4)</text>
+<text x="46.0" y="506.0">Front edge (y 0) at the bottom, rear edge at the top, origin bottom left; pin 1 of every slot is at the front end.</text>
+<text x="46.0" y="520.0">Rings: mounting holes, 2.7 mm drill, 5.0 mm pad; purple rings: HALL Board standoffs. Dimensions in mm.</text>
+</svg>
