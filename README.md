@@ -56,6 +56,8 @@ Even in commercial cinemas, the standard Digital Cinema Package (DCP) carries at
 
 Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs with these assistive channels filled—or DCPs at all. The access systems on the market each solve one part of this: caption or description receivers on loan, smartphone apps for description and subtitles, Wi-Fi listening servers, or hearing-aid broadcasts. A venue that wants to serve every audience has to combine several of them, and many still depend on borrowed receivers.
 
+![Eight accessibility tools, each crossed out with a red X: no SDH subtitles, no audio description, no link to hearing aids, no devices to borrow, no dubbing in your language, no subtitles read aloud, no easier version, no volume of your own](images/missing-tools-1row-white.png)
+
 **Inclusia Hub solves this from the projection booth.** The film plays **once** for the whole hall. Every person sits wherever they want with friends and family, picks the audio or subtitle version they need on their own smartphone or Bluetooth® LE Audio earbuds and hearing aids (Auracast™-ready), and listens at their own volume, in sync with the picture.
 
 ---
