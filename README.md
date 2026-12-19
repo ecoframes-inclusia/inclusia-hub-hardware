@@ -32,21 +32,6 @@ We compared the Hub with the cinema accessibility systems on the market and with
 - **Open, low-cost and off-grid.** Open-source hardware under CERN-OHL-S-2.0, built on low-cost ESP32 chips, running on 12–24 V DC from a battery or solar system. Festivals, cinema clubs, schools and solar cinemas can build, repair and adapt it. We found no other cinema accessibility hardware that is open source or runs off-grid.
 - **Tested at a real festival.** The development prototype served 137 films over 10 days in a hall of up to 250 people.
 
-## Who Benefits
-
-- **Blind and low-vision people:** audio description in their own headphones, through the app or over the hall speakers; dubbing; and a listener app that works with Android TalkBack and has a high-contrast mode (≥ 7:1).
-- **Deafblind people:** subtitles and description text, line by line, on a **refreshable braille display** through Android's TalkBack.
-- **Deaf and hard-of-hearing people:** SDH subtitles on the big screen or on their smartphone; a clearer "clean audio" dialogue mix; mono downmix for single-sided hearing; personal volume; and Bluetooth® LE Audio broadcasts designed for Auracast™-ready hearing aids and cochlear-implant sound processors.
-- **Older people and people with dyslexia:** spoken subtitles read aloud in the ear, dubbing, large-print subtitles on the smartphone, and clearer dialogue.
-- **People with intellectual or learning disabilities:** an easy-to-understand version in plain language with shorter sentences, slower delivery, and simplified audio description based on European easy-to-read guidelines.
-- **Neurodivergent people and people with sensory sensitivity, photosensitivity or epilepsy:** personal volume in headphones (allowing a quieter hall), house lights that only fade slowly, never in steps or flashes, a calm dark app screen with no blinking elements, and freedom to step out and return while keeping the audio playing.
-- **People who speak another language, children and families:** the original sound alongside dubbed tracks (up to 16 sound versions per film; our demo film has 13 versions in 10 languages), bilingual subtitles, and simplified children's dubs.
-
-
----
-
-![Audience members with headphones: headphones handed out before the film; two people with headphones on before the film starts; applause in the hall](images/people-strip.jpg)
-
 ## The Problem: Why Separate Screenings—and Standard DCPs—Leave People Out
 
 Worldwide, **1 in 6 people** (about 1.3 billion) live with a significant disability ([WHO](https://www.who.int/news-room/fact-sheets/detail/disability-and-health)), including about **430 million** with disabling hearing loss ([WHO](https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss)) and **338 million** who are blind or have moderate-to-severe vision impairment ([Lancet Global Health](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7820390/)). Under [Article 30 of the UN Convention on the Rights of Persons with Disabilities](https://www.un.org/development/desa/disabilities/convention-on-the-rights-of-persons-with-disabilities/article-30-participation-in-cultural-life-recreation-leisure-and-sport.html) (ratified by Greece under Law 4074/2012), cultural activities and films must be accessible—yet accessible screenings remain rare, and usually serve only one group at a time.
@@ -60,6 +45,19 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 **Inclusia Hub solves this from the projection booth.** The film plays **once** for the whole hall. Every person sits wherever they want with friends and family, picks the audio or subtitle version they need on their own smartphone or Bluetooth® LE Audio earbuds and hearing aids (Auracast™-ready), and listens at their own volume, in sync with the picture.
 
 ---
+
+## Who Benefits
+
+- **Blind and low-vision people:** audio description in their own headphones, through the app or over the hall speakers; dubbing; and a listener app that works with Android TalkBack and has a high-contrast mode (≥ 7:1).
+- **Deafblind people:** subtitles and description text, line by line, on a **refreshable braille display** through Android's TalkBack.
+- **Deaf and hard-of-hearing people:** SDH subtitles on the big screen or on their smartphone; a clearer "clean audio" dialogue mix; mono downmix for single-sided hearing; personal volume; and Bluetooth® LE Audio broadcasts designed for Auracast™-ready hearing aids and cochlear-implant sound processors.
+- **Older people and people with dyslexia:** spoken subtitles read aloud in the ear, dubbing, large-print subtitles on the smartphone, and clearer dialogue.
+- **People with intellectual or learning disabilities:** an easy-to-understand version in plain language with shorter sentences, slower delivery, and simplified audio description based on European easy-to-read guidelines.
+- **Neurodivergent people and people with sensory sensitivity, photosensitivity or epilepsy:** personal volume in headphones (allowing a quieter hall), house lights that only fade slowly, never in steps or flashes, a calm dark app screen with no blinking elements, and freedom to step out and return while keeping the audio playing.
+- **People who speak another language, children and families:** the original sound alongside dubbed tracks (up to 16 sound versions per film; our demo film has 13 versions in 10 languages), bilingual subtitles, and simplified children's dubs.
+
+
+![Audience members with headphones: headphones handed out before the film; two people with headphones on before the film starts; applause in the hall](images/people-strip.jpg)
 
 ## Where It Works
 
