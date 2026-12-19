@@ -56,6 +56,9 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 - **Neurodivergent people and people with sensory sensitivity, photosensitivity or epilepsy:** personal volume in headphones (allowing a quieter hall), house lights that only fade slowly, never in steps or flashes, a calm dark app screen with no blinking elements, and freedom to step out and return while keeping the audio playing.
 - **People who speak another language, children and families:** the original sound alongside dubbed tracks (up to 16 sound versions per film; our demo film has 13 versions in 10 languages), bilingual subtitles, and simplified children's dubs.
 
+> “I was incredibly moved … It brought me to tears.”
+>
+> — **Nikos Zoiopoulos**, director of the film *Mato*, after its accessible screening at the 12th Peloponnisos International Documentary Film Festival. Translated from Greek.
 
 ![Audience members with headphones: headphones handed out before the film; two people with headphones on before the film starts; applause in the hall](images/people-strip.jpg)
 
