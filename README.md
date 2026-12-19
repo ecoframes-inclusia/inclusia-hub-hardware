@@ -85,23 +85,9 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 
 ## System Architecture
 
-```text
-Laptop · Show Player  ── film + 16 audio tracks over USB ──┐
-Cinema sound system   ── 3× XLR in ────────────────────────┤
-12–24 V DC (×2)       ── Power Board (5 V and 12 V rails) ─┤
-                                                           ▼
-           Motherboard: central ESP32-P4 (routing matrix, control)
-  + P4 Cards: encoder S4 (2× ESP32-P4, Opus) + screen S3 (ESP32-P4, 8" touch)
-                               │
-     ├──► S31 Cards (ESP32-S31) ── Bluetooth® LE Audio → earbuds, hearing aids, implants
-     ├──► Ethernet (RJ45)       ── Opus audio + subtitles → venue 5 GHz Wi-Fi AP → smartphones
-     ├──► Audio OUT Card       ── 8× XLR out → cinema sound processor / mixer / amps
-     └──► HALL Board           ── DMX512, RS-232 (DE-9), relays, fire-alarm input
-```
+![Block diagram of the Inclusia Hub. In: a laptop running the Show Player sends the film and 16 audio tracks over USB to the Motherboard; the cinema sound system sends 3 XLR inputs, at mic or line level, to the Audio IN Card; two 12–24 V DC inputs feed the Power Board, which powers the Motherboard with 5 V and 12 V rails. Inside the Hub, the Motherboard with its central ESP32-P4 runs the live routing matrix, any input to any output, and controls the 7 card slots; it works both ways with the P4 Card screen variant (slot S3, 8-inch touch screen) and the P4 Card encoder variant (slot S4, two ESP32-P4, Opus). Out: the S31 Cards send Bluetooth LE Audio to earbuds, hearing aids and implants; Ethernet sends Opus audio and subtitles through the venue's 5 GHz Wi-Fi access point to smartphones, with no internal Wi-Fi radio; the Audio OUT Card sends 8 XLR outputs to the cinema sound processor, a mixer or amplifiers; the HALL Board works both ways with the house lights, the projector and the fire alarm through DMX512, RS-232, relays and a fire-alarm input.](images/inclusia-hub-block-diagram.png)
 
-[![Moving preview of the video Meet the seven boards: the closed Inclusia Hub with its four antennas opens, the cards rise out of their slots and every part floats apart, ending on an exploded view of the whole Hub. Opens the video on YouTube.](images/meet-the-seven-boards.gif)](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo)
-
-**Video:** [Meet the seven boards](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo) (2:44), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
+*Block diagram of the Inclusia Hub: what comes in, the boards inside, and what goes out to every person and the hall. Green: audio in. Blue: audio and data out. Amber: hall and booth control. Red: power.*
 
 ### Software Ecosystem
 
@@ -110,6 +96,10 @@ Cinema sound system   ── 3× XLR in ─────────────�
 - **Show Player (laptop):** our open-source professional screening solution: playlists with timed starts and end actions; pre-show checks of every film and track (e.g. a programme that promises audio description but a file without it); crash-safe resume; 16-channel, 24-bit USB audio to the hub; picture-to-sound sync with projector-lag compensation; captions and spoken subtitles to smartphones; programme import; conversion of unencrypted DCPs before the show day; and lighting control via OSC, sACN, Art-Net, USB-DMX (ENTTEC DMX USB Pro), Shelly, Home Assistant or a Hue bridge.
 - **Hub Screen & Web UI:** live 16-channel level meters, stream health, QR codes, and booth control on the 8" screen or remotely from any browser.
 - **EcoFrames Listen (Android):** our open-source listener app; joins the venue's 5 GHz Wi-Fi via QR code; works with wired headphones (lowest delay), and screen readers (TalkBack), which can also drive a braille display; keeps audio playing with the screen locked; and provides fine sync adjustment, a dark "Cinema" theme and a high-contrast theme (text at least 7:1).
+
+[![Moving preview of the video Meet the seven boards: the closed Inclusia Hub with its four antennas opens, the cards rise out of their slots and every part floats apart, ending on an exploded view of the whole Hub. Opens the video on YouTube.](images/meet-the-seven-boards.gif)](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo)
+
+**Video:** [Meet the seven boards](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo) (2:44), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
 
 ---
 
