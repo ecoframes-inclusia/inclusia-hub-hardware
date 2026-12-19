@@ -83,28 +83,6 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 
 ---
 
-## Key Specifications
-
-### Measured on the prototype (ESP32 development boards)
-
-- **Broadcasts:** 4 versions as Bluetooth® LE Audio broadcasts at the same time (international mix, Greek dub, audio description, children's version) from a single ESP32-S31 radio, in 2 broadcasts with 2 versions each.
-
-### Custom boards (Rev 1, v1.0.0-rc.1, for Spark 2026)
-
-- **USB audio input:** up to 16 channels, 48 kHz, USB 2.0 High-Speed (USB Audio Class 2, driverless on Windows, macOS, and Linux; hub acts as master clock).
-- **Audio routing:** live matrix routing any input to any broadcast, smartphone stream, hall output, or local monitor, with mono downmix for single-sided hearing.
-- **Bluetooth® LE Audio broadcast (for Auracast™-ready receivers):** **8 named broadcasts with the standard two S31 Cards; more S31 Cards add more** (2 named broadcasts per ESP32-S31, 2 S31 modules per S31 Card, LC3 24 kHz mono, individual QR codes). Each film can carry 16 versions: 8 as LE Audio broadcasts and all 16 to smartphones.
-- **Smartphone streaming:** up to 16 Opus streams (48 kHz) plus subtitle timing, encoded on the P4 Card (encoder variant, two ESP32-P4) and sent over wired Ethernet to the venue's 5 GHz Wi-Fi AP (no internal Wi-Fi radio).
-- **Sync:** every output—hall speakers, Auracast™-ready earbuds and hearing aids, and smartphones—plays to one shared presentation time, so the Bluetooth and Wi-Fi delays are buffered and absorbed instead of heard.
-- **Hall audio I/O:** 3 balanced XLR inputs (48 V phantom power) and 8 balanced XLR outputs.
-- **Hall & booth control:** isolated DMX512 (XLR-5), RS-232 (DE-9), Ethernet (RJ45), 2 relays for control signals (for example a "show running" lamp; max. 30 V DC, 1 A; never connect 230 V mains), and 2 contact inputs, one of them for the venue's fire alarm. When the alarm contact opens, the Hub is designed to mute the film, bring the house lights to full, pause the picture, show an alert on its screen and on smartphones, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it.
-- **Operator interface:** 8" front touch screen, remote browser UI, HTTP control API, local stream monitoring, and microSD storage for show profiles and logs.
-- **Live-show resilience:** continuous silence transmission if the laptop sleeps or USB disconnects; watchdogs and persistent broadcast names/IDs across reboots; confirmation lock against accidental mid-film restarts; rollback-capable frozen festival firmware images.
-- **Power:** a safeguard for uninterrupted screenings, built to professional broadcast-equipment practice—dual redundant 12–24 V DC inputs, ride-through capacitors and per-card eFuse isolation, designed so that a fault on one card does not stop the show—on the **4-layer** 100 × 100 mm Power Board with protected rails of 5 V / 5 A and 12 V / 1 A (24 V / 60 W adapter recommended).
-- **Enclosure:** CNC-machined aluminium (**JLCCNC**) with finned heatsink side wall and 3D-printed internal brackets (**JLC3DP**).
-
----
-
 ## System Architecture
 
 ```text
@@ -143,7 +121,24 @@ Cinema sound system   ── 3× XLR in ─────────────�
 
 Every circuit board in the Hub is a custom EasyEDA Pro design. The boards sit in a compact CNC-machined aluminium case (**JLCCNC**) with an 8" front touch screen, lid buttons, and rear XLR, control and antenna connectors; the finned side wall is the Power Board's heatsink, the airflow is checked with CFD, and the internal brackets are 3D-printed (**JLC3DP**). At the centre, the **ESP32-P4 Motherboard** (8 layers) runs the live routing matrix and controls seven plug-in card slots. The whole Hub runs on microcontrollers rather than Linux processors, so a restart during a screening is short: on the bench a radio chip was back on air in under 2 s and the encoder in about 2–5 s.
 
+**Key Specifications of the Whole Hub**
+
+- **USB audio input:** up to 16 channels, 48 kHz, USB 2.0 High-Speed (USB Audio Class 2, driverless on Windows, macOS, and Linux; hub acts as master clock).
+- **Audio routing:** live matrix routing any input to any broadcast, smartphone stream, hall output, or local monitor, with mono downmix for single-sided hearing.
+- **Versions per film:** each film can carry 16 versions: 8 as Bluetooth® LE Audio broadcasts and all 16 to smartphones.
+- **Sync:** every output—hall speakers, Auracast™-ready earbuds and hearing aids, and smartphones—plays to one shared presentation time, so the Bluetooth and Wi-Fi delays are buffered and absorbed instead of heard.
+- **Ethernet (RJ45):** the smartphone streams leave the Hub over wired Ethernet to the venue's 5 GHz Wi-Fi AP (no internal Wi-Fi radio).
+- **Operator interface:** 8" front touch screen, remote browser UI, HTTP control API, local stream monitoring, and microSD storage for show profiles and logs.
+- **Live-show resilience:** continuous silence transmission if the laptop sleeps or USB disconnects; watchdogs and persistent broadcast names/IDs across reboots; confirmation lock against accidental mid-film restarts; rollback-capable frozen festival firmware images.
+
 ### Power Board v1.0.0-rc.1
+
+**Key Specifications**
+
+- A safeguard for uninterrupted screenings, built to professional broadcast-equipment practice
+- Dual redundant 12–24 V DC inputs, with ride-through capacitors
+- Protected rails of 5 V / 5 A and 12 V / 1 A, with eFuse isolation per card, designed so that a fault on one card does not stop the show
+- 24 V / 60 W adapter recommended
 
 The Power Board gives every board in the Inclusia Hub clean, protected power. It takes two power inputs, so one can back up the other, and it keeps the switching noise of its converters far above the audio band. If a card has a short circuit, only that card is switched off and the rest of the Hub keeps playing (calculated).
 
@@ -152,7 +147,7 @@ The Power Board gives every board in the Inclusia Hub clean, protected power. It
 - 5 V rail, 5 A continuous: TI LM61460-Q1 buck converter for the Motherboard and the P4, S31 and audio cards; both inputs switch off if the rail rises to about 5.6 V
 - 12 V rail, 1 A continuous: TI TPS552872-Q1 buck-boost converter that holds 12.0 V from any 12–24 V input, for the analogue audio cards and the fan
 - The two converters switch in step at about 400 kHz: no beat tones, and the switching noise stays far above the audio band
-- Ride-through: three 470 µF capacitors keep the Hub running for about 16 ms on a 24 V adapter at typical load, about 11 ms when busy and 1.2–2.1 ms on 12 V (simulated); a 24 V / 60 W adapter is recommended
+- Ride-through: three 470 µF capacitors keep the Hub running for about 16 ms on a 24 V adapter at typical load, about 11 ms when busy and 1.2–2.1 ms on 12 V (simulated)
 - 9 outputs, each with its own electronic fuse (TI TPS259470A), current limit, over-voltage cut-off and fault flag, for the Motherboard, the card slots, the 8-inch screen, a USB port, the audio cards and the fan
 - Lid power button with a latch, standby regulator and power-on reset; the Hub reads port faults, card presence and 4 temperature sensors, and can switch any output off
 - Cooling: a 0.8 mm gap pad to the finned side wall, six heatsinks and a 92 mm fan, checked with CFD simulation
@@ -166,14 +161,19 @@ The Power Board gives every board in the Inclusia Hub clean, protected power. It
 
 ### HALL Board v1.0.0-rc.1
 
+**Key Specifications**
+
+- Isolated DMX512 for the house lights (XLR-5) and RS-232 for the projector (DE-9)
+- 2 relays for control signals, for example a "show running" lamp
+- 2 contact inputs, one of them for the venue's fire alarm
+
 The HALL Board links the Inclusia Hub to the cinema hall and brings its power in. It lets the Hub dim and raise the house lights with the film and talk to the projector. It also lets the Hub react to the venue's fire alarm, so that everyone in the hall is told at once, including people listening on headphones and Deaf and hard-of-hearing people.
 
 - Board: 104.6 × 56.3 mm, **4 layers**, **ENIG**, 113 parts assembled on both sides (**JLCPCB PCBA**); sits 11.04 mm above the Motherboard and joins it through one 2 × 8 socket
 - House lights over DMX512 through an isolated output (the isolator chip is rated 5 kVrms for one minute; the rating belongs to the chip, not to the board)
-- Projector control over RS-232
 - 2 contact inputs, for example the venue's fire alarm (a volt-free contact or an isolated 5–24 V signal), and 2 relay contacts for venue signals such as a "show running" lamp
 - The relays switch control signals only (max. 30 V DC, 1 A); never connect 230 V mains
-- Designed to react to the fire alarm within about half a second: mute the film sound, bring the house lights to full, pause the film and show a message on the screen and on every smartphone. It works alongside the venue's own fire safety and never replaces it
+- Designed to react to the fire alarm within about half a second: mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it
 - Power entry: a 12–24 V barrel jack, or a USB-C charger of 60 W or more (calculated)
 - With a 24 V adapter, a plugged-in USB-C charger stays ready as a live backup
 - No processor and no software on the board: the Hub's main processor runs everything
@@ -185,6 +185,12 @@ The HALL Board links the Inclusia Hub to the cinema hall and brings its power in
 *HALL Board v1.0.0-rc.1, shown from its order files. The contact inputs work alongside the venue's own fire safety and never replace it.*
 
 ### S31 Card v1.0.0-rc.1
+
+**Key Specifications**
+
+- Bluetooth® LE Audio broadcast for Auracast™-ready receivers: **8 named broadcasts with the standard two S31 Cards; more S31 Cards add more**
+- 2 named broadcasts per ESP32-S31, 2 S31 modules per S31 Card, LC3 24 kHz mono, individual QR codes
+- Measured on the prototype (ESP32 development boards): 4 versions as Bluetooth® LE Audio broadcasts at the same time (international mix, Greek dub, audio description, children's version) from a single ESP32-S31 radio, in 2 broadcasts with 2 versions each
 
 The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to the audience's own earbuds, hearing aids and smartphones, so that each person chooses their own language or the audio description track, or hears the film more clearly without the echo of the hall. There is no pairing and no limit on listeners.
 
@@ -205,6 +211,11 @@ The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to
 
 ### P4 Card v1.0.0-rc.1
 
+**Key Specifications**
+
+- Encoder variant (two ESP32-P4): up to 16 Opus streams (48 kHz) plus subtitle timing for smartphones
+- Screen variant: drives the 8" front touch screen
+
 The P4 Card is one plug-in card design with two jobs in the Inclusia Hub. As the encoder, it prepares the film's sound, every language and audio description track, for the audience's smartphones. As the screen variant, it runs the Hub's 8-inch touch screen and reads the infrared remote receiver.
 
 - Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, **ENIG**, **controlled impedance** (DSI and USB pairs), **via-in-pad (POFV)**, 188 parts fitted by **JLCPCB PCBA** plus 1 or 2 hand-fitted modules; plugs into a Hub slot
@@ -224,6 +235,10 @@ The P4 Card is one plug-in card design with two jobs in the Inclusia Hub. As the
 
 ### Audio IN Card v1.0.0-rc.1
 
+**Key Specifications**
+
+- 3 balanced XLR inputs with 48 V phantom power
+
 The Audio IN Card brings live voices and line sound into the Inclusia Hub. An audio describer for blind and partially sighted people, an interpreter or a presenter speaks into a microphone, or a mixing desk sends its sound; the card passes it to the Hub, which sends it to every listener's headphones, hearing aids or earbuds.
 
 - Board: 65.0 × 100.0 × 1.6 mm, **4 layers**, **ENIG**, top-side **JLCPCB PCBA**, plugs vertically into a motherboard slot
@@ -241,6 +256,10 @@ The Audio IN Card brings live voices and line sound into the Inclusia Hub. An au
 *Audio IN Card v1.0.0-rc.1, shown from its design files.*
 
 ### Audio OUT Card v1.0.0-rc.1
+
+**Key Specifications**
+
+- 8 balanced XLR outputs
 
 The Audio OUT Card sends the sound of the Inclusia Hub out of the box. It turns eight channels from the Hub into eight balanced line outputs for amplifiers, hearing-loop drivers, assistive-listening transmitters or a mixing desk, so audio description, interpretation and the film sound each reach the people who use them; the operator checks the sound on headphones. Every output stays muted by hardware until the Hub switches it on, and the Hub also mutes digitally for full silence.
 
