@@ -309,14 +309,14 @@ EcoFrames is a small non-profit organisation. AI assistance (Anthropic Claude, w
 
 ## Manufacturing: The JLC Ecosystem (Rev 1, for Spark 2026)
 
-The whole Hub, from the circuit boards to the case, is designed for the JLC ecosystem, so anyone can rebuild it from the open files:
+Every part of the Hub, from the circuit boards to the case, is designed to be made with JLC services. The six released boards and the case can be ordered from the open files listed under [Open Source](#open-source-replicability--licence).
 
-- **JLCPCB multilayer PCBs:** **4-layer** (Power Board, HALL Board, S31 Card, Audio IN Card), **6-layer** (P4 Card, Audio OUT Card) and **8-layer** (ESP32-P4 Motherboard)
-- **ENIG** gold finish on the HALL Board and all five cards, for their fine-pitch chips; **lead-free HASL** on the Power Board
-- **Via-in-pad, epoxy-filled and capped (POFV)** on the dense 6-layer cards, and **controlled impedance** for the P4 Card's DSI screen and USB pairs
-- **JLCPCB PCBA:** factory assembly (**Economic** and **Standard**, on both sides for the HALL Board) with **LCSC** parts
-- **JLCCNC:** the CNC-machined aluminium enclosure, black anodised, with the finned side wall that is the Power Board's heatsink
-- **JLC3DP:** 3D-printed internal brackets, clips, light-pipe holders and screen clamps
+- **Circuit boards (JLCPCB):** seven board designs with 4 to 8 layers; ENIG gold finish for the fine-pitch chips, lead-free HASL on the Power Board, via-in-pad filled and capped (POFV) on the dense 6-layer cards, and controlled impedance for the P4 Card's screen and USB lines.
+- **Assembly (JLCPCB PCBA):** parts from **LCSC**, fitted in the factory with Economic or Standard assembly; the HALL Board has parts on both sides.
+- **Case (JLCCNC):** CNC-machined aluminium, black anodised.
+- **Inside parts (JLC3DP):** 3D-printed brackets, clips, light-pipe holders and screen clamps.
+
+The layers, finish and parts of each board are under [Design Details](#design-details).
 
 ---
 
