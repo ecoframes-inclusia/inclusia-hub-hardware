@@ -30,7 +30,7 @@ We compared the Hub with the cinema accessibility systems on the market and with
 - **Deafblind audience members are included.** Subtitles and description text go line by line to refreshable braille displays. We found no cinema system designed for this.
 - **It runs the hall too.** The same box fades the house lights slowly, controls the projector and takes the venue's fire-alarm input. We found no cinema accessibility system that does this.
 - **Open, low-cost and off-grid.** Open-source hardware under CERN-OHL-S-2.0, built on low-cost ESP32 chips, running on 12–24 V DC from a battery or solar system. Festivals, cinema clubs, schools and solar cinemas can build, repair and adapt it. We found no other cinema accessibility hardware that is open source or runs off-grid.
-- **Tested at a real festival.** The prototype served 137 films over 10 days in a hall of up to 250 people.
+- **Tested at a real festival.** The development prototype served 137 films over 10 days in a hall of up to 250 people.
 
 ## Who Benefits
 
