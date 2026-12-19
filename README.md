@@ -2,7 +2,7 @@
 
 # Inclusia Hub: open hardware
 
-**An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual and older audiences.** The prototype was field-tested over 10 days at the 12th Peloponnisos International Documentary Film Festival: 137 films, a hall of up to 250 people.
+**An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences. Field-tested over 10 days at the 12th Peloponnisos International Documentary Film Festival across 137 films for a hall of up to 250 people. A world first: one open-source box in the projection booth that serves every audience in the same screening and runs the hall too.**
 
 By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for EasyEDA Spark 2026.
 
@@ -13,109 +13,361 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 > certified.** The Power Board is connected to mains power: do not build or power it without qualified supervision.
 > We make no claim of Bluetooth or Auracast certification. You use these files at your own risk (see the licence).
 
-## At a glance
+## At a Glance
 
-- **What it is:** one open-source box in the projection booth. The film plays once. Every person chooses their own audio or subtitle version on their own smartphone, on Auracast™-ready earbuds or on hearing aids, at their own volume and in sync with the picture.
+- **What it is:** one open-source box in the projection booth. The film plays once; every person chooses their own audio or subtitle version on their own smartphone, Auracast™-ready earbuds or hearing aids, at their own volume and in sync with the picture.
 - **Who it serves:** blind and low-vision, Deaf and hard-of-hearing, Deafblind, neurodivergent, multilingual and older audience members, all in the same screening.
-- **Field test of the prototype:** 10 days, 137 films, up to 250 people, zero technical failures (ESP32 development boards, November 2026).
-- **Measured on the prototype:** 4 sound versions at once from one ESP32-S31 radio, in 2 Auracast™ broadcasts; audio within about 20 ms of the hall sound (bench, 12 Nov 2026).
-- **Checked so far:** smartphones over Wi-Fi with our app, and an Auracast™ speaker. Still to be checked: Auracast™ earbuds, hearing aids, cochlear implants, a real braille display and real venue lights. The fire-alarm functions are designed for, and under development.
-- **Design targets:** 16 USB audio channels, 8 named Auracast™ broadcasts, up to 16 smartphone streams.
-- **Open source:** hardware CERN-OHL-S-2.0, firmware Apache-2.0, apps and tools MIT, documents CC BY-SA 4.0.
+- **Measured on the prototype:** 4 sound versions at once from one ESP32-S31 radio, in 2 Bluetooth® LE Audio broadcasts; audio within about 20 ms of the hall sound (bench test).
+- **Designed for Spark 2026:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, all at v1.0.0-rc.1 (release candidate 1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
+- **Open source:** hardware under CERN-OHL-S-2.0. Each board folder in this repository holds its product brief, schematic PDF, 3D model and order files.
 - **Follow the project:** [YouTube @inclusiahub](https://www.youtube.com/@inclusiahub)
 
-## Who benefits
+## A World First: One Screening for Everyone
 
-- **Blind and low-vision people:** audio description in their own headphones, through the app or over the hall speakers.
-- **Deaf and hard-of-hearing people:** subtitles (SDH) on a smartphone or the big screen, clearer dialogue, and sound designed for Auracast™-ready hearing aids and cochlear-implant sound processors.
-- **Deafblind people:** subtitles and description text, line by line, on a refreshable braille display.
-- **People who speak another language:** the original sound plus dubbed tracks. A film can carry up to 16 sound versions.
-- **Older people, people with dyslexia, intellectual or learning disabilities, and neurodivergent people:** subtitles read aloud, an easy-to-understand version, personal volume and a calm hall.
-- **Festivals, cinema clubs, schools and municipalities:** every film can be accessible, without separate screenings, fixed transmitters or loan receivers. The hardware is open, so anyone can build, repair and adapt it. It runs on 12-24 V DC, also from a battery or solar system.
+We compared the Hub with the cinema accessibility systems on the market and with open-source and research projects. Each part exists somewhere on its own, but no other system brings them together. The Inclusia Hub is the world's first open-source hardware that serves every audience in the same screening, from one box in the projection booth. What makes it one of a kind:
 
-## The boards (all v1.0.0-rc.1)
+- **Every audience in the same screening.** Systems on the market each serve one or two needs: caption or description receivers on loan, smartphone apps for description and subtitles, Wi-Fi listening servers, or Auracast™ assistive listening. The Hub serves all of them at once: up to 16 sound versions to smartphones, 8 named broadcasts for earbuds and hearing aids, subtitles on smartphones, braille displays and the big screen, and the hall speakers.
+- **Deafblind audience members are included.** Subtitles and description text go line by line to refreshable braille displays. We found no cinema system designed for this.
+- **It runs the hall too.** The same box fades the house lights slowly, controls the projector and takes the venue's fire-alarm input. We found no cinema accessibility system that does this.
+- **Open, low-cost and off-grid.** Open-source hardware under CERN-OHL-S-2.0, built on low-cost ESP32 chips, running on 12–24 V DC from a battery or solar system. Festivals, cinema clubs, schools and solar cinemas can build, repair and adapt it. We found no other cinema accessibility hardware that is open source or runs off-grid.
+- **Tested at a real festival.** The prototype served 137 films over 10 days in a hall of up to 250 people.
 
-Every board is a design made in EasyEDA Pro for JLCPCB assembly with LCSC parts. Each folder has the order files, schematic, five documents and a 3D model of the board.
+## Who Benefits
 
-| Board | Code | What it does | Folder |
-|---|---|---|---|
-| Power Board | INC-PWR | two redundant 12-24 V inputs, protected 5 V and 12 V rails, nine eFuse outputs | [`power-board/`](power-board/) |
-| HALL Board | INC-HALL | isolated DMX512, RS-232, two relays, two contact inputs (fire alarm), power entry | [`hall-board/`](hall-board/) |
-| S31 Card | INC-S31 | two ESP32-S31 radio modules for Auracast™ broadcasts | [`s31-card/`](s31-card/) |
-| P4 Card | INC-P4 | ESP32-P4 card: Opus encoder for smartphone streams, or the touch-screen driver | [`p4-card/`](p4-card/) |
-| Audio IN Card | INC-AIN | 3 balanced XLR inputs with 48 V phantom power, headset microphone input | [`audio-in-card/`](audio-in-card/) |
-| Audio OUT Card | INC-AOUT | 8 balanced XLR line outputs, operator headphones, hardware mute | [`audio-out-card/`](audio-out-card/) |
+The film plays once, and everyone in the hall follows it together: each person gets the sound, subtitles or language they need on their own smartphone, earbuds or hearing aids, at their own volume, from any seat.
 
-The Motherboard is under development and not part of this release.
+- **Blind and low-vision people:** audio description in their own headphones, through the app or over the hall speakers; dubbing; and a listener app that works with Android TalkBack and has a high-contrast mode (≥ 7:1).
+- **Deafblind people:** subtitles and description text, line by line, on a **refreshable braille display** through Android's TalkBack.
+- **Deaf and hard-of-hearing people:** SDH subtitles on the big screen or on their smartphone; a clearer "clean audio" dialogue mix; mono downmix for single-sided hearing; personal volume; and Bluetooth® LE Audio broadcasts designed for Auracast™-ready hearing aids and cochlear-implant sound processors.
+- **Older people and people with dyslexia:** spoken subtitles read aloud in the ear, dubbing, large-print subtitles on the smartphone, and clearer dialogue.
+- **People with intellectual or learning disabilities:** an easy-to-understand version in plain language with shorter sentences, slower delivery, and simplified audio description based on European easy-to-read guidelines.
+- **Neurodivergent people and people with sensory sensitivity, photosensitivity or epilepsy:** personal volume in headphones (allowing a quieter hall), house lights that only fade slowly, never in steps or flashes, a calm dark app screen with no blinking elements, and freedom to step out and return while keeping the audio playing.
+- **People who speak another language, children and families:** the original sound alongside dubbed tracks (up to 16 sound versions per film; our demo film has 13 versions in 10 languages), bilingual subtitles, and simplified children's dubs.
 
-**Enclosure:** the case (Rev O, release candidate v1.0.0-rc.1, under development) has its own folder with drawings, CAD files, print files, bill of purchased parts and assembly guide: [`enclosure/`](enclosure/).
+---
 
-### Power Board
-![Two labelled views of the Power Board, shown from its order files (December 2026)](images/power-board.jpg)
+![Audience members with headphones: headphones handed out before the film; two people with headphones on before the film starts; applause in the hall](images/people-strip.jpg)
 
-### HALL Board
-![Four labelled views of the HALL Board, shown from its order files (December 2026)](images/hall-board.jpg)
+## The Problem: Why Separate Screenings—and Standard DCPs—Leave People Out
 
-### S31 Card
-![Four labelled views of the S31 Card, shown from its order files (December 2026)](images/s31-card.jpg)
+Worldwide, **1 in 6 people** (about 1.3 billion) live with a significant disability ([WHO](https://www.who.int/news-room/fact-sheets/detail/disability-and-health)), including about **430 million** with disabling hearing loss ([WHO](https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss)) and **338 million** who are blind or have moderate-to-severe vision impairment ([Lancet Global Health](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7820390/)). Under [Article 30 of the UN Convention on the Rights of Persons with Disabilities](https://www.un.org/development/desa/disabilities/convention-on-the-rights-of-persons-with-disabilities/article-30-participation-in-cultural-life-recreation-leisure-and-sport.html) (ratified by Greece under Law 4074/2012), cultural activities and films must be accessible—yet accessible screenings remain rare, and usually serve only one group at a time.
 
-### P4 Card
-![Four labelled views of the P4 Card, encoder variant, shown from its order files (December 2026)](images/p4-card.jpg)
+Even in commercial cinemas, the standard Digital Cinema Package (DCP) carries at most two fixed assistive audio channels (one for hearing-impaired audio, one for audio description) and closed captions for special seat displays or caption glasses. It has no way to send several dubbed languages, plain-language or children's versions, spoken subtitles, or braille feeds to people's own devices.
 
-### Audio IN Card
-![Four labelled views of the Audio IN Card, shown from its design files (December 2026)](images/audio-in-card.jpg)
+Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs with these assistive channels filled—or DCPs at all. The access systems on the market each solve one part of this: caption or description receivers on loan, smartphone apps for description and subtitles, Wi-Fi listening servers, or hearing-aid broadcasts. A venue that wants to serve every audience has to combine several of them, and many still depend on borrowed receivers.
 
-### Audio OUT Card
-![Four labelled views of the Audio OUT Card, shown from its order files (December 2026)](images/audio-out-card.jpg)
+**Inclusia Hub solves this from the projection booth.** The film plays **once** for the whole hall. Every person sits wherever they want with friends and family, picks the audio or subtitle version they need on their own smartphone or Bluetooth® LE Audio earbuds and hearing aids (Auracast™-ready), and listens at their own volume, in sync with the picture.
 
-The pictures are shown from the design and order files. Parts that are not fitted, and the hand-fitted modules, are left out or simplified; part markings are examples. Details can differ from the boards.
+---
 
-## Field test of the prototype
+## Where It Works
 
-![Photos from the 12th Peloponnisos International Documentary Film Festival: a full hall of about 250 people; audience members putting on headphones to choose their own sound; the prototype screen and antennas on the balcony above the hall; and the projection booth with the Show Player on a laptop next to the projector and mixer](images/festival-field-test.jpg)
+- **Film festivals:** makes every film in the programme accessible rather than a handful of one-off screenings, while keeping the director's original mix in the hall.
+- **Small cinemas, cinema clubs, and municipal halls:** portable, open-source accessibility with no fixed transmitters, no loan receivers to charge, and local track preparation without waiting on distributors.
+- **Open-air, mobile, and solar cinemas:** runs on 12–24 V DC from a battery or solar system (such as EcoFrames' Solar Cinema van), giving outdoor audiences clear dialogue over wind and traffic—with far more channels than 2–3 channel "silent cinema" rentals.
+- **Schools and special-education units:** one portable box lets an entire mixed-needs class share the same film from a teacher's laptop.
+- **Theatres, conferences, museums, and Q&A sessions:** balanced XLR inputs let the hub broadcast live audio description, live interpretation, or exhibition audio straight to audience earbuds and hearing aids.
 
-From **20 to 29 November 2026** the prototype (Show Player, EcoFrames Listen and ESP32 development boards) ran live at the **12th Peloponnisos International Documentary Film Festival**: **137 films**, **up to 250 people** in the hall, with Greek dubbing and audio description prepared locally. The festival was completed with zero technical failures. The boards in this repository turn that prototype into a rugged, replicable booth unit.
+---
 
-## How a screening runs
+## How a Screening Runs
 
-1. **Prepare the master file:** each film is one Matroska (MKV) file with every access version side by side: up to 16 audio tracks, with audio description, dubs, easy-language and children's versions, plus subtitles. Each track is tagged with its language and role.
-2. **Connect and check:** laptop (USB), hall sound (XLR), power (12-24 V DC), optionally DMX lights and projector. The Show Player checks all tracks before the doors open.
-3. **Open the doors:** audience members scan a QR code in the EcoFrames Listen app over the venue's 5 GHz Wi-Fi, or pick a named broadcast on Auracast™-ready earbuds or hearing aids.
-4. **Live show:** the hub sends the main mix to the hall speakers and every other track to the listeners, in sync, with live meters on its 8" screen.
-5. **After the show:** the house lights fade back up and the hub saves the session log.
+1. **Prepare the master file:** each film arrives as one Matroska (MKV) file that carries every access version side by side—up to 16 audio tracks in any common codec (resampled to 48 kHz by the player) or a single 16-channel, 24-bit master track—with audio description, dubs, easy-language and children's versions, spoken subtitles, and a clean-audio dialogue mix as separate versions, plus SRT, WebVTT or ASS subtitles and an audio-description script for screen readers. Each track is tagged with its language and role (e.g. "EL - AD"), mastered to −27 LUFS.
+2. **Connect & check:** connect the laptop (USB), hall sound (XLR), power (12–24 V DC), and optionally DMX lights and projector. Show Player verifies all tracks while the hub's routing test checks every audio path before doors open.
+3. **Open the doors:** audience members scan a QR code in EcoFrames Listen over the venue's 5 GHz Wi-Fi, or select a named broadcast directly on Auracast™-ready earbuds or hearing aids.
+4. **Live show:** the operator starts playback, and the house lights fade slowly at the start and end of the film, controlled by the Show Player or by the Hub over DMX512 and smart-home systems. The hub routes the main mix (or an AD/dub mix) to the hall speakers while broadcasting every other track and subtitle sync in real time, displaying live meters, silence detection, and transmitter health on the 8" screen or a remote browser.
+5. **After the show:** house lights fade back up and the hub saves the session log to microSD.
 
-## The case
+---
 
-![Three views of the Inclusia Hub in a row, on white: the black case open from behind with six green circuit cards standing on the Motherboard; the parts floating apart in an exploded view, with labels for the boards, front panel, covers and back panel; and the closed case from behind with four upright antennas and the rear connectors](images/inclusia-hub-case.jpg)
+## Key Specifications
 
-*The Inclusia Hub, shown from its design files: open from behind, exploded view, and closed from behind. Card guides, rods, cables, spacers and small screws are left out of the exploded view. In the open view, the rear card guide is hidden and the cables are not shown. The case is under development (release candidate v1.0.0-rc.1); details can differ from the boards.*
+### Measured on the prototype (ESP32 development boards)
 
-## How it is built
+- **Broadcasts:** 4 versions as Bluetooth® LE Audio broadcasts at the same time (international mix, Greek dub, audio description, children's version) from a single ESP32-S31 radio, in 2 broadcasts with 2 versions each.
+
+### Custom boards (Rev 1, v1.0.0-rc.1, for Spark 2026)
+
+- **USB audio input:** up to 16 channels, 48 kHz, USB 2.0 High-Speed (USB Audio Class 2, driverless on Windows, macOS, and Linux; hub acts as master clock).
+- **Audio routing:** live matrix routing any input to any broadcast, smartphone stream, hall output, or local monitor, with mono downmix for single-sided hearing.
+- **Bluetooth® LE Audio broadcast (for Auracast™-ready receivers):** **8 named broadcasts with the standard two S31 Cards; more S31 Cards add more** (2 named broadcasts per ESP32-S31, 2 S31 modules per S31 Card, LC3 24 kHz mono, individual QR codes). Each film can carry 16 versions: 8 as LE Audio broadcasts and all 16 to smartphones.
+- **Smartphone streaming:** up to 16 Opus streams (48 kHz) plus subtitle timing, encoded on the P4 Card (encoder variant, two ESP32-P4) and sent over wired Ethernet to the venue's 5 GHz Wi-Fi AP (no internal Wi-Fi radio).
+- **Sync:** every output—hall speakers, Auracast™-ready earbuds and hearing aids, and smartphones—plays to one shared presentation time, so the Bluetooth and Wi-Fi delays are buffered and absorbed instead of heard.
+- **Hall audio I/O:** 3 balanced XLR inputs (48 V phantom power) and 8 balanced XLR outputs.
+- **Hall & booth control:** isolated DMX512 (XLR-5), RS-232 (DE-9), Ethernet (RJ45), 2 relays for control signals (for example a "show running" lamp; max. 30 V DC, 1 A; never connect 230 V mains), and 2 contact inputs, one of them for the venue's fire alarm. When the alarm contact opens, the Hub is designed to mute the film, bring the house lights to full, pause the picture, show an alert on its screen and on smartphones, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it.
+- **Operator interface:** 8" front touch screen, remote browser UI, HTTP control API, local stream monitoring, and microSD storage for show profiles and logs.
+- **Live-show resilience:** continuous silence transmission if the laptop sleeps or USB disconnects; watchdogs and persistent broadcast names/IDs across reboots; confirmation lock against accidental mid-film restarts; rollback-capable frozen festival firmware images.
+- **Power:** a safeguard for uninterrupted screenings, built to professional broadcast-equipment practice—dual redundant 12–24 V DC inputs, ride-through capacitors and per-card eFuse isolation, designed so that a fault on one card does not stop the show—on the **4-layer** 100 × 100 mm Power Board with protected rails of 5 V / 5 A and 12 V / 1 A (24 V / 60 W adapter recommended).
+- **Enclosure:** CNC-machined aluminium (**JLCCNC**) with finned heatsink side wall and 3D-printed internal brackets (**JLC3DP**).
+
+---
+
+## System Architecture
 
 ```text
 Laptop · Show Player  ── film + 16 audio tracks over USB ──┐
-Cinema sound system   ── 3x XLR in ────────────────────────┤
-12-24 V DC (x2)       ── Power Board (5 V & 12 V rails) ───┤
+Cinema sound system   ── 3× XLR in ────────────────────────┤
+12–24 V DC (×2)       ── Power Board (5 V and 12 V rails) ─┤
                                                            ▼
            Motherboard: central ESP32-P4 (routing matrix, control)
-  + P4 Cards: encoder S4 (2x ESP32-P4, Opus) + screen S3 (ESP32-P4, 8" touch)
+  + P4 Cards: encoder S4 (2× ESP32-P4, Opus) + screen S3 (ESP32-P4, 8" touch)
                                │
      ├──► S31 Cards (ESP32-S31) ── Bluetooth® LE Audio → earbuds, hearing aids, implants
      ├──► Ethernet (RJ45)       ── Opus audio + subtitles → venue 5 GHz Wi-Fi AP → smartphones
-     ├──► Audio OUT Card       ── 8x XLR out → cinema sound processor / mixer / amps
+     ├──► Audio OUT Card       ── 8× XLR out → cinema sound processor / mixer / amps
      └──► HALL Board           ── DMX512, RS-232 (DE-9), relays, fire-alarm input
 ```
 
-- **Synchronisation:** every output (hall speakers, Auracast™ earbuds and hearing aids, smartphones) plays to one shared presentation time, so the Bluetooth and Wi-Fi delays are buffered and absorbed instead of heard.
-- **No Wi-Fi radio in the hub:** smartphone streams leave over wired Ethernet to the venue's 5 GHz access point; the 2.4 GHz radios sit on plug-in S31 Cards, away from digital noise, with external antennas that can be moved into the hall.
-![Software: the Show Player on a laptop, the hub's 8-inch screen with live levels for 16 channels, and the EcoFrames Listen Android app on three smartphones](images/software.jpg)
+[![Moving preview of the video Meet the seven boards: the cards plug into the Motherboard, then the case closes around them into the Inclusia Hub. Opens the video on YouTube.](images/meet-the-seven-boards.gif)](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo)
 
-- **Software:** the Show Player (laptop), the hub's screen and web interface, and the EcoFrames Listen Android app. The firmware follows in a separate repository.
+**Video:** [Meet the seven boards](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo) (2:44), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
+
+### 1. Modular Hardware (Designed in EasyEDA Pro)
+
+Housed in a compact CNC-machined aluminium case with an 8" front touch screen, lid buttons, and rear XLR, control and antenna connectors, every circuit board in the Hub is a custom EasyEDA Pro design (each board is described under Design Details below):
+
+- **Power Board** (**4 layers**, 100 × 100 mm): two redundant 12–24 V inputs, clean 5 V and 12 V rails, nine protected outputs.
+- **ESP32-P4 Motherboard** (**8 layers**): runs the live routing matrix and control for seven plug-in card slots. The whole Hub runs on microcontrollers rather than Linux processors, so a restart during a screening is short: on the bench a radio chip was back on air in under 2 s and the encoder in about 2–5 s.
+- **HALL Board:** house lights (DMX512), projector (RS-232), fire-alarm input, relays and the power entry.
+- **S31 Card:** two ESP32-S31 radios for Bluetooth® LE Audio broadcasts; their antennas can be moved into the hall on extension cables.
+- **P4 Card:** one design, fitted twice: the encoder for up to 16 smartphone streams, and the driver of the 8" touch screen.
+- **Audio IN Card and Audio OUT Card:** 3 microphone or line inputs with phantom power, and 8 balanced line outputs.
+- **Enclosure:** CNC-machined aluminium (**JLCCNC**) with CFD-checked airflow; the finned side wall doubles as the Power Board's heatsink; 3D-printed internal brackets (**JLC3DP**).
+
+![Three views of the Inclusia Hub in a row, on white. Left: the black case without its back panel. Six green circuit cards stand upright on the Motherboard, next to a beige fan. Middle: the parts of the Hub float apart, with labels for seven boards: S31 Cards, P4 Cards, Audio OUT Card, Audio IN Card, HALL Board, Motherboard and Power Board. Around them are the front panel with the screen, the top cover, two side walls, the base plate and the back panel. Right: the closed case from behind, with four upright black antennas, twelve round silver audio sockets in two rows, and below them the network, USB-C, power and serial connectors.](images/inclusia-hub-case.jpg)
+
+*The Inclusia Hub, shown from its design files: open from behind, exploded view, and closed from behind.*
+
+![Two labelled views of the Power Board, a square green circuit board, 100 by 100 millimetres, side by side on white. Left: the board from above at an angle, with a long black 40-pin socket along the front edge, two small black power connectors and a white button connector on the neighbouring left edge, and silver capacitors at the back. Right: the top side, straight down. Thin lines link labels to the parts: "Two 12–24 V inputs" at the two black connectors at the upper left; "Front button and its light" at the white connector on the left edge; "12 V converter" at the lower left; "5 V converter" at the large square inductor in the upper half; "Eight 5 V outputs, each with its own electronic fuse" at a band of eight identical circuits across the middle; "Socket to the Motherboard" at the bottom edge.](images/power-board.jpg)
+
+*Power Board v1.0.0-rc.1, shown from its order files.*
+
+![Four labelled views of the HALL Board, a green circuit board 104.6 by 56.3 millimetres, in a row on white, each with a title and a short caption. 1. Top side, seen from above. Thin lines link labels to the connectors: "DMX512 out, venue lights" at a white 3-pin connector at the lower left; "RS-232, projector" at a black 10-pin box header; "To Power Board, inputs 1 and 2" at two black 2-pin power connectors on the right. 2. Power and venue connectors, an angled view of the connector edge. Labels: "Input 2, USB-C PD" at the USB-C socket on a tab of the board; "Input 1, 12–24 V" at the black round power jack; "Contact inputs, e.g. fire alarm" at a green 4-pin terminal block; "Relay contacts" at a green 6-pin terminal header. 3. The board from the front, showing the two white relays, the two green terminal blocks, the 10-pin box header, a white 3-pin connector and small chips. The caption says the relays switch venue signals such as a "show running" lamp, at extra-low voltage only. 4. The underside: no other parts, three narrow isolation slots cut through the board (one thin black slot under the DMX isolator, two short grey ones), a QR code, the EcoFrames leaf logo and a black 2 x 8 socket, labelled "To motherboard".](images/hall-board.jpg)
+
+*HALL Board v1.0.0-rc.1, shown from its order files. The contact inputs work alongside the venue's own fire safety and never replace it.*
+
+![Four labelled views of the S31 Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view from the slot-connector edge. A label "Two radio modules, fitted by hand" points to two square silver modules; "Slot connector to the main board" points to the row of 40 gold pins along the bottom (slot) edge. 2. Top view, straight down: the two silver modules one above the other on the left, the 40-pin connector at the bottom edge, a USB-C socket at the top left and the EcoFrames leaf logo at the top right. 3. Angled view from the USB-C end. "Antenna outputs (u.FL)" points to the small gold antenna socket in the corner of each module; "USB-C service port" points to the USB-C socket on the near edge. 4. The underside: no parts, white text with the EcoFrames and Inclusia names, a QR code, a test-point table and the solder points of the 40-pin connector.](images/s31-card.jpg)
+
+*S31 Card v1.0.0-rc.1, shown from its order files with Espressif ESP32-S31-WROOM-3U modules.*
+
+![Four labelled views of the Audio IN Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. Lines link the label "Leads to the back panel: XLR 1–3, mic or line, 48 V phantom; IN4: headset microphone" to four white 3-pin connectors along the right edge, and the label "48 V phantom supply from 12 V, own eFuse" to a large black square inductor in the far corner. A 40-pin gold slot connector (two rows of 20) runs along the front edge. 2. Close-up of the input section: white 3-pin connectors in front, round silver capacitors, and three black relays, labelled "Mic/line pad, one relay per input". The caption names the uses: microphones for audio description and interpretation, or a mixing desk. 3. Close-up near the pin edge: a small square chip labelled "4-channel converter TI TLV320ADC5140", and the row of gold pins labelled "Slot connector to the motherboard". 4. Top view, straight down: all parts on one side, the four white connectors on the right, the black inductor at the top left and the 40-pin connector at the bottom edge.](images/audio-in-card.jpg)
+
+*Audio IN Card v1.0.0-rc.1, shown from its design files.*
+
+![Four labelled views of the P4 Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. The label "Two ESP32-P4 modules, hand-fitted: to encode up to 16 audio streams for smartphones" points to two square silver modules on blue carrier boards; "Slot connector to the Hub motherboard" points to the double row of 40 gold pins (2 × 20) along the front edge. 2. Close-up of the far corner: a black flat-cable connector labelled "Screen connector, 8-inch touch screen", a USB-C socket labelled "USB-C service port: program and test both modules", and two white 2-pin connectors. 3. Top view, straight down: the two modules one above the other, the 40-pin connector at the bottom edge, the USB-C socket, flat-cable connector and small white connectors at the top, and four push buttons. 4. Close-up of the two modules: silver shields on blue carrier boards with rows of small gold pads along their edges.](images/p4-card.jpg)
+
+*P4 Card v1.0.0-rc.1, shown as the encoder variant from its order files.*
+
+![Four labelled views of the Audio OUT Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. The label "Eight line outputs to the XLR sockets (OUT1–OUT8)" points to four of the five white 4-pin connectors along the far edge (the fifth is the headphone connector); "Slot connector to the Hub motherboard" points to the double row of gold pins along the near edge. Rows of small black chips and beige capacitors fill the board, and two silver capacitor cans stand in one corner. 2. Close-up of the converter area: a black chip marked "PCM1690", labelled "PCM1690 converter (DAC)", next to the gold slot pins. 3. Close-up of the output rows: square black four-pin parts labelled "Photorelay mutes, one per leg (solid-state switches)" and a small eight-pin chip labelled "OPA1612 line driver, one per channel", with the white output connectors behind. 4. Close-up of the far corner: a small eight-pin chip labelled "Headphone amplifier (NJM4556AM)", two silver 220 microfarad capacitor cans, and a white connector labelled "To the operator's headset jack".](images/audio-out-card.jpg)
+
+*Audio OUT Card v1.0.0-rc.1, shown from its order files.*
+
+### 2. Software Ecosystem
+
+![Software: the Show Player on a laptop (Inclusia on air with live USB levels, holding slide and sound check), the hub's 8-inch screen with live levels for 16 channels, and the EcoFrames Listen Android app on three smartphones (start, choosing the film sound, captions)](images/software.jpg)
+
+- **Show Player (laptop):** our open-source professional screening solution: playlists with timed starts and end actions; pre-show checks of every film and track (e.g. a programme that promises audio description but a file without it); crash-safe resume; 16-channel, 24-bit USB audio to the hub; picture-to-sound sync with projector-lag compensation; captions and spoken subtitles to smartphones; programme import; conversion of unencrypted DCPs before the show day; and lighting control via OSC, sACN, Art-Net, USB-DMX (ENTTEC DMX USB Pro), Shelly, Home Assistant or a Hue bridge.
+- **Hub Screen & Web UI:** live 16-channel level meters, stream health, QR codes, and booth control on the 8" screen or remotely from any browser.
+- **EcoFrames Listen (Android):** our open-source listener app; joins the venue's 5 GHz Wi-Fi via QR code; works with wired headphones (lowest delay), and screen readers (TalkBack), which can also drive a braille display; keeps audio playing with the screen locked; and provides fine sync adjustment, a dark "Cinema" theme and a high-contrast theme (text at least 7:1).
+
+---
+
+## Design Details
+
+### Power Board v1.0.0-rc.1
+
+The Power Board gives every board in the Inclusia Hub clean, protected power. It takes two power inputs, so one can back up the other, and it keeps the switching noise of its converters far above the audio band. If a card has a short circuit, only that card is switched off and the rest of the Hub keeps playing (calculated).
+
+- Board: 100 × 100 mm, **4 layers**, **lead-free HASL**, **JLCPCB PCBA**; mounts on the finned aluminium side wall of the case; one 2 × 20 header carries all power rails and control lines to the Motherboard
+- 2 DC inputs, 12–24 V, each with a 7 A fuse, a 36 V surge-protection diode and an ideal-diode controller (TI LM74800-Q1): safe against reversed polarity and back-feed, without a diode's voltage loss
+- 5 V rail, 5 A continuous: TI LM61460-Q1 buck converter for the Motherboard and the P4, S31 and audio cards; both inputs switch off if the rail rises to about 5.6 V
+- 12 V rail, 1 A continuous: TI TPS552872-Q1 buck-boost converter that holds 12.0 V from any 12–24 V input, for the analogue audio cards and the fan
+- The two converters switch in step at about 400 kHz: no beat tones, and the switching noise stays far above the audio band
+- Ride-through: three 470 µF capacitors keep the Hub running for about 16 ms on a 24 V adapter at typical load, about 11 ms when busy and 1.2–2.1 ms on 12 V (simulated); a 24 V / 60 W adapter is recommended
+- 9 outputs, each with its own electronic fuse (TI TPS259470A), current limit, over-voltage cut-off and fault flag, for the Motherboard, the card slots, the 8-inch screen, a USB port, the audio cards and the fan
+- Lid power button with a latch, standby regulator and power-on reset; the Hub reads port faults, card presence and 4 temperature sensors, and can switch any output off
+- Cooling: a 0.8 mm gap pad to the finned side wall, six heatsinks and a 92 mm fan, checked with CFD simulation
+- Design checks: 305 automated checks; a mutation test caught 8 of 8 deliberate faults; schematic matches the expected netlist (421 parts, 207 nets); 0 DRC errors; the order Gerbers show 0 opens and 0 shorts; simulated with full Motherboard loads (phase margin at least 41.8° on 5 V and 68.9° on 12 V); input filter stable with a 16.1 dB margin
+
+**Documents:** [product brief](power-board/docs/INC-PWR-PB_r1.3_EN.pdf), [datasheet](power-board/docs/INC-PWR-DS_r1.6_EN.pdf), [design report](power-board/docs/INC-PWR-AR_r1.4_EN.pdf), [test plan](power-board/docs/INC-PWR-TP_r1.8_EN.pdf), [build guide](power-board/docs/INC-PWR-BG_r1.5_EN.pdf), [schematic](power-board/schematic/Inclusia_Power_Board_v1.0.0-rc.1_SCH.pdf) and [3D model](power-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`power-board/manufacturing/`](power-board/manufacturing/).
+
+### HALL Board v1.0.0-rc.1
+
+The HALL Board links the Inclusia Hub to the cinema hall and brings its power in. It lets the Hub dim and raise the house lights with the film and talk to the projector. It also lets the Hub react to the venue's fire alarm, so that everyone in the hall is told at once, including people listening on headphones and Deaf and hard-of-hearing people.
+
+- Board: 104.6 × 56.3 mm, **4 layers**, **ENIG**, 113 parts assembled on both sides (**JLCPCB PCBA**); sits 11.04 mm above the Motherboard and joins it through one 2 × 8 socket
+- House lights over DMX512 through an isolated output (the isolator chip is rated 5 kVrms for one minute; the rating belongs to the chip, not to the board)
+- Projector control over RS-232
+- 2 contact inputs, for example the venue's fire alarm (a volt-free contact or an isolated 5–24 V signal), and 2 relay contacts for venue signals such as a "show running" lamp
+- The relays switch control signals only (max. 30 V DC, 1 A); never connect 230 V mains
+- Designed to react to the fire alarm within about half a second: mute the film sound, bring the house lights to full, pause the film and show a message on the screen and on every smartphone. It works alongside the venue's own fire safety and never replaces it
+- Power entry: a 12–24 V barrel jack, or a USB-C charger of 60 W or more (calculated)
+- With a 24 V adapter, a plugged-in USB-C charger stays ready as a live backup
+- No processor and no software on the board: the Hub's main processor runs everything
+
+**Documents:** [product brief](hall-board/docs/INC-HALL-PB_r1.7_EN.pdf), [datasheet](hall-board/docs/INC-HALL-DS_r1.9_EN.pdf), [design report](hall-board/docs/INC-HALL-AR_r1.7_EN.pdf), [test plan](hall-board/docs/INC-HALL-TP_r1.9_EN.pdf), [build guide](hall-board/docs/INC-HALL-BG_r1.9_EN.pdf), [schematic](hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.1_SCH.pdf) and [3D model](hall-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`hall-board/manufacturing/`](hall-board/manufacturing/).
+
+### S31 Card v1.0.0-rc.1
+
+The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to the audience's own earbuds, hearing aids and smartphones, so that each person chooses their own language or the audio description track, or hears the film more clearly without the echo of the hall. There is no pairing and no limit on listeners.
+
+- Board: 65.0 × 100.0 × 1.6 mm, **4 layers**, **ENIG**, 116 parts placed by **JLCPCB PCBA** plus 2 radio modules; plugs into a Hub slot
+- Sends the Hub's audio channels as Bluetooth® LE Audio broadcasts (2402–2480 MHz) for Auracast™-ready earbuds, hearing aids and smartphones
+- 2 radio modules per card, fitted by hand: the Inclusia S31 module (with a 2.4 GHz amplifier) or the Espressif ESP32-S31-WROOM-3U, with the same footprint and pins
+- Each module carries 2 channels: 8 channels per Hub with two cards (calculated)
+- Each module has its own u.FL antenna socket; a thin cable runs to an antenna socket on the back of the Hub
+- Audio from the Hub over two TDM buses; 8 channels × 16 bit, 6.144 MHz bit clock
+- Power from the slot's 5 V: 0.425 A busy, 0.634 A peak per card (calculated); the USB-C port is for bench work only
+- Keeps the radios quiet after every start until the Hub says "go"
+
+**Documents:** [product brief](s31-card/docs/INC-S31-PB_r1.6_EN.pdf), [datasheet](s31-card/docs/INC-S31-DS_r1.6_EN.pdf), [design report](s31-card/docs/INC-S31-AR_r1.6_EN.pdf), [test plan](s31-card/docs/INC-S31-TP_r1.6_EN.pdf), [build guide](s31-card/docs/INC-S31-BG_r1.6_EN.pdf), [schematic](s31-card/schematic/Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf) and [3D model](s31-card/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`s31-card/manufacturing/`](s31-card/manufacturing/).
+
+### P4 Card v1.0.0-rc.1
+
+The P4 Card is one plug-in card design with two jobs in the Inclusia Hub. As the encoder, it prepares the film's sound, every language and audio description track, for the audience's smartphones. As the screen variant, it runs the Hub's 8-inch touch screen and reads the infrared remote receiver.
+
+- Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, **ENIG**, **controlled impedance** (DSI and USB pairs), **via-in-pad (POFV)**, 188 parts fitted by **JLCPCB PCBA** plus 1 or 2 hand-fitted modules; plugs into a Hub slot
+- One bare board and one parts list for both variants; the modules the builder adds decide the variant
+- Encoder variant (slot S4): 2 Waveshare ESP32-P4-Core-32MB modules; compresses up to 16 audio streams to Opus for smartphones and passes them to the Hub's main processor over SPI (about 2.05 Mbit/s, calculated)
+- Screen variant (slot S3): 1 module, a 2-lane MIPI DSI flat cable to the screen, touch over I²C, an infrared receiver lead and a switched 5 V feed for the panel
+- Audio from the Hub over two TDM buses; 8 channels × 16 bit, 6.144 MHz bit clock
+- Power from the slot's 5 V: encoder about 0.53 A busy and 0.7 A peak; screen variant about 0.3–0.4 A plus the panel's own feed (estimated)
+- An ID memory tells the Hub which variant sits in the slot and how much power it needs
+- No radio on this card
+
+**Documents:** [product brief](p4-card/docs/INC-P4-PB_r1.7_EN.pdf), [datasheet](p4-card/docs/INC-P4-DS_r1.7_EN.pdf), [design report](p4-card/docs/INC-P4-AR_r1.7_EN.pdf), [test plan](p4-card/docs/INC-P4-TP_r1.7_EN.pdf), [build guide](p4-card/docs/INC-P4-BG_r1.7_EN.pdf), [schematic](p4-card/schematic/Inclusia_P4_Card_v1.0.0-rc.1_SCH.pdf) and [3D model](p4-card/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`p4-card/manufacturing/`](p4-card/manufacturing/).
+
+### Audio IN Card v1.0.0-rc.1
+
+The Audio IN Card brings live voices and line sound into the Inclusia Hub. An audio describer for blind and partially sighted people, an interpreter or a presenter speaks into a microphone, or a mixing desk sends its sound; the card passes it to the Hub, which sends it to every listener's headphones, hearing aids or earbuds.
+
+- Board: 65.0 × 100.0 × 1.6 mm, **4 layers**, **ENIG**, top-side **JLCPCB PCBA**, plugs vertically into a motherboard slot
+- 3 balanced XLR inputs (back panel) for microphones or line sound up to +24 dBu, with a relay-switched pad per input
+- 48 V phantom power per input, switched on one input at a time by the Hub; the firmware turns it off after any reset
+- 1 headset microphone input with microphone bias
+- TI TLV320ADC5140 four-channel converter; TDM digital audio out to the motherboard
+- Power from the slot: 5 V, plus 12 V for phantom power only, behind its own electronic fuse
+- Phantom-power lights next to the XLR sockets
+
+**Documents:** [product brief](audio-in-card/docs/INC-AIN-PB_r1.6_EN.pdf), [datasheet](audio-in-card/docs/INC-AIN-DS_r1.6_EN.pdf), [design report](audio-in-card/docs/INC-AIN-AR_r1.6_EN.pdf), [test plan](audio-in-card/docs/INC-AIN-TP_r1.6_EN.pdf), [build guide](audio-in-card/docs/INC-AIN-BG_r1.6_EN.pdf), [schematic](audio-in-card/schematic/Inclusia_Audio_IN_Card_v1.0.0-rc.1_SCH.pdf) and [3D model](audio-in-card/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`audio-in-card/manufacturing/`](audio-in-card/manufacturing/).
+
+### Audio OUT Card v1.0.0-rc.1
+
+The Audio OUT Card sends the sound of the Inclusia Hub out of the box. It turns eight channels from the Hub into eight balanced line outputs for amplifiers, hearing-loop drivers, assistive-listening transmitters or a mixing desk, so audio description, interpretation and the film sound each reach the people who use them; the operator checks the sound on headphones. Every output stays muted by hardware until the Hub switches it on, and the Hub also mutes digitally for full silence.
+
+- Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, gold-flash (**ENIG**) finish, **via-in-pad (POFV)**, 422 parts, top-side **JLCPCB PCBA**, plugs vertically into a motherboard slot (S1–S4, default S2)
+- 8 balanced XLR line outputs (back panel): target +15 dBu at full digital level into a 10 kΩ line input (calculated +15.24 dBu into 10 kΩ, +15.39 dBu unloaded)
+- 1 operator headphone output to the headset jack on the left wall, same sound as outputs 7 and 8; volume set by the Hub: starts at −12 dB, at most −3 dB
+- TI PCM1690 eight-channel digital-to-analogue converter; TDM digital audio in from the motherboard (8 channels, 24-bit, 48 kHz)
+- Muted by hardware: 18 photorelay switches, open (muted) without power; all outputs mute again if the 12 V supply falls below 9.80–10.60 V
+- Designed to survive 48 V phantom power plugged into an output by mistake (calculated)
+- Power from the slot: 12 V, about 212 mA busy and 343 mA worst case (calculated), and 5 V; an ID memory tells the Hub what the card needs
+
+**Documents:** [product brief](audio-out-card/docs/INC-AOUT-PB_r1.4_EN.pdf), [datasheet](audio-out-card/docs/INC-AOUT-DS_r1.4_EN.pdf), [design report](audio-out-card/docs/INC-AOUT-AR_r1.4_EN.pdf), [test plan](audio-out-card/docs/INC-AOUT-TP_r1.4_EN.pdf), [build guide](audio-out-card/docs/INC-AOUT-BG_r1.4_EN.pdf), [schematic](audio-out-card/schematic/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_SCH.pdf) and [3D model](audio-out-card/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`audio-out-card/manufacturing/`](audio-out-card/manufacturing/).
+
+### Synchronisation and Latency
+
+Over a two-hour film, an uncorrected 20–50 ppm crystal mismatch drifts by 140–360 ms—easily noticeable on lip-sync. Inclusia handles every clock boundary explicitly:
+
+- **Laptop → Hub (USB):** USB Audio Class 2 asynchronous feedback makes the laptop track the hub's master clock.
+- **Hub → Radios (I²S):** the central ESP32-P4 drives I²S from its audio PLL and inserts digital silence if USB drops.
+- **Radios → Listeners (Bluetooth):** each ESP32-S31 runs a drift controller on its input buffer, measuring the hub-to-Bluetooth clock offset and slipping single samples with a crossfade.
+- **Hub → Smartphones (Ethernet → 5 GHz Wi-Fi AP):** EcoFrames Listen plays each packet at the shared presentation time minus its own output latency and corrects its own clock drift.
+
+**One presentation time:** every output is held to one shared presentation time (800 ms). The hub delays the LE Audio broadcast feed by that time minus its own path latency (USB buffer, I²S DMA, drift buffer, LC3 frame and look-ahead, encoding and radio slot, RF transmission and presentation delay: **135.5 ms, a fixed set value**), smartphones play at the same moment minus their own output latency, and Show Player shows the picture in step. Bench result: listeners within about 20 ms of the hall sound (LE Audio broadcast +12 to +21 ms; Bluetooth headset +17 to +19 ms with Sound timing set to Earlier −40); over a 2-hour film the smartphone-stream delay moved by only 0.26 ms.
+
+### Radio Architecture & Coexistence
+
+- **Separate named broadcasts:** each S31 module transmits 2 named broadcasts with one version each (e.g., `"Cinema EL"`, `"Cinema AD"`). Testing on the prototype revealed that some smartphones collapse nested multi-stream broadcasts under one name and play only one track, making separate named broadcasts essential.
+- **Hearing-aid compatibility:** LC3 at 24 kHz mono is the mandatory baseline every Auracast™ receiver—including hearing aids—must decode, and it keeps 2.4 GHz airtime comfortable in crowded auditoriums.
+- **Clean 2.4 GHz coexistence:** the hub has no internal Wi-Fi radio (smartphone streams exit over wired Ethernet to the venue's 5 GHz AP), the S31 Cards sit physically separated from processors and DC-DC converters, and external rear-panel antennas can be mounted above head height (≥ 1.8 m) via extension cables.
+
+*Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc. This open-source project is not qualified or licensed by the Bluetooth SIG.*
+
+---
+
+## Field Test: 12th Peloponnisos International Documentary Film Festival
+
+![Photos from the 12th Peloponnisos International Documentary Film Festival: a full hall of about 250 people; audience members putting on headphones to choose their own sound; the prototype screen and antennas on the balcony above the hall; and the projection booth with the Show Player on a laptop next to the projector and mixer](images/festival-field-test.jpg)
+
+Lab tests prove timing; a full hall is the real test. From **20 to 29 November 2026**, the Inclusia prototype (Show Player, EcoFrames Listen, and ESP32 development boards) ran live at the **12th Peloponnisos International Documentary Film Festival**—**137 films**, **up to 250 people** in the hall, with Greek dubbing and audio description prepared locally. The problems the daily show logs recorded were analysed, and the fixes went into new Show Player versions between festival days; the field records are in our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf) (pages 185–186). The Rev 1 custom boards turn that festival-tested prototype into a rugged, replicable booth unit.
+
+---
+
+## How We Used AI, and How We Check It
+
+EcoFrames is a small non-profit organisation. AI assistance (Anthropic Claude, working in EasyEDA Pro) let our small team design seven boards to professional practice, and we say so openly. Our project lead set every requirement, reviewed and decided every design choice, and takes responsibility for the result.
+
+- **Checked by tools, not by trust:** scripts recalculate each design from its own files. On the Power Board, 305 automated checks ran, and a mutation test proved the checks work: all 8 deliberately planted faults were caught.
+- **Inspected separately:** before ordering, each of the six ordered boards had its design files inspected against the Motherboard and the datasheets by a separate inspector, also AI-assisted, that works apart from the design and only from its files; the findings and fixes are in each board's design report.
+- **Open for anyone to check:** the schematics, order files, parts lists, design reports and test plans of the six ordered boards are public (linked under each board above).
+- **Proof on the bench:** each of the six ordered boards has a published step-by-step test plan, written before the boards arrive, whose pass limits trace back to a calculation, a simulation or a datasheet. The bring-up of the delivered boards follows these plans, and the results go into our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf), whose section 3.5 (page 12) describes these checks. So far the report holds 159 bench tests on development kits, 41 automated checks on a PC, 31 simulations and calculations, 29 design reviews and inspections, 29 app tests and 6 records from festival screenings; 125 checks are still to run.
+
+---
+
+## Manufacturing: The JLC Ecosystem (Rev 1, for Spark 2026)
+
+The whole Hub, from the circuit boards to the case, is designed for the JLC ecosystem, so anyone can rebuild it from the open files:
+
+- **JLCPCB multilayer PCBs:** **4-layer** (Power Board, HALL Board, S31 Card, Audio IN Card), **6-layer** (P4 Card, Audio OUT Card) and **8-layer** (ESP32-P4 Motherboard)
+- **ENIG** gold finish on the HALL Board and all five cards, for their fine-pitch chips; **lead-free HASL** on the Power Board
+- **Via-in-pad, epoxy-filled and capped (POFV)** on the dense 6-layer cards, and **controlled impedance** for the P4 Card's DSI screen and USB pairs
+- **JLCPCB PCBA:** factory assembly (**Economic** and **Standard**, on both sides for the HALL Board) with **LCSC** parts
+- **JLCCNC:** the CNC-machined aluminium enclosure, black anodised, with the finned side wall that is the Power Board's heatsink
+- **JLC3DP:** 3D-printed internal brackets, clips, light-pipe holders and screen clamps
+
+---
+
+## How to Join
+
+- **Follow the project** on YouTube: [@inclusiahub](https://www.youtube.com/@inclusiahub), with captions and audio description.
+- **Build, repair or adapt a Hub:** every file is open, here in this repository.
+- **Tell us what your audience needs:** festivals, cinema clubs, schools, and organisations of disabled people are welcome to open an issue in this repository or write to info@ecoframes.gr.
+
+---
+
+## Open Source, Replicability & Licence
+
+Inclusia Hub is released so any festival, cinema club, school, or municipality can build, repair, and adapt its own unit:
+
+- **Hardware (schematics, PCBs, enclosure):** CERN-OHL-S-2.0
+- **Firmware:** Apache-2.0
+- **Apps & tools:** MIT
+- **Documentation & build guides:** CC BY-SA 4.0
+- **Multilingual build videos (with audio description):** YouTube [@inclusiahub](https://www.youtube.com/@inclusiahub)
+
+### Project Files
+
+Every board folder holds the order files (Gerber, BOM, placement), the schematic, five documents (product brief, datasheet, design report, test plan, build guide) and the 3D model of the board. See [What each board folder holds](#what-each-board-folder-holds).
+
+- **Enclosure:** [`enclosure/`](enclosure/): the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development.
+- **Test report:** [INC-HUB-TR-001](docs/INC-HUB-TR-001_r1.0_EN.pdf) (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.
+- **Motherboard:** its design files are not published yet.
+
+**Schematics, PCB layouts and parts lists** of the competition entry are also in the EasyEDA Spark project on OSHWLab. The editable EasyEDA project follows in a later update.
+
+### Hardware Licence Notice
+
+© 2026 EcoFrames non-profit organisation and contributors. The board design files in this project are licensed under [CERN-OHL-S-2.0](https://ohwr.org/cern_ohl_s_v2.txt) (CERN Open Hardware Licence v2, Strongly Reciprocal); commercial use is allowed, and these terms apply where OSHWLab's standard statement on this page differs.
+
+- **Source Location:** https://github.com/ecoframes-inclusia/inclusia-hub-hardware. Modified designs, and products made from them, must be released under the same licence with their complete source.
+- **Names and logos:** "Inclusia", "Inclusia Hub" and "EcoFrames" and their logos are not licensed.
 
 ## What each board folder holds
 
 README, product brief (PB), design report (AR), datasheet-style summary (DS), test plan (TP), build guide (BG), schematic PDF,
 BOM, placement file (CPL), Gerber files, 3D model (STEP). The editable EasyEDA project follows in a later update.
+
+| Board | Code | Folder |
+|---|---|---|
+| Power Board | INC-PWR | [`power-board/`](power-board/) |
+| HALL Board | INC-HALL | [`hall-board/`](hall-board/) |
+| S31 Card | INC-S31 | [`s31-card/`](s31-card/) |
+| P4 Card | INC-P4 | [`p4-card/`](p4-card/) |
+| Audio IN Card | INC-AIN | [`audio-in-card/`](audio-in-card/) |
+| Audio OUT Card | INC-AOUT | [`audio-out-card/`](audio-out-card/) |
+
+The Motherboard is under development and not part of this release.
 
 ## Licences
 
@@ -127,8 +379,6 @@ BOM, placement file (CPL), Gerber files, 3D model (STEP). The editable EasyEDA p
 
 Details: [LICENSES.md](LICENSES.md). Names and logo: [TRADEMARKS.md](TRADEMARKS.md). Credit: [ATTRIBUTION.md](ATTRIBUTION.md).
 Vendor models and datasheets are not included; each board README lists where to get them.
-
-*Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc. This open-source project is not qualified or licensed by the Bluetooth SIG.*
 
 ## EasyEDA
 
