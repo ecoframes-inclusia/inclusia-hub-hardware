@@ -251,7 +251,7 @@ The Audio IN Card brings live voices and line sound into the Inclusia Hub. An au
 
 The Audio OUT Card sends the sound of the Inclusia Hub out of the box. It turns eight channels from the Hub into eight balanced line outputs for amplifiers, hearing-loop drivers, assistive-listening transmitters or a mixing desk, so audio description, interpretation and the film sound each reach the people who use them; the operator checks the sound on headphones. Every output stays muted by hardware until the Hub switches it on, and the Hub also mutes digitally for full silence.
 
-- Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, gold-flash (**ENIG**) finish, **via-in-pad (POFV)**, 422 parts, top-side **JLCPCB PCBA**, plugs vertically into a motherboard slot (S1–S4, default S2)
+- Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, gold-flash (**ENIG**) finish, **via-in-pad (POFV)**, 422 parts, top-side **JLCPCB PCBA**, plugs vertically into motherboard slot S2 (default); S4 or S6 also work once their 12 V jumper is fitted
 - Line outputs on the back panel: target +15 dBu at full digital level into a 10 kΩ line input (calculated +15.24 dBu into 10 kΩ, +15.39 dBu unloaded)
 - 1 operator headphone output to the headset jack on the left wall, same sound as outputs 7 and 8; volume set by the Hub: starts at −12 dB, at most −3 dB
 - TI PCM1690 eight-channel digital-to-analogue converter; TDM digital audio in from the motherboard (8 channels, 24-bit, 48 kHz)
