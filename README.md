@@ -333,7 +333,7 @@ The whole Hub, from the circuit boards to the case, is designed for the JLC ecos
 Inclusia Hub is released so any festival, cinema club, school, or municipality can build, repair, and adapt its own unit:
 
 - **Hardware (schematics, PCBs, enclosure):** CERN-OHL-S-2.0
-- **Firmware:** Apache-2.0
+- **Firmware:** Apache-2.0, on GitHub: [github.com/ecoframes-inclusia/inclusia-hub-firmware](https://github.com/ecoframes-inclusia/inclusia-hub-firmware)
 - **Apps & tools:** MIT
 - **Documentation & build guides:** CC BY-SA 4.0
 - **Multilingual build videos (with audio description):** YouTube [@inclusiahub](https://www.youtube.com/@inclusiahub)
