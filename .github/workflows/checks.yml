@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
 # SPDX-License-Identifier: MIT
 #
-# Automatic checks on every push: licences (REUSE), file checksums and links between the documents.
+# Automatic checks on every push: licences (REUSE), file checksums, links between the documents and the website.
 name: Checks
 
 on:
@@ -81,3 +81,36 @@ jobs:
                       bad.append(f"{md}: missing anchor #{anchor}")
           print("\n".join(bad) or "all links fine")
           sys.exit(1 if bad else 0)
+      - name: Check links and anchors in the website pages
+        shell: python
+        run: |
+          import html, pathlib, re, sys, urllib.parse
+          pages = sorted(pathlib.Path(".").glob("*.html"))
+          ids = {p.name: set(re.findall(r'\bid="([^"]+)"', p.read_text(encoding="utf-8"))) for p in pages}
+          bad = []
+          for p in pages:
+              for link in re.findall(r'\b(?:href|src)="([^"]+)"', p.read_text(encoding="utf-8")):
+                  link = html.unescape(link)
+                  if re.match(r"^[a-z][a-z0-9+.-]*:", link, re.I):
+                      continue
+                  path, _, anchor = link.partition("#")
+                  path = urllib.parse.unquote(path)
+                  page = p.name if not path else ("index.html" if path in ("./", ".") else path)
+                  if not pathlib.Path(page).exists():
+                      bad.append(f"{p}: missing file {link}")
+                  elif anchor and anchor not in ids.get(page, set()):
+                      bad.append(f"{p}: missing anchor {link}")
+          print("\n".join(bad) or f"all links fine in {len(pages)} pages")
+          sys.exit(1 if bad else 0)
+
+  website:
+    name: Website built from the current README files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: ecoframes-inclusia/inclusia-hub-firmware
+          path: firmware-checkout
+      - name: index.html, boards.html and firmware.html match README.md of both repositories
+        run: python3 tools/make_site.py --check --firmware firmware-checkout

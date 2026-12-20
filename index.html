@@ -5,92 +5,607 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors -->
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<title>Inclusia Hub: open hardware, documents</title>
-<meta name="description" content="Open hardware of the Inclusia Hub by EcoFrames non-profit organisation: the boards, the case and their documents. Release candidate v1.0.0-rc.1, under development.">
+<!-- Built by tools/make_site.py from the README files: edit those, not this page. -->
+<title>Inclusia Hub: one screening for everyone, open hardware and firmware</title>
+<meta name="description" content="An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences.">
+<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=deff5091010037c9f70e22d28dae617db8b737fffe80354b97e132bb9dcd841d">
+<link rel="canonical" href="https://inclusia.ecoframes.gr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inclusia Hub">
+<meta property="og:title" content="Inclusia Hub: one screening for everyone, open hardware and firmware">
+<meta property="og:description" content="An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences.">
+<meta property="og:url" content="https://inclusia.ecoframes.gr/">
+<meta property="og:image" content="https://inclusia.ecoframes.gr/images/inclusia-hub-cover.jpg">
+<meta property="og:image:alt" content="Inclusia Hub, cinema accessibility, one screening for everyone: a black box with an 8-inch screen and four antennas.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root { --ink:#14213d; --muted:#4a5568; --line:#d9dee7; --bg:#ffffff; --soft:#f4f6f9; --link:#0b5cad; --warn:#fff4d6; --warnline:#b7791f; }
+:root { --ink:#14213d; --muted:#4a5568; --line:#d9dee7; --bg:#ffffff; --soft:#f4f6f9; --link:#0b5cad; --warn:#fff4d6;
+  --warnline:#b7791f; --code:#eef1f5; }
 * { box-sizing:border-box; }
+html { scroll-padding-top:4.5rem; }
 body { margin:0; font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
-a { color:var(--link); } a:focus-visible { outline:3px solid #f6ad55; outline-offset:2px; }
-.skip { position:absolute; left:-9999px; } .skip:focus { left:1rem; top:1rem; background:#fff; padding:.5rem 1rem; z-index:9; }
-header, main, footer { max-width:980px; margin:0 auto; padding:0 1.25rem; }
-header img { width:100%; height:auto; display:block; margin:1rem 0 0; }
-h1 { font-size:2rem; margin:1rem 0 .25rem; } h2 { margin-top:2.5rem; border-bottom:2px solid var(--line); padding-bottom:.3rem; }
-h3 { margin:0 0 .5rem; font-size:1.35rem; } .rc { font-weight:400; color:var(--muted); font-size:1rem; }
-.warn { background:var(--warn); border-left:6px solid var(--warnline); padding:.8rem 1rem; margin:1.25rem 0; }
-section { border:1px solid var(--line); border-radius:10px; padding:1.25rem; margin:1.25rem 0; background:var(--soft); }
+a { color:var(--link); } a:focus-visible, summary:focus-visible { outline:3px solid #f6ad55; outline-offset:2px; }
+.skip { position:absolute; left:-9999px; } .skip:focus { left:1rem; top:1rem; background:var(--bg); padding:.5rem 1rem; z-index:9; }
+.bar { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+.bar div { max-width:980px; margin:0 auto; padding:.5rem 1.25rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem 1.25rem; }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; margin-right:.5rem; }
+.bar nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
+.bar nav a { text-decoration:none; } .bar nav a:hover { text-decoration:underline; }
+.bar nav a[aria-current="page"] { color:var(--ink); font-weight:700; border-bottom:3px solid var(--link); }
+main, footer { max-width:980px; margin:0 auto; padding:0 1.25rem; }
+main img { max-width:100%; height:auto; }
+h1 { font-size:2rem; line-height:1.25; margin:1rem 0 .5rem; }
+h2 { margin-top:2.5rem; border-bottom:2px solid var(--line); padding-bottom:.3rem; line-height:1.3; }
+h3 { margin:2rem 0 .5rem; font-size:1.35rem; }
+blockquote { margin:1.25rem 0; padding:.5rem 1rem; border-left:6px solid var(--line); color:var(--muted); }
+blockquote.warn { background:var(--warn); border-left-color:var(--warnline); color:var(--ink); }
+blockquote.warn h2 { margin:.4rem 0; border:0; font-size:1.2rem; }
+.toc { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:.25rem 1.25rem .75rem; margin:1.5rem 0; }
+.toc .toc-title { font-size:1.1rem; border:0; margin:.5rem 0; }
+.toc ul { margin:0; padding-left:1.25rem; columns:2 18rem; column-gap:2.5rem; }
+.toc li { break-inside:avoid; }
+.table { overflow-x:auto; margin:1rem 0; }
+table { border-collapse:collapse; } th, td { border:1px solid var(--line); padding:.35rem .7rem; text-align:left; vertical-align:top; }
+th { background:var(--soft); }
+code { background:var(--code); padding:.1rem .3rem; border-radius:4px; font-size:.9em; }
+pre { background:var(--code); padding:.8rem 1rem; border-radius:8px; overflow-x:auto; line-height:1.45; }
+pre code { padding:0; background:none; }
+hr { border:0; border-top:1px solid var(--line); margin:2rem 0; }
+.lead { font-size:1.05rem; }
+.warnbox { background:var(--warn); border-left:6px solid var(--warnline); padding:.8rem 1rem; margin:1.25rem 0; }
+section.board { border:1px solid var(--line); border-radius:10px; padding:1.25rem; margin:1.25rem 0; background:var(--soft); }
+section.board h3 { margin-top:0; } .rc { font-weight:400; color:var(--muted); font-size:1rem; }
 ul.docs { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; padding:0; list-style:none; }
 .rev { color:var(--muted); font-size:.9rem; }
 figure { margin:1rem 0 0; } figure img { width:100%; height:auto; background:#fff; border-radius:6px; }
 figcaption { color:var(--muted); font-size:.95rem; }
 footer { border-top:1px solid var(--line); margin-top:3rem; padding-bottom:2rem; color:var(--muted); font-size:.95rem; }
-@media (prefers-color-scheme: dark) { :root { --ink:#e8edf5; --muted:#b4bfcf; --line:#3a4557; --bg:#10151f; --soft:#18202d; --link:#8cc4ff; --warn:#3a2f12; --warnline:#f6c453; } }
+@media (prefers-color-scheme: dark) { :root { --ink:#e8edf5; --muted:#b4bfcf; --line:#3a4557; --bg:#10151f; --soft:#18202d;
+  --link:#8cc4ff; --warn:#3a2f12; --warnline:#f6c453; --code:#1f2937; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the boards</a>
-<header>
-<img src="images/inclusia-hub-cover.jpg" alt="Inclusia Hub, cinema accessibility, one screening for everyone. A black box with an 8-inch screen showing live sound levels for 16 channels and four upright antennas.">
-<h1>Inclusia Hub: open hardware</h1>
-<p>The boards, the case and their documents. Every document opens in your browser. By <a href="https://ecoframes.gr">EcoFrames non-profit organisation</a>, Greece.
-Source files and history: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware">inclusia-hub-hardware on GitHub</a>.</p>
-<div class="warn" role="note"><strong>Project under development.</strong> All boards are release candidates (v1.0.0-rc.1). None has been delivered. None is CE-marked or certified.
-The Hub runs on 12–24 V DC from an external, certified power adapter; no board takes mains voltage. Never connect mains voltage to any board or relay.</div>
-</header>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div><a class="brand" href="./">Inclusia Hub</a>
+<nav aria-label="Website"><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="boards.html">Boards and documents</a></li><li><a href="firmware.html">Firmware</a></li><li><a href="./#how-to-order">How to order</a></li><li><a href="https://github.com/ecoframes-inclusia">GitHub</a></li><li><a href="https://oshwlab.com/info765/project_vvfmarmk">Spark project page</a></li><li><a href="https://www.youtube.com/@inclusiahub">Videos</a></li></ul></nav></div></header>
 <main id="main">
-<h2>The boards</h2>
-<section aria-labelledby="power-board"><h3 id="power-board">Power Board <span class="rc">v1.0.0-rc.1</span></h3>
+<p align="center"><img src="images/inclusia-hub-cover.jpg" alt="Inclusia Hub, cinema accessibility, one screening for everyone. A black box with an 8-inch screen showing live sound levels for 16 channels and four upright antennas. Six icons on the right: smartphone, headphones, hearing, subtitles, audio description and braille." width="100%"></p>
+<h1 id="inclusia-hub-open-hardware">Inclusia Hub: open hardware</h1>
+<p><strong>An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences. The idea was field-tested over 10 days at the 12th Peloponnisos International Documentary Film Festival across 137 films for a hall of up to 250 people. A world first: one open-source box in the projection booth that serves every audience in the same screening and runs the hall too.</strong></p>
+<p>By <a href="https://ecoframes.gr" rel="nofollow">EcoFrames non-profit organisation</a>, Greece. Made for EasyEDA Spark 2026.</p>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=hlHL67SGR10&amp;list=PLKTj6hUsmWjo" rel="nofollow">Inclusia Hub: one screening, for every person</a> (6:43), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.</p>
+<blockquote class="warn">
+<h2 id="warning-project-under-development-release-candidates-not-yet-delivered">WARNING: project under development. Release candidates, not yet delivered</h2>
+<p>This project is <strong>under development</strong>. Files, documents and numbers can still change.
+All six boards are <strong>release candidates (v1.0.0-rc.1)</strong>. The six boards were ordered from the board maker on or before 18 December 2026;
+the Motherboard is a release candidate v1.0.0-rc.1, under development; its documents are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/motherboard"><code>motherboard/</code></a> and its order files are still to come. <strong>None has been delivered. None is CE-marked or
+certified.</strong> The Hub runs on 12–24 V DC from an external, certified power adapter (24 V recommended); no board takes mains voltage. Never connect mains voltage to any board or relay.
+We make no claim of Bluetooth or Auracast certification. You use these files at your own risk (see the licence).</p>
+</blockquote>
+<nav class="toc" aria-label="On this page"><h2 class="toc-title">On this page</h2><ul><li><a href="#at-a-glance">At a Glance</a></li><li><a href="#a-world-first-one-screening-for-everyone">A World First: One Screening for Everyone</a></li><li><a href="#the-problem-why-separate-screeningsand-standard-dcpsleave-people-out">The Problem: Why Separate Screenings—and Standard DCPs—Leave People Out</a></li><li><a href="#who-benefits">Who Benefits</a></li><li><a href="#where-it-works">Where It Works</a></li><li><a href="#how-a-screening-runs">How a Screening Runs</a></li><li><a href="#system-architecture">System Architecture</a></li><li><a href="#design-details-modular-hardware-designed-in-easyeda-pro">Design Details: Modular Hardware (Designed in EasyEDA Pro)</a></li><li><a href="#field-test-12th-peloponnisos-international-documentary-film-festival">Field Test: 12th Peloponnisos International Documentary Film Festival</a></li><li><a href="#how-we-used-ai-and-how-we-check-it">How We Used AI, and How We Check It</a></li><li><a href="#manufacturing-the-jlc-ecosystem-rev-1-for-spark-2026">Manufacturing: The JLC Ecosystem (Rev 1, for Spark 2026)</a></li><li><a href="#how-to-join">How to Join</a></li><li><a href="#open-source-replicability--licence">Open Source, Replicability &amp; Licence</a></li><li><a href="#what-each-board-folder-holds">What each board folder holds</a></li><li><a href="#licences">Licences</a></li><li><a href="#easyeda">EasyEDA</a></li><li><a href="#related">Related</a></li><li><a href="#help-and-contact">Help and contact</a></li></ul></nav>
+<h2 id="at-a-glance">At a Glance</h2>
+<ul>
+<li>
+<strong>What it is:</strong> one open-source box in the projection booth. The film plays once; every person chooses their own audio or subtitle version on their own smartphone, Auracast™-ready earbuds or hearing aids, at their own volume and in sync with the picture.</li>
+<li>
+<strong>Who it serves:</strong> blind and low-vision, Deaf and hard-of-hearing, Deafblind, neurodivergent, multilingual and older audience members, all in the same screening.</li>
+<li>
+<strong>Measured on the prototype:</strong> 4 sound versions at once from one ESP32-S31 radio, in 2 Bluetooth® LE Audio broadcasts; audio within about 20 ms of the hall sound (bench test).</li>
+<li>
+<strong>Designed for Spark 2026:</strong> custom boards in EasyEDA Pro for <strong>JLCPCB</strong> factory assembly (<strong>PCBA</strong>) with <strong>LCSC</strong> parts, all at v1.0.0-rc.1 (release candidate 1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (<strong>JLCCNC</strong>). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.</li>
+<li>
+<strong>Open source:</strong> hardware under CERN-OHL-S-2.0. Each board folder in this repository holds its product brief, schematic PDF, 3D model and order files.</li>
+<li>
+<strong>Follow the project:</strong> <a href="https://www.youtube.com/@inclusiahub" rel="nofollow">YouTube @inclusiahub</a>
+</li>
+</ul>
+<h2 id="a-world-first-one-screening-for-everyone">A World First: One Screening for Everyone</h2>
+<p>We compared the Hub with the cinema accessibility systems on the market and with open-source and research projects. Each part exists somewhere on its own, but no other system brings them together. The Inclusia Hub is the world's first open-source hardware that serves every audience in the same screening, from one box in the projection booth. What makes it one of a kind:</p>
+<ul>
+<li>
+<strong>Every audience in the same screening.</strong> Systems on the market each serve one or two needs: caption or description receivers on loan, smartphone apps for description and subtitles, Wi-Fi listening servers, or Auracast™ assistive listening. The Hub serves all of them at once: up to 16 sound versions to smartphones, 8 named broadcasts for earbuds and hearing aids, subtitles on smartphones, braille displays and the big screen, and the hall speakers.</li>
+<li>
+<strong>Deafblind audience members are included.</strong> Subtitles and description text go line by line to refreshable braille displays. We found no cinema system designed for this.</li>
+<li>
+<strong>It runs the hall too.</strong> The same box fades the house lights slowly, controls the projector and takes the venue's fire-alarm input. We found no cinema accessibility system that does this.</li>
+<li>
+<strong>Open, low-cost and off-grid.</strong> Open-source hardware under CERN-OHL-S-2.0, built on low-cost ESP32 chips, running on 12–24 V DC from a battery or solar system. Festivals, cinema clubs, schools and solar cinemas can build, repair and adapt it. We found no other cinema accessibility hardware that is open source or runs off-grid.</li>
+<li>
+<strong>Tested at a real festival.</strong> The development prototype served 137 films over 10 days in a hall of up to 250 people.</li>
+</ul>
+<h2 id="the-problem-why-separate-screeningsand-standard-dcpsleave-people-out">The Problem: Why Separate Screenings—and Standard DCPs—Leave People Out</h2>
+<p>Worldwide, <strong>1 in 6 people</strong> (about 1.3 billion) live with a significant disability (<a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health" rel="nofollow">WHO</a>), including about <strong>430 million</strong> with disabling hearing loss (<a href="https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss" rel="nofollow">WHO</a>) and <strong>338 million</strong> who are blind or have moderate-to-severe vision impairment (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7820390/" rel="nofollow">Lancet Global Health</a>). Under <a href="https://www.un.org/development/desa/disabilities/convention-on-the-rights-of-persons-with-disabilities/article-30-participation-in-cultural-life-recreation-leisure-and-sport.html" rel="nofollow">Article 30 of the UN Convention on the Rights of Persons with Disabilities</a> (ratified by Greece under Law 4074/2012), cultural activities and films must be accessible—yet accessible screenings remain rare, and usually serve only one group at a time.</p>
+<p>Even in commercial cinemas, the standard Digital Cinema Package (DCP) carries at most two fixed assistive audio channels (one for hearing-impaired audio, one for audio description) and closed captions for special seat displays or caption glasses. It has no way to send several dubbed languages, plain-language or children's versions, spoken subtitles, or braille feeds to people's own devices.</p>
+<p>Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs with these assistive channels filled—or DCPs at all. The access systems on the market each solve only one part of this, so a venue that wants to serve every audience has to combine several of them, and many still depend on borrowed receivers.</p>
+<p><img src="images/missing-tools-1row-white.png" alt="Eight accessibility tools, each crossed out with a red X: no SDH subtitles, no audio description, no link to hearing aids, no devices to borrow, no dubbing in your language, no subtitles read aloud, no easier version, no volume of your own" loading="lazy"></p>
+<p><strong>Inclusia Hub solves this from the projection booth.</strong> The film plays <strong>once</strong> for the whole hall. Every person sits wherever they want with friends and family, picks the audio or subtitle version they need on their own smartphone or Bluetooth® LE Audio earbuds and hearing aids (Auracast™-ready), and listens at their own volume, in sync with the picture.</p>
+<hr>
+<h2 id="who-benefits">Who Benefits</h2>
+<ul>
+<li>
+<strong>Blind and low-vision people:</strong> audio description in their own headphones, through the app or over the hall speakers; dubbing; and a listener app that works with Android TalkBack and has a high-contrast mode (≥ 7:1).</li>
+<li>
+<strong>Deafblind people:</strong> subtitles and description text, line by line, on a <strong>refreshable braille display</strong> through Android's TalkBack.</li>
+<li>
+<strong>Deaf and hard-of-hearing people:</strong> SDH subtitles on the big screen or on their smartphone; a clearer "clean audio" dialogue mix; mono downmix for single-sided hearing; personal volume; and Bluetooth® LE Audio broadcasts designed for Auracast™-ready hearing aids and cochlear-implant sound processors.</li>
+<li>
+<strong>Older people and people with dyslexia:</strong> spoken subtitles read aloud in the ear, dubbing, large-print subtitles on the smartphone, and clearer dialogue.</li>
+<li>
+<strong>People with intellectual or learning disabilities:</strong> an easy-to-understand version in plain language with shorter sentences, slower delivery, and simplified audio description based on European easy-to-read guidelines.</li>
+<li>
+<strong>Neurodivergent people and people with sensory sensitivity, photosensitivity or epilepsy:</strong> personal volume in headphones (allowing a quieter hall), house lights that only fade slowly, never in steps or flashes, a calm dark app screen with no blinking elements, and freedom to step out and return while keeping the audio playing.</li>
+<li>
+<strong>People who speak another language, children and families:</strong> the original sound alongside dubbed tracks (up to 16 sound versions per film; our demo film has 13 versions in 10 languages), bilingual subtitles, and simplified children's dubs.</li>
+</ul>
+<blockquote>
+<p>“I was incredibly moved … It brought me to tears.”</p>
+<p>— <strong>Nikos Zoiopoulos</strong>, director of the film <em>Mato</em>, after its accessible screening at the 12th Peloponnisos International Documentary Film Festival. Translated from Greek.</p>
+</blockquote>
+<p><img src="images/people-strip.jpg" alt="Audience members with headphones: headphones handed out before the film; two people with headphones on before the film starts; applause in the hall" loading="lazy"></p>
+<h2 id="where-it-works">Where It Works</h2>
+<ul>
+<li>
+<strong>Film festivals:</strong> makes every film in the programme accessible rather than a handful of one-off screenings, while keeping the director's original mix in the hall.</li>
+<li>
+<strong>Small cinemas, cinema clubs, and municipal halls:</strong> portable, open-source accessibility with no fixed transmitters, no loan receivers to charge, and local track preparation without waiting on distributors.</li>
+<li>
+<strong>Open-air, mobile, and solar cinemas:</strong> runs on 12–24 V DC from a battery or solar system (such as EcoFrames' Solar Cinema van), giving outdoor audiences clear dialogue over wind and traffic—with far more channels than 2–3 channel "silent cinema" rentals.</li>
+<li>
+<strong>Schools and special-education units:</strong> one portable box lets an entire mixed-needs class share the same film from a teacher's laptop.</li>
+<li>
+<strong>Theatres, conferences, museums, and Q&amp;A sessions:</strong> balanced XLR inputs let the hub broadcast live audio description, live interpretation, or exhibition audio straight to audience earbuds and hearing aids.</li>
+</ul>
+<hr>
+<h2 id="how-a-screening-runs">How a Screening Runs</h2>
+<ol>
+<li>
+<strong>Prepare the master file:</strong> each film arrives as one Matroska (MKV) file that carries every access version side by side—up to 16 audio tracks in any common codec (resampled to 48 kHz by the player) or a single 16-channel, 24-bit master track—with audio description, dubs, easy-language and children's versions, spoken subtitles, and a clean-audio dialogue mix as separate versions, plus SRT, WebVTT or ASS subtitles and an audio-description script for screen readers. Each track is tagged with its language and role (e.g. "EL - AD"), mastered to −27 LUFS.</li>
+<li>
+<strong>Connect &amp; check:</strong> connect the laptop (USB), hall sound (XLR), power (12–24 V DC), and optionally DMX lights and projector. Show Player verifies all tracks while the hub's routing test checks every audio path before doors open.</li>
+<li>
+<strong>Open the doors:</strong> audience members scan a QR code in EcoFrames Listen over the venue's 5 GHz Wi-Fi, or select a named broadcast directly on Auracast™-ready earbuds or hearing aids.</li>
+<li>
+<strong>Live show:</strong> the operator starts playback, and the house lights fade slowly at the start and end of the film, controlled by the Show Player or by the Hub over DMX512 and smart-home systems. The hub routes the main mix (or an AD/dub mix) to the hall speakers while broadcasting every other track and subtitle sync in real time, displaying live meters, silence detection, and transmitter health on the 8" screen or a remote browser.</li>
+<li>
+<strong>After the show:</strong> house lights fade back up and the hub saves the session log to microSD.</li>
+</ol>
+<hr>
+<h2 id="system-architecture">System Architecture</h2>
+<p><img src="images/inclusia-hub-block-diagram.png" alt="Block diagram of the Inclusia Hub. In: a laptop running the Show Player sends the film and 16 audio tracks over USB to the Motherboard; the cinema sound system sends 3 XLR inputs, at mic or line level, to the Audio IN Card; two 12–24 V DC inputs feed the Power Board, which powers the Motherboard with 5 V and 12 V rails. Inside the Hub, the Motherboard with its central ESP32-P4 runs the live routing matrix, any input to any output, and controls the 7 card slots; it works both ways with the P4 Card screen variant (slot S3, 8-inch touch screen) and the P4 Card encoder variant (slot S4, two ESP32-P4, Opus). Out: the S31 Cards send Bluetooth LE Audio to earbuds, hearing aids and implants; Ethernet sends Opus audio and subtitles through the venue's 5 GHz Wi-Fi access point to smartphones, with no internal Wi-Fi radio; the Audio OUT Card sends 8 XLR outputs to the cinema sound processor, a mixer or amplifiers; the HALL Board works both ways with the house lights, the projector and the fire alarm through DMX512, RS-232, relays and a fire-alarm input." loading="lazy"></p>
+<p><em>Block diagram of the Inclusia Hub: what comes in, the boards inside, and what goes out to every person and the hall. Green: audio in. Blue: audio and data out. Amber: hall and booth control. Red: power.</em></p>
+<h3 id="software-ecosystem">Software Ecosystem</h3>
+<p><img src="images/software.jpg" alt="Software: the Show Player on a laptop (Inclusia on air with live USB levels, holding slide and sound check), the hub's 8-inch screen with live levels for 16 channels, and the EcoFrames Listen Android app on three smartphones (start, choosing the film sound, captions)" loading="lazy"></p>
+<ul>
+<li>
+<strong>Show Player (laptop):</strong> our open-source professional screening solution: playlists with timed starts and end actions; pre-show checks of every film and track (e.g. a programme that promises audio description but a file without it); crash-safe resume; 16-channel, 24-bit USB audio to the hub; picture-to-sound sync with projector-lag compensation; captions and spoken subtitles to smartphones; programme import; conversion of unencrypted DCPs before the show day; and lighting control via OSC, sACN, Art-Net, USB-DMX (ENTTEC DMX USB Pro), Shelly, Home Assistant or a Hue bridge.</li>
+<li>
+<strong>Hub Screen &amp; Web UI:</strong> live 16-channel level meters, stream health, QR codes, and booth control on the 8" screen or remotely from any browser.</li>
+<li>
+<strong>EcoFrames Listen (Android):</strong> our open-source listener app; joins the venue's 5 GHz Wi-Fi via QR code; works with wired headphones (lowest delay), and screen readers (TalkBack), which can also drive a braille display; keeps audio playing with the screen locked; and provides fine sync adjustment, a dark "Cinema" theme and a high-contrast theme (text at least 7:1).</li>
+</ul>
+<hr>
+<h2 id="design-details-modular-hardware-designed-in-easyeda-pro">Design Details: Modular Hardware (Designed in EasyEDA Pro)</h2>
+<p><img src="images/inclusia-hub-case.jpg" alt="Three views of the Inclusia Hub in a row, on white. Left: the black case without its back panel. Six green circuit cards stand upright on the Motherboard, next to a beige fan. Middle: the parts of the Hub float apart, with labels for seven boards: S31 Cards, P4 Cards, Audio OUT Card, Audio IN Card, HALL Board, Motherboard and Power Board. Around them are the front panel with the screen, the top cover, two side walls, the base plate and the back panel. Right: the closed case from behind, with four upright black antennas, twelve round silver audio sockets in two rows, and below them the network, USB-C, power and serial connectors." loading="lazy"></p>
+<p><em>The Inclusia Hub, shown from its design files: open from behind, exploded view, and closed from behind.</em></p>
+<p>Every circuit board in the Hub is a custom EasyEDA Pro design. The boards sit in a compact CNC-machined aluminium case (<strong>JLCCNC</strong>) with an 8" front touch screen, lid buttons, and rear XLR, control and antenna connectors; the finned side wall is the Power Board's heatsink, the airflow is checked with CFD, and the internal brackets are 3D-printed (<strong>JLC3DP</strong>). At the centre, the <strong>ESP32-P4 Motherboard</strong> (8 layers) runs the live routing matrix and controls seven plug-in card slots. The whole Hub runs on microcontrollers rather than Linux processors, so a restart during a screening is short: on the bench a radio chip was back on air in under 2 s and the encoder in about 2–5 s.</p>
+<p><strong>Key Specifications of the Whole Hub</strong></p>
+<ul>
+<li>
+<strong>USB audio input:</strong> up to 16 channels, 48 kHz, USB 2.0 High-Speed (USB Audio Class 2, driverless on Windows, macOS, and Linux; hub acts as master clock).</li>
+<li>
+<strong>Audio routing:</strong> live matrix routing any input to any broadcast, smartphone stream, hall output, or local monitor, with mono downmix for single-sided hearing.</li>
+<li>
+<strong>Versions per film:</strong> each film can carry 16 versions: 8 as Bluetooth® LE Audio broadcasts and all 16 to smartphones.</li>
+<li>
+<strong>Sync:</strong> every output—hall speakers, Auracast™-ready earbuds and hearing aids, and smartphones—plays to one shared presentation time, so the Bluetooth and Wi-Fi delays are buffered and absorbed instead of heard.</li>
+<li>
+<strong>Ethernet (RJ45):</strong> the smartphone streams leave the Hub over wired Ethernet to the venue's 5 GHz Wi-Fi AP (no internal Wi-Fi radio).</li>
+<li>
+<strong>Operator interface:</strong> 8" front touch screen, remote browser UI, HTTP control API, local stream monitoring, and microSD storage for show profiles and logs.</li>
+<li>
+<strong>Live-show resilience:</strong> continuous silence transmission if the laptop sleeps or USB disconnects; watchdogs and persistent broadcast names/IDs across reboots; confirmation lock against accidental mid-film restarts; rollback-capable frozen festival firmware images.</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=qJ97qKoPXL4&amp;list=PLKTj6hUsmWjo" rel="nofollow"><img src="images/meet-the-seven-boards.gif" alt="Moving preview of the video Meet the seven boards: the closed Inclusia Hub with its four antennas opens, the cards rise out of their slots and every part floats apart, ending on an exploded view of the whole Hub. Opens the video on YouTube." loading="lazy"></a></p>
+<p><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=qJ97qKoPXL4&amp;list=PLKTj6hUsmWjo" rel="nofollow">Meet the seven boards</a> (2:44), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in the same 14 languages as the main video, each also with audio description. Captions in 25 languages.</p>
+<h3 id="power-board-v100-rc1">Power Board v1.0.0-rc.1</h3>
+<p><strong>Key Specifications</strong></p>
+<ul>
+<li>A safeguard for uninterrupted screenings, built to professional broadcast-equipment practice</li>
+<li>Dual redundant 12–24 V DC inputs, with ride-through capacitors</li>
+<li>Protected rails of 5 V / 5 A and 12 V / 1 A continuous, with eFuse isolation per card, designed so that a fault on one card does not stop the show</li>
+<li>24 V / 60 W adapter recommended</li>
+</ul>
 <p>The Power Board gives every board in the Inclusia Hub clean, protected power. If a card has a short circuit, only that card is switched off and the rest of the Hub keeps playing (calculated).</p>
-<ul class="docs"><li><a href="power-board/docs/INC-PWR-PB_r1.3_EN.pdf">Product brief</a> <span class="rev">r1.3, PDF</span></li><li><a href="power-board/docs/INC-PWR-DS_r1.6_EN.pdf">Datasheet</a> <span class="rev">r1.6, PDF</span></li><li><a href="power-board/docs/INC-PWR-AR_r1.4_EN.pdf">Design report</a> <span class="rev">r1.4, PDF</span></li><li><a href="power-board/docs/INC-PWR-TP_r1.8_EN.pdf">Test plan</a> <span class="rev">r1.8, PDF</span></li><li><a href="power-board/docs/INC-PWR-BG_r1.5_EN.pdf">Build guide</a> <span class="rev">r1.5, PDF</span></li><li><a href="power-board/schematic/Inclusia_Power_Board_v1.0.0-rc.1_SCH.pdf">Schematic</a> <span class="rev">PDF</span></li><li><a href="power-board/3d/Inclusia_Power_Board_v1.0.0-rc.1_STEP.zip">3D model</a> <span class="rev">STEP in a zip, 11.0 MB</span></li></ul>
-<p>Order files, as ordered: <a href="power-board/manufacturing/Inclusia_Power_Board_v1.0.0-rc.1_BOM.csv">CSV BOM</a>, <a href="power-board/manufacturing/Inclusia_Power_Board_v1.0.0-rc.1_CPL.csv">CSV CPL</a>, <a href="power-board/manufacturing/Inclusia_Power_Board_v1.0.0-rc.1_GERBER.zip">Gerber</a>.</p><p>Ready for JLCPCB assembly, one format for every board: <a href="power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a>, <a href="power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a> (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware#how-to-order">how to order</a>).</p>
-<p><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/power-board">All files of the Power Board on GitHub</a></p>
-<figure><img src="images/power-board.jpg" alt="Two labelled views of the Power Board, a square green circuit board, 100 by 100 millimetres, side by side on white. Left: the board from above at an angle, with a long black 40-pin socket along the front edge, two small black power connectors and a white button connector on the neighbouring left edge, and silver capacitors at the back. Right: the top side, straight down. Thin lines link labels to the parts: &quot;Two 12–24 V inputs&quot; at the two black connectors at the upper left; &quot;Front button and its light&quot; at the white connector on the left edge; &quot;12 V converter&quot; at the lower left; &quot;5 V converter&quot; at the large square inductor in the upper half; &quot;Eight 5 V outputs, each with its own electronic fuse&quot; at a band of eight identical circuits across the middle; &quot;Socket to the Motherboard&quot; at the bottom edge." loading="lazy"><figcaption>Power Board v1.0.0-rc.1, shown from its order files.</figcaption></figure></section><section aria-labelledby="hall-board"><h3 id="hall-board">HALL Board <span class="rc">v1.0.0-rc.1</span></h3>
+<ul>
+<li>Board: 100 × 100 mm, <strong>4 layers</strong>, <strong>lead-free HASL</strong>, <strong>JLCPCB PCBA</strong>; mounts on the finned aluminium side wall of the case; one 2 × 20 header carries all power rails and control lines to the Motherboard</li>
+<li>Each DC input has a 7 A fuse, a 36 V surge-protection diode and an ideal-diode controller (TI LM74800-Q1): safe against reversed polarity and back-feed, without a diode's voltage loss</li>
+<li>5 V rail: TI LM61460-Q1 buck converter for the Motherboard and the P4, S31 and audio cards; both inputs switch off if the rail rises to about 5.6 V</li>
+<li>12 V rail: TI TPS552872-Q1 buck-boost converter that holds 12.0 V from any 12–24 V input, for the analogue audio cards and the fan</li>
+<li>The two converters switch in step at about 400 kHz: no beat tones, and the switching noise stays far above the audio band</li>
+<li>Ride-through: three 470 µF capacitors keep the Hub running for about 16 ms on a 24 V adapter at typical load, about 11 ms when busy and 1.2–2.1 ms on 12 V (simulated)</li>
+<li>9 outputs, each with its own electronic fuse (TI TPS259470A), current limit, over-voltage cut-off and fault flag, for the Motherboard, the card slots, the 8-inch screen, a USB port, the audio cards and the fan</li>
+<li>Lid power button with a latch, standby regulator and power-on reset; the Hub reads port faults, card presence and 4 temperature sensors, and can switch any output off</li>
+<li>Cooling: a 0.8 mm gap pad to the finned side wall, six heatsinks and a 92 mm fan, checked with CFD simulation</li>
+<li>Design checks: 305 automated checks; a mutation test caught 8 of 8 deliberate faults; schematic matches the expected netlist (421 parts, 207 nets); 0 DRC errors; the order Gerbers show 0 opens and 0 shorts; simulated with full Motherboard loads (phase margin at least 41.8° on 5 V and 68.9° on 12 V); input filter stable with a 16.1 dB margin</li>
+</ul>
+<p><strong>Documents:</strong> <a href="power-board/docs/INC-PWR-PB_r1.3_EN.pdf">product brief</a>, <a href="power-board/docs/INC-PWR-DS_r1.6_EN.pdf">datasheet</a>, <a href="power-board/docs/INC-PWR-AR_r1.4_EN.pdf">design report</a>, <a href="power-board/docs/INC-PWR-TP_r1.8_EN.pdf">test plan</a>, <a href="power-board/docs/INC-PWR-BG_r1.5_EN.pdf">build guide</a>, <a href="power-board/schematic/Inclusia_Power_Board_v1.0.0-rc.1_SCH.pdf">schematic</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/power-board/3d">3D model</a> (STEP in a zip). Order files (Gerber, BOM, placement) are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/power-board/manufacturing"><code>power-board/manufacturing/</code></a>.</p>
+<p><img src="images/power-board.jpg" alt="Two labelled views of the Power Board, a square green circuit board, 100 by 100 millimetres, side by side on white. Left: the board from above at an angle, with a long black 40-pin socket along the front edge, two small black power connectors and a white button connector on the neighbouring left edge, and silver capacitors at the back. Right: the top side, straight down. Thin lines link labels to the parts: &quot;Two 12–24 V inputs&quot; at the two black connectors at the upper left; &quot;Front button and its light&quot; at the white connector on the left edge; &quot;12 V converter&quot; at the lower left; &quot;5 V converter&quot; at the large square inductor in the upper half; &quot;Eight 5 V outputs, each with its own electronic fuse&quot; at a band of eight identical circuits across the middle; &quot;Socket to the Motherboard&quot; at the bottom edge." loading="lazy"></p>
+<p><em>Power Board v1.0.0-rc.1, shown from its order files.</em></p>
+<h3 id="hall-board-v100-rc1">HALL Board v1.0.0-rc.1</h3>
+<p><strong>Key Specifications</strong></p>
+<ul>
+<li>Isolated DMX512 for the house lights (XLR-5) and RS-232 for the projector (DE-9)</li>
+<li>2 relays for control signals, for example a "show running" lamp</li>
+<li>2 contact inputs, one of them for the venue's fire alarm</li>
+</ul>
 <p>The HALL Board links the Inclusia Hub to the cinema hall and brings its power in. It lets the Hub dim and raise the house lights with the film and talk to the projector. It also lets the Hub react to the venue's fire alarm, so that everyone in the hall is told at once, including people listening on headphones and Deaf and hard-of-hearing people.</p>
-<ul class="docs"><li><a href="hall-board/docs/INC-HALL-PB_r1.7_EN.pdf">Product brief</a> <span class="rev">r1.7, PDF</span></li><li><a href="hall-board/docs/INC-HALL-DS_r1.9_EN.pdf">Datasheet</a> <span class="rev">r1.9, PDF</span></li><li><a href="hall-board/docs/INC-HALL-AR_r1.7_EN.pdf">Design report</a> <span class="rev">r1.7, PDF</span></li><li><a href="hall-board/docs/INC-HALL-TP_r1.9_EN.pdf">Test plan</a> <span class="rev">r1.9, PDF</span></li><li><a href="hall-board/docs/INC-HALL-BG_r1.9_EN.pdf">Build guide</a> <span class="rev">r1.9, PDF</span></li><li><a href="hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.1_SCH.pdf">Schematic</a> <span class="rev">PDF</span></li><li><a href="hall-board/3d/Inclusia_HALL_Board_v1.0.0-rc.1_STEP.zip">3D model</a> <span class="rev">STEP in a zip, 10.1 MB</span></li></ul>
-<p>Order files, as ordered: <a href="hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.1_BOM.csv">CSV BOM</a>, <a href="hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.1_CPL.csv">CSV CPL</a>, <a href="hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.1_GERBER.zip">Gerber</a>.</p><p>Ready for JLCPCB assembly, one format for every board: <a href="hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a>, <a href="hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a> (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware#how-to-order">how to order</a>).</p>
-<p><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board">All files of the HALL Board on GitHub</a></p>
-<figure><img src="images/hall-board.jpg" alt="Four labelled views of the HALL Board, a green circuit board 104.6 by 56.3 millimetres, in a row on white, each with a title and a short caption. 1. Top side, seen from above. Thin lines link labels to the connectors: &quot;DMX512 out, venue lights&quot; at a white 3-pin connector at the lower left; &quot;RS-232, projector&quot; at a black 10-pin box header; &quot;To Power Board, inputs 1 and 2&quot; at two black 2-pin power connectors on the right. 2. Power and venue connectors, an angled view of the connector edge. Labels: &quot;Input 2, USB-C PD&quot; at the USB-C socket on a tab of the board; &quot;Input 1, 12–24 V&quot; at the black round power jack; &quot;Contact inputs, e.g. fire alarm&quot; at a green 4-pin terminal block; &quot;Relay contacts&quot; at a green 6-pin terminal header. 3. The board from the front, showing the two white relays, the two green terminal blocks, the 10-pin box header, a white 3-pin connector and small chips. The caption says the relays switch venue signals such as a &quot;show running&quot; lamp, at extra-low voltage only. 4. The underside: no other parts, three narrow isolation slots cut through the board (one thin black slot under the DMX isolator, two short grey ones), a QR code, the EcoFrames leaf logo and a black 2 x 8 socket, labelled &quot;To motherboard&quot;." loading="lazy"><figcaption>HALL Board v1.0.0-rc.1, shown from its order files. The contact inputs work alongside the venue's own fire safety and never replace it.</figcaption></figure></section><section aria-labelledby="s31-card"><h3 id="s31-card">S31 Card <span class="rc">v1.0.0-rc.1</span></h3>
+<ul>
+<li>Board: 104.6 × 56.3 mm, <strong>4 layers</strong>, <strong>ENIG</strong>, 113 parts assembled on both sides (<strong>JLCPCB PCBA</strong>); sits 11.04 mm above the Motherboard and joins it through one 2 × 8 socket</li>
+<li>DMX512 isolation: the isolator chip is rated 5 kVrms for one minute; the rating belongs to the chip, not to the board</li>
+<li>Each contact input takes a volt-free contact or an isolated 5–24 V signal</li>
+<li>The relays switch control signals only (max. 30 V DC, 1 A); never connect 230 V mains</li>
+<li>Designed to react to the fire alarm within about half a second: mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it</li>
+<li>Power entry: a 12–24 V barrel jack, or a USB-C charger of 60 W or more (calculated)</li>
+<li>With a 24 V adapter, a plugged-in USB-C charger stays ready as a live backup</li>
+<li>No processor and no software on the board: the Hub's main processor runs everything</li>
+</ul>
+<p><strong>Documents:</strong> <a href="hall-board/docs/INC-HALL-PB_r1.7_EN.pdf">product brief</a>, <a href="hall-board/docs/INC-HALL-DS_r1.9_EN.pdf">datasheet</a>, <a href="hall-board/docs/INC-HALL-AR_r1.7_EN.pdf">design report</a>, <a href="hall-board/docs/INC-HALL-TP_r1.9_EN.pdf">test plan</a>, <a href="hall-board/docs/INC-HALL-BG_r1.9_EN.pdf">build guide</a>, <a href="hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.1_SCH.pdf">schematic</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board/3d">3D model</a> (STEP in a zip). Order files (Gerber, BOM, placement) are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board/manufacturing"><code>hall-board/manufacturing/</code></a>.</p>
+<p><img src="images/hall-board.jpg" alt="Four labelled views of the HALL Board, a green circuit board 104.6 by 56.3 millimetres, in a row on white, each with a title and a short caption. 1. Top side, seen from above. Thin lines link labels to the connectors: &quot;DMX512 out, venue lights&quot; at a white 3-pin connector at the lower left; &quot;RS-232, projector&quot; at a black 10-pin box header; &quot;To Power Board, inputs 1 and 2&quot; at two black 2-pin power connectors on the right. 2. Power and venue connectors, an angled view of the connector edge. Labels: &quot;Input 2, USB-C PD&quot; at the USB-C socket on a tab of the board; &quot;Input 1, 12–24 V&quot; at the black round power jack; &quot;Contact inputs, e.g. fire alarm&quot; at a green 4-pin terminal block; &quot;Relay contacts&quot; at a green 6-pin terminal header. 3. The board from the front, showing the two white relays, the two green terminal blocks, the 10-pin box header, a white 3-pin connector and small chips. The caption says the relays switch venue signals such as a &quot;show running&quot; lamp, at extra-low voltage only. 4. The underside: no other parts, three narrow isolation slots cut through the board (one thin black slot under the DMX isolator, two short grey ones), a QR code, the EcoFrames leaf logo and a black 2 x 8 socket, labelled &quot;To motherboard&quot;." loading="lazy"></p>
+<p><em>HALL Board v1.0.0-rc.1, shown from its order files. The contact inputs work alongside the venue's own fire safety and never replace it.</em></p>
+<h3 id="s31-card-v100-rc1">S31 Card v1.0.0-rc.1</h3>
+<p><strong>Key Specifications</strong></p>
+<ul>
+<li>Bluetooth® LE Audio broadcast for Auracast™-ready receivers: <strong>8 named broadcasts with the standard two S31 Cards (calculated); more S31 Cards add more</strong>
+</li>
+<li>2 named broadcasts per ESP32-S31, 2 S31 modules per S31 Card, LC3 24 kHz mono, individual QR codes</li>
+<li>Measured on the prototype (ESP32 development boards): 4 versions as Bluetooth® LE Audio broadcasts at the same time (international mix, Greek dub, audio description, children's version) from a single ESP32-S31 radio, in 2 broadcasts with 2 versions each</li>
+</ul>
 <p>The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to the audience's own earbuds, hearing aids and smartphones, so that each person chooses their own language or the audio description track, or hears the film more clearly without the echo of the hall. There is no pairing and no limit on listeners.</p>
-<ul class="docs"><li><a href="s31-card/docs/INC-S31-PB_r1.6_EN.pdf">Product brief</a> <span class="rev">r1.6, PDF</span></li><li><a href="s31-card/docs/INC-S31-DS_r1.6_EN.pdf">Datasheet</a> <span class="rev">r1.6, PDF</span></li><li><a href="s31-card/docs/INC-S31-AR_r1.6_EN.pdf">Design report</a> <span class="rev">r1.6, PDF</span></li><li><a href="s31-card/docs/INC-S31-TP_r1.6_EN.pdf">Test plan</a> <span class="rev">r1.6, PDF</span></li><li><a href="s31-card/docs/INC-S31-BG_r1.6_EN.pdf">Build guide</a> <span class="rev">r1.6, PDF</span></li><li><a href="s31-card/schematic/Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf">Schematic</a> <span class="rev">PDF</span></li><li><a href="s31-card/3d/Inclusia_S31_Card_v1.0.0-rc.1_STEP.zip">3D model</a> <span class="rev">STEP in a zip, 6.9 MB</span></li></ul>
-<p>Order files, as ordered: <a href="s31-card/manufacturing/Inclusia_S31_Card_v1.0.0-rc.1_BOM.csv">CSV BOM</a>, <a href="s31-card/manufacturing/Inclusia_S31_Card_v1.0.0-rc.1_CPL.csv">CSV CPL</a>, <a href="s31-card/manufacturing/Inclusia_S31_Card_v1.0.0-rc.1_GERBER.zip">Gerber</a>.</p><p>Ready for JLCPCB assembly, one format for every board: <a href="s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a>, <a href="s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a> (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware#how-to-order">how to order</a>).</p>
-<p><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/s31-card">All files of the S31 Card on GitHub</a></p>
-<figure><img src="images/s31-card.jpg" alt="Four labelled views of the S31 Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view from the slot-connector edge. A label &quot;Two radio modules, fitted by hand&quot; points to two square silver modules; &quot;Slot connector to the main board&quot; points to the row of 40 gold pins along the bottom (slot) edge. 2. Top view, straight down: the two silver modules one above the other on the left, the 40-pin connector at the bottom edge, a USB-C socket at the top left and the EcoFrames leaf logo at the top right. 3. Angled view from the USB-C end. &quot;Antenna outputs (u.FL)&quot; points to the small gold antenna socket in the corner of each module; &quot;USB-C service port&quot; points to the USB-C socket on the near edge. 4. The underside: no parts, white text with the EcoFrames and Inclusia names, a QR code, a test-point table and the solder points of the 40-pin connector." loading="lazy"><figcaption>S31 Card v1.0.0-rc.1, shown from its order files with Espressif ESP32-S31-WROOM-3U modules.</figcaption></figure></section><section aria-labelledby="p4-card"><h3 id="p4-card">P4 Card <span class="rc">v1.0.0-rc.1</span></h3>
+<ul>
+<li>Board: 65.0 × 100.0 × 1.6 mm, <strong>4 layers</strong>, <strong>ENIG</strong>, 116 parts placed by <strong>JLCPCB PCBA</strong> plus 2 radio modules; plugs into a Hub slot</li>
+<li>Radio band: 2402–2480 MHz, for Auracast™-ready earbuds, hearing aids and smartphones</li>
+<li>The 2 radio modules are fitted by hand: the Inclusia S31 module (with a 2.4 GHz amplifier) or the Espressif ESP32-S31-WROOM-3U, with the same footprint and pins</li>
+<li>Each module has its own u.FL antenna socket; a thin cable runs to an antenna socket on the back of the Hub</li>
+<li>Audio from the Hub over two TDM buses; 8 channels × 16 bit, 6.144 MHz bit clock</li>
+<li>Power from the slot's 5 V: 0.425 A busy, 0.634 A peak per card (calculated); the USB-C port is for bench work only</li>
+<li>Keeps the radios quiet after every start until the Hub says "go"</li>
+</ul>
+<p><strong>Documents:</strong> <a href="s31-card/docs/INC-S31-PB_r1.6_EN.pdf">product brief</a>, <a href="s31-card/docs/INC-S31-DS_r1.6_EN.pdf">datasheet</a>, <a href="s31-card/docs/INC-S31-AR_r1.6_EN.pdf">design report</a>, <a href="s31-card/docs/INC-S31-TP_r1.6_EN.pdf">test plan</a>, <a href="s31-card/docs/INC-S31-BG_r1.6_EN.pdf">build guide</a>, <a href="s31-card/schematic/Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf">schematic</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/s31-card/3d">3D model</a> (STEP in a zip). Order files (Gerber, BOM, placement) are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/s31-card/manufacturing"><code>s31-card/manufacturing/</code></a>.</p>
+<p><img src="images/s31-card.jpg" alt="Four labelled views of the S31 Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view from the slot-connector edge. A label &quot;Two radio modules, fitted by hand&quot; points to two square silver modules; &quot;Slot connector to the main board&quot; points to the row of 40 gold pins along the bottom (slot) edge. 2. Top view, straight down: the two silver modules one above the other on the left, the 40-pin connector at the bottom edge, a USB-C socket at the top left and the EcoFrames leaf logo at the top right. 3. Angled view from the USB-C end. &quot;Antenna outputs (u.FL)&quot; points to the small gold antenna socket in the corner of each module; &quot;USB-C service port&quot; points to the USB-C socket on the near edge. 4. The underside: no parts, white text with the EcoFrames and Inclusia names, a QR code, a test-point table and the solder points of the 40-pin connector." loading="lazy"></p>
+<p><em>S31 Card v1.0.0-rc.1, shown from its order files with Espressif ESP32-S31-WROOM-3U modules.</em></p>
+<h3 id="p4-card-v100-rc1">P4 Card v1.0.0-rc.1</h3>
+<p><strong>Key Specifications</strong></p>
+<ul>
+<li>Encoder variant (two ESP32-P4): up to 16 Opus streams (48 kHz) plus subtitle timing for smartphones</li>
+<li>Screen variant: drives the 8" front touch screen</li>
+</ul>
 <p>The P4 Card is one plug-in card design with two jobs in the Inclusia Hub. As the encoder, it prepares the film's sound, every language and audio description track, for the audience's smartphones. As the screen variant, it runs the Hub's 8-inch touch screen and reads the infrared remote receiver.</p>
-<ul class="docs"><li><a href="p4-card/docs/INC-P4-PB_r1.7_EN.pdf">Product brief</a> <span class="rev">r1.7, PDF</span></li><li><a href="p4-card/docs/INC-P4-DS_r1.7_EN.pdf">Datasheet</a> <span class="rev">r1.7, PDF</span></li><li><a href="p4-card/docs/INC-P4-AR_r1.7_EN.pdf">Design report</a> <span class="rev">r1.7, PDF</span></li><li><a href="p4-card/docs/INC-P4-TP_r1.7_EN.pdf">Test plan</a> <span class="rev">r1.7, PDF</span></li><li><a href="p4-card/docs/INC-P4-BG_r1.7_EN.pdf">Build guide</a> <span class="rev">r1.7, PDF</span></li><li><a href="p4-card/schematic/Inclusia_P4_Card_v1.0.0-rc.1_SCH.pdf">Schematic</a> <span class="rev">PDF</span></li><li><a href="p4-card/3d/Inclusia_P4_Card_v1.0.0-rc.1_STEP.zip">3D model</a> <span class="rev">STEP in a zip, 8.3 MB</span></li></ul>
-<p>Order files, as ordered: <a href="p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.1_BOM.csv">CSV BOM</a>, <a href="p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.1_CPL.csv">CSV CPL</a>, <a href="p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip">Gerber</a>.</p><p>Ready for JLCPCB assembly, one format for every board: <a href="p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a>, <a href="p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a> (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware#how-to-order">how to order</a>).</p>
-<p><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/p4-card">All files of the P4 Card on GitHub</a></p>
-<figure><img src="images/p4-card.jpg" alt="Four labelled views of the P4 Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. The label &quot;Two ESP32-P4 modules, hand-fitted: to encode up to 16 audio streams for smartphones&quot; points to two square silver modules on blue carrier boards; &quot;Slot connector to the Hub motherboard&quot; points to the double row of 40 gold pins (2 × 20) along the front edge. 2. Close-up of the far corner: a black flat-cable connector labelled &quot;Screen connector, 8-inch touch screen&quot;, a USB-C socket labelled &quot;USB-C service port: program and test both modules&quot;, and two white 2-pin connectors. 3. Top view, straight down: the two modules one above the other, the 40-pin connector at the bottom edge, the USB-C socket, flat-cable connector and small white connectors at the top, and four push buttons. 4. Close-up of the two modules: silver shields on blue carrier boards with rows of small gold pads along their edges." loading="lazy"><figcaption>P4 Card v1.0.0-rc.1, shown as the encoder variant from its order files.</figcaption></figure></section><section aria-labelledby="audio-in-card"><h3 id="audio-in-card">Audio IN Card <span class="rc">v1.0.0-rc.1</span></h3>
+<ul>
+<li>Board: 65.0 × 100.0 × 1.6 mm, <strong>6 layers</strong>, <strong>ENIG</strong>, <strong>controlled impedance</strong> (DSI and USB pairs), <strong>via-in-pad (POFV)</strong>, 188 parts fitted by <strong>JLCPCB PCBA</strong> plus 1 or 2 hand-fitted modules; plugs into a Hub slot</li>
+<li>One bare board and one parts list for both variants; the modules the builder adds decide the variant</li>
+<li>Encoder variant (slot S4): 2 Waveshare ESP32-P4-Core-32MB modules; passes the Opus streams to the Hub's main processor over SPI (about 2.05 Mbit/s, calculated)</li>
+<li>Screen variant (slot S3): 1 module, a 2-lane MIPI DSI flat cable to the screen, touch over I²C, an infrared receiver lead and a switched 5 V feed for the panel</li>
+<li>Audio from the Hub over two TDM buses; 8 channels × 16 bit, 6.144 MHz bit clock</li>
+<li>Power from the slot's 5 V: encoder about 0.53 A busy and 0.7 A peak; screen variant about 0.3–0.4 A plus the panel's own feed (estimated)</li>
+<li>An ID memory tells the Hub which variant sits in the slot and how much power it needs</li>
+<li>No radio on this card</li>
+</ul>
+<p><strong>Documents:</strong> <a href="p4-card/docs/INC-P4-PB_r1.7_EN.pdf">product brief</a>, <a href="p4-card/docs/INC-P4-DS_r1.7_EN.pdf">datasheet</a>, <a href="p4-card/docs/INC-P4-AR_r1.7_EN.pdf">design report</a>, <a href="p4-card/docs/INC-P4-TP_r1.7_EN.pdf">test plan</a>, <a href="p4-card/docs/INC-P4-BG_r1.7_EN.pdf">build guide</a>, <a href="p4-card/schematic/Inclusia_P4_Card_v1.0.0-rc.1_SCH.pdf">schematic</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/p4-card/3d">3D model</a> (STEP in a zip). Order files (Gerber, BOM, placement) are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/p4-card/manufacturing"><code>p4-card/manufacturing/</code></a>.</p>
+<p><img src="images/p4-card.jpg" alt="Four labelled views of the P4 Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. The label &quot;Two ESP32-P4 modules, hand-fitted: to encode up to 16 audio streams for smartphones&quot; points to two square silver modules on blue carrier boards; &quot;Slot connector to the Hub motherboard&quot; points to the double row of 40 gold pins (2 × 20) along the front edge. 2. Close-up of the far corner: a black flat-cable connector labelled &quot;Screen connector, 8-inch touch screen&quot;, a USB-C socket labelled &quot;USB-C service port: program and test both modules&quot;, and two white 2-pin connectors. 3. Top view, straight down: the two modules one above the other, the 40-pin connector at the bottom edge, the USB-C socket, flat-cable connector and small white connectors at the top, and four push buttons. 4. Close-up of the two modules: silver shields on blue carrier boards with rows of small gold pads along their edges." loading="lazy"></p>
+<p><em>P4 Card v1.0.0-rc.1, shown as the encoder variant from its order files.</em></p>
+<h3 id="audio-in-card-v100-rc1">Audio IN Card v1.0.0-rc.1</h3>
+<p><strong>Key Specifications</strong></p>
+<ul>
+<li>3 balanced XLR inputs with 48 V phantom power</li>
+</ul>
 <p>The Audio IN Card brings live voices and line sound into the Inclusia Hub. An audio describer for blind and partially sighted people, an interpreter or a presenter speaks into a microphone, or a mixing desk sends its sound; the card passes it to the Hub, which sends it to every listener's headphones, hearing aids or earbuds.</p>
-<ul class="docs"><li><a href="audio-in-card/docs/INC-AIN-PB_r1.6_EN.pdf">Product brief</a> <span class="rev">r1.6, PDF</span></li><li><a href="audio-in-card/docs/INC-AIN-DS_r1.6_EN.pdf">Datasheet</a> <span class="rev">r1.6, PDF</span></li><li><a href="audio-in-card/docs/INC-AIN-AR_r1.6_EN.pdf">Design report</a> <span class="rev">r1.6, PDF</span></li><li><a href="audio-in-card/docs/INC-AIN-TP_r1.6_EN.pdf">Test plan</a> <span class="rev">r1.6, PDF</span></li><li><a href="audio-in-card/docs/INC-AIN-BG_r1.6_EN.pdf">Build guide</a> <span class="rev">r1.6, PDF</span></li><li><a href="audio-in-card/schematic/Inclusia_Audio_IN_Card_v1.0.0-rc.1_SCH.pdf">Schematic</a> <span class="rev">PDF</span></li><li><a href="audio-in-card/3d/Inclusia_Audio_IN_Card_v1.0.0-rc.1_STEP.zip">3D model</a> <span class="rev">STEP in a zip, 12.1 MB</span></li></ul>
-<p>Order files, as ordered: <a href="audio-in-card/manufacturing/Inclusia_Audio_IN_Card_v1.0.0-rc.1_BOM.csv">CSV BOM</a>, <a href="audio-in-card/manufacturing/Inclusia_Audio_IN_Card_v1.0.0-rc.1_CPL.csv">CSV CPL</a>, <a href="audio-in-card/manufacturing/Inclusia_Audio_IN_Card_v1.0.0-rc.1_GERBER.zip">Gerber</a>.</p><p>Ready for JLCPCB assembly, one format for every board: <a href="audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a>, <a href="audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a> (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware#how-to-order">how to order</a>).</p>
-<p><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-in-card">All files of the Audio IN Card on GitHub</a></p>
-<figure><img src="images/audio-in-card.jpg" alt="Four labelled views of the Audio IN Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. Lines link the label &quot;Leads to the back panel: XLR 1–3, mic or line, 48 V phantom; IN4: headset microphone&quot; to four white 3-pin connectors along the right edge, and the label &quot;48 V phantom supply from 12 V, own eFuse&quot; to a large black square inductor in the far corner. A 40-pin gold slot connector (two rows of 20) runs along the front edge. 2. Close-up of the input section: white 3-pin connectors in front, round silver capacitors, and three black relays, labelled &quot;Mic/line pad, one relay per input&quot;. The caption names the uses: microphones for audio description and interpretation, or a mixing desk. 3. Close-up near the pin edge: a small square chip labelled &quot;4-channel converter TI TLV320ADC5140&quot;, and the row of gold pins labelled &quot;Slot connector to the motherboard&quot;. 4. Top view, straight down: all parts on one side, the four white connectors on the right, the black inductor at the top left and the 40-pin connector at the bottom edge." loading="lazy"><figcaption>Audio IN Card v1.0.0-rc.1, shown from its design files.</figcaption></figure></section><section aria-labelledby="audio-out-card"><h3 id="audio-out-card">Audio OUT Card <span class="rc">v1.0.0-rc.1</span></h3>
+<ul>
+<li>Board: 65.0 × 100.0 × 1.6 mm, <strong>4 layers</strong>, <strong>ENIG</strong>, top-side <strong>JLCPCB PCBA</strong>, plugs vertically into a motherboard slot</li>
+<li>The XLR inputs are on the back panel, for microphones or line sound up to +24 dBu, with a relay-switched pad per input</li>
+<li>Phantom power is switched on per input, one input at a time, by the Hub; the firmware turns it off after any reset</li>
+<li>1 headset microphone input with microphone bias</li>
+<li>TI TLV320ADC5140 four-channel converter; TDM digital audio out to the motherboard</li>
+<li>Power from the slot: 5 V, plus 12 V for phantom power only, behind its own electronic fuse</li>
+<li>Phantom-power lights next to the XLR sockets</li>
+</ul>
+<p><strong>Documents:</strong> <a href="audio-in-card/docs/INC-AIN-PB_r1.6_EN.pdf">product brief</a>, <a href="audio-in-card/docs/INC-AIN-DS_r1.6_EN.pdf">datasheet</a>, <a href="audio-in-card/docs/INC-AIN-AR_r1.6_EN.pdf">design report</a>, <a href="audio-in-card/docs/INC-AIN-TP_r1.6_EN.pdf">test plan</a>, <a href="audio-in-card/docs/INC-AIN-BG_r1.6_EN.pdf">build guide</a>, <a href="audio-in-card/schematic/Inclusia_Audio_IN_Card_v1.0.0-rc.1_SCH.pdf">schematic</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-in-card/3d">3D model</a> (STEP in a zip). Order files (Gerber, BOM, placement) are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-in-card/manufacturing"><code>audio-in-card/manufacturing/</code></a>.</p>
+<p><img src="images/audio-in-card.jpg" alt="Four labelled views of the Audio IN Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. Lines link the label &quot;Leads to the back panel: XLR 1–3, mic or line, 48 V phantom; IN4: headset microphone&quot; to four white 3-pin connectors along the right edge, and the label &quot;48 V phantom supply from 12 V, own eFuse&quot; to a large black square inductor in the far corner. A 40-pin gold slot connector (two rows of 20) runs along the front edge. 2. Close-up of the input section: white 3-pin connectors in front, round silver capacitors, and three black relays, labelled &quot;Mic/line pad, one relay per input&quot;. The caption names the uses: microphones for audio description and interpretation, or a mixing desk. 3. Close-up near the pin edge: a small square chip labelled &quot;4-channel converter TI TLV320ADC5140&quot;, and the row of gold pins labelled &quot;Slot connector to the motherboard&quot;. 4. Top view, straight down: all parts on one side, the four white connectors on the right, the black inductor at the top left and the 40-pin connector at the bottom edge." loading="lazy"></p>
+<p><em>Audio IN Card v1.0.0-rc.1, shown from its design files.</em></p>
+<h3 id="audio-out-card-v100-rc1">Audio OUT Card v1.0.0-rc.1</h3>
+<p><strong>Key Specifications</strong></p>
+<ul>
+<li>8 balanced XLR outputs</li>
+</ul>
 <p>The Audio OUT Card sends the sound of the Inclusia Hub out of the box. It turns eight channels from the Hub into eight balanced line outputs for amplifiers, hearing-loop drivers, assistive-listening transmitters or a mixing desk, so audio description, interpretation and the film sound each reach the people who use them; the operator checks the sound on headphones. Every output stays muted by hardware until the Hub switches it on, and the Hub also mutes digitally for full silence.</p>
-<ul class="docs"><li><a href="audio-out-card/docs/INC-AOUT-PB_r1.4_EN.pdf">Product brief</a> <span class="rev">r1.4, PDF</span></li><li><a href="audio-out-card/docs/INC-AOUT-DS_r1.4_EN.pdf">Datasheet</a> <span class="rev">r1.4, PDF</span></li><li><a href="audio-out-card/docs/INC-AOUT-AR_r1.4_EN.pdf">Design report</a> <span class="rev">r1.4, PDF</span></li><li><a href="audio-out-card/docs/INC-AOUT-TP_r1.4_EN.pdf">Test plan</a> <span class="rev">r1.4, PDF</span></li><li><a href="audio-out-card/docs/INC-AOUT-BG_r1.4_EN.pdf">Build guide</a> <span class="rev">r1.4, PDF</span></li><li><a href="audio-out-card/schematic/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_SCH.pdf">Schematic</a> <span class="rev">PDF</span></li><li><a href="audio-out-card/3d/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_STEP.zip">3D model</a> <span class="rev">STEP in a zip, 9.4 MB</span></li></ul>
-<p>Order files, as ordered: <a href="audio-out-card/manufacturing/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_BOM.xlsx">XLSX BOM</a>, <a href="audio-out-card/manufacturing/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL.xlsx">XLSX CPL</a>, <a href="audio-out-card/manufacturing/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_GERBER.zip">Gerber</a>.</p><p>Ready for JLCPCB assembly, one format for every board: <a href="audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a>, <a href="audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a> (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware#how-to-order">how to order</a>).</p>
-<p><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-out-card">All files of the Audio OUT Card on GitHub</a></p>
-<figure><img src="images/audio-out-card.jpg" alt="Four labelled views of the Audio OUT Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. The label &quot;Eight line outputs to the XLR sockets (OUT1–OUT8)&quot; points to four of the five white 4-pin connectors along the far edge (the fifth is the headphone connector); &quot;Slot connector to the Hub motherboard&quot; points to the double row of gold pins along the near edge. Rows of small black chips and beige capacitors fill the board, and two silver capacitor cans stand in one corner. 2. Close-up of the converter area: a black chip marked &quot;PCM1690&quot;, labelled &quot;PCM1690 converter (DAC)&quot;, next to the gold slot pins. 3. Close-up of the output rows: square black four-pin parts labelled &quot;Photorelay mutes, one per leg (solid-state switches)&quot; and a small eight-pin chip labelled &quot;OPA1612 line driver, one per channel&quot;, with the white output connectors behind. 4. Close-up of the far corner: a small eight-pin chip labelled &quot;Headphone amplifier (NJM4556AM)&quot;, two silver 220 microfarad capacitor cans, and a white connector labelled &quot;To the operator&#x27;s headset jack&quot;." loading="lazy"><figcaption>Audio OUT Card v1.0.0-rc.1, shown from its order files.</figcaption></figure></section><section aria-labelledby="motherboard"><h3 id="motherboard">Motherboard <span class="rc">v1.0.0-rc.1</span></h3>
+<ul>
+<li>Board: 65.0 × 100.0 × 1.6 mm, <strong>6 layers</strong>, gold-flash (<strong>ENIG</strong>) finish, <strong>via-in-pad (POFV)</strong>, 422 parts, top-side <strong>JLCPCB PCBA</strong>, plugs vertically into motherboard slot S2 (default); S4 or S6 also work once their 12 V jumper is fitted</li>
+<li>Line outputs on the back panel: target +15 dBu at full digital level into a 10 kΩ line input (calculated +15.24 dBu into 10 kΩ, +15.39 dBu unloaded)</li>
+<li>1 operator headphone output to the headset jack on the left wall, same sound as outputs 7 and 8; volume set by the Hub: starts at −12 dB, at most −3 dB</li>
+<li>TI PCM1690 eight-channel digital-to-analogue converter; TDM digital audio in from the motherboard (8 channels, 24-bit, 48 kHz)</li>
+<li>Muted by hardware: 18 photorelay switches, open (muted) without power; all outputs mute again if the 12 V supply falls below 9.80–10.60 V</li>
+<li>Designed to survive 48 V phantom power plugged into an output by mistake (calculated)</li>
+<li>Power from the slot: 12 V, about 212 mA busy and 343 mA worst case (calculated), and 5 V; an ID memory tells the Hub what the card needs</li>
+</ul>
+<p><strong>Documents:</strong> <a href="audio-out-card/docs/INC-AOUT-PB_r1.4_EN.pdf">product brief</a>, <a href="audio-out-card/docs/INC-AOUT-DS_r1.4_EN.pdf">datasheet</a>, <a href="audio-out-card/docs/INC-AOUT-AR_r1.4_EN.pdf">design report</a>, <a href="audio-out-card/docs/INC-AOUT-TP_r1.4_EN.pdf">test plan</a>, <a href="audio-out-card/docs/INC-AOUT-BG_r1.4_EN.pdf">build guide</a>, <a href="audio-out-card/schematic/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_SCH.pdf">schematic</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-out-card/3d">3D model</a> (STEP in a zip). Order files (Gerber, BOM, placement) are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-out-card/manufacturing"><code>audio-out-card/manufacturing/</code></a>.</p>
+<p><img src="images/audio-out-card.jpg" alt="Four labelled views of the Audio OUT Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. The label &quot;Eight line outputs to the XLR sockets (OUT1–OUT8)&quot; points to four of the five white 4-pin connectors along the far edge (the fifth is the headphone connector); &quot;Slot connector to the Hub motherboard&quot; points to the double row of gold pins along the near edge. Rows of small black chips and beige capacitors fill the board, and two silver capacitor cans stand in one corner. 2. Close-up of the converter area: a black chip marked &quot;PCM1690&quot;, labelled &quot;PCM1690 converter (DAC)&quot;, next to the gold slot pins. 3. Close-up of the output rows: square black four-pin parts labelled &quot;Photorelay mutes, one per leg (solid-state switches)&quot; and a small eight-pin chip labelled &quot;OPA1612 line driver, one per channel&quot;, with the white output connectors behind. 4. Close-up of the far corner: a small eight-pin chip labelled &quot;Headphone amplifier (NJM4556AM)&quot;, two silver 220 microfarad capacitor cans, and a white connector labelled &quot;To the operator's headset jack&quot;." loading="lazy"></p>
+<p><em>Audio OUT Card v1.0.0-rc.1, shown from its order files.</em></p>
+<h3 id="motherboard-v100-rc1">Motherboard v1.0.0-rc.1</h3>
+<p><strong>Key Specifications</strong></p>
+<ul>
+<li>One processor for the whole Hub: an ESP32-P4 module (Waveshare ESP32-P4-Core-32MB), fitted by hand after assembly</li>
+<li>7 card slots in the Raspberry Pi 40-pin order, each with its own switched 5 V with a current reading and its own 3.3 V supply; 12 V on slots S1, S2, S4 and S6</li>
+<li>3 digital audio buses (TDM A, B and C) to the cards</li>
+<li>Ethernet 10/100 (RJ45), USB-C service port and microSD</li>
+</ul>
 <p>The Motherboard is the main board of the Inclusia Hub and joins all the other boards and cards. It lies at the bottom of the box: the Power Board plugs into its side, the cards stand in its seven slots, and the HALL Board sits above its rear part. It carries the sound between the cards, so one soundtrack can go to many listeners at once, and it powers and watches every card.</p>
-<ul class="docs"><li><a href="motherboard/docs/INC-MB-PB_r1.4_EN.pdf">Product brief</a> <span class="rev">r1.4, PDF</span></li><li><a href="motherboard/docs/INC-MB-DS_r1.4_EN.pdf">Datasheet</a> <span class="rev">r1.4, PDF</span></li><li><a href="motherboard/docs/INC-MB-AR_r1.4_EN.pdf">Design report</a> <span class="rev">r1.4, PDF</span></li><li><a href="motherboard/docs/INC-MB-TP_r1.4_EN.pdf">Test plan</a> <span class="rev">r1.4, PDF</span></li><li><a href="motherboard/docs/INC-MB-BG_r1.5_EN.pdf">Build guide</a> <span class="rev">r1.5, PDF</span></li><li><a href="motherboard/schematic/Inclusia_Motherboard_v1.0.0-rc.1_SCH.pdf">Schematic</a> <span class="rev">PDF</span></li><li><a href="motherboard/3d/Inclusia_Motherboard_v1.0.0-rc.1_STEP.zip">3D model</a> <span class="rev">STEP in a zip, 19.6 MB</span></li></ul>
-<p>Order files: still to come.</p>
-<p><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/motherboard">All files of the Motherboard on GitHub</a></p>
-</section>
-<h2>The case</h2>
-<section aria-labelledby="enclosure"><h3 id="enclosure">Enclosure <span class="rc">Rev O, v1.0.0-rc.1</span></h3>
-<p>The CNC-machined aluminium case with its 3D-printed parts, drawings and engraving files.</p>
-<ul class="docs"><li><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/enclosure/README.md">Overview</a></li><li><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/enclosure/ASSEMBLY_GUIDE.md">Assembly guide</a></li><li><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure/drawings">Drawings (PDF)</a></li><li><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure">All files of the case on GitHub</a></li></ul>
-<figure><img src="images/inclusia-hub-case.jpg" alt="Three views of the Inclusia Hub case, shown from its design files: open from behind, exploded view, and closed from behind." loading="lazy"></figure></section>
-<h2>Tests and measurements</h2>
-<section aria-labelledby="report"><h3 id="report">Test, simulation and measurement report</h3>
-<p><a href="docs/INC-HUB-TR-001_r1.0_EN.pdf">INC-HUB-TR-001 r1.0</a> <span class="rev">PDF, 7.2 MB</span>: the tests, simulations and measurements made so far, on the prototype (ESP32 development boards).</p></section>
+<ul>
+<li>Board: 185.2 × 125.3 × 1.6 mm, <strong>8 layers</strong>, <strong>ENIG</strong>, <strong>via-in-pad (POFV)</strong>, 652 parts, 629 of them placed by <strong>JLCPCB PCBA</strong> on the top side</li>
+<li>Power from the Power Board through a 40-pin header: eight 5 V ports and one 12 V port; the processor rail (about 3.39 V) and the logic rail (about 3.33 V) each come from their own step-down converter (calculated)</li>
+<li>A card's signal lines stay switched off until the processor has read what the card is; a current monitor on every slot</li>
+<li>3-port network switch: the network socket at the back, one port to the card in slot S7 and one to the processor</li>
+<li>USB-C service port at the back: a laptop reaches the processor's console and its USB port through a USB hub on the board</li>
+<li>Fan controller with temperature sensors; a front-panel header for buttons, a rotary knob, a talk button and lights; a plug for extra I²C sensors</li>
+<li>Status: release candidate v1.0.0-rc.1; under development; documents public; order files still to come; no measured values yet (the numbers are calculated or come from datasheets and design files)</li>
+</ul>
+<p><strong>Documents:</strong> <a href="motherboard/docs/INC-MB-PB_r1.4_EN.pdf">product brief</a>, <a href="motherboard/schematic/Inclusia_Motherboard_v1.0.0-rc.1_SCH.pdf">schematic</a> and <a href="motherboard/3d/Inclusia_Motherboard_v1.0.0-rc.1_STEP.zip">3D model</a> (STEP in a zip, 19.6 MB), and the <a href="motherboard/docs/INC-MB-DS_r1.4_EN.pdf">datasheet</a>, <a href="motherboard/docs/INC-MB-AR_r1.4_EN.pdf">design report</a>, <a href="motherboard/docs/INC-MB-TP_r1.4_EN.pdf">test plan</a> and <a href="motherboard/docs/INC-MB-BG_r1.5_EN.pdf">build guide</a>.</p>
+<h3 id="synchronisation-and-latency">Synchronisation and Latency</h3>
+<p>Over a two-hour film, an uncorrected 20–50 ppm crystal mismatch drifts by 140–360 ms—easily noticeable on lip-sync. Inclusia handles every clock boundary explicitly:</p>
+<ul>
+<li>
+<strong>Laptop → Hub (USB):</strong> USB Audio Class 2 asynchronous feedback makes the laptop track the hub's master clock.</li>
+<li>
+<strong>Hub → Radios (I²S):</strong> the central ESP32-P4 drives I²S from its audio PLL and inserts digital silence if USB drops.</li>
+<li>
+<strong>Radios → Listeners (Bluetooth):</strong> each ESP32-S31 runs a drift controller on its input buffer, measuring the hub-to-Bluetooth clock offset and slipping single samples with a crossfade.</li>
+<li>
+<strong>Hub → Smartphones (Ethernet → 5 GHz Wi-Fi AP):</strong> EcoFrames Listen plays each packet at the shared presentation time minus its own output latency and corrects its own clock drift.</li>
+</ul>
+<p><strong>One presentation time:</strong> every output is held to one shared presentation time (800 ms). The hub delays the LE Audio broadcast feed by that time minus its own path latency (USB buffer, I²S DMA, drift buffer, LC3 frame and look-ahead, encoding and radio slot, RF transmission and presentation delay: <strong>135.5 ms, a fixed set value</strong>), smartphones play at the same moment minus their own output latency, and Show Player shows the picture in step. Bench result: listeners within about 20 ms of the hall sound (LE Audio broadcast +12 to +21 ms; Bluetooth headset +17 to +19 ms with Sound timing set to Earlier −40); over a 2-hour film the smartphone-stream delay moved by only 0.26 ms.</p>
+<h3 id="radio-architecture--coexistence">Radio Architecture &amp; Coexistence</h3>
+<ul>
+<li>
+<strong>Separate named broadcasts:</strong> each S31 module transmits 2 named broadcasts with one version each (e.g., <code>"Cinema EL"</code>, <code>"Cinema AD"</code>). Testing on the prototype revealed that some smartphones collapse nested multi-stream broadcasts under one name and play only one track, making separate named broadcasts essential.</li>
+<li>
+<strong>Hearing-aid compatibility:</strong> LC3 at 24 kHz mono is the mandatory baseline every Auracast™ receiver—including hearing aids—must decode, and it keeps 2.4 GHz airtime comfortable in crowded auditoriums.</li>
+<li>
+<strong>Clean 2.4 GHz coexistence:</strong> the hub has no internal Wi-Fi radio (smartphone streams exit over wired Ethernet to the venue's 5 GHz AP), the S31 Cards sit physically separated from processors and DC-DC converters, and external rear-panel antennas can be mounted above head height (≥ 1.8 m) via extension cables.</li>
+</ul>
+<p><em>Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc. This open-source project is not qualified or licensed by the Bluetooth SIG.</em></p>
+<hr>
+<h2 id="field-test-12th-peloponnisos-international-documentary-film-festival">Field Test: 12th Peloponnisos International Documentary Film Festival</h2>
+<p><img src="images/festival-field-test.jpg" alt="Photos from the 12th Peloponnisos International Documentary Film Festival: a full hall of about 250 people; audience members putting on headphones to choose their own sound; the prototype screen and antennas on the balcony above the hall; and the projection booth with the Show Player on a laptop next to the projector and mixer" loading="lazy"></p>
+<p>Lab tests prove timing; a full hall is the real test. From <strong>20 to 29 November 2026</strong>, the Inclusia prototype (Show Player, EcoFrames Listen, and ESP32 development boards) ran live at the <strong>12th Peloponnisos International Documentary Film Festival</strong>—<strong>137 films</strong>, <strong>up to 250 people</strong> in the hall, with Greek dubbing and audio description prepared locally. The problems the daily show logs recorded were analysed, and the fixes went into new Show Player versions between festival days; the field records are in our <a href="docs/INC-HUB-TR-001_r1.0_EN.pdf">test report</a> (pages 185–186). The Rev 1 custom boards turn that festival-tested prototype into a rugged, replicable booth unit.</p>
+<hr>
+<h2 id="how-we-used-ai-and-how-we-check-it">How We Used AI, and How We Check It</h2>
+<p>EcoFrames is a small non-profit organisation. AI assistance (Anthropic Claude, working in EasyEDA Pro) let our small team design seven boards to professional practice, and we say so openly. Our project lead set every requirement, reviewed and decided every design choice, and takes responsibility for the result.</p>
+<ul>
+<li>
+<strong>Checked by tools, not by trust:</strong> scripts recalculate each design from its own files. On the Power Board, 305 automated checks ran, and a mutation test proved the checks work: all 8 deliberately planted faults were caught.</li>
+<li>
+<strong>Inspected separately:</strong> before ordering, each of the six ordered boards had its design files inspected against the Motherboard and the datasheets by a separate inspector, also AI-assisted, that works apart from the design and only from its files; the findings and fixes are in each board's design report.</li>
+<li>
+<strong>Open for anyone to check:</strong> the schematics, order files, parts lists, design reports and test plans of the six ordered boards are public (linked under each board above).</li>
+<li>
+<strong>Proof on the bench:</strong> each of the six ordered boards has a published step-by-step test plan, written before the boards arrive, whose pass limits trace back to a calculation, a simulation or a datasheet. The bring-up of the delivered boards follows these plans, and the results go into our <a href="docs/INC-HUB-TR-001_r1.0_EN.pdf">test report</a>, whose section 3.5 (page 12) describes these checks. So far the report holds 159 bench tests on development kits, 41 automated checks on a PC, 31 simulations and calculations, 29 design reviews and inspections, 29 app tests and 6 records from festival screenings; 125 checks are still to run.</li>
+</ul>
+<hr>
+<h2 id="manufacturing-the-jlc-ecosystem-rev-1-for-spark-2026">Manufacturing: The JLC Ecosystem (Rev 1, for Spark 2026)</h2>
+<p>Every part of the Hub, from the circuit boards to the case, is designed to be made with JLC services. The six released boards and the case can be ordered from the open files listed under <a href="#open-source-replicability--licence">Open Source</a>.</p>
+<ul>
+<li>
+<strong>Circuit boards (JLCPCB):</strong> seven board designs with 4 to 8 layers; ENIG gold finish for the fine-pitch chips, lead-free HASL on the Power Board, via-in-pad filled and capped (POFV) on the dense 6-layer cards, and controlled impedance for the P4 Card's screen and USB lines.</li>
+<li>
+<strong>Assembly (JLCPCB PCBA):</strong> parts from <strong>LCSC</strong>, fitted in the factory with Economic or Standard assembly; the HALL Board has parts on both sides.</li>
+<li>
+<strong>Case (JLCCNC):</strong> CNC-machined aluminium, black anodised.</li>
+<li>
+<strong>Inside parts (JLC3DP):</strong> 3D-printed brackets, clips, light-pipe holders and screen clamps.</li>
+</ul>
+<p>The layers, finish and parts of each board are under <a href="#design-details-modular-hardware-designed-in-easyeda-pro">Design Details</a>.</p>
+<h3 id="how-to-order">How to Order</h3>
+<blockquote>
+<p><strong>Before you order:</strong> every board and the case are release candidates (v1.0.0-rc.1), under development and not yet
+delivered. The Motherboard's order files are still to come. You order at your own risk (see the <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/LICENSE">licence</a>).</p>
+</blockquote>
+<p><strong>Boards, at JLCPCB (PCB and assembly):</strong></p>
+<ol>
+<li>Open the <a href="https://cart.jlcpcb.com/quote" rel="nofollow">JLCPCB quote page</a> and upload the board's Gerber zip.</li>
+<li>Set the layers, thickness and surface finish that the board's section under <a href="#design-details-modular-hardware-designed-in-easyeda-pro">Design Details</a> and its datasheet give.</li>
+<li>Turn on PCB Assembly, upload the board's BOM and CPL, and click "Process BOM&amp;CPL".</li>
+<li>Before you pay, check that every part matched its LCSC number and that every part sits and turns right in the placement preview.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Gerber</th>
+<th>Parts list (BOM)</th>
+<th>Placement (CPL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Board</td>
+<td><a href="power-board/manufacturing/Inclusia_Power_Board_v1.0.0-rc.1_GERBER.zip">Gerber</a></td>
+<td><a href="power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a></td>
+<td><a href="power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a></td>
+</tr>
+<tr>
+<td>HALL Board</td>
+<td><a href="hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.1_GERBER.zip">Gerber</a></td>
+<td><a href="hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a></td>
+<td><a href="hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a></td>
+</tr>
+<tr>
+<td>S31 Card</td>
+<td><a href="s31-card/manufacturing/Inclusia_S31_Card_v1.0.0-rc.1_GERBER.zip">Gerber</a></td>
+<td><a href="s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a></td>
+<td><a href="s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a></td>
+</tr>
+<tr>
+<td>P4 Card</td>
+<td><a href="p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip">Gerber</a></td>
+<td><a href="p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a></td>
+<td><a href="p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a></td>
+</tr>
+<tr>
+<td>Audio IN Card</td>
+<td><a href="audio-in-card/manufacturing/Inclusia_Audio_IN_Card_v1.0.0-rc.1_GERBER.zip">Gerber</a></td>
+<td><a href="audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a></td>
+<td><a href="audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a></td>
+</tr>
+<tr>
+<td>Audio OUT Card</td>
+<td><a href="audio-out-card/manufacturing/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_GERBER.zip">Gerber</a></td>
+<td><a href="audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-BOM.csv">BOM</a></td>
+<td><a href="audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-CPL.csv">CPL</a></td>
+</tr>
+</tbody>
+</table>
+<p>The BOM and CPL files in each <code>manufacturing/jlcpcb/</code> folder hold the same data as the order files one folder up, in one
+format for every board: UTF-8 CSV with JLCPCB's column names. <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/tools/make_jlcpcb_files.py"><code>tools/make_jlcpcb_files.py</code></a>
+writes them, and the automatic checks keep them in step with the order files.</p>
+<p><strong>Case, at JLCCNC and JLC3DP:</strong> read <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/enclosure/MANUFACTURING.md"><code>enclosure/MANUFACTURING.md</code></a> first; it asks you not to
+order the case parts yet. The machined parts take the STEP files in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure/step"><code>enclosure/step/</code></a> and the drawings in
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure/drawings"><code>enclosure/drawings/</code></a> (<a href="https://jlccnc.com/cnc-machining-quote" rel="nofollow">JLCCNC quote page</a>). The printed parts
+take the files in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure/print_files"><code>enclosure/print_files/</code></a> (<a href="https://jlc3dp.com/3d-printing-quote" rel="nofollow">JLC3DP quote page</a>).</p>
+<hr>
+<h2 id="how-to-join">How to Join</h2>
+<ul>
+<li>
+<strong>Follow the project</strong> on YouTube: <a href="https://www.youtube.com/@inclusiahub" rel="nofollow">@inclusiahub</a>, with captions and audio description.</li>
+<li>
+<strong>Build, repair or adapt a Hub:</strong> every file is open, here in this repository.</li>
+<li>
+<strong>Tell us what your audience needs:</strong> festivals, cinema clubs, schools, and organisations of disabled people are welcome to open an issue in this repository or write to <a href="mailto:info@ecoframes.gr">info@ecoframes.gr</a>.</li>
+</ul>
+<hr>
+<h2 id="open-source-replicability--licence">Open Source, Replicability &amp; Licence</h2>
+<p>Inclusia Hub is released so any festival, cinema club, school, or municipality can build, repair, and adapt its own unit:</p>
+<ul>
+<li>
+<strong>Hardware (schematics, PCBs, enclosure):</strong> CERN-OHL-S-2.0</li>
+<li>
+<strong>Firmware:</strong> Apache-2.0, on GitHub: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware">github.com/ecoframes-inclusia/inclusia-hub-firmware</a>
+</li>
+<li>
+<strong>Apps &amp; tools:</strong> MIT</li>
+<li>
+<strong>Documentation &amp; build guides:</strong> CC BY-SA 4.0</li>
+<li>
+<strong>Multilingual build videos (with audio description):</strong> YouTube <a href="https://www.youtube.com/@inclusiahub" rel="nofollow">@inclusiahub</a>
+</li>
+</ul>
+<h3 id="project-files">Project Files</h3>
+<p>Every board folder holds the order files (Gerber, BOM, placement), the schematic, five documents (product brief, datasheet, design report, test plan, build guide) and the 3D model of the board. See <a href="#what-each-board-folder-holds">What each board folder holds</a>.</p>
+<ul>
+<li>
+<strong>Enclosure:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure"><code>enclosure/</code></a>: the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development.</li>
+<li>
+<strong>Test report:</strong> <a href="docs/INC-HUB-TR-001_r1.0_EN.pdf">INC-HUB-TR-001</a> (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.</li>
+<li>
+<strong>Motherboard:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/motherboard"><code>motherboard/</code></a>: the five documents (product brief, datasheet, design analysis, test plan, build and ordering note), the schematic (PDF) and the 3D model (STEP). Release candidate v1.0.0-rc.1, under development. The order files (Gerber, BOM, placement) are still to come.</li>
+</ul>
+<p><strong>Schematics, PCB layouts and parts lists</strong> of the competition entry are also in the EasyEDA Spark project on OSHWLab. The editable EasyEDA project follows in a later update.</p>
+<h3 id="hardware-licence-notice">Hardware Licence Notice</h3>
+<p>© 2026 EcoFrames non-profit organisation and contributors. The board design files in this project are licensed under <a href="https://ohwr.org/cern_ohl_s_v2.txt" rel="nofollow">CERN-OHL-S-2.0</a> (CERN Open Hardware Licence v2, Strongly Reciprocal); commercial use is allowed, and these terms apply where OSHWLab's standard statement on this page differs.</p>
+<ul>
+<li>
+<strong>Source Location:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware">https://github.com/ecoframes-inclusia/inclusia-hub-hardware</a>. Modified designs, and products made from them, must be released under the same licence with their complete source.</li>
+<li>
+<strong>Names and logos:</strong> "Inclusia", "Inclusia Hub" and "EcoFrames" and their logos are not licensed.</li>
+</ul>
+<h2 id="what-each-board-folder-holds">What each board folder holds</h2>
+<p>README, product brief (PB), design report (AR), datasheet-style summary (DS), test plan (TP), build guide (BG), schematic PDF,
+BOM, placement file (CPL), Gerber files, 3D model (STEP). The editable EasyEDA project follows in a later update.</p>
+<table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Code</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Board</td>
+<td>INC-PWR</td>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/power-board"><code>power-board/</code></a></td>
+</tr>
+<tr>
+<td>HALL Board</td>
+<td>INC-HALL</td>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board"><code>hall-board/</code></a></td>
+</tr>
+<tr>
+<td>S31 Card</td>
+<td>INC-S31</td>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/s31-card"><code>s31-card/</code></a></td>
+</tr>
+<tr>
+<td>P4 Card</td>
+<td>INC-P4</td>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/p4-card"><code>p4-card/</code></a></td>
+</tr>
+<tr>
+<td>Audio IN Card</td>
+<td>INC-AIN</td>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-in-card"><code>audio-in-card/</code></a></td>
+</tr>
+<tr>
+<td>Audio OUT Card</td>
+<td>INC-AOUT</td>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-out-card"><code>audio-out-card/</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>The Motherboard is under development and not part of this release.</p>
+<h2 id="licences">Licences</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware design files (schematics, PCB, BOM)</td>
+<td>CERN-OHL-S-2.0</td>
+</tr>
+<tr>
+<td>Documents, images, videos</td>
+<td>CC BY-SA 4.0</td>
+</tr>
+<tr>
+<td>Scripts in this repository</td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table>
+<p>Details: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/LICENSES.md">LICENSES.md</a>. Names and logo: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/TRADEMARKS.md">TRADEMARKS.md</a>. Credit: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/ATTRIBUTION.md">ATTRIBUTION.md</a>.
+Vendor models and datasheets are not included; each board README lists where to get them.</p>
+<h2 id="easyeda">EasyEDA</h2>
+<p>Design professional PCBs directly in your browser with EasyEDA! <a href="https://easyeda.com/" rel="nofollow">https://easyeda.com/</a></p>
+<p>EasyEDA Spark: $85,000 PCB Design Competition: <a href="https://oshwlab.com/activities/easyeda-spark-2026" rel="nofollow">https://oshwlab.com/activities/easyeda-spark-2026</a></p>
+<h2 id="related">Related</h2>
+<p>The firmware (Apache-2.0) is in a separate repository: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware">inclusia-hub-firmware</a>.</p>
+<h2 id="help-and-contact">Help and contact</h2>
+<p><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/SECURITY.md">SECURITY.md</a>, <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/CITATION.cff">CITATION.cff</a>.</p>
+<p><em>EcoFrames is a non-profit organisation in Greece that runs an environmental, solar-powered cinema festival. Inclusia is our answer to one simple question: how can every person share the same film, together?</em></p>
+
 </main>
 <footer>
-<p>Hardware: CERN-OHL-S-2.0. Documents and pictures: CC BY-SA 4.0. Scripts: MIT. See <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/LICENSES.md">the licence map</a>.
-Firmware: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware">inclusia-hub-firmware</a> (Apache-2.0).
-Project page: <a href="https://oshwlab.com/info765/project_vvfmarmk">EasyEDA Spark 2026</a>. Videos: <a href="https://www.youtube.com/@inclusiahub">YouTube @inclusiahub</a>.
-Questions: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/discussions">Discussions</a> or info@ecoframes.gr.</p>
-<p>Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc. This open-source project is not qualified or licensed by the Bluetooth SIG.
-"Inclusia", "Inclusia Hub" and "EcoFrames" and their logos are not licensed for use by others.</p>
+<p>This website is built from the README files on GitHub: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware">inclusia-hub-hardware</a> (Home, Boards and
+documents) and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware">inclusia-hub-firmware</a> (Firmware). Where a page says "this repository", it means that
+repository on GitHub.</p>
+<p>Hardware: CERN-OHL-S-2.0. Firmware: Apache-2.0. Apps and tools: MIT. Documents and pictures: CC BY-SA 4.0. See
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/LICENSES.md">the licence map</a>. Project page: <a href="https://oshwlab.com/info765/project_vvfmarmk">EasyEDA Spark 2026</a>.
+Videos: <a href="https://www.youtube.com/@inclusiahub">YouTube @inclusiahub</a>. Questions: <a href="https://github.com/orgs/ecoframes-inclusia/discussions">Discussions</a>
+or info@ecoframes.gr.</p>
+<p>Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc. This open-source project is not qualified or licensed by
+the Bluetooth SIG. "Inclusia", "Inclusia Hub" and "EcoFrames" and their logos are not licensed for use by others.</p>
+<p>© 2026 <a href="https://ecoframes.gr">EcoFrames non-profit organisation</a>, Greece, and contributors.</p>
 </footer>
 </body>
 </html>

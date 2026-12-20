@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Built by tools/make_site.py from the README files: edit those, not this page. -->
+<title>Firmware | Inclusia Hub</title>
+<meta name="description" content="The open-source firmware of the Inclusia Hub, a modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual and older audiences.">
+<meta name="inclusia-sources" content="inclusia-hub-firmware/README.md sha256=b2d46f027456d63f9b4de78ae66812063256939d4b8b1c9f56479cc9b0a05986">
+<link rel="canonical" href="https://inclusia.ecoframes.gr/firmware.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Inclusia Hub">
+<meta property="og:title" content="Firmware | Inclusia Hub">
+<meta property="og:description" content="The open-source firmware of the Inclusia Hub, a modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual and older audiences.">
+<meta property="og:url" content="https://inclusia.ecoframes.gr/firmware.html">
+<meta property="og:image" content="https://inclusia.ecoframes.gr/images/inclusia-hub-cover.jpg">
+<meta property="og:image:alt" content="Inclusia Hub, cinema accessibility, one screening for everyone: a black box with an 8-inch screen and four antennas.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { --ink:#14213d; --muted:#4a5568; --line:#d9dee7; --bg:#ffffff; --soft:#f4f6f9; --link:#0b5cad; --warn:#fff4d6;
+  --warnline:#b7791f; --code:#eef1f5; }
+* { box-sizing:border-box; }
+html { scroll-padding-top:4.5rem; }
+body { margin:0; font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+a { color:var(--link); } a:focus-visible, summary:focus-visible { outline:3px solid #f6ad55; outline-offset:2px; }
+.skip { position:absolute; left:-9999px; } .skip:focus { left:1rem; top:1rem; background:var(--bg); padding:.5rem 1rem; z-index:9; }
+.bar { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+.bar div { max-width:980px; margin:0 auto; padding:.5rem 1.25rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem 1.25rem; }
+.brand { font-weight:700; color:var(--ink); text-decoration:none; margin-right:.5rem; }
+.bar nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
+.bar nav a { text-decoration:none; } .bar nav a:hover { text-decoration:underline; }
+.bar nav a[aria-current="page"] { color:var(--ink); font-weight:700; border-bottom:3px solid var(--link); }
+main, footer { max-width:980px; margin:0 auto; padding:0 1.25rem; }
+main img { max-width:100%; height:auto; }
+h1 { font-size:2rem; line-height:1.25; margin:1rem 0 .5rem; }
+h2 { margin-top:2.5rem; border-bottom:2px solid var(--line); padding-bottom:.3rem; line-height:1.3; }
+h3 { margin:2rem 0 .5rem; font-size:1.35rem; }
+blockquote { margin:1.25rem 0; padding:.5rem 1rem; border-left:6px solid var(--line); color:var(--muted); }
+blockquote.warn { background:var(--warn); border-left-color:var(--warnline); color:var(--ink); }
+blockquote.warn h2 { margin:.4rem 0; border:0; font-size:1.2rem; }
+.toc { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:.25rem 1.25rem .75rem; margin:1.5rem 0; }
+.toc .toc-title { font-size:1.1rem; border:0; margin:.5rem 0; }
+.toc ul { margin:0; padding-left:1.25rem; columns:2 18rem; column-gap:2.5rem; }
+.toc li { break-inside:avoid; }
+.table { overflow-x:auto; margin:1rem 0; }
+table { border-collapse:collapse; } th, td { border:1px solid var(--line); padding:.35rem .7rem; text-align:left; vertical-align:top; }
+th { background:var(--soft); }
+code { background:var(--code); padding:.1rem .3rem; border-radius:4px; font-size:.9em; }
+pre { background:var(--code); padding:.8rem 1rem; border-radius:8px; overflow-x:auto; line-height:1.45; }
+pre code { padding:0; background:none; }
+hr { border:0; border-top:1px solid var(--line); margin:2rem 0; }
+.lead { font-size:1.05rem; }
+.warnbox { background:var(--warn); border-left:6px solid var(--warnline); padding:.8rem 1rem; margin:1.25rem 0; }
+section.board { border:1px solid var(--line); border-radius:10px; padding:1.25rem; margin:1.25rem 0; background:var(--soft); }
+section.board h3 { margin-top:0; } .rc { font-weight:400; color:var(--muted); font-size:1rem; }
+ul.docs { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; padding:0; list-style:none; }
+.rev { color:var(--muted); font-size:.9rem; }
+figure { margin:1rem 0 0; } figure img { width:100%; height:auto; background:#fff; border-radius:6px; }
+figcaption { color:var(--muted); font-size:.95rem; }
+footer { border-top:1px solid var(--line); margin-top:3rem; padding-bottom:2rem; color:var(--muted); font-size:.95rem; }
+@media (prefers-color-scheme: dark) { :root { --ink:#e8edf5; --muted:#b4bfcf; --line:#3a4557; --bg:#10151f; --soft:#18202d;
+  --link:#8cc4ff; --warn:#3a2f12; --warnline:#f6c453; --code:#1f2937; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div><a class="brand" href="./">Inclusia Hub</a>
+<nav aria-label="Website"><ul><li><a href="./">Home</a></li><li><a href="boards.html">Boards and documents</a></li><li><a href="firmware.html" aria-current="page">Firmware</a></li><li><a href="./#how-to-order">How to order</a></li><li><a href="https://github.com/ecoframes-inclusia">GitHub</a></li><li><a href="https://oshwlab.com/info765/project_vvfmarmk">Spark project page</a></li><li><a href="https://www.youtube.com/@inclusiahub">Videos</a></li></ul></nav></div></header>
+<main id="main">
+<p align="center"><img src="images/inclusia-hub-cover.jpg" alt="Inclusia Hub, cinema accessibility, one screening for everyone. A black box with an 8-inch screen showing live sound levels for 16 channels and four upright antennas. Six icons on the right: smartphone, headphones, hearing, subtitles, audio description and braille." width="100%"></p>
+<h1 id="inclusia-hub-open-firmware">Inclusia Hub: open firmware</h1>
+<p><strong>The open-source firmware of the Inclusia Hub, a modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual and older audiences. The film plays once; every person hears the version they need on their own smartphone, Auracast™-ready earbuds or hearing aids, at their own volume and in sync with the picture.</strong></p>
+<p>By <a href="https://ecoframes.gr" rel="nofollow">EcoFrames non-profit organisation</a>, Greece. The boards and the case are in our hardware repository,
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware">inclusia-hub-hardware</a>, and on our
+<a href="https://oshwlab.com/info765/project_vvfmarmk" rel="nofollow">EasyEDA Spark 2026 project page</a>.</p>
+<blockquote class="warn">
+<h2 id="warning-project-under-development-release-candidate-v100-rc1">WARNING: project under development, release candidate v1.0.0-rc.1</h2>
+<ul>
+<li>This firmware runs today on ESP32 development boards: our prototype. The Inclusia Hub boards it is meant for are
+<strong>release candidates (v1.0.0-rc.1), not yet delivered</strong>, and their support in this firmware is under development.
+Interfaces, settings and documents can still change.</li>
+<li>
+<strong>Not certified:</strong> we make no claim of Bluetooth® qualification or Auracast™ certification, and there is no radio,
+EMC or safety approval. If you put this firmware in a product, that work is yours.</li>
+<li>
+<strong>Control over the network needs a PIN that you set</strong> on the microSD card; until then the network can only read.
+Nothing is encrypted. Read <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/SECURITY.md">SECURITY.md</a> before you connect the Hub to a network.</li>
+<li>It comes <strong>without any warranty</strong> (see the <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/LICENSE">licence</a>).</li>
+</ul>
+</blockquote>
+<nav class="toc" aria-label="On this page"><h2 class="toc-title">On this page</h2><ul><li><a href="#at-a-glance">At a Glance</a></li><li><a href="#one-film-every-persons-version">One Film, Every Person's Version</a></li><li><a href="#how-a-screening-runs">How a Screening Runs</a></li><li><a href="#system-architecture">System Architecture</a></li><li><a href="#synchronisation-and-latency">Synchronisation and Latency</a></li><li><a href="#radio-architecture">Radio Architecture</a></li><li><a href="#measured-on-the-prototype">Measured on the Prototype</a></li><li><a href="#field-test-12th-peloponnisos-international-documentary-film-festival">Field Test: 12th Peloponnisos International Documentary Film Festival</a></li><li><a href="#how-we-check-it">How We Check It</a></li><li><a href="#run-the-tests-on-a-pc">Run the Tests on a PC</a></li><li><a href="#build-the-firmware">Build the Firmware</a></li><li><a href="#usb-identifiers">USB Identifiers</a></li><li><a href="#how-to-join">How to Join</a></li><li><a href="#licences">Licences</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<h2 id="at-a-glance">At a Glance</h2>
+<ul>
+<li>
+<strong>What it does:</strong> turns low-cost ESP32 chips into a cinema access system. The hub (ESP32-P4) is the laptop's USB sound
+card and routes every version of the film; ESP32-S31 radios send named Bluetooth® LE Audio broadcasts for
+Auracast™-ready earbuds, hearing aids and speakers; the smartphone streams leave over Ethernet to the venue's Wi-Fi.</li>
+<li>
+<strong>Who it serves:</strong> blind and low-vision, Deaf and hard-of-hearing, Deafblind, neurodivergent, multilingual and older
+audience members, all in the same screening.</li>
+<li>
+<strong>Designed for:</strong> 16 USB audio channels (24-bit, 48 kHz), 8 named Bluetooth® LE Audio broadcasts from four ESP32-S31
+radios, and up to 16 smartphone streams.</li>
+<li>
+<strong>Measured on the prototype (ESP32 development boards):</strong> 16 smartphone streams and 4 broadcast versions from a single
+ESP32-S31 radio at the same time, through a 30-minute film with 0 frames late or dropped; the broadcast 12 to 21 ms
+after the hall loudspeaker; the delay of the smartphone streams changed by 0.26 ms over a 2-hour film.
+See <a href="#measured-on-the-prototype">Measured on the prototype</a>.</li>
+<li>
+<strong>Open source:</strong> this firmware under Apache-2.0; the hardware under CERN-OHL-S-2.0 in
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware">inclusia-hub-hardware</a>.</li>
+<li>
+<strong>Follow the project:</strong> <a href="https://www.youtube.com/@inclusiahub" rel="nofollow">YouTube @inclusiahub</a>, with captions and audio description.</li>
+</ul>
+<h2 id="one-film-every-persons-version">One Film, Every Person's Version</h2>
+<p>Accessible screenings are rare, and they usually serve one group at a time. With the Inclusia Hub the film plays
+<strong>once</strong> for the whole hall. Every person sits wherever they want with friends and family, picks the version they need,
+and listens at their own volume, in sync with the picture:</p>
+<ul>
+<li>
+<strong>Blind and low-vision people:</strong> audio description in their own headphones or over the hall speakers.</li>
+<li>
+<strong>Deafblind people:</strong> subtitles and description text, line by line, on a refreshable braille display, through the
+listener app and the smartphone's screen reader.</li>
+<li>
+<strong>Deaf and hard-of-hearing people:</strong> subtitles on the big screen or on the smartphone, personal volume, and broadcasts
+designed for Auracast™-ready hearing aids and cochlear-implant sound processors.</li>
+<li>
+<strong>People who speak another language, children and families:</strong> the original sound next to dubbed versions, and
+children's and plain-language versions.</li>
+<li>
+<strong>Neurodivergent people and people with sensory sensitivity:</strong> personal volume in headphones, so the hall itself can
+stay quieter.</li>
+</ul>
+<p>This repository holds the firmware of that system. The Show Player (the laptop that plays the film) and the
+EcoFrames Listen app (on the audience's smartphones) are separate projects; they follow as separate repositories
+under MIT in the <a href="https://github.com/ecoframes-inclusia">ecoframes-inclusia</a> organisation.</p>
+<p><img src="images/people-strip.jpg" alt="Audience members with headphones: headphones handed out before the film; two people with headphones on before the film starts; applause in the hall" loading="lazy"></p>
+<blockquote>
+<p>“I was incredibly moved … It brought me to tears.”</p>
+<p>— <strong>Nikos Zoiopoulos</strong>, director of the film <em>Mato</em>, after its accessible screening at the 12th Peloponnisos
+International Documentary Film Festival. Translated from Greek.</p>
+</blockquote>
+<h2 id="how-a-screening-runs">How a Screening Runs</h2>
+<ol>
+<li>
+<strong>The show profile:</strong> an INI file on the hub's microSD card says which film version goes to which broadcast,
+smartphone stream and hall output, and what each broadcast is called (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/docs/show-profile.md">show-profile.md</a>).</li>
+<li>
+<strong>The laptop plays the film:</strong> the Show Player sends up to 16 channels of 24-bit, 48 kHz audio over USB. The hub is
+a USB Audio Class 2 sound card (used with Windows, no driver to install) and the master clock.</li>
+<li>
+<strong>The hub routes every version:</strong> a live matrix sends any USB channel to any broadcast, smartphone stream or hall
+output, and the touch screen shows the level of every channel.</li>
+<li>
+<strong>Earbuds and hearing aids:</strong> each ESP32-S31 sends two named Bluetooth® LE Audio broadcasts, one version each by
+default, with LC3 at 24 kHz, a setting every Auracast™-ready receiver must support. There is no pairing and no limit
+on the number of listeners.</li>
+<li>
+<strong>Smartphones:</strong> the hub, or a second ESP32-P4 for up to 16 streams, encodes Opus and sends RTP multicast over
+Ethernet to the venue's Wi-Fi, announced with SAP and with the subtitle timing (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/docs/multicast.md">multicast.md</a>).
+The hub can act as the network's IGMP querier, so the Wi-Fi keeps forwarding the streams. The smartphones report
+their reception back to the hub.</li>
+<li>
+<strong>During the film:</strong> show mode locks the settings, and a change that would interrupt the listeners needs a
+confirmation (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/docs/control-api.md">control-api.md</a>). If the sound from the laptop stops, the hub keeps feeding the
+transmitters with silence; a transmitter that loses its link to the hub keeps broadcasting.</li>
+</ol>
+<h2 id="system-architecture">System Architecture</h2>
+<p><img src="images/inclusia-hub-block-diagram.png" alt="Block diagram of the Inclusia Hub. In: a laptop running the Show Player sends the film and 16 audio tracks over USB to the Motherboard; the cinema sound system sends 3 XLR inputs, at mic or line level, to the Audio IN Card; two 12–24 V DC inputs feed the Power Board, which powers the Motherboard with 5 V and 12 V rails. Inside the Hub, the Motherboard with its central ESP32-P4 runs the live routing matrix, any input to any output, and controls the 7 card slots; it works both ways with the P4 Card screen variant (slot S3, 8-inch touch screen) and the P4 Card encoder variant (slot S4, two ESP32-P4, Opus). Out: the S31 Cards send Bluetooth LE Audio to earbuds, hearing aids and implants; Ethernet sends Opus audio and subtitles through the venue's 5 GHz Wi-Fi access point to smartphones, with no internal Wi-Fi radio; the Audio OUT Card sends 8 XLR outputs to the cinema sound processor, a mixer or amplifiers; the HALL Board works both ways with the house lights, the projector and the fire alarm through DMX512, RS-232, relays and a fire-alarm input." loading="lazy"></p>
+<p><em>Block diagram of the Inclusia Hub, from our hardware repository: what comes in, the boards inside, and what goes out to
+every person and the hall. Green: audio in. Blue: audio and data out. Amber: hall and booth control. Red: power.</em></p>
+<p>How the firmware parts talk to each other:</p>
+<pre><code>Laptop (Show Player) --USB audio, 4 / 8 / 16 channels--&gt; ESP32-P4 hub --I2S or TDM + UART--&gt; ESP32-S31 transmitters --&gt; LE Audio broadcasts
+                                                           |   \--SPI--&gt; second ESP32-P4: encodes the smartphone streams (optional)
+                                                           |   \--UART-&gt; third ESP32-P4: touch screen panel (optional)
+                                                           \--Ethernet--&gt; Opus/RTP multicast --&gt; venue Wi-Fi --&gt; smartphones
+</code></pre>
+<h3 id="where-each-firmware-runs">Where Each Firmware Runs</h3>
+<table>
+<thead>
+<tr>
+<th>Firmware</th>
+<th>What it does</th>
+<th>Prototype (today)</th>
+<th>Inclusia Hub (release candidate boards)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fw-p4-hub/</code></td>
+<td>the hub: USB sound card, audio router, links to the transmitters, control API, touch screen, smartphone streams</td>
+<td>Waveshare ESP32-P4-Module-DEV-KIT</td>
+<td>Motherboard (ESP32-P4)</td>
+</tr>
+<tr>
+<td><code>fw-s31-tx/</code></td>
+<td>the transmitter: audio in, drift correction, LC3, named broadcasts (up to 4 film versions per radio, in 2 broadcasts)</td>
+<td>Espressif ESP32-S31 boards</td>
+<td>S31 Card (two radios per card)</td>
+</tr>
+<tr>
+<td><code>fw-p4-enc/</code></td>
+<td>the encoder: up to 16 Opus streams for smartphones</td>
+<td>a second ESP32-P4 board</td>
+<td>P4 Card, encoder variant</td>
+</tr>
+<tr>
+<td>
+<code>fw-p4-panel/</code>, <code>fw-p4-panelwire/</code>
+</td>
+<td>the touch screen on its own ESP32-P4, and a wire test for its link</td>
+<td>a third ESP32-P4 board</td>
+<td>P4 Card, screen variant</td>
+</tr>
+<tr>
+<td><code>fw-s31-monitor/</code></td>
+<td>a receiver that counts the lost packets of each broadcast</td>
+<td>an ESP32-S31 board</td>
+<td>a test tool, outside the Hub</td>
+</tr>
+</tbody>
+</table>
+<p>The rest of this repository:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>common/components/</code></td>
+<td>shared components, mostly plain C with tests that run on a PC</td>
+</tr>
+<tr>
+<td><code>tests/host/</code></td>
+<td>the PC tests</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>the interfaces: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/docs/README.md">start here</a>
+</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/tools/build.py">build.py</a> (firmware), <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/tools/test_host.py">test_host.py</a> (PC tests), <code>versions.lock</code> (the toolchain)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-software-around-it">The Software Around It</h3>
+<p><img src="images/software.jpg" alt="Software: the Show Player on a laptop (Inclusia on air with live USB levels, holding slide and sound check), the hub's 8-inch screen with live levels for 16 channels, and the EcoFrames Listen Android app on three smartphones (start, choosing the film sound, captions)" loading="lazy"></p>
+<ul>
+<li>
+<strong>Show Player (laptop):</strong> plays the film, sends its 16 sound versions over USB and shows the picture in step with the
+sound. A separate project; it follows as a separate repository under MIT.</li>
+<li>
+<strong>The hub's screen and control API (this firmware):</strong> live levels of every channel, the state of every broadcast and
+stream, and control over HTTP with JSON or the USB serial cable (<a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/docs/control-api.md">control-api.md</a>). The hub's own
+web page is a placeholder in this repository; every function is reachable through the control API.</li>
+<li>
+<strong>EcoFrames Listen (Android):</strong> the listener app; joins the venue's Wi-Fi, works with screen readers and braille
+displays, and lets each person fine-tune the sound timing. A separate project; it follows as a separate repository
+under MIT.</li>
+</ul>
+<h2 id="synchronisation-and-latency">Synchronisation and Latency</h2>
+<p>Over a two-hour film, a clock mismatch of 20 to 50 ppm adds up to 140 to 360 ms: easy to see on the lips. The firmware
+handles every clock boundary:</p>
+<ul>
+<li>
+<strong>Laptop → hub (USB):</strong> asynchronous feedback makes the laptop follow the hub's clock.</li>
+<li>
+<strong>Hub → transmitters (I²S or TDM):</strong> the hub clocks the audio buses to the ESP32-S31 boards.</li>
+<li>
+<strong>Transmitters → listeners:</strong> each ESP32-S31 measures the drift between the hub's clock and its own, and slips or
+inserts one sample at a time.</li>
+<li>
+<strong>Hub → smartphones:</strong> the listener app plays each packet at the shared presentation time and corrects its own clock
+drift.</li>
+</ul>
+<p><strong>One presentation time.</strong> The show profile sets one presentation time T for every listener (100 to 2000 ms; our
+screenings used 800 ms). The hub delays the broadcast feed by T minus the broadcast path's own latency (a set estimate,
+125.5 ms built in, which the operator can replace with a measured value); the smartphones play at T minus their own
+output latency; and the Show Player shows the picture T later than it sends the sound.</p>
+<h2 id="radio-architecture">Radio Architecture</h2>
+<ul>
+<li>
+<strong>Separate named broadcasts:</strong> by default each ESP32-S31 sends 2 broadcasts with one version each, such as
+"Cinema EL" and "Cinema AD", so that each version has its own name in the receiver's list. One broadcast with several
+versions is a build option.</li>
+<li>
+<strong>For hearing aids:</strong> LC3 at 24 kHz mono is the setting every Auracast™-ready receiver, hearing aids included, must
+support, and it keeps the 2.4 GHz airtime low in a full hall.</li>
+<li>
+<strong>No Wi-Fi radio in the box:</strong> the hub firmware never switches on the Wi-Fi chip of its board. The smartphone streams
+leave over wired Ethernet to the venue's 5 GHz access point, which leaves the 2.4 GHz band to the broadcasts.</li>
+</ul>
+<p><em>Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc. This open-source project is not qualified or licensed by
+the Bluetooth SIG.</em></p>
+<h2 id="measured-on-the-prototype">Measured on the Prototype</h2>
+<p>On ESP32 development boards with this firmware. Each line names its record in our test report
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/docs/INC-HUB-TR-001_r1.0_EN.pdf">INC-HUB-TR-001</a>
+(in the hardware repository), which gives the method and the full result.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Result</th>
+<th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smartphone streams and broadcast versions at once</td>
+<td>16 smartphone streams and 4 broadcast versions from one ESP32-S31 radio, through a 30-minute film: 0 frames late or dropped, 0 underruns</td>
+<td>HUB-TC-186</td>
+</tr>
+<tr>
+<td>Longest clean run</td>
+<td>150 minutes of film: 0 seconds behind real time, 0 audio bus underruns</td>
+<td>HUB-TC-120</td>
+</tr>
+<tr>
+<td>24-bit USB audio</td>
+<td>57,793,704 samples compared, 0 wrong: bit-exact from the laptop's file to the hub's router</td>
+<td>HUB-TC-106</td>
+</tr>
+<tr>
+<td>Timing against the hall loudspeaker, T = 800 ms</td>
+<td>LE Audio broadcast to a speaker: 12 to 21 ms after the hall. LE Audio headset on a smartphone, with the app's Sound timing set to Earlier −40: 17 to 19 ms after the hall. One microphone; distances not recorded</td>
+<td>HUB-TC-175</td>
+</tr>
+<tr>
+<td>Delay of the smartphone streams over a 2-hour film</td>
+<td>changed by −0.26 ms</td>
+<td>HUB-TC-168</td>
+</tr>
+<tr>
+<td>A smartphone stream through a Wi-Fi access point</td>
+<td>36,000 of 36,000 packets in 720 s, 0 lost, with the hub's IGMP querier on</td>
+<td>HUB-TC-169</td>
+</tr>
+<tr>
+<td>A transmitter back on air after a restart</td>
+<td>1.61 to 1.95 s, measured at the board</td>
+<td>HUB-TC-189</td>
+</tr>
+</tbody>
+</table>
+<p>The report lists failures as well as passes: for example, the ESP32-S31 development board had 5 Bluetooth controller
+errors after 0.5 to 8.9 hours of running, each followed by a restart (HUB-TC-155).</p>
+<h2 id="field-test-12th-peloponnisos-international-documentary-film-festival">Field Test: 12th Peloponnisos International Documentary Film Festival</h2>
+<p><img src="images/festival-field-test.jpg" alt="Photos from the 12th Peloponnisos International Documentary Film Festival: a full hall of about 250 people; audience members putting on headphones to choose their own sound; the prototype screen and antennas on the balcony above the hall; and the projection booth with the Show Player on a laptop next to the projector and mixer" loading="lazy"></p>
+<p>Lab tests prove timing; a full hall is the real test. In November 2026 the prototype (ESP32 development boards with
+this firmware, the Show Player and EcoFrames Listen) ran live at the <strong>12th Peloponnisos International Documentary
+Film Festival</strong>: <strong>137 films</strong>, <strong>up to 250 people</strong> in the hall (the festival's figures), with Greek dubbing and audio
+description prepared locally. The problems the daily show logs recorded were analysed, and the fixes went into new
+Show Player versions between festival days; the records are in the test report (HUB-FLD-001 to HUB-FLD-006).</p>
+<h2 id="how-we-check-it">How We Check It</h2>
+<ul>
+<li>
+<strong>On a PC:</strong> the plain-C parts (router, drift control, link protocol, show profile, smartphone-stream protocol and
+more) have unit tests that run on a PC (<a href="#run-the-tests-on-a-pc">below</a>).</li>
+<li>
+<strong>On the bench:</strong> every measurement on the development boards goes into the test report with its method and result.</li>
+<li>
+<strong>With AI assistance, said openly:</strong> EcoFrames is a small non-profit organisation, and much of this firmware was
+written with AI assistance. Our project lead set every requirement and decided every design choice, and every change
+had to pass the PC tests and the firmware builds before it joined the code.</li>
+</ul>
+<h2 id="run-the-tests-on-a-pc">Run the Tests on a PC</h2>
+<p>You need CMake 3.20 or newer, Ninja, a C compiler (GCC or Clang; on Windows for example w64devkit) and Python 3.10.</p>
+<pre><code>python tools/test_host.py
+</code></pre>
+<h2 id="build-the-firmware">Build the Firmware</h2>
+<ol>
+<li>Install <a href="https://docs.espressif.com/projects/esp-idf/en/latest/" rel="nofollow">ESP-IDF</a> at the commit in <code>tools/versions.lock</code>. It
+is a development version, because the ESP32-S31 and the Bluetooth fixes need it; this firmware is built for that commit.</li>
+<li>In a terminal where ESP-IDF is active (<code>export.sh</code> or <code>export.ps1</code>):</li>
+</ol>
+<pre><code>python tools/build.py fw-s31-tx build
+python tools/build.py fw-s31-tx -v role_b build            # the second transmitter
+python tools/build.py fw-p4-hub build
+python tools/build.py fw-p4-hub -v mcast,rev_lt_v3 build   # smartphone streams, for an ESP32-P4 older than revision 3
+python tools/build.py fw-p4-hub -p COM5 flash monitor
+</code></pre>
+<p><code>-v</code> adds settings files: <code>sdkconfig.variant.&lt;name&gt;</code> in the project's folder; the first lines of each say what it is for.
+Many of them are for bench tests only and say so. The first build downloads components from the ESP Component Registry.</p>
+<p>Boards used in development: Waveshare ESP32-P4-Module-DEV-KIT and Espressif ESP32-S31 boards. Wiring:
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/docs/hardware/wiring.md">docs/hardware/wiring.md</a>. Check every pin before you power the boards.</p>
+<h2 id="usb-identifiers">USB Identifiers</h2>
+<p>The USB sound card uses Espressif's vendor ID 0x303A with the product IDs 0x8201 to 0x8206. They are for development
+only and are not registered for this project. <strong>Use your own IDs in anything you give to others</strong>
+(<code>CONFIG_HUB_USB_VID</code>, <code>CONFIG_HUB_USB_PID</code>).</p>
+<h2 id="how-to-join">How to Join</h2>
+<ul>
+<li>
+<strong>Follow the project</strong> on YouTube: <a href="https://www.youtube.com/@inclusiahub" rel="nofollow">@inclusiahub</a>, with captions and audio
+description.</li>
+<li>
+<strong>Build, repair or adapt it:</strong> the firmware is here, the boards and the case in
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware">inclusia-hub-hardware</a>.</li>
+<li>
+<strong>Tell us what your audience needs:</strong> festivals, cinema clubs, schools and organisations of disabled people are
+welcome to open an issue in this repository or write to <a href="mailto:info@ecoframes.gr">info@ecoframes.gr</a>.</li>
+</ul>
+<h2 id="licences">Licences</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firmware, tests and tools</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>Documents and images</td>
+<td>CC BY-SA 4.0</td>
+</tr>
+<tr>
+<td>Hardware (in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware">inclusia-hub-hardware</a>)</td>
+<td>CERN-OHL-S-2.0</td>
+</tr>
+</tbody>
+</table>
+<p>Some files come from other projects and keep their own licences: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/NOTICE">NOTICE</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/REUSE.toml">REUSE.toml</a> list
+them. A few components that the build downloads (<code>esp_audio_codec</code>, <code>esp_asrc</code>, <code>esp_audio_effects</code>) may be used
+<strong>only on Espressif chips</strong>; they are not in this repository.</p>
+<p>Keep this line with every copy: <strong>"Based on Inclusia Hub by EcoFrames non-profit organisation,
+<a href="https://github.com/ecoframes-inclusia">https://github.com/ecoframes-inclusia</a>"</strong>. The names and the logo are not covered by the licences:
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/TRADEMARKS.md">TRADEMARKS.md</a>.</p>
+<h2 id="contact">Contact</h2>
+<p><a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/SECURITY.md">SECURITY.md</a>, <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/CITATION.cff">CITATION.cff</a>, <a href="mailto:info@ecoframes.gr">info@ecoframes.gr</a>.</p>
+<p>Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc. This open-source project is not qualified or licensed by the
+Bluetooth SIG. Espressif and ESP32 are trademarks of Espressif Systems.</p>
+<p><em>EcoFrames is a non-profit organisation in Greece that runs an environmental, solar-powered cinema festival. Inclusia is
+our answer to one simple question: how can every person share the same film, together?</em></p>
+
+</main>
+<footer>
+<p>This website is built from the README files on GitHub: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware">inclusia-hub-hardware</a> (Home, Boards and
+documents) and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware">inclusia-hub-firmware</a> (Firmware). Where a page says "this repository", it means that
+repository on GitHub.</p>
+<p>Hardware: CERN-OHL-S-2.0. Firmware: Apache-2.0. Apps and tools: MIT. Documents and pictures: CC BY-SA 4.0. See
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/LICENSES.md">the licence map</a>. Project page: <a href="https://oshwlab.com/info765/project_vvfmarmk">EasyEDA Spark 2026</a>.
+Videos: <a href="https://www.youtube.com/@inclusiahub">YouTube @inclusiahub</a>. Questions: <a href="https://github.com/orgs/ecoframes-inclusia/discussions">Discussions</a>
+or info@ecoframes.gr.</p>
+<p>Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc. This open-source project is not qualified or licensed by
+the Bluetooth SIG. "Inclusia", "Inclusia Hub" and "EcoFrames" and their logos are not licensed for use by others.</p>
+<p>© 2026 <a href="https://ecoframes.gr">EcoFrames non-profit organisation</a>, Greece, and contributors.</p>
+</footer>
+</body>
+</html>

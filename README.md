@@ -8,7 +8,9 @@
 
 By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for EasyEDA Spark 2026.
 
-**Boards page:** every board with its documents, which open in your browser: [inclusia.ecoframes.gr](https://inclusia.ecoframes.gr/).
+**Website:** [inclusia.ecoframes.gr](https://inclusia.ecoframes.gr/): the whole project, every board with its documents, and the firmware, in your browser.
+
+**Video:** [Inclusia Hub: one screening, for every person](https://www.youtube.com/watch?v=hlHL67SGR10&list=PLKTj6hUsmWjo) (6:43), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
 
 > ## WARNING: project under development. Release candidates, not yet delivered
 > This project is **under development**. Files, documents and numbers can still change.
