@@ -1,0 +1,25 @@
+# Licences of the files that carry no SPDX header (https://reuse.software).
+# The map in words is in LICENSES.md. When more than one entry matches a file, the last one applies;
+# an SPDX header inside a file always wins.
+version = 1
+
+# Documents, pictures and document data: CC BY-SA 4.0
+[[annotations]]
+path = ["**/*.md", "**/*.pdf", "**/*.html", "**/*.svg", "**/*.png", "**/*.jpg", "**/*.gif", "**/*.csv", "**/*.txt",
+        "docs/**", "images/**", "CITATION.cff", "REUSE.toml", ".gitattributes"]
+SPDX-FileCopyrightText = "2026 EcoFrames non-profit organisation and contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Hardware design files: CERN-OHL-S-2.0 (each folder's NOTICE gives the Source Location)
+[[annotations]]
+path = ["*/manufacturing/**", "*/schematic/**", "*/3d/*.zip", "*/data/*CPL*", "*/NOTICE",
+        "enclosure/NOTICE.txt", "enclosure/BOM_PURCHASED_PARTS.*", "enclosure/assembly/**", "enclosure/drawings/**",
+        "enclosure/engraving/**", "enclosure/print_files/**", "enclosure/step/**"]
+SPDX-FileCopyrightText = "2026 EcoFrames non-profit organisation and contributors"
+SPDX-License-Identifier = "CERN-OHL-S-2.0"
+
+# Scripts: MIT
+[[annotations]]
+path = ["**/*.py"]
+SPDX-FileCopyrightText = "2026 EcoFrames non-profit organisation and contributors"
+SPDX-License-Identifier = "MIT"
