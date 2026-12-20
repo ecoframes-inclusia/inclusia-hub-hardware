@@ -8,6 +8,8 @@
 
 By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for EasyEDA Spark 2026.
 
+**Boards page:** every board with its documents, which open in your browser: [ecoframes-inclusia.github.io/inclusia-hub-hardware](https://ecoframes-inclusia.github.io/inclusia-hub-hardware/).
+
 > ## WARNING: project under development. Release candidates, not yet delivered
 > This project is **under development**. Files, documents and numbers can still change.
 > All six boards are **release candidates (v1.0.0-rc.1)**. The six boards were ordered from the board maker on or before 18 December 2026;
