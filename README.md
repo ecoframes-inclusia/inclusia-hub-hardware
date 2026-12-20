@@ -9,7 +9,7 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 > ## WARNING: project under development. Release candidates, not yet delivered
 > This project is **under development**. Files, documents and numbers can still change.
 > All six boards are **release candidates (v1.0.0-rc.1)**. The six boards were ordered from the board maker on or before 18 December 2026;
-> the Motherboard design is frozen and its documents are in [`motherboard/`](motherboard/); its order files are still to come. **None has been delivered. None is CE-marked or
+> the Motherboard is a release candidate v1.0.0-rc.1, under development; its documents are in [`motherboard/`](motherboard/) and its order files are still to come. **None has been delivered. None is CE-marked or
 > certified.** The Hub runs on 12–24 V DC from an external, certified power adapter (24 V recommended); no board takes mains voltage. Never connect mains voltage to any board or relay.
 > We make no claim of Bluetooth or Auracast certification. You use these files at your own risk (see the licence).
 
