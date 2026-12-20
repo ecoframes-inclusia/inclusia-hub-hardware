@@ -6,7 +6,7 @@ version = 1
 # Documents, pictures and document data: CC BY-SA 4.0
 [[annotations]]
 path = ["**/*.md", "**/*.pdf", "**/*.html", "**/*.svg", "**/*.png", "**/*.jpg", "**/*.gif", "**/*.csv", "**/*.txt",
-        "docs/**", "images/**", "CITATION.cff", "REUSE.toml", ".gitattributes"]
+        "docs/**", "images/**", "CITATION.cff", "REUSE.toml", ".gitattributes", ".nojekyll"]
 SPDX-FileCopyrightText = "2026 EcoFrames non-profit organisation and contributors"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
