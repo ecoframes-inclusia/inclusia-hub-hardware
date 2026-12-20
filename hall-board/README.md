@@ -50,7 +50,7 @@ The project is under development; all files are release candidate v1.0.0-rc.1.
 | `LICENSE` | — | Full text of the CERN Open Hardware Licence Version 2 - Strongly Reciprocal |
 
 Published with these documents: the schematic `Inclusia_HALL_Board_v1.0.0-rc.1_SCH.pdf` (4 pages: front page, cover and 2 sheets;
-issued 16 Dec 2026; 1,111,107 bytes, SHA-256 `78b254a9c8c31bfe318f25269e69c12d9025aa881496071f945cfb7c7f4d9f17`;
+front page with block diagram, issued 20 Dec 2026 (sheets as issued 16 Dec 2026); 1,184,107 bytes, SHA-256 `78240633fe699165d698f1ef311b4f29c506e47f673ec715e9923fd813255617`;
 its four stale text notes were corrected with revision 1.3) and the 3D model `Inclusia_HALL_Board_v1.0.0-rc.1_STEP.zip` (U605 has no 3D model and is
 missing from it). The picture on the front page of the schematic shows the board from its design files. The documents carry no prices, order numbers, VAT
 number or address; the only personal name is the project lead's, as in the Power Board documents.
