@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+# SPDX-License-Identifier: MIT
+#
+# Automatic checks on every push: licences (REUSE), file checksums and links between the documents.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  licences:
+    name: Licences (REUSE)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install reuse==6.3.0
+      - run: reuse lint
+
+  checksums:
+    name: Checksums (SHA256SUMS.txt)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every SHA256SUMS.txt against its folder
+        run: |
+          set -e
+          found=0
+          while IFS= read -r f; do
+            found=1
+            echo "== $f"
+            (cd "$(dirname "$f")" && sha256sum --check --strict --quiet SHA256SUMS.txt)
+          done < <(find . -name SHA256SUMS.txt -not -path "./.git/*")
+          [ "$found" = 1 ] || echo "no SHA256SUMS.txt found"
+
+  links:
+    name: Links between the documents
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check relative links and anchors in every Markdown file
+        shell: python
+        run: |
+          import pathlib, re, sys, urllib.parse
+          def slug(h):
+              h = re.sub(r"<[^>]+>", "", h).strip().lower()
+              h = re.sub(r"[^\w\- ]", "", h)
+              return h.replace(" ", "-")
+          bad = []
+          for md in sorted(pathlib.Path(".").rglob("*.md")):
+              if ".git" in md.parts:
+                  continue
+              text = md.read_text(encoding="utf-8")
+              body = re.sub(r"```.*?```", "", text, flags=re.S)
+              heads = {slug(h) for h in re.findall(r"^#+\s+(.+?)\s*(?:\{[^}]*\})?\s*$", body, re.M)}
+              heads |= set(re.findall(r'(?:id|name)="([^"]+)"', body))
+              links = re.findall(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", body) + re.findall(r'(?:href|src)="([^"]+)"', body)
+              for link in links:
+                  if re.match(r"^[a-z][a-z0-9+.-]*:", link, re.I):
+                      continue
+                  path, _, anchor = link.partition("#")
+                  path = urllib.parse.unquote(path)
+                  if path:
+                      target = (md.parent / path)
+                      if not target.exists():
+                          bad.append(f"{md}: missing file {link}")
+                  elif anchor and anchor not in heads:
+                      bad.append(f"{md}: missing anchor #{anchor}")
+          print("\n".join(bad) or "all links fine")
+          sys.exit(1 if bad else 0)
