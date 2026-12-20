@@ -8,7 +8,7 @@
 
 By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for EasyEDA Spark 2026.
 
-**Boards page:** every board with its documents, which open in your browser: [ecoframes-inclusia.github.io/inclusia-hub-hardware](https://ecoframes-inclusia.github.io/inclusia-hub-hardware/).
+**Boards page:** every board with its documents, which open in your browser: [inclusia.ecoframes.gr](https://inclusia.ecoframes.gr/).
 
 > ## WARNING: project under development. Release candidates, not yet delivered
 > This project is **under development**. Files, documents and numbers can still change.
