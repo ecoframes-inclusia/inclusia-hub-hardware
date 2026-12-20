@@ -59,14 +59,15 @@ or address; the only personal name is the project lead's.
 
 ## Rebuild
 
-Paths are relative to the design repository root (`box/`).
+Paths are relative to this folder. `<INC-STD-DOC>` stands for the folder of the Inclusia documentation standard
+(INC-STD-DOC rev 0.2), which holds the build tools.
 
 ```text
-cd motherboard/docs_oshwlab/src
+cd src
 python make_outline_svg.py
-python ../../../documentation-standard/tools/docbuild.py INC-MB-DS.md --out ..
-python ../../../documentation-standard/tools/verapdf_check.py ../INC-MB-DS_r1.4_EN.pdf ua1
-python ../../../documentation-standard/tools/verapdf_check.py ../INC-MB-DS_r1.4_EN.pdf 2a
+python <INC-STD-DOC>/tools/docbuild.py INC-MB-DS.md --out ../docs
+python <INC-STD-DOC>/tools/verapdf_check.py ../docs/INC-MB-DS_r1.4_EN.pdf ua1
+python <INC-STD-DOC>/tools/verapdf_check.py ../docs/INC-MB-DS_r1.4_EN.pdf 2a
 ```
 
 docbuild needs Python 3.12 with the packages of the documentation standard and Microsoft Edge for printing; veraPDF
