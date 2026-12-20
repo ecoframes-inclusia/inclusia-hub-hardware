@@ -265,6 +265,27 @@ The Audio OUT Card sends the sound of the Inclusia Hub out of the box. It turns 
 
 *Audio OUT Card v1.0.0-rc.1, shown from its order files.*
 
+### Motherboard v1.0.0-rc.1
+
+**Key Specifications**
+
+- One processor for the whole Hub: an ESP32-P4 module (Waveshare ESP32-P4-Core-32MB), fitted by hand after assembly
+- 7 card slots in the Raspberry Pi 40-pin order, each with its own switched 5 V with a current reading and its own 3.3 V supply; 12 V on slots S1, S2, S4 and S6
+- 3 digital audio buses (TDM A, B and C) to the cards
+- Ethernet 10/100 (RJ45), USB-C service port and microSD
+
+The Motherboard is the main board of the Inclusia Hub and joins all the other boards and cards. It lies at the bottom of the box: the Power Board plugs into its side, the cards stand in its seven slots, and the HALL Board sits above its rear part. It carries the sound between the cards, so one soundtrack can go to many listeners at once, and it powers and watches every card.
+
+- Board: 185.2 × 125.3 × 1.6 mm, **8 layers**, **ENIG**, **via-in-pad (POFV)**, 652 parts, 629 of them placed by **JLCPCB PCBA** on the top side
+- Power from the Power Board through a 40-pin header: eight 5 V ports and one 12 V port; the processor rail (about 3.39 V) and the logic rail (about 3.33 V) each come from their own step-down converter (calculated)
+- A card's signal lines stay switched off until the processor has read what the card is; a current monitor on every slot
+- 3-port network switch: the network socket at the back, one port to the card in slot S7 and one to the processor
+- USB-C service port at the back: a laptop reaches the processor's console and its USB port through a USB hub on the board
+- Fan controller with temperature sensors; a front-panel header for buttons, a rotary knob, a talk button and lights; a plug for extra I²C sensors
+- Status: release candidate v1.0.0-rc.1; under development; no measured values (the numbers are calculated or come from datasheets and design files); order files still to come
+
+**Documents:** [product brief](motherboard/docs/INC-MB-PB_r1.4_EN.pdf), [schematic](motherboard/schematic/Inclusia_Motherboard_v1.0.0-rc.1_SCH.pdf) and [3D model](motherboard/3d/Inclusia_Motherboard_v1.0.0-rc.1_STEP.zip) (STEP in a zip, 19.6 MB), and the [datasheet](motherboard/docs/INC-MB-DS_r1.4_EN.pdf), [design report](motherboard/docs/INC-MB-AR_r1.4_EN.pdf), [test plan](motherboard/docs/INC-MB-TP_r1.4_EN.pdf) and [build guide](motherboard/docs/INC-MB-BG_r1.5_EN.pdf).
+
 ### Synchronisation and Latency
 
 Over a two-hour film, an uncorrected 20–50 ppm crystal mismatch drifts by 140–360 ms—easily noticeable on lip-sync. Inclusia handles every clock boundary explicitly:
