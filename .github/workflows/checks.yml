@@ -40,6 +40,8 @@ jobs:
             (cd "$(dirname "$f")" && sha256sum --check --strict --quiet SHA256SUMS.txt)
           done < <(find . -name SHA256SUMS.txt -not -path "./.git/*")
           [ "$found" = 1 ] || echo "no SHA256SUMS.txt found"
+      - name: The JLCPCB-ready BOM and CPL files match the order files
+        run: python3 tools/make_jlcpcb_files.py --check
 
   links:
     name: Links between the documents

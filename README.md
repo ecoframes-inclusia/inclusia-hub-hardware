@@ -341,6 +341,36 @@ Every part of the Hub, from the circuit boards to the case, is designed to be ma
 
 The layers, finish and parts of each board are under [Design Details](#design-details-modular-hardware-designed-in-easyeda-pro).
 
+### How to Order
+
+> **Before you order:** every board and the case are release candidates (v1.0.0-rc.1), under development and not yet
+> delivered. The Motherboard's order files are still to come. You order at your own risk (see the [licence](LICENSE)).
+
+**Boards, at JLCPCB (PCB and assembly):**
+
+1. Open the [JLCPCB quote page](https://cart.jlcpcb.com/quote) and upload the board's Gerber zip.
+2. Set the layers, thickness and surface finish that the board's section under [Design Details](#design-details-modular-hardware-designed-in-easyeda-pro) and its datasheet give.
+3. Turn on PCB Assembly, upload the board's BOM and CPL, and click "Process BOM&CPL".
+4. Before you pay, check that every part matched its LCSC number and that every part sits and turns right in the placement preview.
+
+| Board | Gerber | Parts list (BOM) | Placement (CPL) |
+|---|---|---|---|
+| Power Board | [Gerber](power-board/manufacturing/Inclusia_Power_Board_v1.0.0-rc.1_GERBER.zip) | [BOM](power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-CPL.csv) |
+| HALL Board | [Gerber](hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.1_GERBER.zip) | [BOM](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.1_JLCPCB-CPL.csv) |
+| S31 Card | [Gerber](s31-card/manufacturing/Inclusia_S31_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
+| P4 Card | [Gerber](p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
+| Audio IN Card | [Gerber](audio-in-card/manufacturing/Inclusia_Audio_IN_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
+| Audio OUT Card | [Gerber](audio-out-card/manufacturing/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
+
+The BOM and CPL files in each `manufacturing/jlcpcb/` folder hold the same data as the order files one folder up, in one
+format for every board: UTF-8 CSV with JLCPCB's column names. [`tools/make_jlcpcb_files.py`](tools/make_jlcpcb_files.py)
+writes them, and the automatic checks keep them in step with the order files.
+
+**Case, at JLCCNC and JLC3DP:** read [`enclosure/MANUFACTURING.md`](enclosure/MANUFACTURING.md) first; it asks you not to
+order the case parts yet. The machined parts take the STEP files in [`enclosure/step/`](enclosure/step/) and the drawings in
+[`enclosure/drawings/`](enclosure/drawings/) ([JLCCNC quote page](https://jlccnc.com/cnc-machining-quote)). The printed parts
+take the files in [`enclosure/print_files/`](enclosure/print_files/) ([JLC3DP quote page](https://jlc3dp.com/3d-printing-quote)).
+
 ---
 
 ## How to Join

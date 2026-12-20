@@ -1,2 +1,5 @@
 # Generated HTML builds of the documents: documentation, not source code
 *.html linguist-documentation
+
+# The JLCPCB-ready files are compared byte for byte by the checks: keep their line ends as written
+**/manufacturing/jlcpcb/*.csv -text
