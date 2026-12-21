@@ -14,7 +14,7 @@ To be completed per repository before release (integ and the board sessions conf
 - Vendor 3D models, datasheets and module drawings (Espressif, Waveshare, Molex and others): **not redistributed**. Each
   board README lists the part numbers and where to get the vendor files.
 - Component footprints and symbols used in the EasyEDA projects: list the library sources and their terms.
-- Fonts: Noto Sans and Manrope (SIL Open Font License 1.1), if included in any PDF or render.
+- Fonts: Noto Sans and Manrope (SIL Open Font License 1.1), if included in any PDF or picture.
 
 ## 3D models and purchased parts
 
