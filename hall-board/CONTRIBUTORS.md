@@ -29,7 +29,7 @@ measurements as Investigation and Validation, drawings as Visualization.
 The design, analysis and documentation of this board were carried out with the help of generative AI
 models (Anthropic Claude), working as design, review and documentation sessions under the direction of
 Kyriakos Liarakos. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the
-content; he approves each release before it is published (revision 1.4 of PB and AR and revision 1.6 of DS, TP and BG were approved on 15 Dec 2026; revision 1.5 of PB and AR and revision 1.7 of DS, TP and BG on 16 Dec 2026; revisions 1.6 and 1.7 of PB and AR and revisions 1.8 and 1.9 of DS, TP and BG on 17 Dec 2026; the current revisions reissued with new wording, approved on 18 Dec 2026). No measurements exist yet; when they do, the test reports will
+content; he approves each release before it is published (revision 1.4 of PB and AR and revision 1.6 of DS, TP and BG were approved on 15 Dec 2026; revision 1.5 of PB and AR and revision 1.7 of DS, TP and BG on 16 Dec 2026; revisions 1.6 and 1.7 of PB and AR and revisions 1.8 and 1.9 of DS, TP and BG on 17 Dec 2026; the current revisions reissued with new wording, approved on 18 Dec 2026; revision 1.8 of PB approved on 21 Dec 2026). No measurements exist yet; when they do, the test reports will
 state how they were made.
 
 ## Acknowledgements and support

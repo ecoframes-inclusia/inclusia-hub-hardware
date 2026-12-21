@@ -280,7 +280,10 @@ def boards_body(md):
         docs = sorted((ROOT / d / "docs").glob("*.pdf"))
         links = []
         for code, label in KIND:
-            f = next((p for p in docs if re.search(rf"-{code}_r[\d.]+_EN\.pdf$", p.name)), None)
+            # When a folder holds more than one revision of a document, link only the newest one.
+            revs = [p for p in docs if re.search(rf"-{code}_r[\d.]+_EN\.pdf$", p.name)]
+            f = max(revs, key=lambda p: tuple(int(x) for x in re.search(r"_r([\d.]+)_EN", p.name)
+                                              .group(1).split("."))) if revs else None
             if f:
                 rev = re.search(r"_r([\d.]+)_EN", f.name).group(1)
                 links.append(f'<a href="{d}/docs/{f.name}">{label}</a> <span class="rev">r{rev}, PDF</span>')

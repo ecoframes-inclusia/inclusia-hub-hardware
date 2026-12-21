@@ -19,7 +19,7 @@ measurements as Investigation and Validation, drawings as Visualization.
 | Motherboard design session (AI-assisted) | Technical decisions as the project lead's delegate; decision log; slot standard |
 | Hardware inspector session (AI-assisted) | Read-only checks of the schematic, Gerbers, BOM/CPL, silkscreen and the JLCPCB order form before the order |
 | Enclosure session (AI-assisted) | Back-panel XLR positions, cable routes, fit in the box |
-| 3D render session (AI-assisted) | Rendered views of the board from the order files |
+| Picture session (AI-assisted) | Views of the board shown from its order files |
 | Documentation assistants (AI-assisted, separate Claude agents) | Drafts of the product brief, datasheet, analysis report, test plan and build note from the design files, checked by the design session |
 | Independent reviews | A second-model design review by Google Gemini 4 Neon and Gemini 4 Carbon before the order (14 Dec 2026); independent read-only document reviews and a second-model document review (`REVIEW_r1.0.md`); every point checked against the design files before a change |
 

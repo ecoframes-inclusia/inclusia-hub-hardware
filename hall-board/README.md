@@ -33,7 +33,7 @@ The project is under development; all files are release candidate v1.0.0-rc.1.
 
 | File | Pages | What it is for |
 |---|---|---|
-| `INC-HALL-PB_r1.7_EN.pdf` | 6 | Product brief: what the board does for an accessible screening, in plain language (start here) |
+| `INC-HALL-PB_r1.8_EN.pdf` | 6 | Product brief: what the board does for an accessible screening, in plain language (start here) |
 | `INC-HALL-DS_r1.9_EN.pdf` | 26 | Datasheet: features, block diagram, J611 pin map with the mating J610 pins, connector pinouts, jumpers, ratings, USB-C and eFuse settings, ground domains, protections, thermal, mechanical drawing, I²C and expander map, known limitations, abbreviations |
 | `INC-HALL-AR_r1.7_EN.pdf` | 19 | Design analysis and verification report: every file check with its result, USB-C analysis, stress, isolation, fit with the motherboard, assembly and reflow, review decisions, open bench gates, evidence register |
 | `INC-HALL-TP_r1.9_EN.pdf` | 19 | Bring-up and test plan: safety, equipment, stages 0–8 with pass limits traced to their source, the USB-C start gate T-PD-DB, bench gates, blank measurement log |
@@ -50,14 +50,14 @@ The project is under development; all files are release candidate v1.0.0-rc.1.
 | `LICENSE` | — | Full text of the CERN Open Hardware Licence Version 2 - Strongly Reciprocal |
 
 Published with these documents: the schematic `Inclusia_HALL_Board_v1.0.0-rc.1_SCH.pdf` (4 pages: front page, cover and 2 sheets;
-front page with block diagram, issued 20 Dec 2026 (sheets as issued 16 Dec 2026); 1,184,107 bytes, SHA-256 `78240633fe699165d698f1ef311b4f29c506e47f673ec715e9923fd813255617`;
+front page with block diagram, issued 20 Dec 2026 (sheets as issued 16 Dec 2026); 1,184,105 bytes, SHA-256 `44ae9cdf4a23b7c37c37ab52a9405c0a148e98464449c5ec632759698df9fbe4`;
 its four stale text notes were corrected with revision 1.3) and the 3D model `Inclusia_HALL_Board_v1.0.0-rc.1_STEP.zip` (U605 has no 3D model and is
 missing from it). The picture on the front page of the schematic shows the board from its design files. The documents carry no prices, order numbers, VAT
 number or address; the only personal name is the project lead's, as in the Power Board documents.
 
 ## Checks run
 
-- veraPDF 1.30.3: all five current PDFs pass PDF/UA-1 (106 rules, 0 failed) and PDF/A-2a (153 rules, 0 failed), 18 Dec 2026.
+- veraPDF 1.30.3: all five current PDFs pass PDF/UA-1 (106 rules, 0 failed) and PDF/A-2a (153 rules, 0 failed), 18 Dec 2026 (PB revision 1.8: 21 Dec 2026).
 - Tagged PDF with real headings and bookmarks, alternative text on every figure, a text version of the block diagram,
   table captions and header rows, document language en-GB, embedded Noto Sans.
 - Every number was taken from the design files, the inspector's reports or the part datasheets; the evidence IDs
@@ -73,7 +73,7 @@ number or address; the only personal name is the project lead's, as in the Power
   23 accepted, 10 partly accepted, 3 not taken, 4 already covered (`REVIEW_r1.2.md`). Each point was checked against
   the design files; **no number and no part number was taken from a reviewer**. Board points went to the hardware
   inspector.
-- Approval: the project lead approves each release before it is published; revision 1.4 of PB and AR and revision 1.6 of DS, TP and BG were approved on 15 Dec 2026; revision 1.5 of PB and AR and revision 1.7 of DS, TP and BG on 16 Dec 2026; revisions 1.6 and 1.7 of PB and AR and revisions 1.8 and 1.9 of DS, TP and BG were approved on 17 Dec 2026; the current revisions were reissued with the same numbers and new wording of the status and of open checks, approved on 18 Dec 2026.
+- Approval: the project lead approves each release before it is published; revision 1.4 of PB and AR and revision 1.6 of DS, TP and BG were approved on 15 Dec 2026; revision 1.5 of PB and AR and revision 1.7 of DS, TP and BG on 16 Dec 2026; revisions 1.6 and 1.7 of PB and AR and revisions 1.8 and 1.9 of DS, TP and BG were approved on 17 Dec 2026; the current revisions were reissued with the same numbers and new wording of the status and of open checks, approved on 18 Dec 2026; revision 1.8 of PB, with one word of its revision history changed, was approved on 21 Dec 2026.
 
 ## Rebuild
 

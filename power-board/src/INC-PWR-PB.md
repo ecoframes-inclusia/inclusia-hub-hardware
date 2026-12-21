@@ -49,9 +49,9 @@ The Power Board keeps the Hub running. It takes power from the wall adapter. It 
 
 ### The board
 
-![The Power Board seen from above at an angle: a square green board, 100 by 100 millimetres, with a long black 40-pin socket along the front edge, two small power input connectors on the neighbouring left edge, and a band of eight identical port circuits across the middle.](figures/board_render_hero.jpg)
+![The Power Board seen from above at an angle: a square green board, 100 by 100 millimetres, with a long black 40-pin socket along the front edge, two small power input connectors on the neighbouring left edge, and a band of eight identical port circuits across the middle.](figures/board_picture_hero.jpg)
 
-Figure: The Power Board as the factory delivers it, shown from its order files (December 2026) {#fig-pbrender}
+Figure: The Power Board as the factory delivers it, shown from its order files (December 2026) {#fig-pbpicture}
 
 ### Key features
 

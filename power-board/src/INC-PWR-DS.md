@@ -50,7 +50,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 The Inclusia Hub is an open-source box for cinemas. It lets each person in the audience choose their own sound, audio description, subtitles or language on their own phone, earbuds or hearing aids. The Power Board is the one board in the box that is connected to the power adapter. It takes 12–24 V from one or two adapters, makes a regulated 5 V bus and a 12 V rail, and feeds every other board through nine protected ports. It keeps the box running through short power drops, switches the box on and off with the front touch button, and reports its state to the hub processor over I²C. All outputs, the I²C link and a presence signal go to the motherboard through one 2 × 20 socket.
 
-![The Power Board seen from above at an angle. A 40-pin black socket runs along the front edge. Two small vertical input connectors stand on the neighbouring left edge, next to the 8-pin button connector. In the middle, a band of eight identical port circuits; behind them the large 5 V inductor, the bank capacitors and the converter area.](figures/board_render_hero.jpg)
+![The Power Board seen from above at an angle. A 40-pin black socket runs along the front edge. Two small vertical input connectors stand on the neighbouring left edge, next to the 8-pin button connector. In the middle, a band of eight identical port circuits; behind them the large 5 V inductor, the bank capacitors and the converter area.](figures/board_picture_hero.jpg)
 
 Figure: v1.0.0-rc.1 as the factory delivers it, shown from its order files (December 2026). Part models from the EasyEDA Pro design; the round capacitors are drawn from their footprint sizes; part markings are generated, and not-fitted parts are left out. The fan, its standoffs and the heat sinks are fitted later and are not shown {#fig-hero}
 
@@ -320,7 +320,7 @@ The figures in this section were simulated with the earlier single heat sink on 
 
 ## Mechanical {#sec-mechanical}
 
-![Top view of the Power Board in the orientation of the board coordinates: the J4 socket runs along the bottom edge, with the board name, the EcoFrames logo, the open-hardware logo and “CERN-OHL-S-2.0” just above it. The inputs J1 and J2 are at the upper left edge and the button connector J3 lower on the left edge. The 5 V converter with its large square inductor and the bank capacitors fill the upper half; the eight port circuits form a band across the middle; the 12 V converter sits in the lower left corner.](figures/board_render_top.jpg)
+![Top view of the Power Board in the orientation of the board coordinates: the J4 socket runs along the bottom edge, with the board name, the EcoFrames logo, the open-hardware logo and “CERN-OHL-S-2.0” just above it. The inputs J1 and J2 are at the upper left edge and the button connector J3 lower on the left edge. The 5 V converter with its large square inductor and the bank capacitors fill the upper half; the eight port circuits form a band across the middle; the 12 V converter sits in the lower left corner.](figures/board_picture_top.jpg)
 
 Figure: Top view, same orientation as the coordinates in the tables (origin at the bottom-left corner); shown from its order files (December 2026), with not-fitted parts left out {#fig-top}
 
