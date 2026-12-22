@@ -178,6 +178,8 @@ The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim an
 
 **Documents:** [product brief](hall-board/docs/INC-HALL-PB_r2.0_EN.pdf), [datasheet](hall-board/docs/INC-HALL-DS_r2.0_EN.pdf), [design report](hall-board/docs/INC-HALL-AR_r2.0_EN.pdf), [test plan](hall-board/docs/INC-HALL-TP_r2.0_EN.pdf), [build guide](hall-board/docs/INC-HALL-BG_r2.0_EN.pdf), [schematic](hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.2_SCH.pdf) and [3D model](hall-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`hall-board/manufacturing/`](hall-board/manufacturing/).
 
+**Clickable parts list:** [Inclusia_HALL_Board_v1.0.0-rc.2_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/hall-board-v1.0.0-rc.2/Inclusia_HALL_Board_v1.0.0-rc.2_iBOM.html.zip) (23.6 MB, attached to release hall-board-v1.0.0-rc.2): unzip it and open the page in a desktop browser to find each part on the board.
+
 **Version v1.0.0-rc.1:** its files, and its clickable parts list, stay in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1).
 
 ![Four labelled views of the HALL Board v1.0.0-rc.2, a green circuit board 79.4 by 56.78 millimetres, on white: the top side with the DMX512 output and the RS-232 DE-9 socket, the rear edge with the contact inputs, the DE-9 and the relay contacts, the board from the front with its two white relays, and the underside with the 2 x 8 socket to the motherboard.](images/hall-board.jpg)

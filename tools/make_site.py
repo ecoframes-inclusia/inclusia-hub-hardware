@@ -266,6 +266,7 @@ ORDERED = "v1.0.0-rc.1"  # the version of the boards ordered so far: only its or
 IBOM = {d: ("v1.0.0-rc.1", "v1.0.0-rc.1", f"Inclusia_{n}_v1.0.0-rc.1_iBOM.html.zip", mb) for d, n, mb in [
     ("power-board", "Power_Board", 26.4), ("hall-board", "HALL_Board", 26.4), ("s31-card", "S31_Card", 21.4),
     ("p4-card", "P4_Card", 21.3), ("audio-in-card", "Audio_IN_Card", 25.8), ("audio-out-card", "Audio_OUT_Card", 23.8)]}
+IBOM["hall-board"] = ("v1.0.0-rc.2", "hall-board-v1.0.0-rc.2", "Inclusia_HALL_Board_v1.0.0-rc.2_iBOM.html.zip", 23.6)
 KIND = [("PB", "Product brief"), ("DS", "Datasheet"), ("AR", "Design report"), ("TP", "Test plan"),
         ("BG", "Build guide")]
 
