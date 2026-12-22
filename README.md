@@ -108,7 +108,7 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 
 ![Three views of the Inclusia Hub in a row, on white. Left: the black case without its back panel. Six green circuit cards stand upright on the Motherboard, next to a beige fan. Middle: the parts of the Hub float apart, with labels for seven boards: S31 Cards, P4 Cards, Audio OUT Card, Audio IN Card, HALL Board, Motherboard and Power Board. Around them are the front panel with the screen, the top cover, two side walls, the base plate and the back panel. Right: the closed case from behind, with four upright black antennas, twelve round silver audio sockets in two rows, and below them the network, USB-C, power and serial connectors.](images/inclusia-hub-case.jpg)
 
-*The Inclusia Hub, shown from its design files: open from behind, exploded view, and closed from behind.*
+*The Inclusia Hub, a computer image made from its design files, not a photograph: open from behind, exploded view, and closed from behind.*
 
 Every circuit board in the Hub is a custom EasyEDA Pro design. The boards sit in a compact CNC-machined aluminium case (**JLCCNC**) with an 8" front touch screen, lid buttons, and rear XLR, control and antenna connectors; the finned side wall is the Power Board's heatsink, the airflow is checked with CFD, and the internal brackets are 3D-printed (**JLC3DP**). At the centre, the **ESP32-P4 Motherboard** (8 layers) runs the live routing matrix and controls seven plug-in card slots. The whole Hub runs on microcontrollers rather than Linux processors, so a restart during a screening is short: on the bench a radio chip was back on air in under 2 s and the encoder in about 2–5 s.
 
@@ -150,9 +150,11 @@ The Power Board gives every board in the Inclusia Hub clean, protected power. If
 
 **Documents:** [product brief](power-board/docs/INC-PWR-PB_r1.3_EN.pdf), [datasheet](power-board/docs/INC-PWR-DS_r1.6_EN.pdf), [design report](power-board/docs/INC-PWR-AR_r1.4_EN.pdf), [test plan](power-board/docs/INC-PWR-TP_r1.8_EN.pdf), [build guide](power-board/docs/INC-PWR-BG_r1.5_EN.pdf), [schematic](power-board/schematic/Inclusia_Power_Board_v1.0.0-rc.1_SCH.pdf) and [3D model](power-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`power-board/manufacturing/`](power-board/manufacturing/).
 
+**Clickable parts list:** [Inclusia_Power_Board_v1.0.0-rc.1_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/v1.0.0-rc.1/Inclusia_Power_Board_v1.0.0-rc.1_iBOM.html.zip) (26.4 MB, attached to release v1.0.0-rc.1): unzip it and open the page in a desktop browser to find each part on the board.
+
 ![Two labelled views of the Power Board, a square green circuit board, 100 by 100 millimetres, side by side on white. Left: the board from above at an angle, with a long black 40-pin socket along the front edge, two small black power connectors and a white button connector on the neighbouring left edge, and silver capacitors at the back. Right: the top side, straight down. Thin lines link labels to the parts: "Two 12–24 V inputs" at the two black connectors at the upper left; "Front button and its light" at the white connector on the left edge; "12 V converter" at the lower left; "5 V converter" at the large square inductor in the upper half; "Eight 5 V outputs, each with its own electronic fuse" at a band of eight identical circuits across the middle; "Socket to the Motherboard" at the bottom edge.](images/power-board.jpg)
 
-*Power Board v1.0.0-rc.1, shown from its order files.*
+*Power Board v1.0.0-rc.1, a computer image made from its order files, not a photograph.*
 
 ### HALL Board v1.0.0-rc.1
 
@@ -175,9 +177,11 @@ The HALL Board links the Inclusia Hub to the cinema hall and brings its power in
 
 **Documents:** [product brief](hall-board/docs/INC-HALL-PB_r1.8_EN.pdf), [datasheet](hall-board/docs/INC-HALL-DS_r1.9_EN.pdf), [design report](hall-board/docs/INC-HALL-AR_r1.7_EN.pdf), [test plan](hall-board/docs/INC-HALL-TP_r1.9_EN.pdf), [build guide](hall-board/docs/INC-HALL-BG_r1.9_EN.pdf), [schematic](hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.1_SCH.pdf) and [3D model](hall-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`hall-board/manufacturing/`](hall-board/manufacturing/).
 
+**Clickable parts list:** [Inclusia_HALL_Board_v1.0.0-rc.1_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/v1.0.0-rc.1/Inclusia_HALL_Board_v1.0.0-rc.1_iBOM.html.zip) (26.4 MB, attached to release v1.0.0-rc.1): unzip it and open the page in a desktop browser to find each part on the board.
+
 ![Four labelled views of the HALL Board, a green circuit board 104.6 by 56.3 millimetres, in a row on white, each with a title and a short caption. 1. Top side, seen from above. Thin lines link labels to the connectors: "DMX512 out, venue lights" at a white 3-pin connector at the lower left; "RS-232, projector" at a black 10-pin box header; "To Power Board, inputs 1 and 2" at two black 2-pin power connectors on the right. 2. Power and venue connectors, an angled view of the connector edge. Labels: "Input 2, USB-C PD" at the USB-C socket on a tab of the board; "Input 1, 12–24 V" at the black round power jack; "Contact inputs, e.g. fire alarm" at a green 4-pin terminal block; "Relay contacts" at a green 6-pin terminal header. 3. The board from the front, showing the two white relays, the two green terminal blocks, the 10-pin box header, a white 3-pin connector and small chips. The caption says the relays switch venue signals such as a "show running" lamp, at extra-low voltage only. 4. The underside: no other parts, three narrow isolation slots cut through the board (one thin black slot under the DMX isolator, two short grey ones), a QR code, the EcoFrames leaf logo and a black 2 x 8 socket, labelled "To motherboard".](images/hall-board.jpg)
 
-*HALL Board v1.0.0-rc.1, shown from its order files. The contact inputs work alongside the venue's own fire safety and never replace it.*
+*HALL Board v1.0.0-rc.1, a computer image made from its order files, not a photograph. The contact inputs work alongside the venue's own fire safety and never replace it.*
 
 ### S31 Card v1.0.0-rc.1
 
@@ -199,9 +203,11 @@ The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to
 
 **Documents:** [product brief](s31-card/docs/INC-S31-PB_r1.6_EN.pdf), [datasheet](s31-card/docs/INC-S31-DS_r1.6_EN.pdf), [design report](s31-card/docs/INC-S31-AR_r1.6_EN.pdf), [test plan](s31-card/docs/INC-S31-TP_r1.6_EN.pdf), [build guide](s31-card/docs/INC-S31-BG_r1.6_EN.pdf), [schematic](s31-card/schematic/Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf) and [3D model](s31-card/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`s31-card/manufacturing/`](s31-card/manufacturing/).
 
+**Clickable parts list:** [Inclusia_S31_Card_v1.0.0-rc.1_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/v1.0.0-rc.1/Inclusia_S31_Card_v1.0.0-rc.1_iBOM.html.zip) (21.4 MB, attached to release v1.0.0-rc.1): unzip it and open the page in a desktop browser to find each part on the board.
+
 ![Four labelled views of the S31 Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view from the slot-connector edge. A label "Two radio modules, fitted by hand" points to two square silver modules; "Slot connector to the main board" points to the row of 40 gold pins along the bottom (slot) edge. 2. Top view, straight down: the two silver modules one above the other on the left, the 40-pin connector at the bottom edge, a USB-C socket at the top left and the EcoFrames leaf logo at the top right. 3. Angled view from the USB-C end. "Antenna outputs (u.FL)" points to the small gold antenna socket in the corner of each module; "USB-C service port" points to the USB-C socket on the near edge. 4. The underside: no parts, white text with the EcoFrames and Inclusia names, a QR code, a test-point table and the solder points of the 40-pin connector.](images/s31-card.jpg)
 
-*S31 Card v1.0.0-rc.1, shown from its order files with Espressif ESP32-S31-WROOM-3U modules.*
+*S31 Card v1.0.0-rc.1 with Espressif ESP32-S31-WROOM-3U modules, a computer image made from its order files, not a photograph.*
 
 ### P4 Card v1.0.0-rc.1
 
@@ -223,9 +229,11 @@ The P4 Card is one plug-in card design with two jobs in the Inclusia Hub. As the
 
 **Documents:** [product brief](p4-card/docs/INC-P4-PB_r1.7_EN.pdf), [datasheet](p4-card/docs/INC-P4-DS_r1.7_EN.pdf), [design report](p4-card/docs/INC-P4-AR_r1.7_EN.pdf), [test plan](p4-card/docs/INC-P4-TP_r1.7_EN.pdf), [build guide](p4-card/docs/INC-P4-BG_r1.7_EN.pdf), [schematic](p4-card/schematic/Inclusia_P4_Card_v1.0.0-rc.1_SCH.pdf) and [3D model](p4-card/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`p4-card/manufacturing/`](p4-card/manufacturing/).
 
+**Clickable parts list:** [Inclusia_P4_Card_v1.0.0-rc.1_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/v1.0.0-rc.1/Inclusia_P4_Card_v1.0.0-rc.1_iBOM.html.zip) (21.3 MB, attached to release v1.0.0-rc.1): unzip it and open the page in a desktop browser to find each part on the board.
+
 ![Four labelled views of the P4 Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. The label "Two ESP32-P4 modules, hand-fitted: to encode up to 16 audio streams for smartphones" points to two square silver modules on blue carrier boards; "Slot connector to the Hub motherboard" points to the double row of 40 gold pins (2 × 20) along the front edge. 2. Close-up of the far corner: a black flat-cable connector labelled "Screen connector, 8-inch touch screen", a USB-C socket labelled "USB-C service port: program and test both modules", and two white 2-pin connectors. 3. Top view, straight down: the two modules one above the other, the 40-pin connector at the bottom edge, the USB-C socket, flat-cable connector and small white connectors at the top, and four push buttons. 4. Close-up of the two modules: silver shields on blue carrier boards with rows of small gold pads along their edges.](images/p4-card.jpg)
 
-*P4 Card v1.0.0-rc.1, shown as the encoder variant from its order files.*
+*P4 Card v1.0.0-rc.1, encoder variant, a computer image made from its order files, not a photograph.*
 
 ### Audio IN Card v1.0.0-rc.1
 
@@ -245,9 +253,11 @@ The Audio IN Card brings live voices and line sound into the Inclusia Hub. An au
 
 **Documents:** [product brief](audio-in-card/docs/INC-AIN-PB_r1.6_EN.pdf), [datasheet](audio-in-card/docs/INC-AIN-DS_r1.6_EN.pdf), [design report](audio-in-card/docs/INC-AIN-AR_r1.6_EN.pdf), [test plan](audio-in-card/docs/INC-AIN-TP_r1.6_EN.pdf), [build guide](audio-in-card/docs/INC-AIN-BG_r1.6_EN.pdf), [schematic](audio-in-card/schematic/Inclusia_Audio_IN_Card_v1.0.0-rc.1_SCH.pdf) and [3D model](audio-in-card/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`audio-in-card/manufacturing/`](audio-in-card/manufacturing/).
 
+**Clickable parts list:** [Inclusia_Audio_IN_Card_v1.0.0-rc.1_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/v1.0.0-rc.1/Inclusia_Audio_IN_Card_v1.0.0-rc.1_iBOM.html.zip) (25.8 MB, attached to release v1.0.0-rc.1): unzip it and open the page in a desktop browser to find each part on the board.
+
 ![Four labelled views of the Audio IN Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. Lines link the label "Leads to the back panel: XLR 1–3, mic or line, 48 V phantom; IN4: headset microphone" to four white 3-pin connectors along the right edge, and the label "48 V phantom supply from 12 V, own eFuse" to a large black square inductor in the far corner. A 40-pin gold slot connector (two rows of 20) runs along the front edge. 2. Close-up of the input section: white 3-pin connectors in front, round silver capacitors, and three black relays, labelled "Mic/line pad, one relay per input". The caption names the uses: microphones for audio description and interpretation, or a mixing desk. 3. Close-up near the pin edge: a small square chip labelled "4-channel converter TI TLV320ADC5140", and the row of gold pins labelled "Slot connector to the motherboard". 4. Top view, straight down: all parts on one side, the four white connectors on the right, the black inductor at the top left and the 40-pin connector at the bottom edge.](images/audio-in-card.jpg)
 
-*Audio IN Card v1.0.0-rc.1, shown from its design files.*
+*Audio IN Card v1.0.0-rc.1, a computer image made from its design files, not a photograph.*
 
 ### Audio OUT Card v1.0.0-rc.1
 
@@ -267,9 +277,11 @@ The Audio OUT Card sends the sound of the Inclusia Hub out of the box. It turns 
 
 **Documents:** [product brief](audio-out-card/docs/INC-AOUT-PB_r1.4_EN.pdf), [datasheet](audio-out-card/docs/INC-AOUT-DS_r1.4_EN.pdf), [design report](audio-out-card/docs/INC-AOUT-AR_r1.4_EN.pdf), [test plan](audio-out-card/docs/INC-AOUT-TP_r1.4_EN.pdf), [build guide](audio-out-card/docs/INC-AOUT-BG_r1.4_EN.pdf), [schematic](audio-out-card/schematic/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_SCH.pdf) and [3D model](audio-out-card/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`audio-out-card/manufacturing/`](audio-out-card/manufacturing/).
 
+**Clickable parts list:** [Inclusia_Audio_OUT_Card_v1.0.0-rc.1_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/v1.0.0-rc.1/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_iBOM.html.zip) (23.8 MB, attached to release v1.0.0-rc.1): unzip it and open the page in a desktop browser to find each part on the board.
+
 ![Four labelled views of the Audio OUT Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. The label "Eight line outputs to the XLR sockets (OUT1–OUT8)" points to four of the five white 4-pin connectors along the far edge (the fifth is the headphone connector); "Slot connector to the Hub motherboard" points to the double row of gold pins along the near edge. Rows of small black chips and beige capacitors fill the board, and two silver capacitor cans stand in one corner. 2. Close-up of the converter area: a black chip marked "PCM1690", labelled "PCM1690 converter (DAC)", next to the gold slot pins. 3. Close-up of the output rows: square black four-pin parts labelled "Photorelay mutes, one per leg (solid-state switches)" and a small eight-pin chip labelled "OPA1612 line driver, one per channel", with the white output connectors behind. 4. Close-up of the far corner: a small eight-pin chip labelled "Headphone amplifier (NJM4556AM)", two silver 220 microfarad capacitor cans, and a white connector labelled "To the operator's headset jack".](images/audio-out-card.jpg)
 
-*Audio OUT Card v1.0.0-rc.1, shown from its order files.*
+*Audio OUT Card v1.0.0-rc.1, a computer image made from its order files, not a photograph.*
 
 ### Motherboard v1.0.0-rc.1
 
@@ -400,6 +412,7 @@ Every board folder holds the order files (Gerber, BOM, placement), the schematic
 - **Enclosure:** [`enclosure/`](enclosure/): the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development.
 - **Test report:** [INC-HUB-TR-001](docs/INC-HUB-TR-001_r1.0_EN.pdf) (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.
 - **Motherboard:** [`motherboard/`](motherboard/): the five documents (product brief, datasheet, design analysis, test plan, build and ordering note), the schematic (PDF) and the 3D model (STEP). Release candidate v1.0.0-rc.1, under development. The order files (Gerber, BOM, placement) are still to come.
+- **Clickable parts lists:** one per ordered board, attached to [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1) and linked under each board above. Each zip holds one HTML page made by EasyEDA's soldering-assistant viewer. Open it in a browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop browser.
 
 **Schematics, PCB layouts and parts lists** of the competition entry are also in the EasyEDA Spark project on OSHWLab. The editable EasyEDA project follows in a later update.
 

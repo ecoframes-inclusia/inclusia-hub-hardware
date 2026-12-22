@@ -260,15 +260,22 @@ BOARDS = [("Power Board", "power-board", "power-board.jpg"), ("HALL Board", "hal
           ("S31 Card", "s31-card", "s31-card.jpg"), ("P4 Card", "p4-card", "p4-card.jpg"),
           ("Audio IN Card", "audio-in-card", "audio-in-card.jpg"),
           ("Audio OUT Card", "audio-out-card", "audio-out-card.jpg"), ("Motherboard", "motherboard", None)]
+ORDERED = "v1.0.0-rc.1"  # the version of the boards ordered so far: only its order files are "as ordered"
+# Clickable parts lists (EasyEDA viewer page in a zip), attached to a GitHub release, not kept in the repository:
+# board folder -> (board version, release, file name, size in MB). Shown only while the board is at that version.
+IBOM = {d: ("v1.0.0-rc.1", "v1.0.0-rc.1", f"Inclusia_{n}_v1.0.0-rc.1_iBOM.html.zip", mb) for d, n, mb in [
+    ("power-board", "Power_Board", 26.4), ("hall-board", "HALL_Board", 26.4), ("s31-card", "S31_Card", 21.4),
+    ("p4-card", "P4_Card", 21.3), ("audio-in-card", "Audio_IN_Card", 25.8), ("audio-out-card", "Audio_OUT_Card", 23.8)]}
 KIND = [("PB", "Product brief"), ("DS", "Datasheet"), ("AR", "Design report"), ("TP", "Test plan"),
         ("BG", "Build guide")]
 
 
 def boards_body(md):
-    secs = []
+    secs, vers = [], {}
     for name, d, img in BOARDS:
-        m = re.search(rf"^### {re.escape(name)} v1\.0\.0-rc\.1\n(.*?)(?=^### |\Z)", md, re.S | re.M)
-        body = m.group(1)
+        m = re.search(rf"^### {re.escape(name)} (v\d+\.\d+\.\d+(?:-rc\.\d+)?)\n(.*?)(?=^### |\Z)", md, re.S | re.M)
+        ver, body = m.group(1), m.group(2)
+        vers[name] = ver
         para = next(ln for ln in body.split("\n")
                     if ln.strip() and not re.match(r"^(- |\*\*|!\[|\*|\[!)", ln.strip()))
         alt = cap = None
@@ -292,13 +299,17 @@ def boards_body(md):
         z = next((ROOT / d / "3d").glob("*.zip"))
         links.append(f'<a href="{d}/3d/{z.name}">3D model</a> '
                      f'<span class="rev">STEP in a zip, {z.stat().st_size / 1e6:.1f} MB</span>')
+        if d in IBOM and IBOM[d][0] == ver:
+            _, rel, f, mb = IBOM[d]
+            links.append(f'<a href="{HW}/releases/download/{rel}/{f}">Clickable parts list</a> '
+                         f'<span class="rev">one page in a zip, {mb} MB, open it in a desktop browser</span>')
         man = ROOT / d / "manufacturing"
         if man.is_dir():
             def label(p):
                 return "Gerber" if "GERBER" in p.name else p.suffix[1:].upper() + (" BOM" if "BOM" in p.name else " CPL")
             files = ", ".join(f'<a href="{d}/manufacturing/{p.name}">{label(p)}</a>'
                               for p in sorted(man.iterdir()) if p.is_file())
-            order = f"<p>Order files, as ordered: {files}.</p>"
+            order = f"<p>Order files{', as ordered' if ver == ORDERED else ''}: {files}.</p>"
             jl = sorted((man / "jlcpcb").glob("*.csv")) if (man / "jlcpcb").is_dir() else []
             if jl:
                 jfiles = ", ".join(f'<a href="{d}/manufacturing/jlcpcb/{p.name}">{"BOM" if "BOM" in p.name else "CPL"}</a>'
@@ -309,7 +320,7 @@ def boards_body(md):
             order = "<p>Order files: still to come.</p>"
         fig = (f'<figure><img src="images/{img}" alt="{E(alt)}" loading="lazy">'
                f"<figcaption>{inline(cap)}</figcaption></figure>") if alt else ""
-        secs.append(f"""<section class="board" aria-labelledby="{d}"><h3 id="{d}">{E(name)} <span class="rc">v1.0.0-rc.1</span></h3>
+        secs.append(f"""<section class="board" aria-labelledby="{d}"><h3 id="{d}">{E(name)} <span class="rc">{ver}</span></h3>
 <p>{inline(para)}</p>
 <ul class="docs">{"".join(f"<li>{x}</li>" for x in links)}</ul>
 {order}
@@ -317,16 +328,24 @@ def boards_body(md):
 {fig}</section>
 """)
     tr = next((ROOT / "docs").glob("INC-HUB-TR-*.pdf"))
+    common = max(set(vers.values()), key=list(vers.values()).count)
+    other = [f"the {n} {v}" for n, v in vers.items() if v != common]
+    versions = (f"({common})" if not other else f"({', '.join(other)}; the others {common})")
     return f"""<h1>Boards and documents</h1>
 <p class="lead">Every board of the Inclusia Hub, the case and the test report, with their documents. Every document opens
 in your browser. The story of the project, the specifications and how to order are on the <a href="./">Home</a> page.</p>
-<div class="warnbox" role="note"><strong>Project under development.</strong> All boards are release candidates (v1.0.0-rc.1).
+<div class="warnbox" role="note"><strong>Project under development.</strong> All boards are release candidates {versions}.
 None has been delivered. None is CE-marked or certified. The Hub runs on 12–24 V DC from an external, certified power
 adapter; no board takes mains voltage. Never connect mains voltage to any board or relay.</div>
 <nav class="toc" aria-label="On this page"><h2 class="toc-title">On this page</h2><ul>
 {"".join(f'<li><a href="#{d}">{E(n)}</a></li>' for n, d, _ in BOARDS)}<li><a href="#enclosure">The case</a></li>
 <li><a href="#report">Test report</a></li></ul></nav>
 <h2 id="the-boards">The boards</h2>
+<p>Each clickable parts list is one HTML page made by EasyEDA's soldering-assistant viewer, in a zip. Open it in a
+browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up
+parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and
+remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop
+browser.</p>
 {"".join(secs)}
 <h2 id="the-case">The case</h2>
 <section class="board" aria-labelledby="enclosure"><h3 id="enclosure">Enclosure <span class="rc">Rev O, v1.0.0-rc.1</span></h3>
@@ -378,7 +397,7 @@ def main():
                            first_sentence(md), home, hw_src),
         "boards.html": page("boards.html", "Boards and documents | Inclusia Hub",
                             "Every board of the Inclusia Hub, the case and the test report, with their documents. "
-                            "Release candidate v1.0.0-rc.1, under development.", boards_body(md), hw_src),
+                            "Release candidates, under development.", boards_body(md), hw_src),
         "firmware.html": page("firmware.html", "Firmware | Inclusia Hub", first_sentence(fw_md), fw, fw_src),
     }
     for f, text in out.items():
