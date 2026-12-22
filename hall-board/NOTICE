@@ -1,4 +1,4 @@
-EcoFrames Inclusia Hub - HALL Board v1.0.0-rc.1
+EcoFrames Inclusia Hub - HALL Board v1.0.0-rc.2
 
 Copyright (C) 2026 EcoFrames non-profit organisation and contributors
 
@@ -11,7 +11,7 @@ Covered Source: the schematic, PCB layout, Gerber and drill files, BOM,
 pick-and-place and 3D files of the HALL Board.
 
 Source Location: https://oshwlab.com/info765/project_vvfmarmk
-(board "HALL Board v1.0.0-rc.1")
+(board "HALL Board v1.0.0-rc.2"; v1.0.0-rc.1 is board "HALL Board v1.0.0-rc.1")
 As this Notice specifies under section 4 of the licence, any Product made
 from this source, or from a modified version of it, must visibly and
 securely display this Source Location (or the Source Location of the

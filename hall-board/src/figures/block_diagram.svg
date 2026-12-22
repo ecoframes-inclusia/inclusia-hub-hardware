@@ -1,22 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" font-family="Noto Sans, Arial, sans-serif" font-size="10">
-  <title>HALL Board block diagram</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" font-family="Noto Sans, Arial, sans-serif" font-size="10">
+  <title>HALL Board v1.0.0-rc.2 block diagram</title>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="760" height="480" fill="#ffffff"/>
-  <!-- section titles -->
-  <text x="12" y="16" font-weight="bold" font-size="11">Hall control (powered by the motherboard)</text>
-  <text x="12" y="318" font-weight="bold" font-size="11">Power inputs of the box (passed on to the Power Board)</text>
-  <line x1="12" y1="297" x2="748" y2="297" stroke="#999" stroke-dasharray="1,3"/>
+  <rect x="0" y="0" width="760" height="350" fill="#ffffff"/>
+  <!-- section title -->
+  <text x="12" y="16" font-weight="bold" font-size="11">Hall control, powered by the Motherboard rc2 through J611 (no power input on this board)</text>
 
   <!-- J611 motherboard link -->
-  <rect x="12" y="30" width="132" height="250" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <rect x="12" y="30" width="132" height="254" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
   <g fill="#000">
     <text x="20" y="48" font-weight="bold">J611 (underside)</text>
     <text x="20" y="63">2 × 8 socket to the</text>
-    <text x="20" y="77">motherboard J610</text>
+    <text x="20" y="77">Motherboard rc2 J610</text>
     <text x="20" y="99">5 V (P1_MB)</text>
     <text x="20" y="114">3.3 V (V3V3)</text>
     <text x="20" y="129">12 V (PORT9)</text>
@@ -26,6 +24,8 @@
     <text x="20" y="189">8 × GND</text>
     <text x="20" y="211">No processor and no</text>
     <text x="20" y="225">firmware on this board</text>
+    <text x="20" y="247">Box power input: on</text>
+    <text x="20" y="261">the Motherboard rc2</text>
   </g>
 
   <!-- logic column -->
@@ -36,8 +36,8 @@
   <g fill="#000">
     <text x="184" y="48" font-weight="bold">U601 TCA9539</text>
     <text x="184" y="63">I²C I/O expander, 0x76</text>
-    <text x="184" y="78">relays, inputs, DMX enable,</text>
-    <text x="184" y="93">USB-C status and control</text>
+    <text x="184" y="78">relays, inputs, DMX enable;</text>
+    <text x="184" y="93">P05–P07, P10–P17 spare</text>
     <text x="184" y="158" font-weight="bold">U604 SC16IS752</text>
     <text x="184" y="173">I²C-to-UART bridge, 0x4D</text>
     <text x="184" y="188">14.7456 MHz crystal</text>
@@ -58,9 +58,9 @@
     <text x="368" y="133">RS-232 line driver</text>
     <text x="368" y="182" font-weight="bold">U630, U640 LTV-357T</text>
     <text x="368" y="197">opto inputs, SMBJ28CA TVS</text>
-    <text x="368" y="246" font-weight="bold">K670, K680 HFD4/3-SR</text>
-    <text x="368" y="261">relays, AO3400A drivers,</text>
-    <text x="368" y="276">flyback diodes</text>
+    <text x="368" y="246" font-weight="bold">K670, K680 TX2-5V</text>
+    <text x="368" y="261">through-hole relays, 5 V coil;</text>
+    <text x="368" y="276">AO3400A, flyback diodes</text>
   </g>
 
   <!-- connector column -->
@@ -74,8 +74,8 @@
     <text x="570" y="48" font-weight="bold">J601 DMX512 out</text>
     <text x="570" y="63">3 pins, isolated ground</text>
     <text x="570" y="78">lead to the panel XLR-5F</text>
-    <text x="570" y="118" font-weight="bold">J602 RS-232 (2 × 5)</text>
-    <text x="570" y="133">ribbon to the panel DE-9 male</text>
+    <text x="570" y="118" font-weight="bold">J602 RS-232, DE-9 male (DTE)</text>
+    <text x="570" y="133">on the board, at the rear edge</text>
     <text x="570" y="182" font-weight="bold">J603 two contact inputs</text>
     <text x="570" y="197">4-pin 3.5 mm pluggable</text>
     <text x="570" y="246" font-weight="bold">J604 two relay contacts</text>
@@ -100,53 +100,11 @@
   </g>
   <text x="208" y="116" font-size="9" fill="#333">DMX_TX</text>
 
-  <!-- power band -->
-  <g stroke="#2e6b2e" fill="#e3f1df">
-    <rect x="12" y="330" width="132" height="50" rx="4"/>
-    <rect x="176" y="330" width="184" height="50" rx="4"/>
-    <rect x="12" y="400" width="132" height="50" rx="4"/>
-    <rect x="176" y="400" width="184" height="50" rx="4"/>
-    <rect x="378" y="400" width="168" height="50" rx="4"/>
-  </g>
-  <g stroke="#8a5a00" fill="#fdf0d5">
-    <rect x="562" y="330" width="186" height="50" rx="4"/>
-    <rect x="562" y="400" width="186" height="50" rx="4"/>
-  </g>
-  <g fill="#000">
-    <text x="20" y="348" font-weight="bold">J605 barrel, IN1</text>
-    <text x="20" y="363">12–24 V, centre +</text>
-    <text x="184" y="348" font-weight="bold">Pass-through, own return</text>
-    <text x="184" y="363">TPS3700 flag: barrel ≥ about 21–22 V</text>
-    <text x="570" y="348" font-weight="bold">J606 to Power Board J1</text>
-    <text x="570" y="363">Micro-Fit 3.0, pin 1 = +</text>
-    <text x="20" y="418" font-weight="bold">J607 USB-C, IN2</text>
-    <text x="20" y="433">PD charger, 60 W or more</text>
-    <text x="184" y="418" font-weight="bold">U605 TPS25730D PD sink</text>
-    <text x="184" y="433">asks for 20 V, 3 A; TVS2200</text>
-    <text x="386" y="418" font-weight="bold">U606 TPS259470A eFuse</text>
-    <text x="386" y="433">on 18–22 V, limit 4.04 A</text>
-    <text x="570" y="418" font-weight="bold">J608 to Power Board J2</text>
-    <text x="570" y="433">Micro-Fit 3.0, pin 1 = +</text>
-  </g>
-  <g stroke="#1a1a1a" stroke-width="1.5" fill="none">
-    <line x1="144" y1="355" x2="174" y2="355" marker-end="url(#ah)"/>
-    <line x1="360" y1="355" x2="560" y2="355" marker-end="url(#ah)"/>
-    <line x1="144" y1="425" x2="174" y2="425" marker-end="url(#ah)"/>
-    <line x1="360" y1="425" x2="376" y2="425" marker-end="url(#ah)"/>
-    <line x1="546" y1="425" x2="560" y2="425" marker-end="url(#ah)"/>
-  </g>
-  <g stroke="#5b2c83" stroke-width="1" fill="none" stroke-dasharray="3,2">
-    <polyline points="200,330 200,304 166,304 166,96 174,96" marker-end="url(#ah)"/>
-    <polyline points="462,400 462,392 370,392 370,304 200,304"/>
-  </g>
-  <text x="176" y="292" font-size="9" fill="#5b2c83">dashed: status and USB-C on/off to U601</text>
-
   <!-- legend -->
   <g font-size="10">
-    <rect x="12" y="462" width="14" height="10" fill="#efe6f6" stroke="#5b2c83"/><text x="31" y="471">Logic and motherboard link</text>
-    <rect x="190" y="462" width="14" height="10" fill="#dbe9f7" stroke="#1f4e79"/><text x="209" y="471">Line drivers</text>
-    <rect x="290" y="462" width="14" height="10" fill="#e3f1df" stroke="#2e6b2e"/><text x="309" y="471">Power path</text>
-    <rect x="384" y="462" width="14" height="10" fill="#fdf0d5" stroke="#8a5a00"/><text x="403" y="471">Connectors</text>
-    <text x="490" y="471">Arrows: signal or power direction</text>
+    <rect x="12" y="318" width="14" height="10" fill="#efe6f6" stroke="#5b2c83"/><text x="31" y="327">Logic and Motherboard link</text>
+    <rect x="200" y="318" width="14" height="10" fill="#dbe9f7" stroke="#1f4e79"/><text x="219" y="327">Line drivers and relays</text>
+    <rect x="364" y="318" width="14" height="10" fill="#fdf0d5" stroke="#8a5a00"/><text x="383" y="327">Connectors</text>
+    <text x="470" y="327">Arrows: signal direction</text>
   </g>
 </svg>

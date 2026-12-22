@@ -24,7 +24,7 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 - **What it is:** one open-source box in the projection booth. The film plays once; every person chooses their own audio or subtitle version on their own smartphone, Auracast™-ready earbuds or hearing aids, at their own volume and in sync with the picture.
 - **Who it serves:** blind and low-vision, Deaf and hard-of-hearing, Deafblind, neurodivergent, multilingual and older audience members, all in the same screening.
 - **Measured on the prototype:** 4 sound versions at once from one ESP32-S31 radio, in 2 Bluetooth® LE Audio broadcasts; audio within about 20 ms of the hall sound (bench test).
-- **Designed for Spark 2026:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, all at v1.0.0-rc.1 (release candidate 1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
+- **Designed for Spark 2026:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, release candidates (the HALL Board at v1.0.0-rc.2, the others at v1.0.0-rc.1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
 - **Open source:** hardware under CERN-OHL-S-2.0. Each board folder in this repository holds its product brief, schematic PDF, 3D model and order files.
 - **Follow the project:** [YouTube @inclusiahub](https://www.youtube.com/@inclusiahub)
 
@@ -156,32 +156,33 @@ The Power Board gives every board in the Inclusia Hub clean, protected power. If
 
 *Power Board v1.0.0-rc.1, a computer image made from its order files, not a photograph.*
 
-### HALL Board v1.0.0-rc.1
+### HALL Board v1.0.0-rc.2
 
 **Key Specifications**
 
-- Isolated DMX512 for the house lights (XLR-5) and RS-232 for the projector (DE-9)
+- Isolated DMX512 for the house lights (XLR-5) and RS-232 for the projector (DE-9 socket on the board)
 - 2 relays for control signals, for example a "show running" lamp
 - 2 contact inputs, one of them for the venue's fire alarm
 
-The HALL Board links the Inclusia Hub to the cinema hall and brings its power in. It lets the Hub dim and raise the house lights with the film and talk to the projector. It also lets the Hub react to the venue's fire alarm, so that everyone in the hall is told at once, including people listening on headphones and Deaf and hard-of-hearing people.
+The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim and raise the house lights with the film and talk to the projector. It also lets the Hub react to the venue's fire alarm, so that everyone in the hall is told at once, including people listening on headphones and Deaf and hard-of-hearing people.
 
-- Board: 104.6 × 56.3 mm, **4 layers**, **ENIG**, 113 parts assembled on both sides (**JLCPCB PCBA**); sits 11.04 mm above the Motherboard and joins it through one 2 × 8 socket
+- Board: 79.4 × 51.0 mm plus a 32 mm wide DE-9 tab at the rear edge (79.4 × 56.78 mm overall), **4 layers**, 67 parts assembled on the top side (**JLCPCB PCBA**, Economic assembly); the 2 × 8 socket on the underside is fitted by hand. It sits 11.04 mm above the Motherboard and joins it through that socket
+- No power entry on the board: it takes 5 V, 3.3 V and 12 V from the Motherboard v1.0.0-rc.2 (under development) through the 2 × 8 socket. The Hub's power input (DC barrel jack, USB-C Power Delivery, eFuse) is on the Motherboard v1.0.0-rc.2
 - DMX512 isolation: the isolator chip is rated 5 kVrms for one minute; the rating belongs to the chip, not to the board
+- RS-232: DE-9 male socket on the board (DTE), not isolated
 - Each contact input takes a volt-free contact or an isolated 5–24 V signal
-- The relays switch control signals only (max. 30 V DC, 1 A); never connect 230 V mains
-- Designed to react to the fire alarm within about half a second: mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it
-- Power entry: a 12–24 V barrel jack, or a USB-C charger of 60 W or more (calculated)
-- With a 24 V adapter, a plugged-in USB-C charger stays ready as a live backup
+- The relays switch control signals only (max. 30 V DC, 1 A, safety extra-low voltage); never connect 230 V mains
+- Designed to react to the fire alarm (an open contact is an alarm, after about 200 ms; it stays on until staff reset it): mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it
 - No processor and no software on the board: the Hub's main processor runs everything
+- Works only with the Motherboard v1.0.0-rc.2 (under development); in the case it needs a new rear panel (enclosure update pending). What changed since v1.0.0-rc.1 is in the [changelog](hall-board/CHANGELOG.md)
 
-**Documents:** [product brief](hall-board/docs/INC-HALL-PB_r1.8_EN.pdf), [datasheet](hall-board/docs/INC-HALL-DS_r1.9_EN.pdf), [design report](hall-board/docs/INC-HALL-AR_r1.7_EN.pdf), [test plan](hall-board/docs/INC-HALL-TP_r1.9_EN.pdf), [build guide](hall-board/docs/INC-HALL-BG_r1.9_EN.pdf), [schematic](hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.1_SCH.pdf) and [3D model](hall-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`hall-board/manufacturing/`](hall-board/manufacturing/).
+**Documents:** [product brief](hall-board/docs/INC-HALL-PB_r2.0_EN.pdf), [datasheet](hall-board/docs/INC-HALL-DS_r2.0_EN.pdf), [design report](hall-board/docs/INC-HALL-AR_r2.0_EN.pdf), [test plan](hall-board/docs/INC-HALL-TP_r2.0_EN.pdf), [build guide](hall-board/docs/INC-HALL-BG_r2.0_EN.pdf), [schematic](hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.2_SCH.pdf) and [3D model](hall-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`hall-board/manufacturing/`](hall-board/manufacturing/).
 
-**Clickable parts list:** [Inclusia_HALL_Board_v1.0.0-rc.1_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/v1.0.0-rc.1/Inclusia_HALL_Board_v1.0.0-rc.1_iBOM.html.zip) (26.4 MB, attached to release v1.0.0-rc.1): unzip it and open the page in a desktop browser to find each part on the board.
+**Version v1.0.0-rc.1:** its files, and its clickable parts list, stay in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1).
 
-![Four labelled views of the HALL Board, a green circuit board 104.6 by 56.3 millimetres, in a row on white, each with a title and a short caption. 1. Top side, seen from above. Thin lines link labels to the connectors: "DMX512 out, venue lights" at a white 3-pin connector at the lower left; "RS-232, projector" at a black 10-pin box header; "To Power Board, inputs 1 and 2" at two black 2-pin power connectors on the right. 2. Power and venue connectors, an angled view of the connector edge. Labels: "Input 2, USB-C PD" at the USB-C socket on a tab of the board; "Input 1, 12–24 V" at the black round power jack; "Contact inputs, e.g. fire alarm" at a green 4-pin terminal block; "Relay contacts" at a green 6-pin terminal header. 3. The board from the front, showing the two white relays, the two green terminal blocks, the 10-pin box header, a white 3-pin connector and small chips. The caption says the relays switch venue signals such as a "show running" lamp, at extra-low voltage only. 4. The underside: no other parts, three narrow isolation slots cut through the board (one thin black slot under the DMX isolator, two short grey ones), a QR code, the EcoFrames leaf logo and a black 2 x 8 socket, labelled "To motherboard".](images/hall-board.jpg)
+![Four labelled views of the HALL Board v1.0.0-rc.2, a green circuit board 79.4 by 56.78 millimetres, on white: the top side with the DMX512 output and the RS-232 DE-9 socket, the rear edge with the contact inputs, the DE-9 and the relay contacts, the board from the front with its two white relays, and the underside with the 2 x 8 socket to the motherboard.](images/hall-board.jpg)
 
-*HALL Board v1.0.0-rc.1, a computer image made from its order files, not a photograph. The contact inputs work alongside the venue's own fire safety and never replace it.*
+*HALL Board v1.0.0-rc.2, a computer image made from its order files, not a photograph. The contact inputs work alongside the venue's own fire safety and never replace it.*
 
 ### S31 Card v1.0.0-rc.1
 
@@ -339,8 +340,8 @@ EcoFrames is a small non-profit organisation. AI assistance (Anthropic Claude, w
 
 - **Checked by tools, not by trust:** scripts recalculate each design from its own files. On the Power Board, 305 automated checks ran, and a mutation test proved the checks work: all 8 deliberately planted faults were caught.
 - **Inspected separately:** before ordering, each of the six ordered boards had its design files inspected against the Motherboard and the datasheets by a separate inspector, also AI-assisted, that works apart from the design and only from its files; the findings and fixes are in each board's design report.
-- **Open for anyone to check:** the schematics, order files, parts lists, design reports and test plans of the six ordered boards are public (linked under each board above).
-- **Proof on the bench:** each of the six ordered boards has a published step-by-step test plan, written before the boards arrive, whose pass limits trace back to a calculation, a simulation or a datasheet. The bring-up of the delivered boards follows these plans, and the results go into our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf), whose section 3.5 (page 12) describes these checks. So far the report holds 159 bench tests on development kits, 41 automated checks on a PC, 31 simulations and calculations, 29 design reviews and inspections, 29 app tests and 6 records from festival screenings; 125 checks are still to run.
+- **Open for anyone to check:** the schematics, order files, parts lists, design reports and test plans of the six boards are public (linked under each board above).
+- **Proof on the bench:** each of the six boards has a published step-by-step test plan, written before the boards arrive, whose pass limits trace back to a calculation, a simulation or a datasheet. The bring-up of the delivered boards follows these plans, and the results go into our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf), whose section 3.5 (page 12) describes these checks. So far the report holds 159 bench tests on development kits, 41 automated checks on a PC, 31 simulations and calculations, 29 design reviews and inspections, 29 app tests and 6 records from festival screenings; 125 checks are still to run.
 
 ---
 
@@ -349,7 +350,7 @@ EcoFrames is a small non-profit organisation. AI assistance (Anthropic Claude, w
 Every part of the Hub, from the circuit boards to the case, is designed to be made with JLC services. The six released boards and the case can be ordered from the open files listed under [Open Source](#open-source-replicability--licence).
 
 - **Circuit boards (JLCPCB):** seven board designs with 4 to 8 layers; ENIG gold finish for the fine-pitch chips, lead-free HASL on the Power Board, via-in-pad filled and capped (POFV) on the dense 6-layer cards, and controlled impedance for the P4 Card's screen and USB lines.
-- **Assembly (JLCPCB PCBA):** parts from **LCSC**, fitted in the factory with Economic or Standard assembly; the HALL Board has parts on both sides.
+- **Assembly (JLCPCB PCBA):** parts from **LCSC**, fitted in the factory with Economic or Standard assembly; the 2 × 8 socket under the HALL Board is fitted by hand.
 - **Case (JLCCNC):** CNC-machined aluminium, black anodised.
 - **Inside parts (JLC3DP):** 3D-printed brackets, clips, light-pipe holders and screen clamps.
 
@@ -357,8 +358,10 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 
 ### How to Order
 
-> **Before you order:** every board and the case are release candidates (v1.0.0-rc.1), under development and not yet
-> delivered. The Motherboard's order files are still to come. You order at your own risk (see the [licence](LICENSE)).
+> **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2),
+> under development and not yet delivered. The Motherboard's order files are still to come. The HALL Board v1.0.0-rc.2
+> works only with the Motherboard v1.0.0-rc.2 (under development); the v1.0.0-rc.1 HALL files stay in
+> [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/hall-board). You order at your own risk (see the [licence](LICENSE)).
 
 **Boards, at JLCPCB (PCB and assembly):**
 
@@ -370,7 +373,7 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 | Board | Gerber | Parts list (BOM) | Placement (CPL) |
 |---|---|---|---|
 | Power Board | [Gerber](power-board/manufacturing/Inclusia_Power_Board_v1.0.0-rc.1_GERBER.zip) | [BOM](power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-CPL.csv) |
-| HALL Board | [Gerber](hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.1_GERBER.zip) | [BOM](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.1_JLCPCB-CPL.csv) |
+| HALL Board v1.0.0-rc.2 | [Gerber](hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.2_GERBER.zip) | [BOM](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_JLCPCB-BOM.csv) | [CPL](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_JLCPCB-CPL.csv) |
 | S31 Card | [Gerber](s31-card/manufacturing/Inclusia_S31_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
 | P4 Card | [Gerber](p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
 | Audio IN Card | [Gerber](audio-in-card/manufacturing/Inclusia_Audio_IN_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |

@@ -1,30 +1,30 @@
 ---
 doc_id: INC-HALL-DS
-title: "Inclusia Hub HALL Board v1.0.0-rc.1 - Datasheet"
-subtitle: "Connectors, ratings, power inputs, hall-control interfaces and mechanical data of the Inclusia Hub HALL Board v1.0.0-rc.1"
+title: "Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet"
+subtitle: "Connectors, ratings, hall-control interfaces and mechanical data of the Inclusia Hub HALL Board v1.0.0-rc.2"
 doc_type: Board datasheet
 board: "HALL Board"
-board_version: "v1.0.0-rc.1"
-applies_to: "HALL Board v1.0.0-rc.1 (order files rev2b, 11 Dec 2026)"
-revision: "1.9"
+board_version: "v1.0.0-rc.2"
+applies_to: "HALL Board v1.0.0-rc.2 (design of 21 Dec 2026, Gerber sha256 0ecfcd16…; not yet ordered)"
+revision: "2.0"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-21
 lang: en-GB
 language_name: English
 authors: ["HALL Board documentation session (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Hardware inspector session (AI-assisted design-file checks quoted here)", "Independent review by a separate Claude session, 13 Dec 2026 (REVIEW_r1.1.md)", "Google Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the design files, no number taken from a reviewer"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+reviewers: ["rc.1 text: hardware inspector session (AI-assisted design-file checks quoted here), independent review by a separate Claude session, 13 Dec 2026 (REVIEW_r1.1.md), and Google Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the design files, no number taken from a reviewer", "rc.2 checks quoted here: hardware inspector session (HALL_rc2_20261221-0726, HALL_rc2_preorder_20261221-1724) and the Motherboard supervisor's fit gate on the Motherboard v1.0.0-rc.2, 21 Dec 2026", "rc.2 text: review pending"]
+approver: Kyriakos Liarakos (approved 2026-12-21)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “HALL Board v1.0.0-rc.1”, https://oshwlab.com/info765/project_vvfmarmk"
+source_location: "OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “HALL Board v1.0.0-rc.2”, https://oshwlab.com/info765/project_vvfmarmk (rc.1: board “HALL Board v1.0.0-rc.1” in the same project)"
 summary: >-
-  The HALL Board sits on top of the Inclusia Hub motherboard, at the back panel. It brings the two power inputs of
-  the box in (a DC barrel jack and a USB-C Power Delivery port) and passes them to the Power Board, and it connects
-  the Hub to the cinema hall: DMX512 for the lights, RS-232 for the projector, two contact inputs and two relay
-  contacts. This is a pre-production design: every number here is calculated, estimated or taken from a datasheet.
-  Nothing is measured yet.
-keywords: [datasheet, HALL Board, USB-C PD, DMX512, RS-232, relay, opto input, open hardware, accessibility, Inclusia]
+  The HALL Board sits on top of the Inclusia Hub Motherboard v1.0.0-rc.2, at the back of the box. It connects the Hub to the
+  cinema hall: DMX512 for the lights, RS-232 for the projector on a DE-9 socket on the board, two contact inputs and
+  two relay contacts. Revision rc.2 has no power input of its own: it takes 5 V, 3.3 V and 12 V from the Motherboard
+  rc2, and it works only with that Motherboard. This is a design, not yet ordered: every number here is calculated,
+  estimated or taken from a datasheet or a design file.
+keywords: [datasheet, HALL Board, DMX512, RS-232, DE-9, relay, opto input, open hardware, accessibility, Inclusia]
 revisions:
   - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: HALL Board documentation session, ecn: "–"}
   - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (Claude, 49 findings), fixes applied: J611/J610 numbering, J604 part identity, change-over direction, U605 over-voltage wording, contact-input isolation, PD_PLUG meaning, schematic text errata, STEP file", by: HALL Board documentation session, ecn: "–"}
@@ -32,17 +32,17 @@ revisions:
   - {rev: "1.3", date: 2026-12-14, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: HALL board, HALL Hall-control board, HALL mezzanine; EasyEDA documents HALL_mezzanine, HALL_PCB, sheets H1_HALL, H2_INPUTS; files as published in r1.2: SCH_HALL_mezzanine_2026-12-13.pdf, 3D_HALL_PCB_2026-12-13.step; the HALL design master inside the motherboard design project keeps these former names until its rename, so the published schematic comes from INC-HALL-SCH in the public project); schematic text notes corrected (RN601 47k, eFuse about 100 ms, relay 46.6 mA), so limitation 12 is now the rear-connector limitation (straight barrel plug, Phoenix grip); isolation slots on record [D]; C422 not fitted on the first motherboard (new free height OPEN)", by: HALL Board documentation session, ecn: "–"}
   - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: naming corrections after r1.3 (former names: see 1.3): this document states its own revision correctly; printed-mark sentence in INC-HALL-DS and INC-HALL-BG; Power Board and HALL Board written as official names; official titles in the citation and the related documents; company name EcoFrames non-profit organisation. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.5", date: 2026-12-15, status: Preliminary, change: "r1.5: Power Board 12 V limit: wording aligned with INC-PWR-TP; withdrawn before release, because the parts change was not yet proven", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.6", date: 2026-12-15, status: Preliminary, change: "r1.6: Power Board 12 V limit: it ends when C139 and C140 are confirmed as the 50 V parts in the final parts list of the order, or replaced. The parts list shows the 50 V parts (checked on 15 Dec 2026); the check on delivery stays. The limit itself is unchanged", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.6", date: 2026-12-15, status: Preliminary, change: "r1.6: Power Board 12 V limit: it ends when C139 and C140 are confirmed as the 50 V parts in the parts list sent with the order, or replaced. The parts list shows the 50 V parts (checked on 15 Dec 2026); the check on delivery stays. The limit itself is unchanged", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.7", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.8", date: 2026-12-17, status: Preliminary, change: "Wording of the release changed to rc1; related documents at their new revisions", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.9", date: 2026-12-18, status: Preliminary, change: "Wording of the note on pictures of the board; related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.0", date: 2026-12-21, status: Preliminary, change: "rc.2: power input removed, on-board DE-9, THT TX2 relays, new outline, JLC Economic (CHANGELOG_HALL_v1.0.0-rc.2.md). Power sections, connector list, J602 pin map, relay data, U601 ports, test pads, mechanical data, figures, limitations and sources updated. Revision 1.9 stays valid for the rc.1 boards on order", by: HALL Board documentation session, ecn: "–"}
 related:
   - {id: INC-STD-DOC, title: "Inclusia board documentation standard", rev: "0.1"}
-  - {id: INC-HALL-AR, title: "Inclusia Hub HALL Board v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.7"}
-  - {id: INC-HALL-TP, title: "Inclusia Hub HALL Board v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.9"}
-  - {id: INC-HALL-BG, title: "Inclusia Hub HALL Board v1.0.0-rc.1 - Build and Ordering Note", rev: "1.9"}
-  - {id: INC-HALL-PB, title: "Inclusia Hub HALL Board v1.0.0-rc.1 - Product Brief", rev: "1.7"}
-  - {id: INC-PWR-DS, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet (receives the two inputs on J1 and J2)", rev: "1.6"}
+  - {id: INC-HALL-AR, title: "Inclusia Hub HALL Board v1.0.0-rc.2 - Design Analysis and Verification Report", rev: "2.0"}
+  - {id: INC-HALL-TP, title: "Inclusia Hub HALL Board v1.0.0-rc.2 - Bring-up and Test Plan", rev: "2.0"}
+  - {id: INC-HALL-BG, title: "Inclusia Hub HALL Board v1.0.0-rc.2 - Build and Ordering Note", rev: "2.0"}
+  - {id: INC-HALL-PB, title: "Inclusia Hub HALL Board v1.0.0-rc.2 - Product Brief", rev: "2.0"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -50,32 +50,40 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Overview {#sec-overview}
 
-> [!IMPORTANT] **Status: ordered 2026-12-13; under development; no measured values.** Values carry a source marker: [C] calculated, [E] estimated or simulated, [D] from a part datasheet or design document, [T] target. There are no [M] measured values yet. Each marker names an evidence ID (for example HALL-CALC-001); Annex A lists them, and the analysis report INC-HALL-AR gives the details.
+Table: Which HALL Board goes with which Motherboard {#tab-pairing}
+
+| HALL Board | Pairs with | Power input |
+|---|---|---|
+| **v1.0.0-rc.2** (this document) | **Motherboard v1.0.0-rc.2** (under development, first boards expected early 2027) | on the Motherboard v1.0.0-rc.2; the HALL Board has none |
+| v1.0.0-rc.1 | Motherboard v1.0.0-rc.1 | on the HALL Board (DC barrel jack and USB-C PD, with leads to the Power Board inputs J1 and J2 (J201/J202)); its documents stay in release v1.0.0-rc.1 |
+
+- **Does not work:** HALL rc.2 on Motherboard v1.0.0-rc.1. That pair has no power input, because rc.1 of the Motherboard expects the power to come in through the HALL Board.
+- **HALL rc.1 on Motherboard v1.0.0-rc.2:** designed to work with the HALL power inputs left unused and with the rc.1 back panel of the enclosure (fit and power budget checked from the design files only). The connector J611/J610 matches; the Power Board is then fed from the Motherboard v1.0.0-rc.2, and the firmware is planned to get a setting for this case.
+
+
+> [!IMPORTANT] **Status: design of 21 Dec 2026, ready to order from the board side; not ordered.** No rc.2 board exists yet, so no value in this document comes from a real board. Values carry a source marker: [C] calculated, [E] estimated or simulated, [D] from a part datasheet or design document, [T] target; OPEN marks a point the sources do not settle. Each marker names an evidence ID (for example HALL-NET-002); Annex A lists them. rc.1 boards keep revision 1.9 of this datasheet.
 
 ### Description
 
-The Inclusia Hub is an open-source box for cinemas. It lets each person in the audience choose their own sound, audio description, subtitles or language on their own phone, earbuds or hearing aids. The HALL Board is the box's link to the cinema hall and its power entry. It is a stacked board: it sits 11.04 mm above the motherboard on four standoffs, behind the back panel, and plugs into the motherboard through one 2 × 8 socket on its underside.
+The Inclusia Hub is an open-source box for cinemas. It lets each person in the audience choose their own sound, audio description, subtitles or language on their own smartphone, earbuds or hearing aids. The HALL Board is the box's link to the cinema hall. It is a stacked board: it sits 11.04 mm above the motherboard on four standoffs, at the back of the box, and plugs into the motherboard through one 2 × 8 socket on its underside. Its RS-232 socket (a DE-9) is on the board, at the rear edge, with its front in line with the Motherboard v1.0.0-rc.2's rear connectors [D, HALL-CHG-002].
 
-It has two jobs:
+Its job is **hall control**: DMX512 out for the house lights (isolated), RS-232 for the projector, two opto-coupled contact inputs (one is the venue's fire-alarm input; isolated only in EXT mode, see @sec-jumpers) and two relay contacts. The motherboard's processor drives them over I²C, one shared interrupt line and one UART transmit line (DMX_TX); RS-232 runs through the I²C UART bridge on the HALL Board.
 
-1. **Power entry.** A DC barrel jack (input 1, 12–24 V) and a USB-C Power Delivery port (input 2, 20 V from a charger of 60 W or more) are on the HALL Board's rear edge. The HALL Board passes each input, with its own return wire, to the Power Board's two inputs. The USB-C side negotiates 20 V and switches it through a protected electronic fuse.
-2. **Hall control.** DMX512 out for the house lights (isolated), RS-232 for the projector, two opto-coupled contact inputs (one is the venue's fire-alarm input; isolated only in EXT mode, see @sec-jumpers) and two relay contacts. The motherboard's processor drives them over I²C, one shared interrupt line and one UART transmit line (DMX_TX); RS-232 runs through the I²C UART bridge on the HALL Board.
+**No power input on rc.2.** The DC barrel jack, the USB-C Power Delivery port, the eFuse and the leads to the Power Board of rc.1 are gone from this board; the box's power input is now on the Motherboard v1.0.0-rc.2. The HALL Board takes 5 V, 3.3 V and 12 V from the Motherboard through J611 (@sec-power). **HALL Board rc.2 works only with the Motherboard v1.0.0-rc.2** [D, HALL-CHG-002].
 
 The HALL Board has no processor and no firmware of its own: nothing on it needs programming [D, HALL-CHK-001].
 
-> [!NOTE] **No picture of the board in this document.** The 3D model of the board is published as `Inclusia_HALL_Board_v1.0.0-rc.1_STEP.zip` (EasyEDA Pro export; U605 has no 3D model and is missing from it); pictures of the board are on the project page. This document shows the outline drawing (@fig-outline) and the block diagram (@fig-block). The schematic is published as `Inclusia_HALL_Board_v1.0.0-rc.1_SCH.pdf`.
+> [!NOTE] **No picture of the board in this document.** The rc.2 schematic PDF and 3D model are published with this document set; pictures of rc.2 follow (OPEN). This document shows the outline drawing (@fig-outline) and the block diagram (@fig-block).
 
 ### Features
 
-- Input 1: DC barrel 5.5 × 2.5 mm, centre positive, 12–24 V, jack rated 5 A at 24 V [D, BOM]; passed straight to the Power Board on its own pair of wires.
-- Input 2: USB-C sink (TPS25730D) set by resistors to ask for 20 V at 3 A, with a TVS2200 surge clamp and a TPS259470A eFuse: on between 18.0 V and 22.0 V, current limit 4.04 A typical (about 3.6–4.4 A with the datasheet spread) [C, HALL-CALC-002].
-- Barrel-voltage flag: a TPS3700 tells the firmware when the barrel is at or above about 21–22 V, so USB-C can stay live as a hot backup [C, HALL-DEC-001 S-69n].
-- DMX512 transmitter: CA-IS3092VW isolated RS-485 driver with built-in isolated supply, chip rated 5 kVrms for 1 min (UL 1577) [D] (a rating of the chip, not of the board; no hi-pot test is planned), SM712 surge clamp, 3-pin lead to the panel XLR-5F.
-- RS-232 (DTE, TX/RX/GND): SC16IS752 I²C-to-UART bridge at 0x4D and SP3232E driver, 2 × 5 header to the panel DE-9.
+- No power input: 5 V (P1_MB), 3.3 V (V3V3) and 12 V (PORT9) come from the Motherboard v1.0.0-rc.2 through J611 [D, HALL-NET-002].
+- DMX512 transmitter: CA-IS3092VW isolated RS-485 driver with an integrated isolated supply, chip rated 5 kVrms for 1 min (UL 1577) [D] (a rating of the chip, not of the board; no hi-pot test is planned), SM712 surge clamp, 3-pin lead to the panel XLR-5F.
+- RS-232 (DTE, TX/RX/GND): SC16IS752 I²C-to-UART bridge at 0x4D and SP3232E driver, to a right-angle DE-9 male on the board's rear edge (CONNFLY DS1037-09MNAKT74-0CC) [D, HALL-BOM-002]. The hand-shake lines end on 0 Ω options that are not fitted.
 - Two opto-coupled contact inputs (LTV-357T), set by jumpers: INT (default) for a floating dry contact with internal 12 V wetting, the − terminal tied to the box ground and the + terminal fed from the box 12 V through two 1 kΩ resistors and the opto LED; or EXT for an external 5–24 V signal, isolated by the opto-coupler. Bidirectional 28 V TVS on each.
-- Two relay contacts, change-over (NO/COM/NC), Hongfa HFD4/3-SR, both poles in parallel; for safety extra-low voltage only.
+- Two relay contacts, change-over (NO/COM/NC): Panasonic TX2-5V through-hole relays, 5 V coil (28.1 mA), 2 Form C with both poles in parallel; relay contacts rated 2 A at 30 V DC resistive [D, TX2]; the HALL Board contact rating stays 1 A at 30 V DC (@tab-roc); for safety extra-low voltage only.
 - I²C status and control: TCA9539 I/O expander at 0x76.
-- 104.6 × 56.3 mm, 4 layers, ENIG; 113 parts assembled by JLCPCB on both sides; open hardware under CERN-OHL-S-2.0.
+- 79.4 × 51.0 mm plus a 32.0 mm wide DE-9 tab (79.4 × 56.78 mm overall), 4 layers [C, HALL-GBR-002]; 67 parts assembled by JLCPCB on the top side only (Economic assembly); the J611 socket fitted by the owner; open hardware under CERN-OHL-S-2.0.
 
 ### Roles in a screening
 
@@ -83,32 +91,27 @@ Table: What each function does for an accessible screening {#tab-roles}
 
 | Function | Connector | What it does |
 |---|---|---|
-| Barrel input (IN1) | J605 to J606 | The usual 12–24 V adapter of the box |
-| USB-C PD input (IN2) | J607 to J608 | Runs the box from a laptop-style USB-C charger of 60 W or more; with a 24 V barrel it is a live backup |
 | DMX512 out | J601 | House lights: dim, raise, or full light on a fire alarm |
-| RS-232 | J602 | Projector control (protocol chosen per venue) |
+| RS-232 | J602 (DE-9 on the rear edge) | Projector control (protocol chosen per venue) |
 | Contact inputs 1 and 2 | J603 | Input from the venue, for example the fire alarm (open contact = alarm, by firmware); a floating contact in INT mode, any 5–24 V signal in EXT mode |
 | Relay contacts 1 and 2 | J604 | Switch a venue signal, for example a "show running" lamp; contacts drop out when the box loses power |
 
-The fire-alarm input works alongside the venue's own fire safety and never replaces it. What the Hub does on an alarm (mute programme sound, house lights to full by DMX, relays to their alarm state, a message on the screen and the phones, pause the film) is a firmware function, decided by the owner on 7 Dec 2026 [D, HALL-REQ-001].
+The fire-alarm input works alongside the venue's own fire safety and never replaces it. What the Hub does on an alarm (mute programme sound, house lights to full by DMX, relays to their alarm state, a message on the screen and the smartphones, pause the film) is a firmware function, decided by the owner on 7 Dec 2026 [D, HALL-REQ-001].
 
 ### Block diagram
 
-![Block diagram of the HALL Board in two bands, hall control above and power inputs below; the text version below the figure gives the same content](figures/block_diagram.svg)
+![Block diagram of the HALL Board v1.0.0-rc.2: the Motherboard link, the logic chips, the line drivers and relays, and the connectors; the text version below the figure gives the same content](figures/block_diagram.svg)
 
-Figure: Block diagram of the HALL Board {#fig-block}
+Figure: Block diagram of the HALL Board v1.0.0-rc.2 {#fig-block}
 
 **Text version of @fig-block.**
 
-- Supplies from the motherboard through J611: 5 V (P1_MB), 3.3 V (V3V3) and 12 V (PORT9).
-- Signals from the motherboard through J611: the I²C bus, the shared interrupt EXP_INT_N and the DMX transmit line DMX_TX.
+- Supplies from the Motherboard v1.0.0-rc.2 through J611: 5 V (P1_MB), 3.3 V (V3V3) and 12 V (PORT9). The box's power input is on the Motherboard v1.0.0-rc.2, not on this board.
+- Signals from the Motherboard through J611: the I²C bus, the shared interrupt EXP_INT_N and the DMX transmit line DMX_TX.
 - The I²C bus reaches two chips: U601 (TCA9539 expander, address 0x76) and U604 (SC16IS752 UART bridge, address 0x4D).
 - DMX_TX feeds U602 (isolated RS-485 driver); its output, with an SM712 clamp, goes to J601. U601 switches the driver on (DMX_DE).
-- UART A of U604 feeds U603 (SP3232E RS-232 driver) and J602.
-- U601 drives the relay transistors of K670 and K680 (contacts on J604) and reads the two opto-couplers U630 and U640 (inputs on J603).
-- Power input 1: the barrel J605 is wired straight to J606 and the Power Board's J1; a TPS3700 on the barrel line sets the flag VIN1_HI.
-- Power input 2: the USB-C port J607 goes through the TVS2200 clamp, the TPS25730D sink and the TPS259470A eFuse to J608 and the Power Board's J2.
-- U601 reads the USB-C status lines and the eFuse fault, and can switch the eFuse off.
+- UART A of U604 feeds U603 (SP3232E RS-232 driver) and the DE-9 J602 at the rear edge.
+- U601 drives the relay transistors of K670 and K680 (TX2-5V; contacts on J604) and reads the two opto-couplers U630 and U640 (inputs on J603). Its pins P05–P07 and P10–P17 are spare.
 
 ### Compatibility
 
@@ -116,36 +119,33 @@ Table: What this datasheet revision fits {#tab-compat}
 
 | Item | Value |
 |---|---|
-| Board version | v1.0.0-rc.1 (back silkscreen “INCLUSIA HUB HALL v1.0.0-rc.1”) |
-| Order files | rev2b: `HALL_gerber.zip`, `HALL_BOM_JLC.csv` (55 lines, 113 parts), `HALL_CPL_JLC.csv`, in the order package of 11 Dec 2026 (SHA-256 starts `cadc7d6078cf6f57`) |
-| Motherboard interface | J611 mates with motherboard J610 (2 × 8, 2.54 mm), pin map in @tab-j611; four standoff holes at the positions in @tab-mech. The motherboard keeps these items frozen for the HALL Board [D, HALL-DEC-001, 12 Dec 2026] |
-| Power Board interface | J606 to Power Board J1, J608 to Power Board J2 (INC-PWR-DS) |
-| Firmware interface | I²C map and expander ports in @sec-firmware; firmware rules 47 (USB-C power gate) and 48 (HALL present) of the motherboard firmware brief [D, HALL-DEC-001] |
+| Board version | v1.0.0-rc.2 (back silkscreen “INCLUSIA HUB HALL v1.0.0-rc.2”) [D, HALL-CHG-002] |
+| Design files | `Inclusia_HALL_Board_v1.0.0-rc.2_GERBER.zip` (SHA-256 starts `0ecfcd16290faffe`), with the JLC-format check copies of the BOM (29 lines, 67 parts) and CPL in the check package of 21 Dec 2026. The order files are exported again on the order day and compared with these [D, HALL-CHG-002] |
+| Motherboard | **Motherboard v1.0.0-rc.2 only.** J611 mates with the motherboard's J610 (2 × 8, 2.54 mm), pin map in @tab-j611; four standoff holes at the positions in @tab-mech. J611 and the holes are the same as on rc.1, and the change list says J610 does not change on the Motherboard v1.0.0-rc.2 [D, HALL-CHG-002]. Supervisor fit gate on the Motherboard v1.0.0-rc.2: PASS [D, HALL-CHG-002] |
+| Motherboard rc.1 | **Not supported.** On the Motherboard rc.1 the box's power came in through the HALL Board rc.1; with HALL rc.2 that pair has no power input [D, HALL-CHG-002] |
+| Power Board | No connection to the HALL Board any more: the Power Board leads go to the Motherboard v1.0.0-rc.2 [D, HALL-CHG-002] |
+| Firmware interface | I²C map and expander ports in @sec-firmware. The firmware is planned to treat the HALL revision as a setting, default rc.2 (project decision, 21 Dec 2026); U601 port 1 configuration 0xFF [D, HALL-CHG-002] |
 
 ## Connectors and pinout {#sec-connectors}
 
 ### Connector list
 
-Table: Connectors (pin numbers and nets from the schematic netlist, HALL-NET-001) {#tab-conn}
+Table: Connectors (pin numbers and nets from the rc.2 netlist, HALL-NET-002; parts from the rc.2 BOM, HALL-BOM-002) {#tab-conn}
 
 | Ref | Part (LCSC) | Use |
 |---|---|---|
 | J601 | 3-pin 2.5 mm wafer header, XH-compatible (BOM text B3B-XH-A; LCSC C144394) | DMX512 out: 1 DMX_A (Data+), 2 DMX_B (Data−), 3 GNDISO (isolated common) |
-| J602 | 2 × 5 box header, 2.54 mm (C5665) | RS-232 to the panel DE-9 (@tab-j602) |
+| J602 | DE-9 male, right angle, through-hole, CONNFLY DS1037-09MNAKT74-0CC (C75750), with 4-40 screw locks and board locks [D, CONNFLY] | RS-232 (DTE) at the rear edge (@tab-j602) |
 | J603 | Phoenix MC 1,5/4-G-3,5, 4 pins, item 1844236 (C480590) | Contact inputs: 1 IN1+, 2 IN1−, 3 IN2+, 4 IN2− |
 | J604 | Phoenix MC 1,5/6-G-3,5, 6 pins, item 1844252 (C3580663; the footprint is named DB2ERC-3.5-6P) | Relay contacts: 1 NO1, 2 COM1, 3 NC1, 4 NO2, 5 COM2, 6 NC2 |
-| J605 | DC-005-5A-2.5 barrel jack (C381115) | Input 1: pin 1 centre = VIN1 (+), pins 2/3 sleeve = GND_IN1 |
-| J606 | Molex Micro-Fit 3.0 43650-0215, 2 pins, vertical (C293740) | To Power Board J1: pin 1 VIN1 (+), pin 2 GND_IN1 |
-| J607 | USB-C receptacle HRO TYPE-C-31-M-12 (C165948) | Input 2: VBUS, CC1 (A5), CC2 (B5), GND; shell on GND_IN2. Power only, no data lines |
-| J608 | Molex Micro-Fit 3.0 43650-0215 (C293740) | To Power Board J2: pin 1 VIN2 (+), pin 2 GND_IN2 |
-| J611 | 2 × 8 female socket, 2.54 mm (C30734), **on the underside** | To motherboard J610 (@tab-j611) |
-| JP630–JP632, JP640–JP642 | 1 × 3 and 1 × 2 pin headers, 2.54 mm | Contact-input mode jumpers (@tab-jumpers) |
+| J611 | 2 × 8 female socket, 2.54 mm (rc.1 part C30734), **on the underside**; not in the JLC order, fitted by the owner | To motherboard J610 (@tab-j611) |
+| JP630–JP632, JP640–JP642 | 1 × 3 and 1 × 2 pin headers, 2.54 mm (C42431836, C492401) | Contact-input mode jumpers (@tab-jumpers) |
 
 > [!WARNING] J611 has no key. Turned by 180°, the 2 × 8 socket still plugs in and puts the 12 V line on ground. Only the four standoffs, which are not placed symmetrically, prevent it [C, HALL-CHK-003]. Screw all four standoff screws in before any power, and never plug or unplug J611 with the box on.
 
 ### J611 motherboard socket {#sec-j611}
 
-Table: J611 pin map, with the motherboard pin each one meets. The numbering is reversed across the pair: J611 pin p mates with J610 pin 16 − p (odd p) or 18 − p (even p); every mated pair carries the same net (checked 16/16 by net and pad position, HALL-CHK-001, HALL-CHK-003) {#tab-j611}
+Table: J611 pin map, with the motherboard pin each one meets. The J611 nets are the same as on rc.1 [D, HALL-NET-002]. The numbering is reversed across the pair: J611 pin p mates with J610 pin 16 − p (odd p) or 18 − p (even p). The net-by-net check of the pair (16/16, HALL-CHK-003) was made against the Motherboard rc.1; the same check against the Motherboard v1.0.0-rc.2 J610 is OPEN {#tab-j611}
 
 | J611 pin | Signal | Mates with J610 pin |
 |---|---|---|
@@ -163,26 +163,33 @@ Table: J611 pin map, with the motherboard pin each one meets. The numbering is r
 | 12 | GND | 6 |
 | 13 | P1_MB (5 V from the motherboard) | 3 |
 | 14 | P1_MB | 4 |
-| 15 | PORT9 (12 V from the motherboard, Power Board port P9) | 1 |
+| 15 | PORT9 (12 V from the motherboard) | 1 |
 | 16 | GND | 2 |
 
 > [!WARNING] Never wire a test lead or harness between J611 and J610 by matching pin numbers: J610 pin 1 is the 12 V line, J611 pin 1 is ground. Use the third column.
 
-The motherboard reads its J610 pin 14 (HALL_PRES_N), which meets J611 pin 4 (ground on the HALL Board), as “HALL fitted” [D, HALL-CHK-003].
+The motherboard reads its J610 pin 14 (HALL_PRES_N), which meets J611 pin 4 (ground on the HALL Board), as “HALL fitted” [D, HALL-CHK-003, checked on the Motherboard rc.1]. On the Motherboard v1.0.0-rc.2 this is part of the OPEN J610 check (@tab-j611).
 
-### J602 RS-232 header {#sec-j602}
+### J602 RS-232 DE-9 {#sec-j602}
 
-Table: J602 pins (netlist). Only TXD, RXD and GND are wired; the hand-shake lines end on 0 Ω options that are not fitted (R604–R606, R608, R609) {#tab-j602}
+J602 is a male DE-9 wired as data terminal equipment (DTE), the same signal set as the rc.1 ribbon lead [D, HALL-NET-002; HALL-CHG-002]. Pins 1–5 are in the row further from the board edge; the shell is on GND.
 
-| J602 pin | Signal | DE-9 pin by function (DTE, male) |
+Table: J602 DE-9 pins (netlist). Only RXD, TXD and GND are wired; the hand-shake lines end on 0 Ω options that are not fitted (R604–R606, R608, R609) {#tab-j602}
+
+| DE-9 pin | Signal | Net and option |
 |---|---|---|
-| 3 | RXD (into the HALL Board) | 2 |
-| 5 | TXD (out of the HALL Board) | 3 |
-| 9 | GND | 5 |
-| 1, 2, 4, 6, 7 | DCD, DSR, RTS, CTS, DTR: open | 1, 6, 7, 8, 4 |
-| 8, 10 | not connected | not used |
+| 1 | DCD | DB9_DCD; R605 to DTR (not fitted) |
+| 2 | RXD (into the HALL Board) | RS232_RXD_LINE, to U603 pin 13 |
+| 3 | TXD (out of the HALL Board) | RS232_TXD_LINE, from U603 pin 14 |
+| 4 | DTR | DB9_DTR; R605, R606, R608 (from the spare driver output T2OUT), not fitted |
+| 5 | GND | GND |
+| 6 | DSR | DB9_DSR; R606 to DTR (not fitted) |
+| 7 | RTS | DB9_RTS; R604 to CTS, R609 (from T2OUT), not fitted |
+| 8 | CTS | DB9_CTS; R604 to RTS (not fitted) |
+| 9 | RI | not connected |
+| Shell | screen | GND (footprint pins 10 and 11) |
 
-The ribbon from J602 to the panel DE-9 must take J602 pin 3 to DE-9 pin 2, pin 5 to pin 3 and pin 9 to pin 5. The common IDC-10 to DE-9 adapters wire them in the order 1, 6, 2, 7, 3, 8, 4, 9, 5, which gives this map [E]; buzz the lead before use (INC-HALL-TP stage 0).
+The cable to the projector depends on the projector's own port; it is chosen per venue with the protocol (OPEN). The DE-9 has 4-40 threads for the cable's screws [D, CONNFLY].
 
 ### Contact-input jumpers {#sec-jumpers}
 
@@ -193,15 +200,15 @@ Table: Mode jumpers per input (input 1: JP630/JP631/JP632; input 2: JP640/JP641/
 | **INT: dry contact, internal 12 V wetting (default)** | 2–3 | 2–3 | fitted |
 | EXT: the venue supplies 5–24 V | 1–2 | 1–2 | open |
 
-Source: ORDER_NOTES “Opto-input jumpers” [D]. Six 2.54 mm shunts per board; they are not part of the JLC order (INC-HALL-BG).
+Source: ORDER_NOTES “Opto-input jumpers” [D]. Six 2.54 mm shunts per board; they are not part of the JLC order and the owner fits them (INC-HALL-BG).
 
 > [!CAUTION] Never apply an outside voltage to an input that is in INT mode. With the 12 V wetting fitted and −24 V applied from outside, up to 36 V lies across the two 1 kΩ 1206 resistors of that input: about 0.32 W in each 0.25 W part [C, HALL-CHK-001 H-07].
 
-In INT mode the − terminal (J603 pin 2 or 4) is the box ground itself, through JP632/JP642. The + terminal (pin 1 or 3) reaches the 12 V only through the two 1 kΩ resistors and the opto LED, so a + terminal shorted to earth draws about the same 5.4 mA as a closed contact; the 12 V line itself is never on a terminal [D, HALL-NET-001; C]. Use INT only for a volt-free contact next to the box; bring a long venue run, or any signal referred to another ground, in EXT mode (recommendation from the review; the installation guide is not written yet).
+In INT mode the − terminal (J603 pin 2 or 4) is the box ground itself, through JP632/JP642. The + terminal (pin 1 or 3) reaches the 12 V only through the two 1 kΩ resistors and the opto LED, so a + terminal shorted to earth draws about the same 5.4 mA as a closed contact; the 12 V line itself is never on a terminal [D, HALL-NET-002; C]. Use INT only for a volt-free contact next to the box; bring a long venue run, or any signal referred to another ground, in EXT mode (recommendation from the review; the installation guide is not written yet).
 
 ### Test pads
 
-TP601–TP615 are bare pads (no pin fitted). Nets: TP601 P1_MB, TP602 V3V3, TP603 GND, TP604 VISO, TP605 GNDISO, TP606 WET12V, TP607 DMX_TX, TP608 RS232_TX, TP609 VIN1, TP610 GND_IN1, TP611 VBUS_PD, TP612 VIN2, TP613 GND_IN2, TP614 UARTB_TX, TP615 UARTB_RX (the spare UART channel B of U604) [D, HALL-NET-001]. Measure each against the ground of its own domain (@tab-grounds).
+TP601–TP608, TP614 and TP615 are bare round pads (1.0 mm copper, no pin fitted) [D, HALL-CHG-002]. Nets: TP601 P1_MB, TP602 V3V3, TP603 GND, TP604 VISO, TP605 GNDISO, TP606 WET12V, TP607 DMX_TX, TP608 RS232_TX, TP614 UARTB_TX, TP615 UARTB_RX (the spare UART channel B of U604) [D, HALL-NET-002]. TP609–TP613 of rc.1 (power input nets) are gone. Measure each pad against the ground of its own domain (@tab-grounds).
 
 ## Specifications {#sec-specs}
 
@@ -211,12 +218,9 @@ Table: Limits that must not be exceeded {#tab-absmax}
 
 | Parameter | Value | Source |
 |---|---|---|
-| Barrel input J605 | 24 V, 5 A (jack rating) | [D] DC-005-5A-2.5 (BOM) |
-| USB-C VBUS at U605 | 28 V | [D] TPS25730 |
-| USB-C CC pins | 26 V (a cable short to VBUS) | [D] TPS25730 |
-| eFuse U606 input | 28 V absolute, 23 V operating | [D] TPS25947 family datasheet |
 | Contact inputs J603, between + and − of one input | 28 V standoff of the SMBJ28CA clamp; EXT mode only | [D] part name; [C] H-07 |
-| Relay contacts J604, per relay | 1 A at 30 V DC resistive (rated); 2 A maximum switching current | [D] Hongfa HFD4 |
+| Relay contacts J604, per relay (both poles in parallel) | 2 A at 30 V DC resistive (relay nominal switching capacity); 60 W maximum switching power | [D] Panasonic TX2 |
+| Relay coil (on P1_MB) | 150 % of the 5 V nominal = 7.5 V maximum applied voltage (at 20 °C) | [D] Panasonic TX2; [C] |
 | Hot-plugging J611 | Not allowed | design rule |
 
 ### Recommended operating conditions
@@ -225,43 +229,43 @@ Table: Recommended operating conditions {#tab-roc}
 
 | Parameter | Min | Typ | Max | Source |
 |---|---|---|---|---|
-| Barrel input voltage | 12 V | 24 V | 24 V | [T] box input range; adapter at most 5 A, a limited power source (INC-PWR-DS) |
-| USB-C charger | 20 V, 3 A (60 W) | not specified | not specified | [T] firmware rule 47; [C] PD settings HALL-CALC-002 |
-| Relay contact load | not specified | not specified | 1 A at 30 V DC, safety extra-low voltage only | [D] HFD4; [T] HALL-REQ-001 |
+| 5 V supply P1_MB (relay coils) | relays must pull in at 4.5 V when warm (bring-up check, OPEN) | 5 V | not specified | [D] TX2; [C, HALL-CHG-002] |
+| Relay contact load (HALL Board rating) | not specified | not specified | 1 A at 30 V DC resistive, safety extra-low voltage only. The relay itself is rated 2 A at 30 V DC; whether J604 and the board tracks carry 2 A is OPEN | [T, HALL-REQ-001]; [D] TX2 |
 | External input voltage (EXT mode) | 5 V | 24 V | 24 V | [T] ORDER_NOTES |
-| Ambient (relay rating) | −40 °C | not specified | 85 °C | [D] HFD4 |
+| Ambient (relay rating) | −40 °C | not specified | 85 °C | [D] TX2 (coils up to 24 V) |
 
 ### Characteristics by design
 
-All values come from the drawn part values and their tolerances, or from datasheets. None are measured.
+All values come from the drawn part values and their tolerances, or from datasheets. None come from a real board.
 
 Table: Main electrical characteristics {#tab-char}
 
 | Parameter | Value | Source |
 |---|---|---|
-| USB-C contract | 20 V minimum and maximum; 3 A operating and maximum (ADCIN1 index 4, ADCIN2 index 7, ADCIN3 index 3, ADCIN4 index 1) | [C/D, HALL-CALC-002] |
-| USB-C charger below 3 A | the sink still closes; U605 toggles CAP_MIS (capability mismatch) and firmware keeps the cards off and says “charger under 60 W” | [D] TPS25730; [D, HALL-DEC-001 S-69] |
-| eFuse U606 on / off window | on above 18.0 V (680 kΩ / 48.7 kΩ), off above 22.0 V (680 kΩ / 39.2 kΩ) | [C, HALL-CALC-002] |
-| eFuse U606 current limit | 4.04 A typical (R662 = 825 Ω); about 3.6–4.4 A with the datasheet spread (3.96–4.84 A at 750 Ω, scaled) | [C, HALL-CALC-002; D, TPS25947] |
-| eFuse U606 start ramp | C628 10 nF: 0 to 20 V in about 100 ms | [C, HALL-DEC-001 S-69j] |
-| U605 over-voltage | internal over-voltage protection opens the sink path within 2–4 µs; the datasheet gives this time for a test step to 23 V, but no trip threshold for this resistor-configured mode (OPEN) | [D] TPS25730 |
-| Barrel flag VIN1_HI (TPS3700, 1 MΩ / 19.6 kΩ) | rises at 21.26–22.31 V, falls at 19.54 V or above | [C, HALL-DEC-001 S-69n] |
 | Opto input current, EXT at 24 V | 11.4 mA; 0.13 W in each 1 kΩ 1206 (52 % of 0.25 W) | [C, HALL-CALC-002] |
 | Opto input current, EXT at the 5 V minimum | about 1.9 mA, with 1.2 V across the opto LED assumed; with the 10 kΩ pull-up R632/R642 to 3.3 V the opto must pass about 0.33 mA, a current transfer ratio of at least about 17 %. The LTV-357T ratio at this current is not in this document set (OPEN) | [C]; OPEN |
 | Opto input current, INT (12 V wetting through 2 kΩ) | about 5.4 mA, with 1.2 V across the opto LED assumed | [C]; “about 5 mA” [T, HALL-REQ-001] |
-| Relay coil drive | 3 V coil (64.3 Ω) plus 43 Ω from 5 V: 46.6 mA, 3.0 V on the coil, 0.09 W in the resistor | [C, HALL-CALC-002] |
-| Relay coil, hot | 3.11 V on the coil against 2.80 V pick-up (+11 %) | [C, HALL-DEC-001 S-68] |
+| Relay coil drive | TX2-5V coil 178 Ω ± 10 %, 28.1 mA and 140 mW at 5 V (20 °C); fed from P1_MB through the 0 Ω links R671/R681 and switched by the AO3400A Q670/Q680; both relays together 56.2 mA | [D] TX2; [D, HALL-NET-002]; [C] |
+| Relay pick-up and drop-out | pick-up at 75 % of nominal or less = 3.75 V at 20 °C; about 4.35 V at 60 °C; drop-out at 10 % of nominal or more = 0.5 V | [D] TX2; [C, HALL-CHG-002] |
+| Relay contacts | 2 Form C, both poles in parallel (COM pins 4+9, NO 5+8, NC 3+10); initial contact resistance 100 mΩ maximum (6 V DC, 1 A); electrical life at least 10⁵ operations at 2 A 30 V DC and 5 × 10⁵ at 1 A 30 V DC, resistive | [D] TX2; [D, HALL-NET-002] |
+| Relay timing | operate time 4 ms maximum; release time 4 ms maximum without a coil diode (with the flyback diode on this board it is longer; value OPEN) | [D] TX2 |
+| Relay insulation | 2,000 Vrms for 1 min between contact and coil, 1,000 Vrms between open contacts and between contact sets (initial) | [D] TX2 |
 | DMX output | transmit only (receiver off), 250 kbit/s 8N2; driver rated 0.5 Mbit/s | [T, HALL-REQ-001]; [D] CA-IS3092 |
-| DMX isolation | chip rating 5 kVrms for 1 min (UL 1577), 8 mm package creepage; board creepage 9.53 mm and 12.19 mm against an 8 mm rule; the rating belongs to the chip, not to the board; no hi-pot test is planned | [D] CA-IS3092; [C, HALL-LAY-001] |
+| DMX isolation | chip rating 5 kVrms for 1 min (UL 1577), 8 mm package creepage; board creepage 9.53 mm and 12.19 mm against an 8 mm rule (rc.1 layout; U602, the slots and C618/C619 are unchanged on rc.2); the rating belongs to the chip, not to the board; no hi-pot test is planned | [D] CA-IS3092; [C, HALL-LAY-001]; [D, HALL-CHG-002] |
 | RS-232 | 9600 baud 8N1 default; UART clock 14.7456 MHz crystal (load slightly below its 20 pF, a few tens of ppm fast: no effect on a UART) | [T, HALL-REQ-001]; [E, HALL-CHK-002 HP-3] |
 
 ### Timing of the controls
 
-- Relays drop out when the box loses power: the coils are fed from the motherboard's 5 V, and the drive transistors have 100 kΩ gate pull-downs [D, HALL-NET-001].
-- At power-up the expander's outputs are inputs (high impedance): relays off, DMX driver off (10 kΩ pull-down on DMX_DE), USB-C eFuse on (10 kΩ pull-down on PD_EF_OFF) [D, HALL-CHK-001 A4].
-- Change-over from USB-C to the barrel (rule 47): the Power Board's bank carries the box for about 3.6 ms at 50 W while its input switches change over [C, HALL-DEC-001 S-69c].
+- Relays drop out when the box loses power: the coils are fed from the motherboard's 5 V, and the drive transistors have 100 kΩ gate pull-downs (R670/R680) [D, HALL-NET-002].
+- At power-up the expander's outputs are inputs (high impedance): relays off, DMX driver off (10 kΩ pull-down R602 on DMX_DE) [D, HALL-NET-002].
 
 ## Power {#sec-power}
+
+### Power from the Motherboard
+
+The HALL Board rc.2 has no power input. The box's power input (DC barrel, USB-C Power Delivery and eFuse) is on the Motherboard v1.0.0-rc.2, and the Power Board leads go to the Motherboard v1.0.0-rc.2 [D, HALL-CHG-002]. The HALL Board takes its three supplies from the Motherboard through J611 and needs no start-up order of its own.
+
+The relay coils take 28.1 mA each at 5 V, 56.2 mA for both [D] TX2; [C]; the firmware counts them in the box's 5 V budget [D, HALL-CHG-002]. The total HALL Board current on each rail is OPEN (not in the rc.2 sources).
 
 ### Rails and ground domains
 
@@ -270,35 +274,18 @@ Table: Rails {#tab-rails}
 | Net | What it is |
 |---|---|
 | P1_MB | 5 V from the motherboard (J611 pins 13, 14): relay coils, DMX driver |
-| V3V3 | 3.3 V from the motherboard (J611 pin 9): expander, UART bridge, RS-232 driver, TPS3700, logic side of the DMX driver |
+| V3V3 | 3.3 V from the motherboard (J611 pin 9): expander, UART bridge, RS-232 driver, logic side of the DMX driver |
 | PORT9 to WET12V | 12 V from the motherboard (J611 pin 15) through a 0 Ω link R650: wetting voltage of the contact inputs |
 | VISO | Isolated 5 V made inside U602 for the DMX line side |
-| VIN1 | Barrel input, J605 to J606 |
-| VBUS_PD, PPHV, VIN2 | USB-C: VBUS at the connector, PPHV after the sink switch inside U605, VIN2 after the eFuse U606 to J608 |
 
 Table: Ground domains {#tab-grounds}
 
 | Ground | Returns | Link to GND |
 |---|---|---|
-| GND | Motherboard ground, 8 pins of J611 | — |
-| GND_IN1 | Barrel return, J605 to J606 pin 2 | None on the HALL Board: the barrel current returns to the Power Board only through its own lead |
-| GND_IN2 | USB-C return, J607 to J608 pin 2 | 10 kΩ (R663), 100 nF and 1 nF (C644, C645) and two anti-parallel Schottky diodes MBRA340 (D691, D692): held within about ±0.55 V of GND. The five status and control lines from the USB-C side cross through 1 kΩ resistors (R665–R669) |
+| GND | Motherboard ground, 8 pins of J611 (1, 2, 3, 4, 8, 11, 12, 16); also the DE-9 shell | — |
 | GNDISO | DMX line side | Isolated (U602 barrier); the 2 kV stitch capacitors C618/C619 are drawn but not fitted |
 
-Each input current returns on its own lead, never through the J611 ground pins. This was fixed in the schematic stage after a 2 A ground-path defect was found [D, HALL-DEC-001 S-69b].
-
-> [!WARNING] The two input leads must not be crossed. A J608 lead wired backwards would short the USB-C source through D691/D692 and the J611 ground pins (INC-PWR-TP stage 0). If the J608 return wire is open or badly seated while USB-C is live, the USB-C return current takes the same path, through D691/D692 and the J611 ground pins [C, netlist]; seat both Micro-Fit latches fully and buzz the leads before power (INC-HALL-TP stage 0).
-
-> [!WARNING] Power Board limit: no input above 12 V (24 V barrel, bench supply above 12 V, or USB-C) may reach the Power Board until C139 and C140 on it are confirmed as the 50 V parts in the final parts list of its order, or replaced (INC-HALL-TP, safety).
-
-### Power-up of the inputs
-
-1. **Barrel (IN1).** The barrel voltage goes straight to J606 and the Power Board's J1. The Power Board takes the higher of its two inputs [D, HALL-DEC-001 entry of 8 Dec 2026, Power Board input facts].
-2. **USB-C (IN2), from a dead start.** U605 runs from VBUS alone (its VIN_3V3 pin is tied to its ground on purpose), reads its four ADCIN straps and asks the charger for 20 V at 3 A. When the contract is in place it closes its internal sink switch onto PPHV.
-3. U606 switches on when PPHV is above 18.0 V and ramps VIN2 in about 100 ms to J608 and the Power Board's J2.
-4. With the box running, firmware reads the USB-C status (CAP_MIS, SINK_EN, eFuse fault; PLUG_EVENT is not reliable, @tab-u601) and the barrel flag VIN1_HI, and decides by rule 47 whether USB-C stays live (@sec-firmware).
-
-That a USB-C charger alone starts the box this way is not proven on paper: TI's datasheet does not say plainly that the resistor straps count as the configuration in this mode. It is the first bench test of the HALL Board (T-PD-DB, INC-HALL-TP) [D, HALL-CHK-001 H-01].
+The second input ground of rc.1 (GND_IN2, with its diode bridge) and the barrel return GND_IN1 are gone with the power input [D, HALL-NET-002].
 
 ### Protection {#sec-protect}
 
@@ -306,60 +293,51 @@ Table: Protections {#tab-prot}
 
 | Fault | Protection | Threshold or behaviour | Source |
 |---|---|---|---|
-| USB-C surge | TVS2200 (D606) on VBUS | intended to clamp below the U605 28 V rating; not confirmed: the clamp voltage is not in this document set (TVS2200 datasheet, OPEN) | OPEN |
-| USB-C over-voltage | U605 internal OVP; U606 OVLO | U605 opens in 2–4 µs (threshold in this mode not stated, OPEN); U606 off above 22.0 V | [D]; [C, HALL-CALC-002] |
-| USB-C under-voltage (5 V or 9 V source) | U606 UVLO | stays off below 18.0 V | [C, HALL-CALC-002] |
-| Overload or short on VIN2 | U606 current limit, fault flag to U601 | 4.04 A typical | [C, HALL-CALC-002] |
-| Low-power USB-C charger | U605 CAP_MIS, firmware rule 47 | cards kept off, message “charger under 60 W” | [D, HALL-DEC-001] |
-| Barrel surge | Optional SMAJ36CA (D605) not fitted; the Power Board's input TVS and fuse protect the line | per INC-PWR-DS | [D, HALL-DEC-001 F-03]; INC-PWR-DS |
 | DMX line surge, ESD | SM712 asymmetric TVS on A/B; isolation barrier | not specified here | [D] SM712 |
-| Contact-input surge, reverse | SMBJ28CA across each input; 1N4148W across each opto LED | 28 V standoff (SMBJ28CA) | [D, HALL-CHK-002] |
-| Relay coil switch-off | 1N4148W flyback diodes | clamps the coil to its supply | [D, HALL-CHK-002] |
-| Ground offset between GND_IN2 and GND | MBRA340 pair, 3 A Schottky | about ±0.55 V | [D, HALL-DEC-001 S-69b, S-69o] |
+| Contact-input surge, reverse | SMBJ28CA across each input; 1N4148W-7-F across each opto LED | 28 V standoff (SMBJ28CA) | [D, HALL-CHK-002; HALL-BOM-002] |
+| Relay coil switch-off | 1N4148W-7-F flyback diodes D670/D680, cathode to the coil + | clamps the coil to its supply | [D, HALL-NET-002] |
+| J611 turned by 180° | none on the board; the four asymmetric standoffs set the orientation | 12 V on ground if forced | [C, HALL-CHK-003] |
+
+Protection of the box's power input (surge, over-voltage, over-current) is on the Motherboard v1.0.0-rc.2 and the Power Board, not on the HALL Board (see their own documents).
 
 ## Thermal {#sec-thermal}
 
-The HALL Board dissipates little: about 1.2 W in the box model with both relays held on [E, HALL-SIM-001]. Each relay takes about 0.23 W (coil 0.14 W plus 0.09 W in its 43 Ω resistor) [C]; the USB-C eFuse 0.18–0.25 W [E, HALL-SIM-001], on a copper pour of at least 4 cm².
+The HALL Board dissipates little. Each relay coil takes 140 mW at 5 V [D] TX2; rc.2 has no dropping resistor in series with the coil (R671/R681 are 0 Ω) [D, HALL-BOM-002]. The relay coil warms by 50 °C at most at the nominal coil voltage with 2 A on the contacts [D] TX2.
 
-Table: Box thermal model v5 (enclosure Rev N, 9 Dec 2026) {#tab-thermal}
-
-| Case | HALL Board eFuse U606 | Hottest HALL Board part | Source |
-|---|---|---|---|
-| 35 °C room, fan on (design case) | 65.7 °C | not reported | [E, HALL-SIM-001] |
-| 40 °C room, fan off | 77.6–78.7 °C | 79.5 °C | [E, HALL-SIM-001] |
-
-U606 stays well below its 125 °C recommended junction limit [D] in every case. The HALL Board was not modelled on its own; these are results of the whole-box model.
+The box thermal model v5 gave about 1.2 W for the rc.1 HALL Board with both relays held on [E, HALL-SIM-001]. rc.2 drops the USB-C eFuse (0.18–0.25 W on rc.1 [E, HALL-SIM-001]) and the two 43 Ω relay resistors (0.09 W each on rc.1 [C]), so it dissipates less than rc.1 [C]. The box model was not run again for rc.2 (OPEN).
 
 ## Mechanical {#sec-mechanical}
 
-![Top-view outline drawing of the HALL Board with its mounting holes and main connectors; the text description below the figure gives the dimensions](figures/board_outline.svg)
+![Top-view outline drawing of the HALL Board v1.0.0-rc.2 with its mounting holes, DE-9 tab and main connectors; the text description below the figure gives the dimensions](figures/board_outline.svg)
 
-Figure: Outline, holes and main parts, drawn from the order files (outline Gerber, NPTH drill file and CPL); coordinates are those of the motherboard {#fig-outline}
+Figure: Outline, holes and main parts of rc.2, drawn from the rc.2 design files (outline Gerber, drill files and pick-and-place, made by `make_outline_svg.py`); coordinates are those of the motherboard {#fig-outline}
 
 **Text description of @fig-outline** (all values in mm, motherboard coordinates):
 
-- The board is 104.6 mm wide (x 62.0 to 166.6) and 56.3 mm deep (y 69.0 to 125.3).
-- The left part reaches the rear edge at y 120.0, with a raised tab for the USB-C socket J607 from x 126 to x 141, up to y 125.3.
-- The right part, from x 141.4, is shallower and ends at y 104.6, with a 2 mm notch from x 141.4 to x 159.9, down to y 102.6, that clears the motherboard's network jack.
-- Four 2.7 mm mounting holes at (96.0, 73.0), (129.0, 73.0), (67.0, 102.0) and (124.0, 100.5).
-- Along the rear: J601 DMX at the left, the isolator U602 with a milled slot under it, J604 relays, J603 inputs, J605 barrel and J607 USB-C; J606 and J608 to the Power Board on the right; J611 on the underside near the front edge.
+- The main board is a rectangle 79.4 mm wide (x 62.0 to 141.4) and 51.0 mm deep (y 69.0 to 120.0), with square corners.
+- A tab for the DE-9 runs from x 85.0 to x 117.0 at the rear and reaches y 125.78, the Motherboard's rear line. Overall the board is 79.4 × 56.78 mm.
+- Four 2.7 mm mounting holes at (96.0, 73.0), (129.0, 73.0), (67.0, 102.0) and (124.0, 100.5), as on rc.1.
+- Two plated 3.25 mm board-lock holes of the DE-9 at (88.5, 116.26) and (113.5, 116.26).
+- Along the rear: J604 relays at the left (x 73.5), the DE-9 J602 in the middle (x 101.0, on the tab) and J603 inputs at the right (x 129.0). The relays K680 and K670 sit in front of J604 and the DE-9. J601 DMX is at the left edge, next to the isolator U602 with a milled slot under it. U601 and U604 are at the right. J611 is on the underside near the front edge, at (112.0, 74.0).
 
 Table: Mechanical data {#tab-mech}
 
 | Item | Value | Source |
 |---|---|---|
-| Outline | 104.6 × 56.3 mm (x 62.0–166.6, y 69.0–125.3 in motherboard coordinates), not rectangular: USB-C tab, RJ45 notch with R 0.5 mm inner corners | outline Gerber [C] |
-| Board | 1.6 mm FR-4 TG155, 4 layers, stack-up JLC04161H-7628, outer copper 1 oz, inner 0.5 oz; ENIG finish; green mask, white silkscreen | ORDER_NOTES [D] |
-| Mounting | 4 × Ø2.7 mm non-plated holes at (96.0, 73.0), (129.0, 73.0), (67.0, 102.0), (124.0, 100.5); no copper within 3.0 mm of a hole centre; not symmetric, so the board cannot be fitted turned | NPTH drill [C, HALL-CHK-003] |
-| Stack height above the motherboard | 11.04 mm on M2.5 standoffs | [D, HALL-DEC-001 S-58] |
-| Milled cut-outs | three, on the outline layer: 1.0 × 13.0 mm under the DMX isolator U602, and two 7.5 × 1.0 mm at y 91.7 and y 96.3 (x 69.75–77.25) | outline Gerber [C]; isolation slots: creepage across the isolated DMX barrier (1812 pad gap 3.10 mm → 12.2 mm path; U602 SOIC-16W rows 7.10 mm < 8 mm) [D, decision log HALL v2] |
-| Parts | 113 assembled: 112 on the top side, J611 (through-hole) on the underside; 8 parts drawn but not fitted; 15 bare test pads | BOM, CPL [C] |
-| Height | HALL Board parts ≤ 15 mm; free height under the HALL Board 11.04 mm minus the through-hole pin tails; smallest gap to a motherboard part 4.84 mm (to C422, which is not fitted on the first motherboard; the new smallest gap is OPEN until HALL-CHK-004 is re-run), smallest pin-tail clearance 2.84 mm | [D, HALL-DEC-001]; [C, HALL-CHK-004] |
-| Clearance to the motherboard RJ45 jack | smallest gap 0.83 mm (jack body at its largest size); rear face 1.29 mm nominal, 1.04 mm with the jack at its ±0.25 mm limit | [C, HALL-CHK-004] |
-| Rear openings (board x) | J604 relays about 80, J603 inputs about 103, J605 barrel 117.1, J607 USB-C 133.5 | CPL [C] |
-| 3D model | `Inclusia_HALL_Board_v1.0.0-rc.1_STEP.zip` (EasyEDA Pro export of 13 Dec 2026; U605 has no 3D model and is missing) | export |
+| Outline | 79.4 × 51.0 mm (x 62.0–141.4, y 69.0–120.0 in motherboard coordinates) plus the DE-9 tab x 85.0–117.0 to y 125.78; 79.4 × 56.78 mm overall; square corners. rc.1 was 104.6 × 56.3 mm | outline Gerber [C, HALL-GBR-002] |
+| Board | 4 copper layers. The rc.1 order used 1.6 mm FR-4 TG155, stack-up JLC04161H-7628, outer copper 1 oz, inner 0.5 oz, ENIG, green mask, white silkscreen [D, rc.1 ORDER_NOTES]; the rc.2 board options are set on the order day (OPEN). JLC Economic assembly takes 2, 4 or 6 layers, 0.8–1.6 mm [D, JLC capabilities page, quoted in HALL-CHG-002] | Gerber [D]; OPEN |
+| Mounting | 4 × Ø2.7 mm non-plated holes at (96.0, 73.0), (129.0, 73.0), (67.0, 102.0), (124.0, 100.5), unchanged from rc.1; not symmetric, so the board cannot be fitted turned. rc.1 kept copper 3.0 mm from each hole centre (HALL-CHK-003); for rc.2 this is not re-checked (OPEN) | NPTH drill [C, HALL-GBR-002] |
+| Stack height above the motherboard | 11.04 mm on M2.5 standoffs (the change list calls them 11 mm standoffs) | [D, HALL-DEC-001 S-58; HALL-CHG-002] |
+| Milled cut-outs | three, on the outline layer, unchanged from rc.1: 1.0 × 13.0 mm under the DMX isolator U602 (x 80.5–81.5, y 73.5–86.5), and two 7.5 × 1.0 mm at y 91.7 and y 96.3 (x 69.75–77.25) | outline Gerber [C, HALL-GBR-002]; isolation slots: creepage across the isolated DMX barrier [D, decision log HALL v2] |
+| Parts | 67 assembled by JLCPCB, all on the top side: 55 surface-mount and 12 through-hole (J601–J604, the six jumper headers, K670, K680). J611 (through-hole, underside) is fitted by the owner. 7 parts drawn but not fitted (C618, C619, R604–R606, R608, R609); 10 bare test pads | BOM, pick-and-place [C, HALL-BOM-002, HALL-CPL-002] |
+| Tallest parts | DE-9 flange 30.80 mm wide and 12.5 mm high; relays 15.0 × 7.4 × 8.2 mm (L × W × H). The rc.1 rule of parts ≤ 15 mm [D, HALL-DEC-001] is met by these figures | [D] CONNFLY, TX2 |
+| Fit on the Motherboard v1.0.0-rc.2 | supervisor fit gate PASS: DE-9 tab clear; at least 5.8 mm clearance over the Motherboard v1.0.0-rc.2 input block under the west edge (11 mm standoffs, 2.5 mm leads); the microSD path clear. A part-by-part gap list like HALL-CHK-004 of rc.1 is not made for rc.2 (OPEN) | [D, HALL-CHG-002] |
+| Rear openings (board x) | J604 relays 73.5, J602 DE-9 101.0 (front face at y 125.78), J603 inputs 129.0. The J603 and J604 pin rows are at y 112.00, 8.00 mm from the y 120 rear edge | pick-and-place [D, HALL-CPL-002]; [D, HALL-CHG-002] |
+| 3D model | none released for rc.2 yet (OPEN) | — |
 
-The back silkscreen carries the board name “INCLUSIA HUB HALL v1.0.0-rc.1”, the EcoFrames logo, the open-source hardware gear, “Designed in Dryopi 2026”, “CERN-OHL-S-2.0”, a QR code (target: the project's video channel, by owner decision [D, HALL-DEC-001]; not decoded from the Gerber) and the connector labels (IN1+ IN1− IN2+ IN2−, NO1 C1 NC1 NO2 C2 NC2, G B A, “+” and “−” at J606 and J608) [C, HALL-CHK-005]. The silkscreen “INCLUSIA HUB HALL v1.0.0-rc.1” on the ordered boards marks HALL Board v1.0.0-rc.1.
+The back silkscreen carries the board name “INCLUSIA HUB HALL v1.0.0-rc.2”, the QR code (moved from its rc.1 place, not scaled; target the project's video channel, by owner decision [D, HALL-DEC-001]), “Designed in / Dryopi 2026” on two lines, “CERN-OHL-S-2.0”, and the J603/J604 labels next to their pins. The power “+” and “−” labels of rc.1 are gone [D, HALL-CHG-002]. Whether the EcoFrames logo and the open-source hardware gear stay as on rc.1 is not stated in the rc.2 records (OPEN). The silkscreen “INCLUSIA HUB HALL v1.0.0-rc.2” marks HALL Board v1.0.0-rc.2.
+
+The enclosure needs changes for rc.2: a new DE-9 opening, no USB-C or barrel opening, J603/J604 openings moved by about 0.1–0.2 mm, and room for the 8.2 mm relays. These are on the enclosure to-do list (OPEN) [D, HALL-CHG-002].
 
 ## Firmware interface {#sec-firmware}
 
@@ -367,12 +345,10 @@ Table: I²C devices on the motherboard's main bus (through J611; the bus starts 
 
 | Address | Part | Use |
 |---|---|---|
-| 0x76 | TCA9539 I/O expander (U601) | Relays, inputs, DMX enable, USB-C status and control, barrel flag |
+| 0x76 | TCA9539 I/O expander (U601) | Relays, inputs, DMX enable; other pins spare |
 | 0x4D | SC16IS752 dual UART (U604) | Channel A: RS-232. Channel B: spare (TP614/TP615) |
 
-The USB-C controller's own I²C address is not on any bus (its I²C pins are grounded) [D, HALL-CHK-001 B5].
-
-Table: U601 TCA9539 ports (netlist; direction derived from the circuit) {#tab-u601}
+Table: U601 TCA9539 ports (rc.2 netlist; direction derived from the circuit). The pins marked spare have no internal pull resistor in the TCA9539, so each has a 10 kΩ resistor on the board [D, HALL-NET-002; HALL-CHG-002] {#tab-u601}
 
 | Port | Signal | Direction | Meaning |
 |---|---|---|---|
@@ -381,41 +357,41 @@ Table: U601 TCA9539 ports (netlist; direction derived from the circuit) {#tab-u6
 | P02 | IN1_N | in | 0 = input 1 active (opto on) |
 | P03 | IN2_N | in | 0 = input 2 active |
 | P04 | DMX_DE | out | 1 = DMX driver on |
-| P05 | PD_CAP_MIS | in | toggling = USB-C charger below the 20 V 3 A request |
-| P06 | PD_SINK_EN_N | in | 0 = USB-C sink path closed (reads 1 when no USB-C source is plugged) |
-| P07 | PD_PLUG | in | U605 PLUG_EVENT (open drain, pulled up). Not a reliable “charger plugged” signal: with no USB-C source U605 is unpowered and P07 is expected to read 1 as well [C]. Use P06 = 0 as “USB-C power present” |
-| P10 | EF2_FLT_N | in | 0 = USB-C eFuse fault |
-| P11 | PD_EF_OFF | out | 1 = USB-C eFuse off (pulls its enable low through Q605) |
-| P12 | VIN1_HI | in | 1 = barrel at or above about 21–22 V |
-| P13–P17 | spare | in | pulled down |
+| P05 | U601_P05 (spare) | in | reads 0 (10 kΩ to GND, RN601); was PD_CAP_MIS on rc.1 |
+| P06 | U601_P06 (spare) | in | reads 0 (RN601); was PD_SINK_EN_N on rc.1 |
+| P07 | U601_P07 (spare) | in | reads 0 (RN601); was PD_PLUG on rc.1 |
+| P10 | U601_P10 (spare) | in | reads 0 (RN601); was EF2_FLT_N on rc.1 |
+| P11 | U601_P11 (spare) | in | reads 0 (10 kΩ to GND, RN602); was the output PD_EF_OFF on rc.1 |
+| P12 | U601_P12 (spare) | in | reads 1 (10 kΩ to V3V3, RN602); was VIN1_HI on rc.1 |
+| P13–P17 | spare | in | read 0 (pulled down, RN602 and RN603) |
 
-Configuration [C, from the netlist]: write both output registers to 0 first, then configuration port 0 = **0xEC** and port 1 = **0xFD** (1 = input). The expander's interrupt joins the shared EXP_INT_N line, which U604 also uses. Its reset pin is pulled high on the HALL Board; the motherboard does not drive it, and neither U601 nor U604 has a reset line from the motherboard [D, HALL-NET-001]. Recommended for the firmware (from the review; to be confirmed by the firmware design): on every EXP_INT_N event read both U601 and U604, because a charger below 60 W makes CAP_MIS toggle about every 2 s; and clear a stuck I²C bus with clock pulses at start-up, since there is no hardware reset.
+Configuration [C, from the netlist]: write both output registers to 0 first, then configuration port 0 = **0xEC** and port 1 = **0xFF** (1 = input). The expander's interrupt joins the shared EXP_INT_N line, which U604 also uses. Its reset pin is pulled high on the HALL Board (R601); the motherboard does not drive it, and neither U601 nor U604 has a reset line from the motherboard [D, HALL-NET-002]. Recommended for the firmware (from the review; to be confirmed by the firmware design): on every EXP_INT_N event read both U601 and U604; and clear a stuck I²C bus with clock pulses at start-up, since there is no hardware reset.
 
-Rules for the motherboard firmware (from the decision log, HALL-DEC-001): rule 47 watches CAP_MIS for 3 s and keeps the cards off with a low-power charger; with a usable barrel at or above the VIN1_HI level USB-C stays live, otherwise firmware sets PD_EF_OFF while the barrel is usable (USB-C as a cold backup); rule 48 reads “HALL present”. Fire alarm (owner, 7 Dec 2026): input contact open = alarm, armed after one “closed” reading, about 200 ms debounce, latched until staff reset it.
+Rules for the motherboard firmware: rule 47 (the USB-C power gate) and every power-input line on the HALL Board are gone with rc.2; the power-input status is read on the Motherboard v1.0.0-rc.2 [D, HALL-CHG-002]. Rule 48 reads “HALL present” [D, HALL-DEC-001]. The firmware cannot tell rc.1 from rc.2 by itself: the HALL revision is planned as a firmware setting, default rc.2 (supervisor ruling, 21 Dec 2026) [D, HALL-CHG-002]. Fire alarm (owner, 7 Dec 2026): input contact open = alarm, armed after one “closed” reading, about 200 ms debounce, latched until staff reset it.
 
 ## Compliance and environment {#sec-compliance}
 
-- Lead-free assembly at JLCPCB, ENIG finish. RoHS status per part is on the LCSC part pages.
-- The board is a component of the Hub. EMC, ESD and safety tests are done on the complete box.
+- Lead-free assembly at JLCPCB, Economic class, top side only, with a fixed reflow of 255 ± 5 °C [D, JLC capabilities page, quoted in HALL-CHG-002]. Every part that JLCPCB reflows is rated for 260 °C or more [D, HALL-CHK-006]; the through-hole parts are soldered by wave or by hand at JLCPCB. RoHS status per part is on the LCSC part pages.
+- The board is a component of the Hub. EMC, ESD and safety checks are for the complete box.
 - Relay contacts and contact inputs are for safety extra-low voltage (SELV) circuits only. Never connect mains to J603 or J604.
 - DMX isolation holds only if the panel XLR-5F keeps pin 1 (GNDISO) and its shell free of the box ground; the enclosure design must confirm this (OPEN). The 2 kV stitch capacitors C618/C619 stay as an EMC option.
-- The USB-C port takes power only. Use a charger of 60 W or more with its own safety certification; the barrel adapter must be a limited power source of at most 5 A (INC-PWR-DS).
+- The RS-232 port is not isolated: the DE-9 shell and pin 5 are on the box ground [D, HALL-NET-002].
 
 ## Known limitations {#sec-limitations}
 
-1. **No measured values yet.** Every value is [C], [E], [D] or [T].
-2. **USB-C-only start is not proven on paper** (inspector H-01). Bench test T-PD-DB comes first, and the HALL Board stays at prototype quantity until it passes. If it fails, the barrel input still works alone; the fallback is a rework that feeds U605's VIN_3V3.
-3. **USB-C as a live backup needs a barrel of about 22 V or more.** The Power Board takes the higher input, so with a barrel below 20 V a live 20 V USB-C, not the barrel, would carry the box. The decision log's check of a live backup with a barrel below 20 V puts the eFuse at its current limit in the 50 W case at 12 V, with thermal shut-down in under 1 ms [C, HALL-DEC-001 S-69k/l, F-04]; the bench gates T-PD-HOT24 and T-PD-HANDOVER confirm the behaviour. Firmware therefore keeps USB-C off while a barrel below the VIN1_HI level is usable. With a barrel at or above about 22 V the barrel is the higher input and carries the box, and USB-C stands by.
-4. **No firmware yet.** The relays, DMX, RS-232 and the USB-C power gate need the motherboard firmware, which is not written yet.
+1. **A design, not yet ordered.** No rc.2 board exists; every value is [C], [E], [D] or [T].
+2. **Works only with the Motherboard v1.0.0-rc.2.** The box's power input is on the Motherboard v1.0.0-rc.2. On the Motherboard rc.1 the power came in through the HALL Board rc.1, so HALL rc.2 on the Motherboard rc.1 leaves the box with no power input [D, HALL-CHG-002].
+3. **No hardware revision mark readable by firmware.** rc.1 and rc.2 cannot be told apart by the firmware; the HALL revision is planned as a firmware setting (default rc.2). A revision-ID strap (P17 pulled up) is an idea for rc.3 [D, HALL-CHG-002].
+4. **No firmware yet.** The relays, DMX and RS-232 need the motherboard firmware, which is not written yet.
 5. **J611 has no key** (@sec-j611); the standoffs set the orientation.
-6. **Through-hole pins of the Micro-Fit headers** J606/J608 sit in 1.20 mm holes; the Power Board uses 1.02 mm for the same part (inspector HP-1, accepted) [D, HALL-CHK-002].
-7. **Reflow.** The relays allow 245 °C; the order asks JLC for a peak of 245 °C or less. Seven part types have no published reflow rating (ORDER_NOTES group b; inspect after assembly, INC-HALL-TP stage 0).
-8. **Vias inside U605's exposed pad** (5 to ground, 3 to the drain island) are left open, not plugged; the paste openings on the pad are windowed (77 % and 79 %) against solder loss [D, ORDER_NOTES].
-9. **The DE-9 lead of J602 is not specified as a part** (@sec-j602).
+6. **J611 is fitted by the owner,** by hand, on the underside; it is not in the JLC order (INC-HALL-BG). The net check of J611 against the Motherboard v1.0.0-rc.2 J610 is OPEN (@tab-j611).
+7. **Relay pull-in margin on 5 V.** Panasonic recommends the 4.5 V relay type for a 5 V transistor drive [D] TX2; this board uses the 5 V type. Pick-up is 3.75 V or less at 20 °C [D] and about 4.35 V at 60 °C [C]. Bring-up check: both relays must pull in at 4.5 V when warm (OPEN until the rc.2 test plan runs) [D, HALL-CHG-002].
+8. **Relay contact rating of the board.** The TX2 relay is rated 2 A at 30 V DC [D]; the HALL Board rating stays at 1 A at 30 V DC until J604 and the 0.6 mm contact tracks are checked for 2 A (OPEN) [D, HALL-CHG-002].
+9. **DE-9 hole sizes.** The drill file has 1.10 mm pin holes and 3.25 mm board-lock holes [D, HALL-GBR-002]; CONNFLY's recommended layout gives 1.00 mm and 3.20 mm [D, CONNFLY]. Whether this was accepted in the footprint check is OPEN; check the fit of the part in JLC's preview on the order day.
 10. **Contact inputs in INT mode are not isolated.** The − terminal is the box ground, and the + terminal is fed from the box 12 V through 2 kΩ and the opto LED; connect only a floating (volt-free) contact next to the box in INT mode. Use EXT mode for a long venue run or a signal referred to another ground [D, HALL-REQ-001; netlist].
-11. **U605's over-voltage threshold in this mode is not stated by TI** (OPEN). PPHV is bounded by U605's 28 V absolute maximum and the TVS2200 on VBUS; C627 (35 V) has 1.67× margin at the normal 21 V and 1.25× at 28 V [C, HALL-CALC-001].
-12. **Rear connectors sit back from the panel** (this board version). J605's front sits 8.8 mm behind the back panel's outer face [C, enclosure check of the STEP model]. Barrel input: use the supplied adapter, or a USB-C PD charger. The adapter plug must be straight, 5.5 × 2.5 mm, centre positive, with a barrel of at least 9.5 mm and a plastic body of at most 11.9 mm diameter over its first 9 mm behind the shoulder; right-angle plugs do not fit. A guide sleeve in the panel leads the plug to the socket. The J603/J604 plugs stand about 2.8 mm out of the panel, with finger notches: pull them out by the plug body, never by the wires [D, enclosure design]. The next board version moves the rear edge and these three connectors back so the plugs stand out normally.
-13. **Opto margin at the 5 V EXT minimum is not checked** (OPEN): about 1.9 mA into the LED and a needed transfer ratio of about 17 % [C]; the LTV-357T curve is not in this document set. Until checked, prefer 12–24 V signals in EXT mode (recommendation).
+11. **Opto margin at the 5 V EXT minimum is not checked** (OPEN): about 1.9 mA into the LED and a needed transfer ratio of about 17 % [C]; the LTV-357T curve is not in this document set. Until checked, prefer 12–24 V signals in EXT mode (recommendation).
+12. **Rear openings in the enclosure.** The DE-9 needs a new opening, and the J603/J604 plug positions in the panel must be checked again after their pin rows moved to 8.00 mm from the rear edge (OPEN, enclosure to-do) [D, HALL-CHG-002].
+13. **Reflow ratings.** The 1N4148W-7-F diodes rest on “Moisture Sensitivity: Level 1 per J-STD-020” [D], read as the 260 °C class for a small lead-free body [C]. The SC16IS752 rating comes from the rc.1 order notes (MSL 1, 260 °C), with no saved datasheet copy [D, HALL-CHK-006].
 
 ## Abbreviations {#sec-abbr}
 
@@ -424,70 +400,70 @@ Table: Abbreviations {#tab-abbr}
 | Abbreviation | Meaning |
 |---|---|
 | BOM | bill of materials |
-| CC | configuration channel (USB-C) |
 | CPL | component placement list (pick-and-place file) |
+| DE-9 | 9-pin D-subminiature connector |
 | DMX | DMX512 lighting control |
 | DTE | data terminal equipment |
 | eFuse | electronic fuse |
 | EMC | electromagnetic compatibility |
 | ENIG | electroless nickel immersion gold |
-| EP | exposed pad |
 | ESD | electrostatic discharge |
 | I²C | inter-integrated circuit, a two-wire control bus |
-| IDC | insulation-displacement connector (ribbon cable) |
 | LCSC | the parts distributor that supplies JLCPCB |
+| MB | motherboard |
+| MSL | moisture sensitivity level |
 | NC | normally closed |
 | NO | normally open |
 | NPTH | non-plated through hole |
 | OPEN | a value or question not settled by the sources; listed for a later check |
-| OVLO | over-voltage lock-out |
-| OVP | over-voltage protection |
 | PCB | printed circuit board |
 | PD | USB Power Delivery |
-| PPHV | the switched high-voltage output of the PD controller |
-| QFN | quad flat no-lead package |
 | RoHS | EU restriction of hazardous substances |
 | SELV | safety extra-low voltage |
 | TVS | transient voltage suppressor |
 | UART | universal asynchronous receiver-transmitter (serial port) |
-| UVLO | under-voltage lock-out |
 | XLR | the round locking connector used for DMX |
 
 ## Related documents and resources {#sec-related}
 
-- INC-HALL-AR: every check and decision behind these numbers.
-- INC-HALL-TP: bring-up stages, bench gates and the blank measurement log.
-- INC-HALL-BG: order files, JLCPCB options, parts to buy, checks on arrival.
-- Schematic: `Inclusia_HALL_Board_v1.0.0-rc.1_SCH.pdf`. 3D model: `Inclusia_HALL_Board_v1.0.0-rc.1_STEP.zip`.
-- INC-PWR-DS: the Power Board, which receives both inputs.
+- `CHANGELOG_HALL_v1.0.0-rc.2.md`: every change from rc.1 to rc.2.
+- INC-HALL-AR: every check and decision behind these numbers (rc.2 revision in preparation; OPEN).
+- INC-HALL-TP: bring-up stages, bench gates and the blank log (rc.2 revision in preparation; OPEN).
+- INC-HALL-BG: order files, JLCPCB options, the parts the owner fits, checks on arrival.
+- INC-HALL-DS revision 1.9: the datasheet for the HALL Board v1.0.0-rc.1 boards on order.
+- Schematic PDF and 3D model of rc.2: not published yet (OPEN).
 
 ## Annex A: Value sources {-}
 
-The evidence files below are the design repository's internal records; they are not part of the public release. The public release carries these documents, the schematic PDF, the Gerber zip, the BOM and CPL files, the STEP model and the Annex B capacitor table of INC-HALL-AR.
+The evidence files below are the design repository's internal records; they are not part of a public release.
 
-Table: Evidence IDs used in this datasheet (full register in INC-HALL-AR; paths relative to `box/` in the design repository) {#tab-sources}
+Table: Evidence IDs used in this datasheet (paths relative to `box/` in the design repository; `hall_live/` stands for `motherboard/layout/pcb/hall_live/`) {#tab-sources}
 
 | ID | What | File |
 |---|---|---|
-| HALL-NET-001 | Schematic netlist export, 10 Dec 2026 (136 references, 109 nets) | `motherboard/schematic/gen/inbox/netlist_pads_hall.txt` |
-| HALL-CHK-001 | Inspection: schematic, datasheet pin maps, straps, power-up defaults (H-01…H-09) | `inspector/HALL_INSPECTION_2026-12-10.md` |
-| HALL-CHK-002 | Part values and pin-by-pin check (HP-1…HP-3) | `inspector/HALL_PARTS_PINS_CHECK_2026-12-11.md` |
-| HALL-CHK-003 | Pre-order inspection of the Gerbers: opens/shorts, gaps, holes, rotations, J611 against J610 | `inspector/HALL_PREORDER_INSPECTION_2026-12-11.md` |
-| HALL-CHK-004 | rev2 and rev2b re-check: notch, J608 move, 3D fit over the motherboard | `inspector/HALL_REV2_RECHECK_2026-12-11.md` |
-| HALL-CHK-005 | rc1 package check on 12 Dec 2026: hashes, Gerber set, BOM against CPL, branding from the silk Gerbers | `motherboard/layout/pcb/hall_live/order/JLC_ORDER_SHEET_HALL.md`, section 7 |
-| HALL-CALC-001 | Capacitor voltage check | `inspector/evidence/HALL_jlc_standard_2026-12-13/CAP_VOLTAGE_CHECK_2026-12-13.md` |
-| HALL-CALC-002 | Resistor calculations (eFuse window, PD straps, opto, relay, ground links) | `inspector/HALL_PARTS_PINS_CHECK_2026-12-11.md`, section A |
-| HALL-DEC-001 | Design decision log (entries S-58 … S-69z13 and later) | `motherboard/firmware_answers_2026-12-08_pi_slots.md` |
-| HALL-LAY-001 | Layout gates 1–5: DRC, creepage, J611 link check | decision log, entries “HALL PCB gates 1+2”, “HALL gate 3/4/5”, 9 Dec 2026 |
-| HALL-SIM-001 | Box thermal model v5, enclosure Rev N | decision log, entries “Thermal v5”, 9 Dec 2026 |
+| HALL-CHG-002 | rc.2 change list (supervisor approved), copy and edit record, and changelog, 21 Dec 2026 | `hall_live/RC2_CHANGE_LIST_2026-12-21.md`, `hall_live/RC2_COPY_RECORD_2026-12-21.md`, `hall_live/docs_rc2/CHANGELOG_HALL_v1.0.0-rc.2.md` |
+| HALL-NET-002 | rc.2 netlist, 21 Dec 2026 (83 nets) | `hall_live/rc2_check_2026-12-21/Netlist_HALL_rc2_2026-12-21_nets.txt` |
+| HALL-CPL-002 | rc.2 pick-and-place, 21 Dec 2026 (85 rows, J611 included) | `hall_live/rc2_check_2026-12-21/PickAndPlace_HALL_rc2_2026-12-21_compact.txt` |
+| HALL-BOM-002 | rc.2 BOM in JLC format, check copy (29 lines, 67 parts; J611 left out) | `hall_live/rc2_check_2026-12-21/` (BOM check copy) |
+| HALL-GBR-002 | rc.2 Gerber and drill files (SHA-256 0ecfcd16290faffe…) | `hall_live/rc2_silk_2026-12-21/Inclusia_HALL_Board_v1.0.0-rc.2_GERBER_silk2.zip` |
+| HALL-CHK-006 | rc.2 check B: reflow rating, Basic/Extended and stock; inspector pre-order report HALL_rc2_preorder_20261221-1724 (A, C, D PASS; B closed) | `hall_live/rc2_check_2026-12-21/B_reflow_stock_table_2026-12-21.md`; the report as quoted in HALL-CHG-002 |
+| Datasheets rc.2 | Panasonic TX2-5V (TX-TH sheet; TX catalogue for the pin map), CONNFLY DS1037-09M DE-9, Diodes 1N4148W-7-F | `datasheets/hall_rc2_20261221/` (C192257, C2981427, C75750, C83528) |
+| HALL-CHK-001 | rc.1 inspection: schematic, datasheet pin maps, straps, power-up defaults (H-01…H-09) | `inspector/HALL_INSPECTION_2026-12-10.md` |
+| HALL-CHK-002 | rc.1 part values and pin-by-pin check (HP-1…HP-3) | `inspector/HALL_PARTS_PINS_CHECK_2026-12-11.md` |
+| HALL-CHK-003 | rc.1 pre-order inspection of the Gerbers: opens/shorts, gaps, holes, rotations, J611 against J610 | `inspector/HALL_PREORDER_INSPECTION_2026-12-11.md` |
+| HALL-CHK-004 | rc.1 rev2 and rev2b re-check: 3D fit over the Motherboard rc.1 | `inspector/HALL_REV2_RECHECK_2026-12-11.md` |
+| HALL-CALC-002 | Resistor calculations (opto, relay, ground links) | `inspector/HALL_PARTS_PINS_CHECK_2026-12-11.md`, section A |
+| HALL-DEC-001 | Design decision log (entries S-58 … and later, including the rulings of 21 Dec 2026) | `motherboard/firmware_answers_2026-12-08_pi_slots.md` |
+| HALL-LAY-001 | rc.1 layout gates 1–5: DRC, creepage, J611 link check | decision log, entries “HALL PCB gates 1+2”, “HALL gate 3/4/5”, 9 Dec 2026 |
+| HALL-SIM-001 | Box thermal model v5, enclosure Rev N (rc.1) | decision log, entries “Thermal v5”, 9 Dec 2026 |
 | HALL-REQ-001 | Hall-control requirements and owner decisions | `motherboard/slot-standard/hall_control_io_v0.1.md` |
 
 ## Colophon {-}
 
-- **Document**: INC-HALL-DS revision 1.9, Preliminary, 2026-12-18.
-- **Source**: `docs_oshwlab/src/INC-HALL-DS.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1.
+- **Document**: INC-HALL-DS revision 2.0, Preliminary, 2026-12-21.
+- **Source**: `docs_rc2/src/INC-HALL-DS.md`, made with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1. Figures: `docs_rc2/src/figures/`; the outline drawing is made by `docs_rc2/src/make_outline_svg.py` from the rc.2 Gerber zip and pick-and-place.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub HALL Board v1.0.0-rc.1 - Datasheet* (INC-HALL-DS, revision 1.9). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Argon reviewed the schematic before layout; its points were checked against the datasheets before any change, and no number was taken from it. Google Gemini 4 Neon and Gemini 4 Carbon reviewed these documents on 13 Dec 2026; each point was checked against the design files and no number was taken from them. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet* (INC-HALL-DS, revision 2.0). EcoFrames non-profit organisation, Greece.
+- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Argon reviewed the rc.1 schematic before layout; its points were checked against the datasheets before any change, and no number was taken from it. Google Gemini 4 Neon and Gemini 4 Carbon reviewed the rc.1 documents on 13 Dec 2026; each point was checked against the design files and no number was taken from them. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 21 Dec 2026. No rc.2 board exists yet; values are calculated, estimated or from datasheets and design files, as marked.
 - **Disclaimer**: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.

@@ -8,7 +8,7 @@ A **Board** is fixed in the box. A **Card** plugs into a slot.
 | Official name | Code | File stem |
 |---|---|---|
 | Power Board v1.0.0-rc.1 | INC-PWR | Inclusia_Power_Board_v1.0.0-rc.1 |
-| HALL Board v1.0.0-rc.1 | INC-HALL | Inclusia_HALL_Board_v1.0.0-rc.1 |
+| HALL Board v1.0.0-rc.2 | INC-HALL | Inclusia_HALL_Board_v1.0.0-rc.2 |
 | S31 Card v1.0.0-rc.1 | INC-S31 | Inclusia_S31_Card_v1.0.0-rc.1 |
 | P4 Card v1.0.0-rc.1 (encoder variant, slot S4; screen variant, slot S3) | INC-P4 | Inclusia_P4_Card_v1.0.0-rc.1 |
 | Audio IN Card v1.0.0-rc.1 | INC-AIN | Inclusia_Audio_IN_Card_v1.0.0-rc.1 |

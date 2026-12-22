@@ -1,19 +1,9 @@
 refs,part,lcsc,rated_v,net,normal_v,worst_case_v,worst_case_basis,ratio_rating_to_worst,result
-"C601 C614 C617 C691",100 nF 0402 X7R,C1525,16,V3V3,3.3,5.96,motherboard 5 V fault peak if 3V3 were shorted to 5 V,2.7,PASS
+C601 C614 C617,100 nF 0402 X7R,C1525,16,V3V3,3.3,5.96,motherboard 5 V fault peak if 3V3 were shorted to 5 V,2.7,PASS
 C606,1 uF 0402,C52923,25,V3V3,3.3,5.96,motherboard 5 V fault peak if 3V3 were shorted to 5 V,4.2,PASS
 C603,100 nF 0402 X7R,C1525,16,P1_MB,5.0,5.96,motherboard 5 V fault peak,2.7,PASS
-"C602 C620",10 uF 0603 X5R,C96446,25,P1_MB,5.0,5.96,motherboard 5 V fault peak,4.2,PASS
-"C604 C605 C607",10 uF 0603 / 100 nF 0402 / 1 uF 0402,"C96446 C1525 C52923",16,VISO (U602 isolated 5 V),5.0,5.5,estimate [E],2.9,PASS
-"C610 C611 C612 C613",100 nF 0402 X7R,C1525,16,SP3232E charge pump,6.6,6.6,2 x VCC,2.4,PASS
-"C615 C616",22 pF 0402 C0G,C1555,50,crystal,3.3,3.3,logic supply,15,PASS
-C621,4.7 uF 0805 X7R,C6119944,50,VBUS_PD,21,28,U605 VBUS absolute maximum (kept below by TVS2200 D606),1.8,PASS
-"C622 C623",10 uF 0603 X5R,C96446,25,U605 LDO 3.3 V / 1.5 V,3.3,4,LDO pin absolute maximum,6,PASS
-"C625 C626",330 pF 0402 C0G,C13533,50,CC1 / CC2,5.5,26,CC absolute maximum (cable short to VBUS),1.9,PASS
-C627,47 uF 35 V aluminium,C970678,35,PPHV,21,28,"U605 VBUS absolute maximum; U605 over-voltage threshold in this mode not stated (OPEN); 1.52 if it cuts at about 23 V [E]",1.25,"PASS at 21 V (1.67); worst case OPEN"
-C629,1 uF 0805 X7R,C28323,50,PPHV,21,28,U605 VBUS absolute maximum (over-voltage threshold not stated),1.8,PASS
-C643,1 uF 0805 X7R,C28323,50,VIN2 (eFuse output),21,23,eFuse OVLO 22 V plus margin,2.2,PASS
-C628,10 nF 0402 X7R,C15195,50,eFuse dV/dt pin,5,5,pin range,10,PASS
-"C630 C640",10 nF 0402 X7R,C15195,50,opto outputs,3.3,3.3,logic supply,15,PASS
-C690,10 nF 0402 X7R,C15195,50,VIN1_SNS (barrel divider),0.5,24,R691 open: barrel voltage through 1 Mohm (RC 10 ms),2.1,PASS
-"C644 C645",100 nF 0402 / 1 nF 0402,"C1525 C1523",16,GND to GND_IN2,0,0.55,D691/D692 clamp,29,PASS
-"C618 C619",1812 stitch capacitors,—,—,DMX_STITCH,—,—,not fitted by design,—,n/a
+C602 C620,10 uF 0603 X5R,C96446,25,P1_MB,5.0,5.96,motherboard 5 V fault peak,4.2,PASS
+C604 C605 C607,10 uF 0603 / 100 nF 0402 / 1 uF 0402,C96446 C1525 C52923,16,VISO (U602 isolated 5 V),5.0,5.5,estimate [E],2.9,PASS
+C610 C611 C612 C613,100 nF 0402 X7R,C1525,16,SP3232E charge pump,6.6,6.6,2 x VCC,2.4,PASS
+C615 C616,22 pF 0402 C0G,C1555,50,crystal,3.3,3.3,logic supply,15,PASS
+C630 C640,10 nF 0402 X7R,C15195,50,opto outputs,3.3,3.3,logic supply,15,PASS

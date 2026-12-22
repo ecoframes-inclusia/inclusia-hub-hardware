@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-HALL-DS rev 2.0: Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet</title>
+<meta name="author" content="HALL Board documentation session (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-HALL-DS rev 2.0"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Board datasheet</p>
+  <h1 class="title">Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet</h1>
+  <p class="subtitle">Connectors, ratings, hall-control interfaces and mechanical data of the Inclusia Hub HALL Board v1.0.0-rc.2</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-HALL-DS</td></tr>
+    <tr><th scope="row">Revision</th><td>2.0</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>HALL Board v1.0.0-rc.2 (design of 21 Dec 2026, Gerber sha256 0ecfcd16…; not yet ordered)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-21</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>The HALL Board sits on top of the Inclusia Hub Motherboard v1.0.0-rc.2, at the back of the box. It connects the Hub to the cinema hall: DMX512 for the lights, RS-232 for the projector on a DE-9 socket on the board, two contact inputs and two relay contacts. Revision rc.2 has no power input of its own: it takes 5 V, 3.3 V and 12 V from the Motherboard rc2, and it works only with that Motherboard. This is a design, not yet ordered: every number here is calculated, estimated or taken from a datasheet or a design file.</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-HALL-DS rev 2.0</td></tr>
+ <tr><th scope="row">Document type</th><td>Board datasheet</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>HALL Board v1.0.0-rc.2 (design of 21 Dec 2026, Gerber sha256 0ecfcd16…; not yet ordered)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-21</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>HALL Board documentation session (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>rc.1 text: hardware inspector session (AI-assisted design-file checks quoted here), independent review by a separate Claude session, 13 Dec 2026 (REVIEW_r1.1.md), and Google Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the design files, no number taken from a reviewer, rc.2 checks quoted here: hardware inspector session (HALL_rc2_20261221-0726, HALL_rc2_preorder_20261221-1724) and the Motherboard supervisor&#x27;s fit gate on the Motherboard v1.0.0-rc.2, 21 Dec 2026, rc.2 text: review pending</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-21)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “HALL Board v1.0.0-rc.2”, https://oshwlab.com/info765/project_vvfmarmk (rc.1: board “HALL Board v1.0.0-rc.1” in the same project)</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review (Claude, 49 findings), fixes applied: J611/J610 numbering, J604 part identity, change-over direction, U605 over-voltage wording, contact-input isolation, PD_PLUG meaning, schematic text errata, STEP file</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-13</td><td>Preliminary</td><td>Gemini 4 Neon + Gemini 4 Carbon review, fixes applied: UART count on J611, live-backup physics, contact-input wiring and long-run rule, opto margin at 5 V (OPEN), TVS2200 wording, J608 return path, Power Board 12 V limit, XLR isolation note, abbreviation table, figure text versions, public and internal sources, approval wording</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-14</td><td>Preliminary</td><td>Names aligned to the Inclusia naming standard 2026-12-14 (former names: HALL board, HALL Hall-control board, HALL mezzanine; EasyEDA documents HALL_mezzanine, HALL_PCB, sheets H1_HALL, H2_INPUTS; files as published in r1.2: SCH_HALL_mezzanine_2026-12-13.pdf, 3D_HALL_PCB_2026-12-13.step; the HALL design master inside the motherboard design project keeps these former names until its rename, so the published schematic comes from INC-HALL-SCH in the public project); schematic text notes corrected (RN601 47k, eFuse about 100 ms, relay 46.6 mA), so limitation 12 is now the rear-connector limitation (straight barrel plug, Phoenix grip); isolation slots on record [D]; C422 not fitted on the first motherboard (new free height OPEN)</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: naming corrections after r1.3 (former names: see 1.3): this document states its own revision correctly; printed-mark sentence in INC-HALL-DS and INC-HALL-BG; Power Board and HALL Board written as official names; official titles in the citation and the related documents; company name EcoFrames non-profit organisation. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-15</td><td>Preliminary</td><td>r1.5: Power Board 12 V limit: wording aligned with INC-PWR-TP; withdrawn before release, because the parts change was not yet proven</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-15</td><td>Preliminary</td><td>r1.6: Power Board 12 V limit: it ends when C139 and C140 are confirmed as the 50 V parts in the parts list sent with the order, or replaced. The parts list shows the 50 V parts (checked on 15 Dec 2026); the check on delivery stays. The limit itself is unchanged</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.7</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.8</td><td>2026-12-17</td><td>Preliminary</td><td>Wording of the release changed to rc1; related documents at their new revisions</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.9</td><td>2026-12-18</td><td>Preliminary</td><td>Wording of the note on pictures of the board; related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>2.0</td><td>2026-12-21</td><td>Preliminary</td><td>rc.2: power input removed, on-board DE-9, THT TX2 relays, new outline, JLC Economic (CHANGELOG_HALL_v1.0.0-rc.2.md). Power sections, connector list, J602 pin map, relay data, U601 ports, test pads, mechanical data, figures, limitations and sources updated. Revision 1.9 stays valid for the rc.1 boards on order</td><td>HALL Board documentation session</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-STD-DOC</td><td>Inclusia board documentation standard</td><td>0.1</td></tr><tr><td>INC-HALL-AR</td><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Design Analysis and Verification Report</td><td>2.0</td></tr><tr><td>INC-HALL-TP</td><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Bring-up and Test Plan</td><td>2.0</td></tr><tr><td>INC-HALL-BG</td><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Build and Ordering Note</td><td>2.0</td></tr><tr><td>INC-HALL-PB</td><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Product Brief</td><td>2.0</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-overview"><span class="tnum">1</span> <span class="ttext">Overview</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-1"><span class="tnum">1.1</span> <span class="ttext">Description</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-2"><span class="tnum">1.2</span> <span class="ttext">Features</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-3"><span class="tnum">1.3</span> <span class="ttext">Roles in a screening</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-4"><span class="tnum">1.4</span> <span class="ttext">Block diagram</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-1-5"><span class="tnum">1.5</span> <span class="ttext">Compatibility</span><span class="tpage">8</span></a></li><li class="toc1"><a href="#sec-connectors"><span class="tnum">2</span> <span class="ttext">Connectors and pinout</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-2-1"><span class="tnum">2.1</span> <span class="ttext">Connector list</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-j611"><span class="tnum">2.2</span> <span class="ttext">J611 motherboard socket</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-j602"><span class="tnum">2.3</span> <span class="ttext">J602 RS-232 DE-9</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-jumpers"><span class="tnum">2.4</span> <span class="ttext">Contact-input jumpers</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-2-5"><span class="tnum">2.5</span> <span class="ttext">Test pads</span><span class="tpage">11</span></a></li><li class="toc1"><a href="#sec-specs"><span class="tnum">3</span> <span class="ttext">Specifications</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-3-1"><span class="tnum">3.1</span> <span class="ttext">Absolute maximum ratings</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-3-2"><span class="tnum">3.2</span> <span class="ttext">Recommended operating conditions</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-3-3"><span class="tnum">3.3</span> <span class="ttext">Characteristics by design</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-3-4"><span class="tnum">3.4</span> <span class="ttext">Timing of the controls</span><span class="tpage">13</span></a></li><li class="toc1"><a href="#sec-power"><span class="tnum">4</span> <span class="ttext">Power</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-4-1"><span class="tnum">4.1</span> <span class="ttext">Power from the Motherboard</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-4-2"><span class="tnum">4.2</span> <span class="ttext">Rails and ground domains</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-protect"><span class="tnum">4.3</span> <span class="ttext">Protection</span><span class="tpage">14</span></a></li><li class="toc1"><a href="#sec-thermal"><span class="tnum">5</span> <span class="ttext">Thermal</span><span class="tpage">15</span></a></li><li class="toc1"><a href="#sec-mechanical"><span class="tnum">6</span> <span class="ttext">Mechanical</span><span class="tpage">16</span></a></li><li class="toc1"><a href="#sec-firmware"><span class="tnum">7</span> <span class="ttext">Firmware interface</span><span class="tpage">18</span></a></li><li class="toc1"><a href="#sec-compliance"><span class="tnum">8</span> <span class="ttext">Compliance and environment</span><span class="tpage">19</span></a></li><li class="toc1"><a href="#sec-limitations"><span class="tnum">9</span> <span class="ttext">Known limitations</span><span class="tpage">20</span></a></li><li class="toc1"><a href="#sec-abbr"><span class="tnum">10</span> <span class="ttext">Abbreviations</span><span class="tpage">21</span></a></li><li class="toc1"><a href="#sec-related"><span class="tnum">11</span> <span class="ttext">Related documents and resources</span><span class="tpage">22</span></a></li><li class="toc1"><a href="#u-annex-a-value-sources"><span class="tnum"></span> <span class="ttext">Annex A: Value sources</span><span class="tpage">23</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">24</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-overview"><span class="secno">1</span> Overview</h2>
+<table class="short" id="tab-pairing"><caption><span class="capno">Table 1.</span> Which HALL Board goes with which Motherboard</caption>
+<thead>
+<tr>
+<th scope="col">HALL Board</th>
+<th scope="col">Pairs with</th>
+<th scope="col">Power input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>v1.0.0-rc.2</strong> (this document)</td>
+<td><strong>Motherboard v1.0.0-rc.2</strong> (under development, first boards expected early 2027)</td>
+<td>on the Motherboard v1.0.0-rc.2; the HALL Board has none</td>
+</tr>
+<tr>
+<td>v1.0.0-rc.1</td>
+<td>Motherboard v1.0.0-rc.1</td>
+<td>on the HALL Board (DC barrel jack and <span class="id">USB-C</span> PD, with leads to the Power Board inputs J1 and J2 (J201/J202)); its documents stay in release v1.0.0-rc.1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Does not work:</strong> HALL rc.2 on Motherboard v1.0.0-rc.1. That pair has no power input, because rc.1 of the Motherboard expects the power to come in through the HALL Board.</li>
+<li><strong>HALL rc.1 on Motherboard v1.0.0-rc.2:</strong> designed to work with the HALL power inputs left unused and with the rc.1 back panel of the enclosure (fit and power budget checked from the design files only). The connector J611/J610 matches; the Power Board is then fed from the Motherboard v1.0.0-rc.2, and the firmware is planned to get a setting for this case.</li>
+</ul>
+<aside class="callout important" role="note"><p><strong class="cw">Important:</strong> <strong>Status: design of 21 Dec 2026, ready to order from the board side; not ordered.</strong> No rc.2 board exists yet, so no value in this document comes from a real board. Values carry a source marker: <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated or simulated, <span class="vs vs-D" title="datasheet">[D]</span> from a part datasheet or design document, <span class="vs vs-T" title="target">[T]</span> target; OPEN marks a point the sources do not settle. Each marker names an evidence ID (for example <span class="id">HALL-NET-002</span>); Annex A lists them. rc.1 boards keep revision 1.9 of this datasheet.</p>
+</aside>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Description</h3>
+<p>The Inclusia Hub is an open-source box for cinemas. It lets each person in the audience choose their own sound, audio description, subtitles or language on their own smartphone, earbuds or hearing aids. The HALL Board is the box's link to the cinema hall. It is a stacked board: it sits 11.04 mm above the motherboard on four standoffs, at the back of the box, and plugs into the motherboard through one 2 × 8 socket on its underside. Its <span class="id">RS-232</span> socket (a <span class="id">DE-9</span>) is on the board, at the rear edge, with its front in line with the Motherboard v1.0.0-rc.2's rear connectors [D, <span class="id">HALL-CHG-002</span>].</p>
+<p>Its job is <strong>hall control</strong>: DMX512 out for the house lights (isolated), <span class="id">RS-232</span> for the projector, two opto-coupled contact inputs (one is the venue's fire-alarm input; isolated only in EXT mode, see <a href="#sec-jumpers">section 2.4</a>) and two relay contacts. The motherboard's processor drives them over I²C, one shared interrupt line and one UART transmit line (DMX_TX); <span class="id">RS-232</span> runs through the I²C UART bridge on the HALL Board.</p>
+<p><strong>No power input on rc.2.</strong> The DC barrel jack, the <span class="id">USB-C</span> Power Delivery port, the eFuse and the leads to the Power Board of rc.1 are gone from this board; the box's power input is now on the Motherboard v1.0.0-rc.2. The HALL Board takes 5 V, 3.3 V and 12 V from the Motherboard through J611 (<a href="#sec-power">section 4</a>). <strong>HALL Board rc.2 works only with the Motherboard v1.0.0-rc.2</strong> [D, <span class="id">HALL-CHG-002</span>].</p>
+<p>The HALL Board has no processor and no firmware of its own: nothing on it needs programming [D, <span class="id">HALL-CHK-001</span>].</p>
+<aside class="callout note" role="note"><p><strong class="cw">Note:</strong> <strong>No picture of the board in this document.</strong> The rc.2 schematic PDF and 3D model are published with this document set; pictures of rc.2 follow (OPEN). This document shows the outline drawing (<a href="#fig-outline">Figure 2</a>) and the block diagram (<a href="#fig-block">Figure 1</a>).</p>
+</aside>
+<h3 id="sec-1-2"><span class="secno">1.2</span> Features</h3>
+<ul>
+<li>No power input: 5 V (P1_MB), 3.3 V (V3V3) and 12 V (PORT9) come from the Motherboard v1.0.0-rc.2 through J611 [D, <span class="id">HALL-NET-002</span>].</li>
+<li>DMX512 transmitter: <span class="id">CA-IS3092VW</span> isolated <span class="id">RS-485</span> driver with an integrated isolated supply, chip rated 5 kVrms for 1 min (UL 1577) <span class="vs vs-D" title="datasheet">[D]</span> (a rating of the chip, not of the board; no hi-pot test is planned), SM712 surge clamp, 3-pin lead to the panel <span class="id">XLR-5F</span>.</li>
+<li><span class="id">RS-232</span> (DTE, TX/RX/GND): SC16IS752 I²C-to-UART bridge at 0x4D and SP3232E driver, to a right-angle <span class="id">DE-9</span> male on the board's rear edge (CONNFLY <span class="id">DS1037-09MNAKT74-0CC</span>) [D, <span class="id">HALL-BOM-002</span>]. The hand-shake lines end on 0 Ω options that are not fitted.</li>
+<li>Two opto-coupled contact inputs (<span class="id">LTV-357T</span>), set by jumpers: INT (default) for a floating dry contact with internal 12 V wetting, the − terminal tied to the box ground and the + terminal fed from the box 12 V through two 1 kΩ resistors and the opto LED; or EXT for an external 5–24 V signal, isolated by the opto-coupler. Bidirectional 28 V TVS on each.</li>
+<li>Two relay contacts, change-over (NO/COM/NC): Panasonic <span class="id">TX2-5V</span> through-hole relays, 5 V coil (28.1 mA), 2 Form C with both poles in parallel; relay contacts rated 2 A at 30 V DC resistive [D, TX2]; the HALL Board contact rating stays 1 A at 30 V DC (<a href="#tab-roc">Table 9</a>); for safety extra-low voltage only.</li>
+<li>I²C status and control: TCA9539 I/O expander at 0x76.</li>
+<li>79.4 × 51.0 mm plus a 32.0 mm wide <span class="id">DE-9</span> tab (79.4 × 56.78 mm overall), 4 layers [C, <span class="id">HALL-GBR-002</span>]; 67 parts assembled by JLCPCB on the top side only (Economic assembly); the J611 socket fitted by the owner; open hardware under <span class="id">CERN-OHL-S-2</span>.0.</li>
+</ul>
+<h3 id="sec-1-3"><span class="secno">1.3</span> Roles in a screening</h3>
+<table class="short" id="tab-roles"><caption><span class="capno">Table 2.</span> What each function does for an accessible screening</caption>
+<thead>
+<tr>
+<th scope="col">Function</th>
+<th scope="col">Connector</th>
+<th scope="col">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DMX512 out</td>
+<td>J601</td>
+<td>House lights: dim, raise, or full light on a fire alarm</td>
+</tr>
+<tr>
+<td><span class="id">RS-232</span></td>
+<td>J602 (<span class="id">DE-9</span> on the rear edge)</td>
+<td>Projector control (protocol chosen per venue)</td>
+</tr>
+<tr>
+<td>Contact inputs 1 and 2</td>
+<td>J603</td>
+<td>Input from the venue, for example the fire alarm (open contact = alarm, by firmware); a floating contact in INT mode, any 5–24 V signal in EXT mode</td>
+</tr>
+<tr>
+<td>Relay contacts 1 and 2</td>
+<td>J604</td>
+<td>Switch a venue signal, for example a &quot;show running&quot; lamp; contacts drop out when the box loses power</td>
+</tr>
+</tbody>
+</table>
+<p>The fire-alarm input works alongside the venue's own fire safety and never replaces it. What the Hub does on an alarm (mute programme sound, house lights to full by DMX, relays to their alarm state, a message on the screen and the smartphones, pause the film) is a firmware function, decided by the owner on 7 Dec 2026 [D, <span class="id">HALL-REQ-001</span>].</p>
+<h3 id="sec-1-4"><span class="secno">1.4</span> Block diagram</h3>
+<figure id="fig-block"><svg role="img" aria-label="Block diagram of the HALL Board v1.0.0-rc.2: the Motherboard link, the logic chips, the line drivers and relays, and the connectors; the text version below the figure gives the same content" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" font-family="Inclusia Sans" font-size="10">
+  <title>HALL Board v1.0.0-rc.2 block diagram</title>
+  <defs>
+    <marker id="f1-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="350" fill="#ffffff"/>
+  
+  <text x="12" y="16" font-weight="bold" font-size="11">Hall control, powered by the Motherboard rc2 through J611 (no power input on this board)</text>
+
+  
+  <rect x="12" y="30" width="132" height="254" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <g fill="#000">
+    <text x="20" y="48" font-weight="bold">J611 (underside)</text>
+    <text x="20" y="63">2 × 8 socket to the</text>
+    <text x="20" y="77">Motherboard rc2 J610</text>
+    <text x="20" y="99">5 V (P1_MB)</text>
+    <text x="20" y="114">3.3 V (V3V3)</text>
+    <text x="20" y="129">12 V (PORT9)</text>
+    <text x="20" y="144">I²C SDA, SCL</text>
+    <text x="20" y="159">EXP_INT_N (interrupt)</text>
+    <text x="20" y="174">DMX_TX (UART)</text>
+    <text x="20" y="189">8 × GND</text>
+    <text x="20" y="211">No processor and no</text>
+    <text x="20" y="225">firmware on this board</text>
+    <text x="20" y="247">Box power input: on</text>
+    <text x="20" y="261">the Motherboard rc2</text>
+  </g>
+
+  
+  <g stroke="#5b2c83" fill="#efe6f6">
+    <rect x="176" y="30" width="150" height="72" rx="4"/>
+    <rect x="176" y="140" width="150" height="62" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="184" y="48" font-weight="bold">U601 TCA9539</text>
+    <text x="184" y="63">I²C I/O expander, 0x76</text>
+    <text x="184" y="78">relays, inputs, DMX enable;</text>
+    <text x="184" y="93">P05–P07, P10–P17 spare</text>
+    <text x="184" y="158" font-weight="bold">U604 SC16IS752</text>
+    <text x="184" y="173">I²C-to-UART bridge, 0x4D</text>
+    <text x="184" y="188">14.7456 MHz crystal</text>
+  </g>
+
+  
+  <g stroke="#1f4e79" fill="#dbe9f7">
+    <rect x="360" y="30" width="168" height="56" rx="4"/>
+    <rect x="360" y="100" width="168" height="50" rx="4"/>
+    <rect x="360" y="164" width="168" height="50" rx="4"/>
+    <rect x="360" y="228" width="168" height="56" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="368" y="48" font-weight="bold">U602 CA-IS3092VW</text>
+    <text x="368" y="63">isolated RS-485 driver</text>
+    <text x="368" y="78">with isolated 5 V; SM712 TVS</text>
+    <text x="368" y="118" font-weight="bold">U603 SP3232E</text>
+    <text x="368" y="133">RS-232 line driver</text>
+    <text x="368" y="182" font-weight="bold">U630, U640 LTV-357T</text>
+    <text x="368" y="197">opto inputs, SMBJ28CA TVS</text>
+    <text x="368" y="246" font-weight="bold">K670, K680 TX2-5V</text>
+    <text x="368" y="261">through-hole relays, 5 V coil;</text>
+    <text x="368" y="276">AO3400A, flyback diodes</text>
+  </g>
+
+  
+  <g stroke="#8a5a00" fill="#fdf0d5">
+    <rect x="562" y="30" width="186" height="56" rx="4"/>
+    <rect x="562" y="100" width="186" height="50" rx="4"/>
+    <rect x="562" y="164" width="186" height="50" rx="4"/>
+    <rect x="562" y="228" width="186" height="56" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="570" y="48" font-weight="bold">J601 DMX512 out</text>
+    <text x="570" y="63">3 pins, isolated ground</text>
+    <text x="570" y="78">lead to the panel XLR-5F</text>
+    <text x="570" y="118" font-weight="bold">J602 RS-232, DE-9 male (DTE)</text>
+    <text x="570" y="133">on the board, at the rear edge</text>
+    <text x="570" y="182" font-weight="bold">J603 two contact inputs</text>
+    <text x="570" y="197">4-pin 3.5 mm pluggable</text>
+    <text x="570" y="246" font-weight="bold">J604 two relay contacts</text>
+    <text x="570" y="261">6-pin 3.5 mm pluggable</text>
+    <text x="570" y="276">NO, COM, NC each; SELV only</text>
+  </g>
+
+  
+  <g stroke="#1a1a1a" stroke-width="1.5" fill="none">
+    <line x1="144" y1="66" x2="174" y2="66" marker-end="url(#f1-ah)"/>
+    <line x1="144" y1="171" x2="174" y2="171" marker-end="url(#f1-ah)"/>
+    <polyline points="144,186 160,186 160,120 340,120 340,62 358,62" marker-end="url(#f1-ah)"/>
+    <line x1="326" y1="48" x2="358" y2="48" marker-end="url(#f1-ah)"/>
+    <line x1="326" y1="160" x2="340" y2="160"/>
+    <polyline points="340,160 340,130 358,130" marker-end="url(#f1-ah)"/>
+    <polyline points="358,189 344,189 344,84 326,84" marker-end="url(#f1-ah)"/>
+    <polyline points="326,96 334,96 334,256 358,256" marker-end="url(#f1-ah)"/>
+    <line x1="528" y1="58" x2="560" y2="58" marker-end="url(#f1-ah)"/>
+    <line x1="528" y1="125" x2="560" y2="125" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="560" y1="189" x2="530" y2="189" marker-end="url(#f1-ah)"/>
+    <line x1="528" y1="256" x2="560" y2="256" marker-end="url(#f1-ah)"/>
+  </g>
+  <text x="208" y="116" font-size="9" fill="#333">DMX_TX</text>
+
+  
+  <g font-size="10">
+    <rect x="12" y="318" width="14" height="10" fill="#efe6f6" stroke="#5b2c83"/><text x="31" y="327">Logic and Motherboard link</text>
+    <rect x="200" y="318" width="14" height="10" fill="#dbe9f7" stroke="#1f4e79"/><text x="219" y="327">Line drivers and relays</text>
+    <rect x="364" y="318" width="14" height="10" fill="#fdf0d5" stroke="#8a5a00"/><text x="383" y="327">Connectors</text>
+    <text x="470" y="327">Arrows: signal direction</text>
+  </g>
+</svg><figcaption><span class="capno">Figure 1.</span> Block diagram of the HALL Board v1.0.0-rc.2</figcaption></figure>
+<p><strong>Text version of <a href="#fig-block">Figure 1</a>.</strong></p>
+<ul>
+<li>Supplies from the Motherboard v1.0.0-rc.2 through J611: 5 V (P1_MB), 3.3 V (V3V3) and 12 V (PORT9). The box's power input is on the Motherboard v1.0.0-rc.2, not on this board.</li>
+<li>Signals from the Motherboard through J611: the I²C bus, the shared interrupt EXP_INT_N and the DMX transmit line DMX_TX.</li>
+<li>The I²C bus reaches two chips: U601 (TCA9539 expander, address 0x76) and U604 (SC16IS752 UART bridge, address 0x4D).</li>
+<li>DMX_TX feeds U602 (isolated <span class="id">RS-485</span> driver); its output, with an SM712 clamp, goes to J601. U601 switches the driver on (DMX_DE).</li>
+<li>UART A of U604 feeds U603 (SP3232E <span class="id">RS-232</span> driver) and the <span class="id">DE-9</span> J602 at the rear edge.</li>
+<li>U601 drives the relay transistors of K670 and K680 (<span class="id">TX2-5V</span>; contacts on J604) and reads the two opto-couplers U630 and U640 (inputs on J603). Its pins P05–P07 and P10–P17 are spare.</li>
+</ul>
+<h3 id="sec-1-5"><span class="secno">1.5</span> Compatibility</h3>
+<table class="short" id="tab-compat"><caption><span class="capno">Table 3.</span> What this datasheet revision fits</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board version</td>
+<td>v1.0.0-rc.2 (back silkscreen “INCLUSIA HUB HALL v1.0.0-rc.2”) [D, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>Design files</td>
+<td><code>Inclusia_HALL_Board_v1.0.0-rc.2_GERBER.zip</code> (<span class="id">SHA-256</span> starts <code>0ecfcd16290faffe</code>), with the JLC-format check copies of the BOM (29 lines, 67 parts) and CPL in the check package of 21 Dec 2026. The order files are exported again on the order day and compared with these [D, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>Motherboard</td>
+<td><strong>Motherboard v1.0.0-rc.2 only.</strong> J611 mates with the motherboard's J610 (2 × 8, 2.54 mm), pin map in <a href="#tab-j611">Table 5</a>; four standoff holes at the positions in <a href="#tab-mech">Table 14</a>. J611 and the holes are the same as on rc.1, and the change list says J610 does not change on the Motherboard v1.0.0-rc.2 [D, <span class="id">HALL-CHG-002</span>]. Supervisor fit gate on the Motherboard v1.0.0-rc.2: PASS [D, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>Motherboard rc.1</td>
+<td><strong>Not supported.</strong> On the Motherboard rc.1 the box's power came in through the HALL Board rc.1; with HALL rc.2 that pair has no power input [D, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>Power Board</td>
+<td>No connection to the HALL Board any more: the Power Board leads go to the Motherboard v1.0.0-rc.2 [D, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>Firmware interface</td>
+<td>I²C map and expander ports in <a href="#sec-firmware">section 7</a>. The firmware is planned to treat the HALL revision as a setting, default rc.2 (project decision, 21 Dec 2026); U601 port 1 configuration 0xFF [D, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-connectors"><span class="secno">2</span> Connectors and pinout</h2>
+<h3 id="sec-2-1"><span class="secno">2.1</span> Connector list</h3>
+<table class="short" id="tab-conn"><caption><span class="capno">Table 4.</span> Connectors (pin numbers and nets from the rc.2 netlist, <span class="id">HALL-NET-002</span>; parts from the rc.2 BOM, <span class="id">HALL-BOM-002</span>)</caption>
+<thead>
+<tr>
+<th scope="col">Ref</th>
+<th scope="col">Part (LCSC)</th>
+<th scope="col">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J601</td>
+<td>3-pin 2.5 mm wafer header, XH-compatible (BOM text <span class="id">B3B-XH-A</span>; LCSC C144394)</td>
+<td>DMX512 out: 1 DMX_A (Data+), 2 DMX_B (Data−), 3 GNDISO (isolated common)</td>
+</tr>
+<tr>
+<td>J602</td>
+<td><span class="id">DE-9</span> male, right angle, through-hole, CONNFLY <span class="id">DS1037-09MNAKT74-0CC</span> (C75750), with 4-40 screw locks and board locks [D, CONNFLY]</td>
+<td><span class="id">RS-232</span> (DTE) at the rear edge (<a href="#tab-j602">Table 6</a>)</td>
+</tr>
+<tr>
+<td>J603</td>
+<td>Phoenix MC 1,5/4-G-3,5, 4 pins, item 1844236 (C480590)</td>
+<td>Contact inputs: 1 IN1+, 2 IN1−, 3 IN2+, 4 IN2−</td>
+</tr>
+<tr>
+<td>J604</td>
+<td>Phoenix MC 1,5/6-G-3,5, 6 pins, item 1844252 (C3580663; the footprint is named <span class="id">DB2ERC-3</span>.5-6P)</td>
+<td>Relay contacts: 1 NO1, 2 COM1, 3 NC1, 4 NO2, 5 COM2, 6 NC2</td>
+</tr>
+<tr>
+<td>J611</td>
+<td>2 × 8 female socket, 2.54 mm (rc.1 part C30734), <strong>on the underside</strong>; not in the JLC order, fitted by the owner</td>
+<td>To motherboard J610 (<a href="#tab-j611">Table 5</a>)</td>
+</tr>
+<tr>
+<td>JP630–JP632, JP640–JP642</td>
+<td>1 × 3 and 1 × 2 pin headers, 2.54 mm (C42431836, C492401)</td>
+<td>Contact-input mode jumpers (<a href="#tab-jumpers">Table 7</a>)</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> J611 has no key. Turned by 180°, the 2 × 8 socket still plugs in and puts the 12 V line on ground. Only the four standoffs, which are not placed symmetrically, prevent it [C, <span class="id">HALL-CHK-003</span>]. Screw all four standoff screws in before any power, and never plug or unplug J611 with the box on.</p>
+</aside>
+<h3 id="sec-j611"><span class="secno">2.2</span> J611 motherboard socket</h3>
+<table id="tab-j611"><caption><span class="capno">Table 5.</span> J611 pin map, with the motherboard pin each one meets. The J611 nets are the same as on rc.1 [D, <span class="id">HALL-NET-002</span>]. The numbering is reversed across the pair: J611 pin p mates with J610 pin 16 − p (odd p) or 18 − p (even p). The net-by-net check of the pair (16/16, <span class="id">HALL-CHK-003</span>) was made against the Motherboard rc.1; the same check against the Motherboard v1.0.0-rc.2 J610 is OPEN</caption>
+<thead>
+<tr>
+<th scope="col">J611 pin</th>
+<th scope="col">Signal</th>
+<th scope="col">Mates with J610 pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GND</td>
+<td>15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GND</td>
+<td>16</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GND</td>
+<td>13</td>
+</tr>
+<tr>
+<td>4</td>
+<td>GND (meets the motherboard's HALL_PRES_N)</td>
+<td>14</td>
+</tr>
+<tr>
+<td>5</td>
+<td>I2C_SCL</td>
+<td>11</td>
+</tr>
+<tr>
+<td>6</td>
+<td>DMX_TX (UART from the motherboard processor, 3.3 V logic)</td>
+<td>12</td>
+</tr>
+<tr>
+<td>7</td>
+<td>I2C_SDA</td>
+<td>9</td>
+</tr>
+<tr>
+<td>8</td>
+<td>GND</td>
+<td>10</td>
+</tr>
+<tr>
+<td>9</td>
+<td>V3V3 (3.3 V from the motherboard)</td>
+<td>7</td>
+</tr>
+<tr>
+<td>10</td>
+<td>EXP_INT_N (open drain, shared interrupt)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>11</td>
+<td>GND</td>
+<td>5</td>
+</tr>
+<tr>
+<td>12</td>
+<td>GND</td>
+<td>6</td>
+</tr>
+<tr>
+<td>13</td>
+<td>P1_MB (5 V from the motherboard)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>14</td>
+<td>P1_MB</td>
+<td>4</td>
+</tr>
+<tr>
+<td>15</td>
+<td>PORT9 (12 V from the motherboard)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>16</td>
+<td>GND</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> Never wire a test lead or harness between J611 and J610 by matching pin numbers: J610 pin 1 is the 12 V line, J611 pin 1 is ground. Use the third column.</p>
+</aside>
+<p>The motherboard reads its J610 pin 14 (HALL_PRES_N), which meets J611 pin 4 (ground on the HALL Board), as “HALL fitted” [D, <span class="id">HALL-CHK-003</span>, checked on the Motherboard rc.1]. On the Motherboard v1.0.0-rc.2 this is part of the OPEN J610 check (<a href="#tab-j611">Table 5</a>).</p>
+<h3 id="sec-j602"><span class="secno">2.3</span> J602 <span class="id">RS-232</span> <span class="id">DE-9</span></h3>
+<p>J602 is a male <span class="id">DE-9</span> wired as data terminal equipment (DTE), the same signal set as the rc.1 ribbon lead [D, <span class="id">HALL-NET-002</span>; <span class="id">HALL-CHG-002</span>]. Pins 1–5 are in the row further from the board edge; the shell is on GND.</p>
+<table class="short" id="tab-j602"><caption><span class="capno">Table 6.</span> J602 <span class="id">DE-9</span> pins (netlist). Only RXD, TXD and GND are wired; the hand-shake lines end on 0 Ω options that are not fitted (R604–R606, R608, R609)</caption>
+<thead>
+<tr>
+<th scope="col"><span class="id">DE-9</span> pin</th>
+<th scope="col">Signal</th>
+<th scope="col">Net and option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>DCD</td>
+<td>DB9_DCD; R605 to DTR (not fitted)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RXD (into the HALL Board)</td>
+<td>RS232_RXD_LINE, to U603 pin 13</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TXD (out of the HALL Board)</td>
+<td>RS232_TXD_LINE, from U603 pin 14</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DTR</td>
+<td>DB9_DTR; R605, R606, R608 (from the spare driver output T2OUT), not fitted</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>6</td>
+<td>DSR</td>
+<td>DB9_DSR; R606 to DTR (not fitted)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>RTS</td>
+<td>DB9_RTS; R604 to CTS, R609 (from T2OUT), not fitted</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CTS</td>
+<td>DB9_CTS; R604 to RTS (not fitted)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>RI</td>
+<td>not connected</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>screen</td>
+<td>GND (footprint pins 10 and 11)</td>
+</tr>
+</tbody>
+</table>
+<p>The cable to the projector depends on the projector's own port; it is chosen per venue with the protocol (OPEN). The <span class="id">DE-9</span> has 4-40 threads for the cable's screws [D, CONNFLY].</p>
+<h3 id="sec-jumpers"><span class="secno">2.4</span> Contact-input jumpers</h3>
+<table class="short" id="tab-jumpers"><caption><span class="capno">Table 7.</span> Mode jumpers per input (input 1: JP630/JP631/JP632; input 2: JP640/JP641/JP642)</caption>
+<thead>
+<tr>
+<th scope="col">Mode</th>
+<th scope="col">JP630 / JP640</th>
+<th scope="col">JP631 / JP641</th>
+<th scope="col">JP632 / JP642</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>INT: dry contact, internal 12 V wetting (default)</strong></td>
+<td>2–3</td>
+<td>2–3</td>
+<td>fitted</td>
+</tr>
+<tr>
+<td>EXT: the venue supplies 5–24 V</td>
+<td>1–2</td>
+<td>1–2</td>
+<td>open</td>
+</tr>
+</tbody>
+</table>
+<p>Source: ORDER_NOTES “Opto-input jumpers” <span class="vs vs-D" title="datasheet">[D]</span>. Six 2.54 mm shunts per board; they are not part of the JLC order and the owner fits them (<span class="id">INC-HALL-BG</span>).</p>
+<aside class="callout caution" role="note"><p><strong class="cw">Caution:</strong> Never apply an outside voltage to an input that is in INT mode. With the 12 V wetting fitted and −24 V applied from outside, up to 36 V lies across the two 1 kΩ 1206 resistors of that input: about 0.32 W in each 0.25 W part [C, <span class="id">HALL-CHK-001</span> <span class="id">H-07</span>].</p>
+</aside>
+<p>In INT mode the − terminal (J603 pin 2 or 4) is the box ground itself, through JP632/JP642. The + terminal (pin 1 or 3) reaches the 12 V only through the two 1 kΩ resistors and the opto LED, so a + terminal shorted to earth draws about the same 5.4 mA as a closed contact; the 12 V line itself is never on a terminal [D, <span class="id">HALL-NET-002</span>; C]. Use INT only for a volt-free contact next to the box; bring a long venue run, or any signal referred to another ground, in EXT mode (recommendation from the review; the installation guide is not written yet).</p>
+<h3 id="sec-2-5"><span class="secno">2.5</span> Test pads</h3>
+<p>TP601–TP608, TP614 and TP615 are bare round pads (1.0 mm copper, no pin fitted) [D, <span class="id">HALL-CHG-002</span>]. Nets: TP601 P1_MB, TP602 V3V3, TP603 GND, TP604 VISO, TP605 GNDISO, TP606 WET12V, TP607 DMX_TX, TP608 RS232_TX, TP614 UARTB_TX, TP615 UARTB_RX (the spare UART channel B of U604) [D, <span class="id">HALL-NET-002</span>]. TP609–TP613 of rc.1 (power input nets) are gone. Measure each pad against the ground of its own domain (<a href="#tab-grounds">Table 12</a>).</p>
+<h2 id="sec-specs"><span class="secno">3</span> Specifications</h2>
+<h3 id="sec-3-1"><span class="secno">3.1</span> Absolute maximum ratings</h3>
+<table class="short" id="tab-absmax"><caption><span class="capno">Table 8.</span> Limits that must not be exceeded</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contact inputs J603, between + and − of one input</td>
+<td>28 V standoff of the SMBJ28CA clamp; EXT mode only</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> part name; <span class="vs vs-C" title="calculated">[C]</span> <span class="id">H-07</span></td>
+</tr>
+<tr>
+<td>Relay contacts J604, per relay (both poles in parallel)</td>
+<td>2 A at 30 V DC resistive (relay nominal switching capacity); 60 W maximum switching power</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> Panasonic TX2</td>
+</tr>
+<tr>
+<td>Relay coil (on P1_MB)</td>
+<td>150 % of the 5 V nominal = 7.5 V maximum applied voltage (at 20 °C)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> Panasonic TX2; <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Hot-plugging J611</td>
+<td>Not allowed</td>
+<td>design rule</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-3-2"><span class="secno">3.2</span> Recommended operating conditions</h3>
+<table class="short" id="tab-roc"><caption><span class="capno">Table 9.</span> Recommended operating conditions</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Min</th>
+<th scope="col">Typ</th>
+<th scope="col">Max</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 V supply P1_MB (relay coils)</td>
+<td>relays must pull in at 4.5 V when warm (bring-up check, OPEN)</td>
+<td class="num">5 V</td>
+<td>not specified</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TX2; [C, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>Relay contact load (HALL Board rating)</td>
+<td>not specified</td>
+<td>not specified</td>
+<td>1 A at 30 V DC resistive, safety extra-low voltage only. The relay itself is rated 2 A at 30 V DC; whether J604 and the board tracks carry 2 A is OPEN</td>
+<td>[T, <span class="id">HALL-REQ-001</span>]; <span class="vs vs-D" title="datasheet">[D]</span> TX2</td>
+</tr>
+<tr>
+<td>External input voltage (EXT mode)</td>
+<td class="num">5 V</td>
+<td class="num">24 V</td>
+<td class="num">24 V</td>
+<td><span class="vs vs-T" title="target">[T]</span> ORDER_NOTES</td>
+</tr>
+<tr>
+<td>Ambient (relay rating)</td>
+<td class="num">−40 °C</td>
+<td>not specified</td>
+<td class="num">85 °C</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TX2 (coils up to 24 V)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-3-3"><span class="secno">3.3</span> Characteristics by design</h3>
+<p>All values come from the drawn part values and their tolerances, or from datasheets. None come from a real board.</p>
+<table id="tab-char"><caption><span class="capno">Table 10.</span> Main electrical characteristics</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opto input current, EXT at 24 V</td>
+<td>11.4 mA; 0.13 W in each 1 kΩ 1206 (52 % of 0.25 W)</td>
+<td>[C, <span class="id">HALL-CALC-002</span>]</td>
+</tr>
+<tr>
+<td>Opto input current, EXT at the 5 V minimum</td>
+<td>about 1.9 mA, with 1.2 V across the opto LED assumed; with the 10 kΩ pull-up R632/R642 to 3.3 V the opto must pass about 0.33 mA, a current transfer ratio of at least about 17 %. The <span class="id">LTV-357T</span> ratio at this current is not in this document set (OPEN)</td>
+<td><span class="vs vs-C" title="calculated">[C]</span>; OPEN</td>
+</tr>
+<tr>
+<td>Opto input current, INT (12 V wetting through 2 kΩ)</td>
+<td>about 5.4 mA, with 1.2 V across the opto LED assumed</td>
+<td><span class="vs vs-C" title="calculated">[C]</span>; “about 5 mA” [T, <span class="id">HALL-REQ-001</span>]</td>
+</tr>
+<tr>
+<td>Relay coil drive</td>
+<td><span class="id">TX2-5V</span> coil 178 Ω ± 10 %, 28.1 mA and 140 mW at 5 V (20 °C); fed from P1_MB through the 0 Ω links R671/R681 and switched by the AO3400A Q670/Q680; both relays together 56.2 mA</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TX2; [D, <span class="id">HALL-NET-002</span>]; <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Relay pick-up and drop-out</td>
+<td>pick-up at 75 % of nominal or less = 3.75 V at 20 °C; about 4.35 V at 60 °C; drop-out at 10 % of nominal or more = 0.5 V</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TX2; [C, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>Relay contacts</td>
+<td>2 Form C, both poles in parallel (COM pins 4+9, NO 5+8, NC 3+10); initial contact resistance 100 mΩ maximum (6 V DC, 1 A); electrical life at least 10⁵ operations at 2 A 30 V DC and 5 × 10⁵ at 1 A 30 V DC, resistive</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TX2; [D, <span class="id">HALL-NET-002</span>]</td>
+</tr>
+<tr>
+<td>Relay timing</td>
+<td>operate time 4 ms maximum; release time 4 ms maximum without a coil diode (with the flyback diode on this board it is longer; value OPEN)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TX2</td>
+</tr>
+<tr>
+<td>Relay insulation</td>
+<td>2,000 Vrms for 1 min between contact and coil, 1,000 Vrms between open contacts and between contact sets (initial)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TX2</td>
+</tr>
+<tr>
+<td>DMX output</td>
+<td>transmit only (receiver off), 250 kbit/s 8N2; driver rated 0.5 Mbit/s</td>
+<td>[T, <span class="id">HALL-REQ-001</span>]; <span class="vs vs-D" title="datasheet">[D]</span> <span class="id">CA-IS3092</span></td>
+</tr>
+<tr>
+<td>DMX isolation</td>
+<td>chip rating 5 kVrms for 1 min (UL 1577), 8 mm package creepage; board creepage 9.53 mm and 12.19 mm against an 8 mm rule (rc.1 layout; U602, the slots and C618/C619 are unchanged on rc.2); the rating belongs to the chip, not to the board; no hi-pot test is planned</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">CA-IS3092</span>; [C, <span class="id">HALL-LAY-001</span>]; [D, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td><span class="id">RS-232</span></td>
+<td>9600 baud 8N1 default; UART clock 14.7456 MHz crystal (load slightly below its 20 pF, a few tens of ppm fast: no effect on a UART)</td>
+<td>[T, <span class="id">HALL-REQ-001</span>]; [E, <span class="id">HALL-CHK-002</span> <span class="id">HP-3</span>]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-3-4"><span class="secno">3.4</span> Timing of the controls</h3>
+<ul>
+<li>Relays drop out when the box loses power: the coils are fed from the motherboard's 5 V, and the drive transistors have 100 kΩ gate pull-downs (R670/R680) [D, <span class="id">HALL-NET-002</span>].</li>
+<li>At power-up the expander's outputs are inputs (high impedance): relays off, DMX driver off (10 kΩ pull-down R602 on DMX_DE) [D, <span class="id">HALL-NET-002</span>].</li>
+</ul>
+<h2 id="sec-power"><span class="secno">4</span> Power</h2>
+<h3 id="sec-4-1"><span class="secno">4.1</span> Power from the Motherboard</h3>
+<p>The HALL Board rc.2 has no power input. The box's power input (DC barrel, <span class="id">USB-C</span> Power Delivery and eFuse) is on the Motherboard v1.0.0-rc.2, and the Power Board leads go to the Motherboard v1.0.0-rc.2 [D, <span class="id">HALL-CHG-002</span>]. The HALL Board takes its three supplies from the Motherboard through J611 and needs no start-up order of its own.</p>
+<p>The relay coils take 28.1 mA each at 5 V, 56.2 mA for both <span class="vs vs-D" title="datasheet">[D]</span> TX2; <span class="vs vs-C" title="calculated">[C]</span>; the firmware counts them in the box's 5 V budget [D, <span class="id">HALL-CHG-002</span>]. The total HALL Board current on each rail is OPEN (not in the rc.2 sources).</p>
+<h3 id="sec-4-2"><span class="secno">4.2</span> Rails and ground domains</h3>
+<table class="short" id="tab-rails"><caption><span class="capno">Table 11.</span> Rails</caption>
+<thead>
+<tr>
+<th scope="col">Net</th>
+<th scope="col">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1_MB</td>
+<td>5 V from the motherboard (J611 pins 13, 14): relay coils, DMX driver</td>
+</tr>
+<tr>
+<td>V3V3</td>
+<td>3.3 V from the motherboard (J611 pin 9): expander, UART bridge, <span class="id">RS-232</span> driver, logic side of the DMX driver</td>
+</tr>
+<tr>
+<td>PORT9 to WET12V</td>
+<td>12 V from the motherboard (J611 pin 15) through a 0 Ω link R650: wetting voltage of the contact inputs</td>
+</tr>
+<tr>
+<td>VISO</td>
+<td>Isolated 5 V made inside U602 for the DMX line side</td>
+</tr>
+</tbody>
+</table>
+<table class="short" id="tab-grounds"><caption><span class="capno">Table 12.</span> Ground domains</caption>
+<thead>
+<tr>
+<th scope="col">Ground</th>
+<th scope="col">Returns</th>
+<th scope="col">Link to GND</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GND</td>
+<td>Motherboard ground, 8 pins of J611 (1, 2, 3, 4, 8, 11, 12, 16); also the <span class="id">DE-9</span> shell</td>
+<td>—</td>
+</tr>
+<tr>
+<td>GNDISO</td>
+<td>DMX line side</td>
+<td>Isolated (U602 barrier); the 2 kV stitch capacitors C618/C619 are drawn but not fitted</td>
+</tr>
+</tbody>
+</table>
+<p>The second input ground of rc.1 (GND_IN2, with its diode bridge) and the barrel return GND_IN1 are gone with the power input [D, <span class="id">HALL-NET-002</span>].</p>
+<h3 id="sec-protect"><span class="secno">4.3</span> Protection</h3>
+<table class="short" id="tab-prot"><caption><span class="capno">Table 13.</span> Protections</caption>
+<thead>
+<tr>
+<th scope="col">Fault</th>
+<th scope="col">Protection</th>
+<th scope="col">Threshold or behaviour</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DMX line surge, ESD</td>
+<td>SM712 asymmetric TVS on A/B; isolation barrier</td>
+<td>not specified here</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> SM712</td>
+</tr>
+<tr>
+<td>Contact-input surge, reverse</td>
+<td>SMBJ28CA across each input; 1N4148W-7-F across each opto LED</td>
+<td>28 V standoff (SMBJ28CA)</td>
+<td>[D, <span class="id">HALL-CHK-002</span>; <span class="id">HALL-BOM-002</span>]</td>
+</tr>
+<tr>
+<td>Relay coil switch-off</td>
+<td>1N4148W-7-F flyback diodes D670/D680, cathode to the coil +</td>
+<td>clamps the coil to its supply</td>
+<td>[D, <span class="id">HALL-NET-002</span>]</td>
+</tr>
+<tr>
+<td>J611 turned by 180°</td>
+<td>none on the board; the four asymmetric standoffs set the orientation</td>
+<td>12 V on ground if forced</td>
+<td>[C, <span class="id">HALL-CHK-003</span>]</td>
+</tr>
+</tbody>
+</table>
+<p>Protection of the box's power input (surge, over-voltage, over-current) is on the Motherboard v1.0.0-rc.2 and the Power Board, not on the HALL Board (see their own documents).</p>
+<h2 id="sec-thermal"><span class="secno">5</span> Thermal</h2>
+<p>The HALL Board dissipates little. Each relay coil takes 140 mW at 5 V <span class="vs vs-D" title="datasheet">[D]</span> TX2; rc.2 has no dropping resistor in series with the coil (R671/R681 are 0 Ω) [D, <span class="id">HALL-BOM-002</span>]. The relay coil warms by 50 °C at most at the nominal coil voltage with 2 A on the contacts <span class="vs vs-D" title="datasheet">[D]</span> TX2.</p>
+<p>The box thermal model v5 gave about 1.2 W for the rc.1 HALL Board with both relays held on [E, <span class="id">HALL-SIM-001</span>]. rc.2 drops the <span class="id">USB-C</span> eFuse (0.18–0.25 W on rc.1 [E, <span class="id">HALL-SIM-001</span>]) and the two 43 Ω relay resistors (0.09 W each on rc.1 <span class="vs vs-C" title="calculated">[C]</span>), so it dissipates less than rc.1 <span class="vs vs-C" title="calculated">[C]</span>. The box model was not run again for rc.2 (OPEN).</p>
+<h2 id="sec-mechanical"><span class="secno">6</span> Mechanical</h2>
+<figure id="fig-outline"><svg role="img" aria-label="Top-view outline drawing of the HALL Board v1.0.0-rc.2 with its mounting holes, DE-9 tab and main connectors; the text description below the figure gives the dimensions" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875 580" width="875" height="580" font-family="Inclusia Sans" font-size="10">
+<title>HALL Board v1.0.0-rc.2 outline, mounting holes and connector positions</title>
+<rect x="0" y="0" width="875" height="580" fill="#ffffff"/>
+<polygon points="90.0,502.2 90.0,94.2 274.0,94.2 274.0,48.0 530.0,48.0 530.0,94.2 725.2,94.2 725.2,502.2 90.0,502.2" fill="#e3f1df" stroke="#2e6b2e" stroke-width="1.5"/>
+<polygon points="152.0,324.6 152.0,316.6 212.0,316.6 212.0,324.6 152.0,324.6" fill="#ffffff" stroke="#2e6b2e" stroke-width="1"/>
+<polygon points="152.0,287.9 152.0,279.9 212.0,279.9 212.0,287.9 152.0,287.9" fill="#ffffff" stroke="#2e6b2e" stroke-width="1"/>
+<polygon points="238.0,466.2 238.0,362.2 246.0,362.2 246.0,466.2 238.0,466.2" fill="#ffffff" stroke="#2e6b2e" stroke-width="1"/>
+<circle cx="362.0" cy="470.2" r="10.8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="376.0" y="474.2" font-size="9">Ø2.7 (96.0, 73.0)</text>
+<circle cx="626.0" cy="470.2" r="10.8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="640.0" y="474.2" font-size="9">Ø2.7 (129.0, 73.0)</text>
+<circle cx="130.0" cy="238.2" r="10.8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="144.0" y="242.2" font-size="9">Ø2.7 (67.0, 102.0)</text>
+<circle cx="586.0" cy="250.2" r="10.8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="572.0" y="254.2" font-size="9" text-anchor="end">Ø2.7 (124.0, 100.5)</text>
+<circle cx="502.0" cy="124.2" r="13.0" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+<circle cx="302.0" cy="124.2" r="13.0" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+<rect x="138.0" y="402.6" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="149.0" y="399.6" fill="#1f4e79" text-anchor="start">J601 DMX</text>
+<rect x="238.0" y="410.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="249.0" y="430.2" fill="#1f4e79" text-anchor="start">U602 isolator</text>
+<rect x="398.0" y="120.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="402.0" y="148.2" fill="#1f4e79" text-anchor="middle">J602 DE-9 RS-232</text>
+<rect x="622.0" y="154.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="633.0" y="151.2" fill="#1f4e79" text-anchor="start">J603 inputs</text>
+<rect x="178.0" y="154.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="189.0" y="151.2" fill="#1f4e79" text-anchor="start">J604 relays</text>
+<rect x="342.0" y="179.0" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="353.0" y="176.0" fill="#1f4e79" text-anchor="start">K670</text>
+<rect x="214.0" y="202.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="225.0" y="199.2" fill="#1f4e79" text-anchor="start">K680</text>
+<rect x="486.0" y="458.2" width="8" height="8" fill="none" stroke="#8a5a00" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="490.0" y="452.2" fill="#8a5a00" text-anchor="middle">J611 (underside) to MB J610</text>
+<rect x="670.0" y="258.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="681.0" y="255.2" fill="#1f4e79" text-anchor="start">U601 0x76</text>
+<rect x="638.0" y="394.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="649.0" y="391.2" fill="#1f4e79" text-anchor="start">U604 0x4D</text>
+<line x1="58.0" y1="48.0" x2="757.2" y2="48.0" stroke="#8a5a00" stroke-dasharray="6,3"/>
+<text x="761.2" y="52.0" fill="#8a5a00" font-size="9">MB rear line y 125.78</text>
+<line x1="90.0" y1="526.2" x2="725.2" y2="526.2" stroke="#1a1a1a"/>
+<text x="407.6" y="540.2" text-anchor="middle">79.4 mm (x 62.0–141.4)</text>
+<line x1="66.0" y1="502.2" x2="66.0" y2="48.0" stroke="#1a1a1a"/>
+<text x="58.0" y="275.1" transform="rotate(-90 58.0 275.1)" text-anchor="middle">56.78 mm overall (y 69.0–125.78)</text>
+<line x1="749.2" y1="502.2" x2="749.2" y2="94.2" stroke="#1a1a1a"/>
+<text x="765.2" y="298.2" transform="rotate(-90 765.2 298.2)" text-anchor="middle">51.0 mm (y 69.0–120.0)</text>
+<text x="402.0" y="40.0" text-anchor="middle" font-size="9">DE-9 tab 32.0 mm (x 85.0–117.0), 5.78 mm deep</text>
+<text x="30" y="18" font-weight="bold">Top view, motherboard coordinates in mm. Rear panel side at the top (y 120–125.78).</text>
+<text x="30" y="554">Blue: top-side parts (centre points from the pick-and-place). Dashed brown: J611 on the underside.</text>
+<text x="30" y="568">White shapes: holes and milled cut-outs; blue circles: the two DE-9 board-lock holes (plated).</text>
+</svg><figcaption><span class="capno">Figure 2.</span> Outline, holes and main parts of rc.2, drawn from the rc.2 design files (outline Gerber, drill files and pick-and-place, made by `make_outline_svg.py`); coordinates are those of the motherboard</figcaption></figure>
+<p><strong>Text description of <a href="#fig-outline">Figure 2</a></strong> (all values in mm, motherboard coordinates):</p>
+<ul>
+<li>The main board is a rectangle 79.4 mm wide (x 62.0 to 141.4) and 51.0 mm deep (y 69.0 to 120.0), with square corners.</li>
+<li>A tab for the <span class="id">DE-9</span> runs from x 85.0 to x 117.0 at the rear and reaches y 125.78, the Motherboard's rear line. Overall the board is 79.4 × 56.78 mm.</li>
+<li>Four 2.7 mm mounting holes at (96.0, 73.0), (129.0, 73.0), (67.0, 102.0) and (124.0, 100.5), as on rc.1.</li>
+<li>Two plated 3.25 mm board-lock holes of the <span class="id">DE-9</span> at (88.5, 116.26) and (113.5, 116.26).</li>
+<li>Along the rear: J604 relays at the left (x 73.5), the <span class="id">DE-9</span> J602 in the middle (x 101.0, on the tab) and J603 inputs at the right (x 129.0). The relays K680 and K670 sit in front of J604 and the <span class="id">DE-9</span>. J601 DMX is at the left edge, next to the isolator U602 with a milled slot under it. U601 and U604 are at the right. J611 is on the underside near the front edge, at (112.0, 74.0).</li>
+</ul>
+<table class="short" id="tab-mech"><caption><span class="capno">Table 14.</span> Mechanical data</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outline</td>
+<td>79.4 × 51.0 mm (x 62.0–141.4, y 69.0–120.0 in motherboard coordinates) plus the <span class="id">DE-9</span> tab x 85.0–117.0 to y 125.78; 79.4 × 56.78 mm overall; square corners. rc.1 was 104.6 × 56.3 mm</td>
+<td>outline Gerber [C, <span class="id">HALL-GBR-002</span>]</td>
+</tr>
+<tr>
+<td>Board</td>
+<td>4 copper layers. The rc.1 order used 1.6 mm <span class="id">FR-4</span> TG155, stack-up <span class="id">JLC04161H-7628</span>, outer copper 1 oz, inner 0.5 oz, ENIG, green mask, white silkscreen [D, rc.1 ORDER_NOTES]; the rc.2 board options are set on the order day (OPEN). JLC Economic assembly takes 2, 4 or 6 layers, 0.8–1.6 mm [D, JLC capabilities page, quoted in <span class="id">HALL-CHG-002</span>]</td>
+<td>Gerber <span class="vs vs-D" title="datasheet">[D]</span>; OPEN</td>
+</tr>
+<tr>
+<td>Mounting</td>
+<td>4 × Ø2.7 mm non-plated holes at (96.0, 73.0), (129.0, 73.0), (67.0, 102.0), (124.0, 100.5), unchanged from rc.1; not symmetric, so the board cannot be fitted turned. rc.1 kept copper 3.0 mm from each hole centre (<span class="id">HALL-CHK-003</span>); for rc.2 this is not re-checked (OPEN)</td>
+<td>NPTH drill [C, <span class="id">HALL-GBR-002</span>]</td>
+</tr>
+<tr>
+<td>Stack height above the motherboard</td>
+<td>11.04 mm on M2.5 standoffs (the change list calls them 11 mm standoffs)</td>
+<td>[D, <span class="id">HALL-DEC-001</span> <span class="id">S-58</span>; <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>Milled cut-outs</td>
+<td>three, on the outline layer, unchanged from rc.1: 1.0 × 13.0 mm under the DMX isolator U602 (x 80.5–81.5, y 73.5–86.5), and two 7.5 × 1.0 mm at y 91.7 and y 96.3 (x 69.75–77.25)</td>
+<td>outline Gerber [C, <span class="id">HALL-GBR-002</span>]; isolation slots: creepage across the isolated DMX barrier [D, decision log HALL v2]</td>
+</tr>
+<tr>
+<td>Parts</td>
+<td>67 assembled by JLCPCB, all on the top side: 55 surface-mount and 12 through-hole (J601–J604, the six jumper headers, K670, K680). J611 (through-hole, underside) is fitted by the owner. 7 parts drawn but not fitted (C618, C619, R604–R606, R608, R609); 10 bare test pads</td>
+<td>BOM, pick-and-place [C, <span class="id">HALL-BOM-002</span>, <span class="id">HALL-CPL-002</span>]</td>
+</tr>
+<tr>
+<td>Tallest parts</td>
+<td><span class="id">DE-9</span> flange 30.80 mm wide and 12.5 mm high; relays 15.0 × 7.4 × 8.2 mm (L × W × H). The rc.1 rule of parts ≤ 15 mm [D, <span class="id">HALL-DEC-001</span>] is met by these figures</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> CONNFLY, TX2</td>
+</tr>
+<tr>
+<td>Fit on the Motherboard v1.0.0-rc.2</td>
+<td>supervisor fit gate PASS: <span class="id">DE-9</span> tab clear; at least 5.8 mm clearance over the Motherboard v1.0.0-rc.2 input block under the west edge (11 mm standoffs, 2.5 mm leads); the microSD path clear. A part-by-part gap list like <span class="id">HALL-CHK-004</span> of rc.1 is not made for rc.2 (OPEN)</td>
+<td>[D, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>Rear openings (board x)</td>
+<td>J604 relays 73.5, J602 <span class="id">DE-9</span> 101.0 (front face at y 125.78), J603 inputs 129.0. The J603 and J604 pin rows are at y 112.00, 8.00 mm from the y 120 rear edge</td>
+<td>pick-and-place [D, <span class="id">HALL-CPL-002</span>]; [D, <span class="id">HALL-CHG-002</span>]</td>
+</tr>
+<tr>
+<td>3D model</td>
+<td>none released for rc.2 yet (OPEN)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The back silkscreen carries the board name “INCLUSIA HUB HALL v1.0.0-rc.2”, the QR code (moved from its rc.1 place, not scaled; target the project's video channel, by owner decision [D, <span class="id">HALL-DEC-001</span>]), “Designed in / Dryopi 2026” on two lines, “<span class="id">CERN-OHL-S-2</span>.0”, and the J603/J604 labels next to their pins. The power “+” and “−” labels of rc.1 are gone [D, <span class="id">HALL-CHG-002</span>]. Whether the EcoFrames logo and the open-source hardware gear stay as on rc.1 is not stated in the rc.2 records (OPEN). The silkscreen “INCLUSIA HUB HALL v1.0.0-rc.2” marks HALL Board v1.0.0-rc.2.</p>
+<p>The enclosure needs changes for rc.2: a new <span class="id">DE-9</span> opening, no <span class="id">USB-C</span> or barrel opening, J603/J604 openings moved by about 0.1–0.2 mm, and room for the 8.2 mm relays. These are on the enclosure to-do list (OPEN) [D, <span class="id">HALL-CHG-002</span>].</p>
+<h2 id="sec-firmware"><span class="secno">7</span> Firmware interface</h2>
+<table class="short" id="tab-i2c"><caption><span class="capno">Table 15.</span> I²C devices on the motherboard's main bus (through J611; the bus starts at 100 kHz, 400 kHz only after a bench rise-time test [D, <span class="id">HALL-DEC-001</span>])</caption>
+<thead>
+<tr>
+<th scope="col">Address</th>
+<th scope="col">Part</th>
+<th scope="col">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x76</td>
+<td>TCA9539 I/O expander (U601)</td>
+<td>Relays, inputs, DMX enable; other pins spare</td>
+</tr>
+<tr>
+<td>0x4D</td>
+<td>SC16IS752 dual UART (U604)</td>
+<td>Channel A: <span class="id">RS-232</span>. Channel B: spare (TP614/TP615)</td>
+</tr>
+</tbody>
+</table>
+<table id="tab-u601"><caption><span class="capno">Table 16.</span> U601 TCA9539 ports (rc.2 netlist; direction derived from the circuit). The pins marked spare have no internal pull resistor in the TCA9539, so each has a 10 kΩ resistor on the board [D, <span class="id">HALL-NET-002</span>; <span class="id">HALL-CHG-002</span>]</caption>
+<thead>
+<tr>
+<th scope="col">Port</th>
+<th scope="col">Signal</th>
+<th scope="col">Direction</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P00</td>
+<td>RLY1</td>
+<td>out</td>
+<td>1 = relay 1 on</td>
+</tr>
+<tr>
+<td>P01</td>
+<td>RLY2</td>
+<td>out</td>
+<td>1 = relay 2 on</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>IN1_N</td>
+<td>in</td>
+<td>0 = input 1 active (opto on)</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>IN2_N</td>
+<td>in</td>
+<td>0 = input 2 active</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>DMX_DE</td>
+<td>out</td>
+<td>1 = DMX driver on</td>
+</tr>
+<tr>
+<td>P05</td>
+<td>U601_P05 (spare)</td>
+<td>in</td>
+<td>reads 0 (10 kΩ to GND, RN601); was PD_CAP_MIS on rc.1</td>
+</tr>
+<tr>
+<td>P06</td>
+<td>U601_P06 (spare)</td>
+<td>in</td>
+<td>reads 0 (RN601); was PD_SINK_EN_N on rc.1</td>
+</tr>
+<tr>
+<td>P07</td>
+<td>U601_P07 (spare)</td>
+<td>in</td>
+<td>reads 0 (RN601); was PD_PLUG on rc.1</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>U601_P10 (spare)</td>
+<td>in</td>
+<td>reads 0 (RN601); was EF2_FLT_N on rc.1</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>U601_P11 (spare)</td>
+<td>in</td>
+<td>reads 0 (10 kΩ to GND, RN602); was the output PD_EF_OFF on rc.1</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>U601_P12 (spare)</td>
+<td>in</td>
+<td>reads 1 (10 kΩ to V3V3, RN602); was VIN1_HI on rc.1</td>
+</tr>
+<tr>
+<td>P13–P17</td>
+<td>spare</td>
+<td>in</td>
+<td>read 0 (pulled down, RN602 and RN603)</td>
+</tr>
+</tbody>
+</table>
+<p>Configuration [C, from the netlist]: write both output registers to 0 first, then configuration port 0 = <strong>0xEC</strong> and port 1 = <strong>0xFF</strong> (1 = input). The expander's interrupt joins the shared EXP_INT_N line, which U604 also uses. Its reset pin is pulled high on the HALL Board (R601); the motherboard does not drive it, and neither U601 nor U604 has a reset line from the motherboard [D, <span class="id">HALL-NET-002</span>]. Recommended for the firmware (from the review; to be confirmed by the firmware design): on every EXP_INT_N event read both U601 and U604; and clear a stuck I²C bus with clock pulses at start-up, since there is no hardware reset.</p>
+<p>Rules for the motherboard firmware: rule 47 (the <span class="id">USB-C</span> power gate) and every power-input line on the HALL Board are gone with rc.2; the power-input status is read on the Motherboard v1.0.0-rc.2 [D, <span class="id">HALL-CHG-002</span>]. Rule 48 reads “HALL present” [D, <span class="id">HALL-DEC-001</span>]. The firmware cannot tell rc.1 from rc.2 by itself: the HALL revision is planned as a firmware setting, default rc.2 (supervisor ruling, 21 Dec 2026) [D, <span class="id">HALL-CHG-002</span>]. Fire alarm (owner, 7 Dec 2026): input contact open = alarm, armed after one “closed” reading, about 200 ms debounce, latched until staff reset it.</p>
+<h2 id="sec-compliance"><span class="secno">8</span> Compliance and environment</h2>
+<ul>
+<li>Lead-free assembly at JLCPCB, Economic class, top side only, with a fixed reflow of 255 ± 5 °C [D, JLC capabilities page, quoted in <span class="id">HALL-CHG-002</span>]. Every part that JLCPCB reflows is rated for 260 °C or more [D, <span class="id">HALL-CHK-006</span>]; the through-hole parts are soldered by wave or by hand at JLCPCB. RoHS status per part is on the LCSC part pages.</li>
+<li>The board is a component of the Hub. EMC, ESD and safety checks are for the complete box.</li>
+<li>Relay contacts and contact inputs are for safety extra-low voltage (SELV) circuits only. Never connect mains to J603 or J604.</li>
+<li>DMX isolation holds only if the panel <span class="id">XLR-5F</span> keeps pin 1 (GNDISO) and its shell free of the box ground; the enclosure design must confirm this (OPEN). The 2 kV stitch capacitors C618/C619 stay as an EMC option.</li>
+<li>The <span class="id">RS-232</span> port is not isolated: the <span class="id">DE-9</span> shell and pin 5 are on the box ground [D, <span class="id">HALL-NET-002</span>].</li>
+</ul>
+<h2 id="sec-limitations"><span class="secno">9</span> Known limitations</h2>
+<ol>
+<li><strong>A design, not yet ordered.</strong> No rc.2 board exists; every value is <span class="vs vs-C" title="calculated">[C]</span>, <span class="vs vs-E" title="estimated">[E]</span>, <span class="vs vs-D" title="datasheet">[D]</span> or <span class="vs vs-T" title="target">[T]</span>.</li>
+<li><strong>Works only with the Motherboard v1.0.0-rc.2.</strong> The box's power input is on the Motherboard v1.0.0-rc.2. On the Motherboard rc.1 the power came in through the HALL Board rc.1, so HALL rc.2 on the Motherboard rc.1 leaves the box with no power input [D, <span class="id">HALL-CHG-002</span>].</li>
+<li><strong>No hardware revision mark readable by firmware.</strong> rc.1 and rc.2 cannot be told apart by the firmware; the HALL revision is planned as a firmware setting (default rc.2). A revision-ID strap (P17 pulled up) is an idea for rc.3 [D, <span class="id">HALL-CHG-002</span>].</li>
+<li><strong>No firmware yet.</strong> The relays, DMX and <span class="id">RS-232</span> need the motherboard firmware, which is not written yet.</li>
+<li><strong>J611 has no key</strong> (<a href="#sec-j611">section 2.2</a>); the standoffs set the orientation.</li>
+<li><strong>J611 is fitted by the owner,</strong> by hand, on the underside; it is not in the JLC order (<span class="id">INC-HALL-BG</span>). The net check of J611 against the Motherboard v1.0.0-rc.2 J610 is OPEN (<a href="#tab-j611">Table 5</a>).</li>
+<li><strong>Relay pull-in margin on 5 V.</strong> Panasonic recommends the 4.5 V relay type for a 5 V transistor drive <span class="vs vs-D" title="datasheet">[D]</span> TX2; this board uses the 5 V type. Pick-up is 3.75 V or less at 20 °C <span class="vs vs-D" title="datasheet">[D]</span> and about 4.35 V at 60 °C <span class="vs vs-C" title="calculated">[C]</span>. Bring-up check: both relays must pull in at 4.5 V when warm (OPEN until the rc.2 test plan runs) [D, <span class="id">HALL-CHG-002</span>].</li>
+<li><strong>Relay contact rating of the board.</strong> The TX2 relay is rated 2 A at 30 V DC <span class="vs vs-D" title="datasheet">[D]</span>; the HALL Board rating stays at 1 A at 30 V DC until J604 and the 0.6 mm contact tracks are checked for 2 A (OPEN) [D, <span class="id">HALL-CHG-002</span>].</li>
+<li><strong><span class="id">DE-9</span> hole sizes.</strong> The drill file has 1.10 mm pin holes and 3.25 mm board-lock holes [D, <span class="id">HALL-GBR-002</span>]; CONNFLY's recommended layout gives 1.00 mm and 3.20 mm [D, CONNFLY]. Whether this was accepted in the footprint check is OPEN; check the fit of the part in JLC's preview on the order day.</li>
+<li><strong>Contact inputs in INT mode are not isolated.</strong> The − terminal is the box ground, and the + terminal is fed from the box 12 V through 2 kΩ and the opto LED; connect only a floating (volt-free) contact next to the box in INT mode. Use EXT mode for a long venue run or a signal referred to another ground [D, <span class="id">HALL-REQ-001</span>; netlist].</li>
+<li><strong>Opto margin at the 5 V EXT minimum is not checked</strong> (OPEN): about 1.9 mA into the LED and a needed transfer ratio of about 17 % <span class="vs vs-C" title="calculated">[C]</span>; the <span class="id">LTV-357T</span> curve is not in this document set. Until checked, prefer 12–24 V signals in EXT mode (recommendation).</li>
+<li><strong>Rear openings in the enclosure.</strong> The <span class="id">DE-9</span> needs a new opening, and the J603/J604 plug positions in the panel must be checked again after their pin rows moved to 8.00 mm from the rear edge (OPEN, enclosure to-do) [D, <span class="id">HALL-CHG-002</span>].</li>
+<li><strong>Reflow ratings.</strong> The 1N4148W-7-F diodes rest on “Moisture Sensitivity: Level 1 per <span class="id">J-STD-020</span>” <span class="vs vs-D" title="datasheet">[D]</span>, read as the 260 °C class for a small lead-free body <span class="vs vs-C" title="calculated">[C]</span>. The SC16IS752 rating comes from the rc.1 order notes (MSL 1, 260 °C), with no saved datasheet copy [D, <span class="id">HALL-CHK-006</span>].</li>
+</ol>
+<h2 id="sec-abbr"><span class="secno">10</span> Abbreviations</h2>
+<table id="tab-abbr"><caption><span class="capno">Table 17.</span> Abbreviations</caption>
+<thead>
+<tr>
+<th scope="col">Abbreviation</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOM</td>
+<td>bill of materials</td>
+</tr>
+<tr>
+<td>CPL</td>
+<td>component placement list (pick-and-place file)</td>
+</tr>
+<tr>
+<td><span class="id">DE-9</span></td>
+<td>9-pin D-subminiature connector</td>
+</tr>
+<tr>
+<td>DMX</td>
+<td>DMX512 lighting control</td>
+</tr>
+<tr>
+<td>DTE</td>
+<td>data terminal equipment</td>
+</tr>
+<tr>
+<td>eFuse</td>
+<td>electronic fuse</td>
+</tr>
+<tr>
+<td>EMC</td>
+<td>electromagnetic compatibility</td>
+</tr>
+<tr>
+<td>ENIG</td>
+<td>electroless nickel immersion gold</td>
+</tr>
+<tr>
+<td>ESD</td>
+<td>electrostatic discharge</td>
+</tr>
+<tr>
+<td>I²C</td>
+<td>inter-integrated circuit, a two-wire control bus</td>
+</tr>
+<tr>
+<td>LCSC</td>
+<td>the parts distributor that supplies JLCPCB</td>
+</tr>
+<tr>
+<td>MB</td>
+<td>motherboard</td>
+</tr>
+<tr>
+<td>MSL</td>
+<td>moisture sensitivity level</td>
+</tr>
+<tr>
+<td>NC</td>
+<td>normally closed</td>
+</tr>
+<tr>
+<td>NO</td>
+<td>normally open</td>
+</tr>
+<tr>
+<td>NPTH</td>
+<td>non-plated through hole</td>
+</tr>
+<tr>
+<td>OPEN</td>
+<td>a value or question not settled by the sources; listed for a later check</td>
+</tr>
+<tr>
+<td>PCB</td>
+<td>printed circuit board</td>
+</tr>
+<tr>
+<td>PD</td>
+<td>USB Power Delivery</td>
+</tr>
+<tr>
+<td>RoHS</td>
+<td>EU restriction of hazardous substances</td>
+</tr>
+<tr>
+<td>SELV</td>
+<td>safety extra-low voltage</td>
+</tr>
+<tr>
+<td>TVS</td>
+<td>transient voltage suppressor</td>
+</tr>
+<tr>
+<td>UART</td>
+<td>universal asynchronous receiver-transmitter (serial port)</td>
+</tr>
+<tr>
+<td>XLR</td>
+<td>the round locking connector used for DMX</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-related"><span class="secno">11</span> Related documents and resources</h2>
+<ul>
+<li><code>CHANGELOG_HALL_v1.0.0-rc.2.md</code>: every change from rc.1 to rc.2.</li>
+<li><span class="id">INC-HALL-AR</span>: every check and decision behind these numbers (rc.2 revision in preparation; OPEN).</li>
+<li><span class="id">INC-HALL-TP</span>: bring-up stages, bench gates and the blank log (rc.2 revision in preparation; OPEN).</li>
+<li><span class="id">INC-HALL-BG</span>: order files, JLCPCB options, the parts the owner fits, checks on arrival.</li>
+<li><span class="id">INC-HALL-DS</span> revision 1.9: the datasheet for the HALL Board v1.0.0-rc.1 boards on order.</li>
+<li>Schematic PDF and 3D model of rc.2: not published yet (OPEN).</li>
+</ul>
+<h2 id="u-annex-a-value-sources">Annex A: Value sources</h2>
+<p>The evidence files below are the design repository's internal records; they are not part of a public release.</p>
+<table id="tab-sources"><caption><span class="capno">Table 18.</span> Evidence IDs used in this datasheet (paths relative to <code>box/</code> in the design repository; <code>hall_live/</code> stands for <code>motherboard/layout/pcb/hall_live/</code>)</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">What</th>
+<th scope="col">File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="id">HALL-CHG-002</span></td>
+<td>rc.2 change list (supervisor approved), copy and edit record, and changelog, 21 Dec 2026</td>
+<td><code>hall_live/RC2_CHANGE_LIST_2026-12-21.md</code>, <code>hall_live/RC2_COPY_RECORD_2026-12-21.md</code>, <code>hall_live/docs_rc2/CHANGELOG_HALL_v1.0.0-rc.2.md</code></td>
+</tr>
+<tr>
+<td><span class="id">HALL-NET-002</span></td>
+<td>rc.2 netlist, 21 Dec 2026 (83 nets)</td>
+<td><code>hall_live/rc2_check_2026-12-21/Netlist_HALL_rc2_2026-12-21_nets.txt</code></td>
+</tr>
+<tr>
+<td><span class="id">HALL-CPL-002</span></td>
+<td>rc.2 pick-and-place, 21 Dec 2026 (85 rows, J611 included)</td>
+<td><code>hall_live/rc2_check_2026-12-21/PickAndPlace_HALL_rc2_2026-12-21_compact.txt</code></td>
+</tr>
+<tr>
+<td><span class="id">HALL-BOM-002</span></td>
+<td>rc.2 BOM in JLC format, check copy (29 lines, 67 parts; J611 left out)</td>
+<td><code>hall_live/rc2_check_2026-12-21/</code> (BOM check copy)</td>
+</tr>
+<tr>
+<td><span class="id">HALL-GBR-002</span></td>
+<td>rc.2 Gerber and drill files (<span class="id">SHA-256</span> 0ecfcd16290faffe…)</td>
+<td><code>hall_live/rc2_silk_2026-12-21/Inclusia_HALL_Board_v1.0.0-rc.2_GERBER_silk2.zip</code></td>
+</tr>
+<tr>
+<td><span class="id">HALL-CHK-006</span></td>
+<td>rc.2 check B: reflow rating, Basic/Extended and stock; inspector pre-order report HALL_rc2_preorder_20261221-1724 (A, C, D PASS; B closed)</td>
+<td><code>hall_live/rc2_check_2026-12-21/B_reflow_stock_table_2026-12-21.md</code>; the report as quoted in <span class="id">HALL-CHG-002</span></td>
+</tr>
+<tr>
+<td>Datasheets rc.2</td>
+<td>Panasonic <span class="id">TX2-5V</span> (<span class="id">TX-TH</span> sheet; TX catalogue for the pin map), CONNFLY <span class="id">DS1037-09M</span> <span class="id">DE-9</span>, Diodes 1N4148W-7-F</td>
+<td><code>datasheets/hall_rc2_20261221/</code> (C192257, C2981427, C75750, C83528)</td>
+</tr>
+<tr>
+<td><span class="id">HALL-CHK-001</span></td>
+<td>rc.1 inspection: schematic, datasheet pin maps, straps, power-up defaults (<span class="id">H-01</span>…<span class="id">H-09</span>)</td>
+<td><code>inspector/HALL_INSPECTION_2026-12-10.md</code></td>
+</tr>
+<tr>
+<td><span class="id">HALL-CHK-002</span></td>
+<td>rc.1 part values and pin-by-pin check (<span class="id">HP-1</span>…<span class="id">HP-3</span>)</td>
+<td><code>inspector/HALL_PARTS_PINS_CHECK_2026-12-11.md</code></td>
+</tr>
+<tr>
+<td><span class="id">HALL-CHK-003</span></td>
+<td>rc.1 pre-order inspection of the Gerbers: opens/shorts, gaps, holes, rotations, J611 against J610</td>
+<td><code>inspector/HALL_PREORDER_INSPECTION_2026-12-11.md</code></td>
+</tr>
+<tr>
+<td><span class="id">HALL-CHK-004</span></td>
+<td>rc.1 rev2 and rev2b re-check: 3D fit over the Motherboard rc.1</td>
+<td><code>inspector/HALL_REV2_RECHECK_2026-12-11.md</code></td>
+</tr>
+<tr>
+<td><span class="id">HALL-CALC-002</span></td>
+<td>Resistor calculations (opto, relay, ground links)</td>
+<td><code>inspector/HALL_PARTS_PINS_CHECK_2026-12-11.md</code>, section A</td>
+</tr>
+<tr>
+<td><span class="id">HALL-DEC-001</span></td>
+<td>Design decision log (entries <span class="id">S-58</span> … and later, including the rulings of 21 Dec 2026)</td>
+<td><code>motherboard/firmware_answers_2026-12-08_pi_slots.md</code></td>
+</tr>
+<tr>
+<td><span class="id">HALL-LAY-001</span></td>
+<td>rc.1 layout gates 1–5: DRC, creepage, J611 link check</td>
+<td>decision log, entries “HALL PCB gates 1+2”, “HALL gate 3/4/5”, 9 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">HALL-SIM-001</span></td>
+<td>Box thermal model v5, enclosure Rev N (rc.1)</td>
+<td>decision log, entries “Thermal v5”, 9 Dec 2026</td>
+</tr>
+<tr>
+<td><span class="id">HALL-REQ-001</span></td>
+<td>Hall-control requirements and owner decisions</td>
+<td><code>motherboard/slot-standard/hall_control_io_v0.1.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-HALL-DS</span> revision 2.0, Preliminary, 2026-12-21.</li>
+<li><strong>Source</strong>: <code>docs_rc2/src/INC-HALL-DS.md</code>, made with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1. Figures: <code>docs_rc2/src/figures/</code>; the outline drawing is made by <code>docs_rc2/src/make_outline_svg.py</code> from the rc.2 Gerber zip and pick-and-place.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF 1.30.3 for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro v4.1.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet</em> (<span class="id">INC-HALL-DS</span>, revision 2.0). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Argon reviewed the rc.1 schematic before layout; its points were checked against the datasheets before any change, and no number was taken from it. Google Gemini 4 Neon and Gemini 4 Carbon reviewed the rc.1 documents on 13 Dec 2026; each point was checked against the design files and no number was taken from them. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 21 Dec 2026. No rc.2 board exists yet; values are calculated, estimated or from datasheets and design files, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+</body></html>
