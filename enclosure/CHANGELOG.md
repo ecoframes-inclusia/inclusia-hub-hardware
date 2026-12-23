@@ -3,6 +3,12 @@
 
 # Changes and open points
 
+## Note of 23 December 2026
+
+The documents now say that this case fits the v1.0.0-rc.1 boards only. No case part has changed.
+
+Open: a back panel for the HALL Board v1.0.0-rc.2, with an opening for the DE-9 serial socket on the board and without the two power openings that the HALL Board v1.0.0-rc.1 uses. How the DE-9 socket is fixed to the panel is open too.
+
 ## Revision O, release candidate, 17 December 2026
 
 Changed since revision N:

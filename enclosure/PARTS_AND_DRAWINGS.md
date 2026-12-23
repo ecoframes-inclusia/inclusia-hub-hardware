@@ -34,7 +34,7 @@ Quantity 1. It holds the screen. It is a wedge: the back is upright, the front l
 
 ## Back panel (`back_panel`)
 
-Quantity 1. It carries all sockets. Outside size 230 x 136 x 7.0.
+Quantity 1. It carries all sockets. Outside size 230 x 136 x 7.0. It is made for the HALL Board v1.0.0-rc.1 and does not fit the HALL Board v1.0.0-rc.2 (see [README.md](README.md)).
 
 - Overall 230 x 136 x 4 (+3 locating bars).
 - 4x diameter 4.5 through (M4 tie-rods, dome nuts outside): at X9.5 Z28 (OUTSIDE-view datum, mirror of front); at X9.5 Z116 (OUTSIDE-view datum, mirror of front); at X220.5 Z28 (OUTSIDE-view datum, mirror of front); at X220.5 Z116 (OUTSIDE-view datum, mirror of front)

@@ -5,6 +5,8 @@
 
 **Status: release candidate, under development.** Please don't order parts from these files yet. The open points are in [CHANGELOG.md](CHANGELOG.md).
 
+**These parts fit the v1.0.0-rc.1 boards only.** `back_panel` does not fit the HALL Board v1.0.0-rc.2; a back panel for that board is still to come.
+
 ## Machined parts
 
 Nine parts, one of each, CNC machined from aluminium 6061. General tolerance ISO 2768 medium.

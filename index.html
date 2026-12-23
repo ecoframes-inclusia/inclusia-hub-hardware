@@ -8,7 +8,7 @@
 <!-- Built by tools/make_site.py from the README files: edit those, not this page. -->
 <title>Inclusia Hub: one screening for everyone, open hardware and firmware</title>
 <meta name="description" content="An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences.">
-<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=e1bb00b7f2c2ff9f9f452e4261f15f1b99d50a6c36a07bc237586e88103d27f8">
+<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=263906d6914c7ba501138d0afd06c85cd12a6c50647dbc11be1841bb4c48622c">
 <link rel="canonical" href="https://inclusia.ecoframes.gr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inclusia Hub">
@@ -511,13 +511,15 @@ take the files in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-ha
 <p>Every board folder holds the order files (Gerber, BOM, placement), the schematic, five documents (product brief, datasheet, design report, test plan, build guide) and the 3D model of the board. See <a href="#what-each-board-folder-holds">What each board folder holds</a>.</p>
 <ul>
 <li>
-<strong>Enclosure:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure"><code>enclosure/</code></a>: the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development.</li>
+<strong>Enclosure:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure"><code>enclosure/</code></a>: the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development. It fits the v1.0.0-rc.1 boards; a back panel for the HALL Board v1.0.0-rc.2 is still to come.</li>
+<li>
+<strong>Changelog:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/CHANGELOG.md">CHANGELOG.md</a>: what changed in this repository, and in which release.</li>
 <li>
 <strong>Test report:</strong> <a href="docs/INC-HUB-TR-001_r1.0_EN.pdf">INC-HUB-TR-001</a> (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.</li>
 <li>
 <strong>Motherboard:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/motherboard"><code>motherboard/</code></a>: the five documents (product brief, datasheet, design analysis, test plan, build and ordering note), the schematic (PDF) and the 3D model (STEP). Release candidate v1.0.0-rc.1, under development. The order files (Gerber, BOM, placement) are still to come.</li>
 <li>
-<strong>Clickable parts lists:</strong> one per ordered board, attached to <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1">release v1.0.0-rc.1</a> and linked under each board above. Each zip holds one HTML page made by EasyEDA's soldering-assistant viewer. Open it in a browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop browser.</li>
+<strong>Clickable parts lists:</strong> one per ordered board, attached to <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1">release v1.0.0-rc.1</a> (for the HALL Board v1.0.0-rc.2, to <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/hall-board-v1.0.0-rc.2">release hall-board-v1.0.0-rc.2</a>) and linked under each board above. Each zip holds one HTML page made by EasyEDA's soldering-assistant viewer. Open it in a browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop browser.</li>
 </ul>
 <p><strong>Schematics, PCB layouts and parts lists</strong> of the competition entry are also in the EasyEDA Spark project on OSHWLab. The editable EasyEDA project follows in a later update.</p>
 <h3 id="hardware-licence-notice">Hardware Licence Notice</h3>

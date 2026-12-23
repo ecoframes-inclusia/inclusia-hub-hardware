@@ -5,6 +5,8 @@
 
 **Status: release candidate, under development.** This order comes from the 3D model. Points marked OPEN are still to be checked on a real unit.
 
+This guide is for the v1.0.0-rc.1 boards. The back panel does not fit the HALL Board v1.0.0-rc.2 (see [README.md](README.md)).
+
 Directions: **front** = screen side. **Left** and **right** = seen from the front. Sizes are in millimetres. Positions such as "x 45.5, y 77" count from the middle of the box (x, plus = right) and from the front face (y, plus = back).
 
 In the step pictures the boards are simple coloured plates: light blue = Motherboard, dark blue = Power Board, violet = HALL Board, green = cards, brown = fan, orange = printed clamps.

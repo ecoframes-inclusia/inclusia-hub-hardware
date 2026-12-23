@@ -22,6 +22,8 @@
 
 ## Back panel
 
+This list is for the HALL Board v1.0.0-rc.1. The HALL Board v1.0.0-rc.2 has its serial socket on the board, so it does not use the serial lead.
+
 | Item | Quantity | Maker and part number | Use | Status |
 |---|---|---|---|---|
 | XLR socket, 3-pin male | 8 | [Neutrik NC3MD-L-1](https://www.neutrik.com/en/neutrik/products/xlr-connectors/xlr-chassis-connectors/dl-series) | audio outputs | chosen |
