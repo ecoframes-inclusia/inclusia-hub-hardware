@@ -8,7 +8,7 @@
 <!-- Built by tools/make_site.py from the README files: edit those, not this page. -->
 <title>Inclusia Hub: one screening for everyone, open hardware and firmware</title>
 <meta name="description" content="An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences.">
-<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=de258ae516732c8b04a0d6a0fcf9781905c3c05ed0da7856af0894a54a84f61c">
+<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=78c409817b7392068b73fdc0166afe59731c2fc731c7eafbe587935775f9927b">
 <link rel="canonical" href="https://inclusia.ecoframes.gr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inclusia Hub">
@@ -185,8 +185,8 @@ We make no claim of Bluetooth or Auracast certification. You use these files at 
 </ul>
 <hr>
 <h2 id="design-details-modular-hardware-designed-in-easyeda-pro">Design Details: Modular Hardware (Designed in EasyEDA Pro)</h2>
-<p><img src="images/inclusia-hub-case.jpg" alt="Three views of the Inclusia Hub in a row, on white. Left: the black case without its back panel. Six green circuit cards stand upright on the Motherboard, next to a beige fan. Middle: the parts of the Hub float apart, with labels for seven boards: S31 Cards, P4 Cards, Audio OUT Card, Audio IN Card, HALL Board, Motherboard and Power Board. Around them are the front panel with the screen, the top cover, two side walls, the base plate and the back panel. Right: the closed case from behind, with four upright black antennas, twelve round silver audio sockets in two rows, and below them the network, USB-C, power and serial connectors." loading="lazy"></p>
-<p><em>The Inclusia Hub, a computer image made from its design files, not a photograph: open from behind, exploded view, and closed from behind.</em></p>
+<p><img src="images/inclusia-hub-case.jpg" alt="Three computer images made from the case's design files, not photographs: the open case with its boards and cards; an exploded view that names the front panel, the 8-inch screen, the base plate, the lid with two buttons, both side walls, the back panel and the Motherboard with cards; and the closed case from behind, with four antennas and two rows of round sockets." loading="lazy"></p>
+<p><em>The Inclusia Hub in the case set v1.0.0-rc.2 with the 8-inch screen, computer images made from its design files, not photographs: open with its boards and cards, exploded view, and closed from behind.</em></p>
 <p>Every circuit board in the Hub is a custom EasyEDA Pro design. The boards sit in a compact CNC-machined aluminium case (<strong>JLCCNC</strong>) with an 8" front touch screen, lid buttons, and rear XLR, control and antenna connectors; the finned side wall is the Power Board's heatsink, the airflow is checked with CFD, and the internal brackets are 3D-printed (<strong>JLC3DP</strong>). At the centre, the <strong>ESP32-P4 Motherboard</strong> (8 layers) runs the live routing matrix and controls seven plug-in card slots. The whole Hub runs on microcontrollers rather than Linux processors, so a restart during a screening is short: on the bench a radio chip was back on air in under 2 s and the encoder in about 2–5 s.</p>
 <p><strong>Key Specifications of the Whole Hub</strong></p>
 <ul>
@@ -249,7 +249,7 @@ We make no claim of Bluetooth or Auracast certification. You use these files at 
 <li>The relays switch control signals only (max. 30 V DC, 1 A, safety extra-low voltage); never connect 230 V mains</li>
 <li>Designed to react to the fire alarm (an open contact is an alarm, after about 200 ms; it stays on until staff reset it): mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it</li>
 <li>No processor and no software on the board: the Hub's main processor runs everything</li>
-<li>Pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit), not with v1.0.0-rc.1; in the case it needs a new rear panel (enclosure update pending). What changed since v1.0.0-rc.1 is in the <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/hall-board/CHANGELOG.md">changelog</a>
+<li>Pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit), not with v1.0.0-rc.1; in the case it takes the back panel CASE-BP-DE9C-MP of the case set v1.0.0-rc.2 in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure"><code>enclosure/</code></a>. What changed since v1.0.0-rc.1 is in the <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/hall-board/CHANGELOG.md">changelog</a>
 </li>
 </ul>
 <p><strong>Documents:</strong> <a href="hall-board/docs/INC-HALL-PB_r3.0_EN.pdf">product brief</a>, <a href="hall-board/docs/INC-HALL-DS_r3.0_EN.pdf">datasheet</a>, <a href="hall-board/docs/INC-HALL-AR_r3.0_EN.pdf">design report</a>, <a href="hall-board/docs/INC-HALL-TP_r3.0_EN.pdf">test plan</a>, <a href="hall-board/docs/INC-HALL-BG_r3.0_EN.pdf">build guide</a>, <a href="hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_SCH.pdf">schematic</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board/3d">3D model</a> (STEP in a zip). Order files (Gerber, BOM, placement) are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board/manufacturing"><code>hall-board/manufacturing/</code></a>.</p>
@@ -361,7 +361,7 @@ We make no claim of Bluetooth or Auracast certification. You use these files at 
 <li>3-port network switch: the network socket at the back, a second socket inside the box and the processor</li>
 <li>USB-C service port at the back: a laptop reaches the processor's console and its USB port through a USB hub on the board</li>
 <li>Fan controller with temperature sensors; a front-panel header; a plug for extra I²C sensors</li>
-<li>Works with the HALL Board v1.0.0-rc.2. The case in this repository fits the v1.0.0-rc.1 boards only</li>
+<li>Works with the HALL Board v1.0.0-rc.2. The case set v1.0.0-rc.2 in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure"><code>enclosure/</code></a> fits it</li>
 <li>Status: release candidate v1.0.0-rc.3</li>
 </ul>
 <p><strong>Files:</strong> <a href="motherboard/schematic/Inclusia_Motherboard_v1.0.0-rc.3_SCH.pdf">schematic</a>, manufacturing files (Gerber, BOM, placement) in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/motherboard/manufacturing"><code>motherboard/manufacturing/</code></a>, <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/motherboard/README.md#before-you-order-or-fit-parts">what to know before you order or fit parts</a> and the <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/motherboard/CHANGELOG.md">changelog</a>. The documents and the 3D model of the earlier Motherboard are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard">release v1.0.0-rc.1</a> and describe that board only.</p>
@@ -423,7 +423,7 @@ We make no claim of Bluetooth or Auracast certification. You use these files at 
 <p>The layers, finish and parts of each board are under <a href="#design-details-modular-hardware-designed-in-easyeda-pro">Design Details</a>.</p>
 <h3 id="how-to-order">How to Order</h3>
 <blockquote>
-<p><strong>Before you order:</strong> every board and the case are release candidates (v1.0.0-rc.1; the HALL Board and the P4 Card v1.0.0-rc.2, the Motherboard v1.0.0-rc.3),
+<p><strong>Before you order:</strong> every board and the case are release candidates (v1.0.0-rc.1; the HALL Board, the P4 Card and the case set v1.0.0-rc.2; the Motherboard v1.0.0-rc.3),
 under development. For the Motherboard, first read
 <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/motherboard/README.md#before-you-order-or-fit-parts">what to know before you order or fit parts</a>. The HALL Board v1.0.0-rc.2
 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit); the v1.0.0-rc.1 HALL files stay in
@@ -496,10 +496,11 @@ v1.0.0-rc.2 and v1.0.0-rc.3; its two modules are fitted by hand, with solder pas
 <p>The BOM and CPL files in each <code>manufacturing/jlcpcb/</code> folder hold the same data as the order files one folder up, in one
 format for every board: UTF-8 CSV with JLCPCB's column names. <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/tools/make_jlcpcb_files.py"><code>tools/make_jlcpcb_files.py</code></a>
 writes them, and the automatic checks keep them in step with the order files.</p>
-<p><strong>Case, at JLCCNC and JLC3DP:</strong> read <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/enclosure/MANUFACTURING.md"><code>enclosure/MANUFACTURING.md</code></a> first; it asks you not to
-order the case parts yet. The machined parts take the STEP files in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure/step"><code>enclosure/step/</code></a> and the drawings in
-<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure/drawings"><code>enclosure/drawings/</code></a> (<a href="https://jlccnc.com/cnc-machining-quote" rel="nofollow">JLCCNC quote page</a>). The printed parts
-take the files in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure/print_files"><code>enclosure/print_files/</code></a> (<a href="https://jlc3dp.com/3d-printing-quote" rel="nofollow">JLC3DP quote page</a>).</p>
+<p><strong>Case, at JLCCNC and JLC3DP:</strong> read <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/enclosure/README.md"><code>enclosure/README.md</code></a> first: it lists the 18 parts of the
+case set v1.0.0-rc.2, their material and the back panel your HALL Board needs. Each part has its own folder in
+<a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure/parts"><code>enclosure/parts/</code></a> with its STEP file, its drawing (PDF) and, for the printed parts, an STL file.
+Machined parts: <a href="https://jlccnc.com/cnc-machining-quote" rel="nofollow">JLCCNC quote page</a>; printed parts:
+<a href="https://jlc3dp.com/3d-printing-quote" rel="nofollow">JLC3DP quote page</a>.</p>
 <hr>
 <h2 id="how-to-join">How to Join</h2>
 <ul>
@@ -531,7 +532,7 @@ take the files in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-ha
 <p>Every board folder except <code>motherboard/</code> holds the order files (Gerber, BOM, placement), the schematic, five documents (product brief, datasheet, design report, test plan, build guide) and the 3D model of the board. See <a href="#what-each-board-folder-holds">What each board folder holds</a>.</p>
 <ul>
 <li>
-<strong>Enclosure:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure"><code>enclosure/</code></a>: the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development. It fits the v1.0.0-rc.1 boards; a back panel for the HALL Board v1.0.0-rc.2 is under development.</li>
+<strong>Case:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/enclosure"><code>enclosure/</code></a>: the case set v1.0.0-rc.2 for the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3, with the 8-inch screen. 18 parts, each in its own folder with its STEP file, drawing (PDF), STL file for the printed parts and description; the list of parts to buy, assembly notes, safety and mounting notes and pictures. Two back panels: one for the HALL Board v1.0.0-rc.2, one for v1.0.0-rc.1. Release candidate, under development. The earlier case (Rev O) for the Motherboard v1.0.0-rc.1, with its assembly guide, stays in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/enclosure">release v1.0.0-rc.1</a>.</li>
 <li>
 <strong>Changelog:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/CHANGELOG.md">CHANGELOG.md</a>: what changed in this repository, and in which release.</li>
 <li>
