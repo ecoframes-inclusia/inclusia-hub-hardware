@@ -10,15 +10,17 @@ fire-alarm contact). It plugs onto the Motherboard through the 2 × 8 socket J61
 
 Revision rc.2 (layout of 24 Dec 2026) moves the power input off the HALL Board and onto the Motherboard, puts the DE-9 on
 the board, uses through-hole relays and makes the board smaller: 79.4 × 51.0 mm plus a DE-9 tab [D]. The silkscreen
-“INCLUSIA HUB HALL v1.0.0-rc.2” marks HALL Board v1.0.0-rc.2. **Status: Preliminary. Under development; no measured
-values. Every number is calculated [C], estimated [E], from a datasheet or design document [D] or a target [T]; OPEN
-where no source exists yet.**
+“INCLUSIA HUB HALL v1.0.0-rc.2” marks HALL Board v1.0.0-rc.2. **Status: release candidate v1.0.0-rc.2.** Marks in the documents: calculated [C], estimated [E], from a datasheet or
+design document [D], target [T]; OPEN where no source exists yet.
+
+> [!WARNING]
+> The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 ## Which HALL Board goes with which Motherboard
 
 | HALL Board | Pairs with | Power input |
 |---|---|---|
-| **v1.0.0-rc.2** (this folder) | **Motherboard v1.0.0-rc.2 and v1.0.0-rc.3** (under development; rc.2 was ordered on 27 December 2026, rc.3 is for review and not ordered) | on the Motherboard; the HALL Board has none |
+| **v1.0.0-rc.2** (this folder) | **Motherboard v1.0.0-rc.2 and v1.0.0-rc.3** (same circuit) | on the Motherboard; the HALL Board has none |
 | v1.0.0-rc.1 ([release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1)) | Motherboard v1.0.0-rc.1 | on the HALL Board (DC barrel jack and USB-C PD, with leads to the Power Board inputs J1 and J2) |
 
 **Does not work:** HALL rc.2 on Motherboard v1.0.0-rc.1. That pair has no power input, because rc.1 of the Motherboard expects
@@ -30,7 +32,7 @@ The Power Board is then fed from the Motherboard v1.0.0-rc.2, not through the HA
 for this case.
 
 The rc.1 documents and manufacturing files stay available in release v1.0.0-rc.1: [hall-board at tag v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/hall-board).
-Later rc.1 document fixes (for example product brief r1.8) are in the repository history. The rc.2 documents are at revision 3.0 (27 Dec 2026) for the layout of 24 Dec 2026: the serial socket J602 sits in the middle between the terminal blocks, its shell is on its own nets CHASSIS_DE9_A and CHASSIS_DE9_B because its screw posts hold the enclosure's rear plate, and the I/O expander reads a revision mark (P17 = 1). Revision 3.0 also names the Motherboard v1.0.0-rc.3 as a partner (J610, standoff holes and free height as on rc.2, checked on the design files) and calls the 5 V supply PORT7, as on the Motherboard. The layout of 21 Dec 2026, published with revision 2.0, was never ordered. What changed from rc.1 to rc.2 is in
+Later rc.1 document fixes (for example product brief r1.8) are in the repository history. The rc.2 documents are at revision 3.0 (27 Dec 2026) for the layout of 24 Dec 2026: the serial socket J602 sits in the middle between the terminal blocks, its shell is on its own nets CHASSIS_DE9_A and CHASSIS_DE9_B because its screw posts hold the enclosure's rear plate, and the I/O expander reads a revision mark (P17 = 1). Revision 3.0 also names the Motherboard v1.0.0-rc.3 as a partner (J610, standoff holes and free height as on rc.2, checked on the design files) and calls the 5 V supply PORT7, as on the Motherboard. The layout of 21 Dec 2026, published with revision 2.0, is withdrawn. What changed from rc.1 to rc.2 is in
 [CHANGELOG.md](CHANGELOG.md).
 
 ## Files

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 """Write one JLCPCB-ready parts list (BOM) and placement file (CPL) per board.
 
-The files in each board's manufacturing/ folder are kept exactly as they were ordered. They come in three forms
+The files in each board's manufacturing/ folder are kept exactly as they were released. They come in three forms
 (JLCPCB-style CSV, EasyEDA Pro's tab-separated export in UTF-8 or UTF-16, and Excel). This script reads them and writes
 the same data in one form, UTF-8 CSV with JLCPCB's column names, to manufacturing/jlcpcb/:
 

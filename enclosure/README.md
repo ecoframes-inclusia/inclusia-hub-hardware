@@ -3,7 +3,7 @@
 
 # Inclusia Hub enclosure
 
-**Status: release candidate, under development.** Revision O, 18 December 2026. Every fit and heat statement comes from the 3D model or from calculation; there are no measured values yet. Expect changes.
+**Status: release candidate v1.0.0-rc.1.** Revision O, 18 December 2026. Every fit and heat statement comes from the 3D model or from calculation; there are no measured values yet. Expect changes.
 
 > **This case fits the v1.0.0-rc.1 boards only.** The back panel is made for the HALL Board v1.0.0-rc.1. It does not fit
 > the HALL Board v1.0.0-rc.2, which has its serial socket on the board and no power sockets. A back panel for that board

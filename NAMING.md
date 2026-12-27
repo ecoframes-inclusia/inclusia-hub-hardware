@@ -35,7 +35,7 @@ A **Board** is fixed in the box. A **Card** plugs into a slot.
 
 ## Names we no longer use
 mezzanine, slot card, AIN card, AOUT card, Encoder S4 card, PCB1, IN_card, OUT_card, S31_card, Board1, "rev A", "V1.0".
-Old names can still appear where a manufacturer's file or a printed mark carries them; those are quoted as "ordered as <file name>".
+Old names can still appear where a manufacturer's file or a printed mark carries them; those are quoted with their original file name.
 
 ## Never changed
-Silkscreen and copper of ordered boards, and the Gerber, BOM and CPL files of placed orders. A change needs a new revision.
+Silkscreen and copper of a released board version, and its Gerber, BOM and CPL files. A change needs a new revision.

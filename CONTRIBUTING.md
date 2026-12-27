@@ -1,7 +1,7 @@
 # Contributing
 
 Thank you for helping. This project is run by EcoFrames non-profit organisation for accessible film screenings. The boards are
-**release candidates, not yet delivered**; the project is under development: please read the README warning first.
+**release candidates**; the project is under development: please read the README warning first.
 
 ## How to help
 - **Questions, bugs, ideas:** open an issue. Say which board and which document revision (for example "Power Board v1.0.0-rc.1, AR r1.3").
@@ -12,7 +12,7 @@ Thank you for helping. This project is run by EcoFrames non-profit organisation 
 ## Rules for files
 - English only in documents, code and comments.
 - Use the official names: Power Board, HALL Board, S31 Card, P4 Card, Audio IN Card, Audio OUT Card, Motherboard (see NAMING.md).
-- Never change ordered releases (Gerber, BOM, CPL of a placed order). Make a new revision instead.
+- Never change the order files of a release (Gerber, BOM, CPL). Make a new revision instead.
 - No third-party files you may not share: vendor models, datasheets, film clips, voice or music files, keys, passwords, tokens.
 - No personal data, order numbers, prices or local file paths.
 

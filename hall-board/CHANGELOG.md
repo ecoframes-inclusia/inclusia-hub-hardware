@@ -27,14 +27,14 @@ text after an independent review of revision 2.0.
   checked on the design files of both motherboards, not on boards [D].
 - Fit on the Motherboard, done on 27 Dec 2026 (was open): checked on the order files of the Motherboard v1.0.0-rc.2 and the
   design files of v1.0.0-rc.3. J611 to J610 16 of 16; standoff holes and USB-A sockets at the same places on both; the
-  enclosure 3D check with the ordered rc.2 board file (26 Dec 2026) shows no clash with HALL rc.2 [C].
+  enclosure 3D check with the rc.2 board file (26 Dec 2026) shows no clash with HALL rc.2 [C].
 - Schematic PDF of 27 Dec 2026 (4 pages): same circuit; the sheet texts name the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3 and
   the net PORT7.
 
 ### 24 Dec 2026: serial socket centred, shell on its own net, revision strap
 
-The layout of 21 Dec 2026 (Gerber SHA-256 0ecfcd16…) was published but never ordered. At the owner's request it was changed
-in three places before any board was made. The version stays v1.0.0-rc.2, so every HALL rc.2 board that is made has this
+The layout of 21 Dec 2026 (Gerber SHA-256 0ecfcd16…) was published and is withdrawn. At the owner's request it was changed
+in three places. The version stays v1.0.0-rc.2, so every HALL rc.2 board has this
 layout. No part was added or removed.
 
 - **Serial socket J602** moved 2.00 mm to x 103.00, in the middle between the terminal blocks J604 and J603. The DE-9 tab
@@ -52,7 +52,7 @@ layout. No part was added or removed.
 
 rc.2 takes the power input off the HALL Board and moves it to the Motherboard v1.0.0-rc.2. It adds a DE-9 serial
 socket on the board, uses through-hole relays and makes the board smaller: 79.4 × 51.0 mm plus a 34 mm DE-9 tab,
-against 104.6 × 56.3 mm on rc.1 [D]. Every part the board maker solders in its reflow oven is rated for 260 °C or more,
+against 104.6 × 56.3 mm on rc.1 [D]. Every part soldered in the reflow oven is rated for 260 °C or more,
 so the board can use JLCPCB Economic assembly.
 
 **Pairing:** HALL Board rc.2 works only with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (under development). HALL Board rc.1 is meant
@@ -109,7 +109,7 @@ left unused, the rc.1 back panel and the planned firmware setting; this was chec
   goes on (rc.1 as well). A DE-9 cable next to two USB-A plugs is a bench check.
 - Case: rc.2 needs a new rear panel (a DE-9 opening; the barrel and USB-C openings go). The two DE-9 screw posts hold the rear plate;
   their stud length is OPEN.
-- Board finish and options are set when the board is ordered.
+- Board finish and options are chosen in the order form.
 - Firmware: reads the HALL revision from U601 P17 (1 = rc.2 of 24 Dec 2026 or newer, 0 = rc.1).
 
 ## [v1.0.0-rc.1] - 2026-12-20

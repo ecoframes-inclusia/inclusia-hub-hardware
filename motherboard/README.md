@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 The Motherboard is the main board of the Inclusia Hub. It carries the processor module and joins all the other boards and
 cards: seven card slots, the power inputs, the network, USB, microSD, the front panel, the fan and the HALL Board.
 
-**Status: release candidate v1.0.0-rc.3; no measured values yet (the numbers are calculated or come from datasheets and design files).**
+**Status: release candidate v1.0.0-rc.3.**
 
 **Read [Before you order or fit parts](#before-you-order-or-fit-parts) first.** The manufacturing files alone do not say everything.
 
@@ -26,6 +26,7 @@ Where a HALL text names only the Motherboard v1.0.0-rc.2, it was written before 
 
 > **Safety.** The Hub runs on 12–24 V DC from an external, certified power adapter. Never connect mains voltage to any
 > connector. You use these files at your own risk (see [LICENSE](LICENSE)).
+> The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 **Power**
 

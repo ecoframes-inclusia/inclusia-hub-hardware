@@ -5,13 +5,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 # Inclusia Hub Audio OUT Card v1.0.0-rc.1: attachment documents
 
 For the OSHWLab project page “EcoFrames Inclusia Hub — One Screening for Everyone” and the EasyEDA Spark 2026 jury. Revision 1.4 issued on 17 Dec 2026 with the
-Inclusia documentation standard INC-STD-DOC rev 0.1, from the order files as ordered on 14 Dec 2026 (Gerber zip SHA-256
-`e23468e6fc848c3b…`). **Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured
-values. Every number is calculated [C], estimated [E], from a datasheet or design document [D] or a target [T]; what
-the sources do not settle is marked OPEN.** The manufacturer's review of the order was still running when this
-revision was ordered; if it changes a part, the documents get a new revision. Revisions 1.1 and 1.2 change names only (Inclusia
-naming standard of 14 Dec 2026; 1.2 also the company name); revision 1.3 gives the source line with the full project name and web address; revision 1.4 changes the wording of the release to rc1; no design, value or order change. The silkscreen
-“INCLUSIA AUDIO OUT CARD / REV A 2026-12” on the ordered cards marks Audio OUT Card v1.0.0-rc.1.
+Inclusia documentation standard INC-STD-DOC rev 0.1, from the order files of 14 Dec 2026 (Gerber zip SHA-256
+`e23468e6fc848c3b…`). **Status: release candidate v1.0.0-rc.1.** Marks in the documents: calculated [C], estimated [E], from a datasheet or
+design document [D], target [T]; OPEN where the sources do not settle it. If a part changes, the documents get a new revision. Revisions 1.1 and 1.2 change names only (Inclusia
+naming standard of 14 Dec 2026; 1.2 also the company name); revision 1.3 gives the source line with the full project name and web address; revision 1.4 changes the wording of the release to rc1; no design or value change. The silkscreen
+“INCLUSIA AUDIO OUT CARD / REV A 2026-12” marks Audio OUT Card v1.0.0-rc.1.
 
 The Audio OUT Card v1.0.0-rc.1 takes eight channels of digital audio from the Inclusia Hub's motherboard (TDM) and turns them into
 eight balanced analogue line outputs on XLR sockets on the back panel, for amplifiers, hearing-loop drivers,
@@ -29,6 +27,7 @@ https://oshwlab.com/info765/project_vvfmarmk. The order files in `order_files/` 
 > - Take the headset off before the box is switched on or off: at power-off a step of up to about 5.4 V (calculated) can reach the headphones even when they are muted (to be measured).
 > - XLR outputs 7 and 8 and the headphones share one digital level: raising one raises the other, and muting XLR 7 and 8 does not mute the headset.
 > - Never feed phantom power into the outputs: that the card survives it, powered or not, is not proven yet.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 ## Where the files are in this repository
 
@@ -38,7 +37,7 @@ This README describes the full file set of the board. In this repository the fil
 |---|---|
 | the five `INC-*` documents (PDF) | `docs/` |
 | the schematic `Inclusia_Audio_OUT_Card_v1.0.0-rc.1_SCH.pdf` | `schematic/` |
-| `order_files/` (Gerber, BOM, CPL as ordered; the file names are shortened to the naming standard) | `manufacturing/` (`Inclusia_Audio_OUT_Card_v1.0.0-rc.1_GERBER.zip`, `_BOM.xlsx`, `_CPL.xlsx`) |
+| `order_files/` (Gerber, BOM, CPL; the file names are shortened to the naming standard) | `manufacturing/` (`Inclusia_Audio_OUT_Card_v1.0.0-rc.1_GERBER.zip`, `_BOM.xlsx`, `_CPL.xlsx`) |
 | the 3D model (STEP, zipped) | `3d/` |
 | `CONTRIBUTORS.md`, `NOTICE`, `LICENSE` | this folder |
 | `src/`, `data/` | `src/`, `data/` (same revision as the PDFs) |
@@ -54,7 +53,7 @@ The project is under development; all files are release candidate v1.0.0-rc.1.
 | `INC-AOUT-DS_r1.4_EN.pdf` | 40 | Datasheet: features, block diagram, J101 slot pinout, output connectors, DAC and analogue output chain, muting, power tree, TDM input, I²C and expander map, ID record, ratings, power budget, thermal, mechanical drawing, test pads, known limitations, abbreviations |
 | `INC-AOUT-AR_r1.4_EN.pdf` | 44 | Design analysis and verification report: power and in-rush, regulators and 12 V supervisor, TDM timing, output stage, levels and noise, protection, photorelay mute, headphone amplifier, thermal, stress, schematic review, layout, Gerber, BOM/CPL and JLCPCB checks, assembly and reflow, open bench gates, evidence register (Annex A), capacitor voltage check (Annex B) |
 | `INC-AOUT-TP_r1.4_EN.pdf` | 44 | Bring-up and test plan: safety, equipment, stages from unpowered checks to audio performance and fault cases, every pass limit with its source, where to probe, blank measurement logs |
-| `INC-AOUT-BG_r1.4_EN.pdf` | 24 | Build and ordering note: order files with hashes, JLCPCB options as ordered with reasons, assembly requests, DNP list, reflow notes, checks on arrival, polarity table |
+| `INC-AOUT-BG_r1.4_EN.pdf` | 24 | Build and ordering note: order files with hashes, JLCPCB options with reasons, assembly requests, DNP list, reflow notes, checks on arrival, polarity table |
 | `data/INC-AOUT-AR_annexB_capacitor_voltage.csv` | – | Capacitor voltage check: every fitted capacitor, its net, worst-case voltage and margin |
 | `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv` | – | Placement list of all 434 part positions, the 12 not-fitted ones included (R102 and the test pads TP1501, TP1505–TP1514); use it to find a part whose designator is not printed on the board. Its “Device” column still names the earlier resistor parts for R1202, R1206, R1211 and R1212; the value columns and the BOM are correct |
 | `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_assembly_drawing.pdf` | – | Assembly drawing with every designator, for the parts whose designator does not fit on the silkscreen |

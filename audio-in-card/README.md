@@ -5,10 +5,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 # Inclusia Hub Audio IN Card v1.0.0-rc.1: attachment documents
 
 For the OSHWLab project page “EcoFrames Inclusia Hub — One Screening for Everyone” and the EasyEDA Spark 2026 jury. Revision 1.6 issued on 17 Dec 2026 with the Inclusia
-documentation standard INC-STD-DOC rev 0.1, from the order files as ordered on 14 Dec 2026 (Gerber zip SHA-256
-`0da7a179d60acac6…`, unchanged since 13 Dec; `BOM_v3.csv`, `CPL_v3.csv`). Revision 1.0 (13 Dec 2026) was the first issue; revision 1.1 applied a second review round; revision 1.2 follows a parts change made before manufacture (decision IN-22): R206 is 10 kΩ instead of 100 kΩ, and D402/D432/D462 are BAT46W instead of B5819W, so that diode leakage cannot hold the converter in shutdown; revision 1.3 aligns the names with the Inclusia naming standard 2026-12-14 (former names: Audio IN card Rev A, IN_card, PCB1_1, project “Inclusia Audio IN card”), with no change to the ordered board; revision 1.4 completes the names and corrects the company name, with no technical change; revision 1.5 gives the source line with the full project name and web address; revision 1.6 changes the wording of the release to rc1. **Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no
-measured values. Every number is calculated [C], estimated [E], from a datasheet or design document [D] or a target
-[T]; what the sources do not settle is marked OPEN.**
+documentation standard INC-STD-DOC rev 0.1, from the order files of 14 Dec 2026 (Gerber zip SHA-256
+`0da7a179d60acac6…`, unchanged since 13 Dec; `BOM_v3.csv`, `CPL_v3.csv`). Revision 1.0 (13 Dec 2026) was the first issue; revision 1.1 applied a second review round; revision 1.2 follows a parts change (decision IN-22): R206 is 10 kΩ instead of 100 kΩ, and D402/D432/D462 are BAT46W instead of B5819W, so that diode leakage cannot hold the converter in shutdown; revision 1.3 aligns the names with the Inclusia naming standard 2026-12-14 (former names: Audio IN card Rev A, IN_card, PCB1_1, project “Inclusia Audio IN card”), with no change to the board; revision 1.4 completes the names and corrects the company name, with no technical change; revision 1.5 gives the source line with the full project name and web address; revision 1.6 changes the wording of the release to rc1. **Status: release candidate v1.0.0-rc.1.** Marks in the documents: calculated [C], estimated [E], from a datasheet or
+design document [D], target [T]; OPEN where the sources do not settle it.
 
 The Audio IN Card brings live voices and line sound into the Inclusia Hub: three balanced XLR inputs with 48 V phantom
 power and a relay-switched pad, one headset microphone input, and a TI TLV320ADC5140 converter that sends the four
@@ -17,7 +16,7 @@ assistive listening at accessible screenings.
 
 **Complete source.** The complete design source is the board “Audio IN Card v1.0.0-rc.1” (schematic INC-AIN-SCH, PCB INC-AIN-PCB, part library) in
 the EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”,
-https://oshwlab.com/info765/project_vvfmarmk, a copy of the as-ordered design. The order files in `order_files/` are the
+https://oshwlab.com/info765/project_vvfmarmk, a copy of the released design. The order files in `order_files/` are the
 manufacturing source.
 
 > [!WARNING]
@@ -27,6 +26,7 @@ manufacturing source.
 > - The phantom lights show the command, not the voltage. After phantom is switched off, the XLR pins need about 11 to 13 s to fall below 5 V (calculated): wait 15 s and measure before you touch them or plug in other equipment.
 > - Before the first power-up, measure TP1005 (V51) to GND without power: about 509 kΩ. Above 550 kΩ, do not apply 12 V (feedback resistor R319 open).
 > - TP1007, the boost switch node, peaks at up to about 80 V: use a scope probe rated 100 V or more, never a meter lead. P48 can stay up for several seconds after power-off.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 ## Where the files are in this repository
 
@@ -36,7 +36,7 @@ This README describes the full file set of the board. In this repository the fil
 |---|---|
 | the five `INC-*` documents (PDF) | `docs/` |
 | the schematic `Inclusia_Audio_IN_Card_v1.0.0-rc.1_SCH.pdf` | `schematic/` |
-| `order_files/` (Gerber, BOM, CPL as ordered; the file names are shortened to the naming standard) | `manufacturing/` (`Inclusia_Audio_IN_Card_v1.0.0-rc.1_GERBER.zip`, `_BOM.csv`, `_CPL.csv`) |
+| `order_files/` (Gerber, BOM, CPL; the file names are shortened to the naming standard) | `manufacturing/` (`Inclusia_Audio_IN_Card_v1.0.0-rc.1_GERBER.zip`, `_BOM.csv`, `_CPL.csv`) |
 | the 3D model (STEP, zipped) | `3d/` |
 | `CONTRIBUTORS.md`, `NOTICE`, `LICENSE` | this folder |
 | `src/`, `data/` | `src/`, `data/` (same revision as the PDFs) |
@@ -52,10 +52,10 @@ The project is under development; all files are release candidate v1.0.0-rc.1.
 | `INC-AIN-DS_r1.6_EN.pdf` | 40 | Datasheet: features, block diagram, J101 slot pinout, input connectors, analogue input chain, phantom supply, power tree, TDM output, I²C and expander map, ID record, ratings, power budget, thermal, mechanical drawing, test pads, known limitations, abbreviations |
 | `INC-AIN-AR_r1.6_EN.pdf` | 43 | Design analysis and verification report: power and in-rush, 12 V eFuse, phantom boost and regulator, phantom feed, CMRR, level and noise, input protection, back-powering, TDM timing, thermal, stress, schematic review, layout, Gerber, BOM/CPL and JLCPCB checks, assembly and reflow, open bench gates, evidence register (Annex A), capacitor voltage check (Annex B) |
 | `INC-AIN-TP_r1.6_EN.pdf` | 42 | Bring-up and test plan: safety, equipment, stages from unpowered checks to audio performance and fault cases, every pass limit with its source, where to probe, blank measurement logs |
-| `INC-AIN-BG_r1.6_EN.pdf` | 27 | Build and ordering note: order files with hashes, JLCPCB options as ordered with reasons, assembly requests, DNP list, reflow notes, checks on arrival, polarity table |
+| `INC-AIN-BG_r1.6_EN.pdf` | 27 | Build and ordering note: order files with hashes, JLCPCB options with reasons, assembly requests, DNP list, reflow notes, checks on arrival, polarity table |
 | `data/INC-AIN-AR_annexB_capacitor_voltage.csv` | – | Capacitor voltage check: every fitted capacitor, its net, worst-case voltage and margin |
 | `data/INC-AIN_CPL_full_all_316_parts.csv` | – | Placement list of all 316 part positions, the 21 not-fitted parts included (test pads TP10xx, C308, C313, R317, R501, R601, R701), with a column that says which are in the BOM; use it to find a part whose designator is not printed on the board. Its rows for the 295 fitted parts are generated from `CPL_v3.csv`, so positions and rotations agree with the order (D402, D432 and D462 at 180°); not an upload file |
-| `order_files/` | – | The files of the manufacturing order, as ordered: `Gerber_PCB1_IN_card.zip`, `BOM_v3.csv`, `CPL_v3.csv` (hashes in INC-AIN-BG). They are order records and keep the names they were ordered with |
+| `order_files/` | – | The order files with their original names: `Gerber_PCB1_IN_card.zip`, `BOM_v3.csv`, `CPL_v3.csv` (hashes in INC-AIN-BG) |
 | `schematic/Inclusia_Audio_IN_Card_v1.0.0-rc.1_SCH.pdf` | 12 | Full schematic, A3: front page, cover, and 10 sheets (01 slot interface to 10 mechanics), front page with block diagram, issued 20 Dec 2026 (sheets as issued 16 Dec 2026) from the renamed EasyEDA Pro design in the state that matches the order (R206 10 kΩ, D402/D432/D462 BAT46W, decision IN-22); it contains no scripts; 1,720,218 bytes, SHA-256 `2c5dceef69b492da6dad8662da64d2ba65bbccc2951bfe186346a2b5f79db72e`. Each sheet carries the title block of the naming standard (board “Audio IN Card v1.0.0-rc.1”, schematic INC-AIN-SCH, version v1.0.0-rc.1, Drawn “EcoFrames”, Company “EcoFrames non-profit organisation”, review date) and one note line with the printed silkscreen mark; the dates beside the title block are EasyEDA's automatic create and update dates. One difference from the order files: the relays K501, K601 and K701 still carry the “DNP” mark of an earlier plan in which they were to be fitted by hand (the order BOM and placement file include them, so JLCPCB fits them). **The order files win**. |
 | `3d/Inclusia_Audio_IN_Card_v1.0.0-rc.1.step` | – | 3D model of the assembled board (STEP, 61 MB), exported from the same project on 13 Dec 2026; 314 of the 316 parts at the positions of the order placement file (the two ESD diodes D801 and D802 have no 3D model). It also contains the 21 parts that are not fitted (INC-AIN-BG DNP list). Kept here for completeness; not uploaded to the project page (61 MB, over the 50 MB attachment limit): use the zip below. |
 | `3d/Inclusia_Audio_IN_Card_v1.0.0-rc.1_STEP.zip` | – | The same STEP model zipped (12 MB), for upload where 50 MB is the limit; the model file inside keeps its original export name |

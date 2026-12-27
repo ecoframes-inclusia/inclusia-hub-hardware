@@ -10,7 +10,7 @@ Each board in this repository has its own version.
 
 ## [v1.0.0-rc.3] - 2026-12-27
 
-Status: release candidate v1.0.0-rc.3; no measured values yet (the numbers are calculated or come from datasheets and design files).
+Status: release candidate v1.0.0-rc.3.
 The v1.0.0-rc.2 files are not published here. This list compares v1.0.0-rc.3 with v1.0.0-rc.1, the last version in this repository.
 
 ### Added

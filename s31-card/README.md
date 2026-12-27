@@ -11,10 +11,10 @@ Gemini reviews, each point checked against the design files (`REVIEW_r1.2.md`); 
 Inclusia naming standard of 14 Dec 2026 (former names: S31 card Rev A, rev A2, INC-S31C), and revision 1.4 (15 Dec 2026) completes that and corrects the company name, with no technical change;
 revision 1.5 (16 Dec 2026) gives the source line with the full project name and web address;
 revision 1.6 (17 Dec 2026) changes the wording of the release to rc1.
-The silkscreen “INCLUSIA S31 CARD / REV A 2026-12” on the ordered cards marks S31 Card v1.0.0-rc.1.
-**Status: Preliminary. Manufacturing order submitted 2026-12-13; under development; no measured values. Every number is
-calculated [C], estimated [E], from a datasheet or design document [D] or a target [T]; what the sources do not
-settle is marked OPEN.**
+The silkscreen “INCLUSIA S31 CARD / REV A 2026-12” marks S31 Card v1.0.0-rc.1.
+**Status: release candidate v1.0.0-rc.1.** Marks in the documents: calculated [C], estimated [E], from a datasheet or
+design document [D], target [T]; OPEN where the sources do not
+settle it.
 
 The S31 Card is the radio card of the Inclusia Hub: two 2.4 GHz modules (the Inclusia S31 module or the Espressif
 ESP32-S31-WROOM-3U, fitted by hand) that send the Hub's audio channels as Bluetooth LE Audio broadcasts.
@@ -30,6 +30,7 @@ https://oshwlab.com/info765/project_vvfmarmk (schematic, PCB, part library). The
 > - At the first power-up on the bench, use a current-limited 5 V supply: 100 mA without modules, 0.35 A with modules. The card has no fuse.
 > - Never write module eFuses on this card (its rail is 3.35 V; the limit for eFuse writing is 3.3 V), and never burn EFUSE_JTAG_SEL_ENABLE.
 > - Never transmit without an antenna or a 50 Ω load on each module, and not with an Inclusia S31 module before the firmware has its transmit-power ceiling: either can damage the module.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 ## Where the files are in this repository
 
@@ -39,7 +40,7 @@ This README describes the full file set of the board. In this repository the fil
 |---|---|
 | the five `INC-*` documents (PDF) | `docs/` |
 | the schematic `Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf` | `schematic/` |
-| `order_files/` (Gerber, BOM, CPL as ordered; the file names are shortened to the naming standard) | `manufacturing/` (`Inclusia_S31_Card_v1.0.0-rc.1_GERBER.zip`, `_BOM.csv`, `_CPL.csv`) |
+| `order_files/` (Gerber, BOM, CPL; the file names are shortened to the naming standard) | `manufacturing/` (`Inclusia_S31_Card_v1.0.0-rc.1_GERBER.zip`, `_BOM.csv`, `_CPL.csv`) |
 | the 3D model (STEP, zipped) | `3d/` |
 | `CONTRIBUTORS.md`, `NOTICE`, `LICENSE` | this folder |
 | `src/`, `data/` | `src/`, `data/` (same revision as the PDFs) |
@@ -55,12 +56,12 @@ The project is under development; all files are release candidate v1.0.0-rc.1.
 | `INC-S31-DS_r1.6_EN.pdf` | 28 | Datasheet: features, block diagram, module compatibility, J101 slot pinout with signal directions, USB-C, module pad use, test pads, ratings, power, RF and antenna path, thermal, mechanical drawing, firmware interface, compliance, known limitations, abbreviations |
 | `INC-S31-AR_r1.6_EN.pdf` | 23 | Design analysis and verification report: every file check with its result, independent review results, open bench gates, capacitor voltage annex |
 | `INC-S31-TP_r1.6_EN.pdf` | 22 | Bring-up and test plan: stages from unpowered checks to RF, module hand-fit checks, every pass limit with its source, blank measurement log |
-| `INC-S31-BG_r1.6_EN.pdf` | 17 | Build and ordering note: order files with hashes, JLCPCB options as submitted with reasons, DNP list, stencil and reflow profile for the two modules, checks on arrival, first programming, installation with the antenna mapping, polarity table of the 30 polarised parts |
+| `INC-S31-BG_r1.6_EN.pdf` | 17 | Build and ordering note: order files with hashes, JLCPCB options with reasons, DNP list, stencil and reflow profile for the two modules, checks on arrival, first programming, installation with the antenna mapping, polarity table of the 30 polarised parts |
 | `Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf` | 7 | Schematic: front page, cover, and 5 sheets (slot, power, module 1, module 2, USB), front page with block diagram, issued 20 Dec 2026 (sheets as issued 16 Dec 2026); it contains no scripts. 1,473,954 bytes, SHA-256 `9074f2d670a3ef07bbe4b2e0953d3cd22bdab0b2df02706074ce51c7144a2340`. Its remaining text errata are listed in INC-S31-DS, limitation 19 |
-| `order_files/S31_card_Gerber.zip` (ordered as) | – | Gerber and drill files, 541,964 bytes, SHA-256 `f439533291e6e4d1aac99c201543fab60f8bcd01b852a0fa62c9c39226d65508` |
-| `order_files/S31_card_BOM.csv` (ordered as) | – | Bill of materials for JLCPCB assembly, 3,114 bytes, SHA-256 `359f447d80b1f8f5657b43d86d71d2966e6b732b6f953f93b726130f30d1f539` |
-| `order_files/S31_card_CPL.csv` (ordered as) | – | Placement file (tab-separated), 24,571 bytes, SHA-256 `be1db243d6b56c43590b1f872cf8ed0915af38ab9d82428d36bca237a9e8b827` |
-| `order_files/S31_card_netlist_PADS.txt` (ordered as) | – | Netlist (PADS format), 9,217 bytes, SHA-256 `9dc941847d327f842fe206f1490bfc27225b7ed5be17498afc54c258b0534ca8` |
+| `order_files/S31_card_Gerber.zip` (original name) | – | Gerber and drill files, 541,964 bytes, SHA-256 `f439533291e6e4d1aac99c201543fab60f8bcd01b852a0fa62c9c39226d65508` |
+| `order_files/S31_card_BOM.csv` (original name) | – | Bill of materials for JLCPCB assembly, 3,114 bytes, SHA-256 `359f447d80b1f8f5657b43d86d71d2966e6b732b6f953f93b726130f30d1f539` |
+| `order_files/S31_card_CPL.csv` (original name) | – | Placement file (tab-separated), 24,571 bytes, SHA-256 `be1db243d6b56c43590b1f872cf8ed0915af38ab9d82428d36bca237a9e8b827` |
+| `order_files/S31_card_netlist_PADS.txt` (original name) | – | Netlist (PADS format), 9,217 bytes, SHA-256 `9dc941847d327f842fe206f1490bfc27225b7ed5be17498afc54c258b0534ca8` |
 | `REVIEW_r1.0.md` | – | The independent review of revision 1.0: every finding; the outcome of each is in the revision 1.1 change notes |
 | `REVIEW_r1.2.md` | – | The two Gemini reviews of revision 1.1: every point, its outcome and the source it was checked against |
 | `data/INC-S31-AR_annexB_capacitor_voltage.csv` | – | Data annex of INC-S31-AR |
@@ -82,7 +83,7 @@ number or address; the only personal name is the project lead's, as in the other
 - veraPDF 1.30.3, 18 Dec 2026: all five revision 1.6 documents pass PDF/UA-1 (106 rules, 0 failed) and PDF/A-2a
   (153 rules, 0 failed).
 - Name scan of revision 1.4, 15 Dec 2026: the PDF text of all five documents carries none of the former names,
-  apart from the revision-history line that lists them and the order files cited as ordered.
+  apart from the revision-history line that lists them and the order files cited by their original names.
 - Tagged PDF with real headings and bookmarks, alternative text on every figure, a text version of the block diagram
   and a text description of the outline drawing, table captions and header rows, document language en-GB, embedded
   Noto Sans.

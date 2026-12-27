@@ -12,11 +12,11 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 
 **Video:** [Inclusia Hub: one screening, for every person](https://www.youtube.com/watch?v=hlHL67SGR10&list=PLKTj6hUsmWjo) (6:43), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
 
-> ## WARNING: project under development. Release candidates, not yet delivered
+> ## WARNING: project under development. Release candidates
 > This project is **under development**. Files, documents and numbers can still change.
-> All six boards are **release candidates** (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2). The six v1.0.0-rc.1 boards were ordered from the board maker on or before 18 December 2026, and the HALL Board v1.0.0-rc.2 is not ordered;
-> the Motherboard is a release candidate v1.0.0-rc.3; its schematic and manufacturing files are in [`motherboard/`](motherboard/). **None has been delivered. None is CE-marked or
-> certified.** The Hub runs on 12–24 V DC from an external, certified power adapter (24 V recommended); no board takes mains voltage. Never connect mains voltage to any board or relay.
+> All six boards are **release candidates** (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2); the Motherboard is a release candidate
+> v1.0.0-rc.3; its schematic and manufacturing files are in [`motherboard/`](motherboard/). **None is CE-marked or
+> certified.** The numbers given for the custom boards are calculated or come from datasheets and design files; there are no measured values of them yet. The Hub runs on 12–24 V DC from an external, certified power adapter (24 V recommended); no board takes mains voltage. Never connect mains voltage to any board or relay.
 > We make no claim of Bluetooth or Auracast certification. You use these files at your own risk (see the licence).
 
 ## At a Glance
@@ -307,7 +307,7 @@ The Motherboard is the main board of the Inclusia Hub and joins all the other bo
 - USB-C service port at the back: a laptop reaches the processor's console and its USB port through a USB hub on the board
 - Fan controller with temperature sensors; a front-panel header; a plug for extra I²C sensors
 - Works with the HALL Board v1.0.0-rc.2. The case in this repository fits the v1.0.0-rc.1 boards only
-- Status: release candidate v1.0.0-rc.3; no measured values yet (the numbers are calculated or come from datasheets and design files)
+- Status: release candidate v1.0.0-rc.3
 
 **Files:** [schematic](motherboard/schematic/Inclusia_Motherboard_v1.0.0-rc.3_SCH.pdf), manufacturing files (Gerber, BOM, placement) in [`motherboard/manufacturing/`](motherboard/manufacturing/), [what to know before you order or fit parts](motherboard/README.md#before-you-order-or-fit-parts) and the [changelog](motherboard/CHANGELOG.md). The documents and the 3D model of the earlier Motherboard are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard) and describe that board only.
 
@@ -349,9 +349,9 @@ Lab tests prove timing; a full hall is the real test. From **20 to 29 November 2
 EcoFrames is a small non-profit organisation. AI assistance (Anthropic Claude, working in EasyEDA Pro) let our small team design seven boards to professional practice, and we say so openly. Our project lead set every requirement, reviewed and decided every design choice, and takes responsibility for the result.
 
 - **Checked by tools, not by trust:** scripts recalculate each design from its own files. On the Power Board, 305 automated checks ran, and a mutation test proved the checks work: all 8 deliberately planted faults were caught.
-- **Inspected separately:** before ordering, each of the six ordered boards had its design files inspected against the Motherboard and the datasheets by a separate inspector, also AI-assisted, that works apart from the design and only from its files; the findings and fixes are in each board's design report.
+- **Inspected separately:** each of the six boards had its design files inspected against the Motherboard and the datasheets by a separate inspector, also AI-assisted, that works apart from the design and only from its files; the findings and fixes are in each board's design report.
 - **Open for anyone to check:** the schematics, order files, parts lists, design reports and test plans of the six boards are public (linked under each board above).
-- **Proof on the bench:** each of the six boards has a published step-by-step test plan, written before the boards arrive, whose pass limits trace back to a calculation, a simulation or a datasheet. The bring-up of the delivered boards follows these plans, and the results go into our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf), whose section 3.5 (page 12) describes these checks. So far the report holds 159 bench tests on development kits, 41 automated checks on a PC, 31 simulations and calculations, 29 design reviews and inspections, 29 app tests and 6 records from festival screenings; 125 checks are still to run.
+- **Proof on the bench:** each of the six boards has a published step-by-step test plan whose pass limits trace back to a calculation, a simulation or a datasheet. The bring-up follows these plans, and the results go into our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf), whose section 3.5 (page 12) describes these checks. So far the report holds 159 bench tests on development kits, 41 automated checks on a PC, 31 simulations and calculations, 29 design reviews and inspections, 29 app tests and 6 records from festival screenings; 125 checks are still to run.
 
 ---
 
@@ -369,7 +369,7 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 ### How to Order
 
 > **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2, the Motherboard v1.0.0-rc.3),
-> under development and not yet delivered. For the Motherboard, first read
+> under development. For the Motherboard, first read
 > [what to know before you order or fit parts](motherboard/README.md#before-you-order-or-fit-parts). The HALL Board v1.0.0-rc.2
 > pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit); the v1.0.0-rc.1 HALL files stay in
 > [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/hall-board). You order at your own risk (see the [licence](LICENSE)).
@@ -428,7 +428,7 @@ Every board folder except `motherboard/` holds the order files (Gerber, BOM, pla
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md): what changed in this repository, and in which release.
 - **Test report:** [INC-HUB-TR-001](docs/INC-HUB-TR-001_r1.0_EN.pdf) (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.
 - **Motherboard:** [`motherboard/`](motherboard/): the schematic (PDF), the order files (Gerber, BOM, placement) and what to know before you order. Release candidate v1.0.0-rc.3. The documents and the 3D model of the earlier version are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard).
-- **Clickable parts lists:** one per ordered board, attached to [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1) (for the HALL Board v1.0.0-rc.2, to [release hall-board-v1.0.0-rc.2](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/hall-board-v1.0.0-rc.2)) and linked under each board above. Each zip holds one HTML page made by EasyEDA's soldering-assistant viewer. Open it in a browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop browser.
+- **Clickable parts lists:** one per board, attached to [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1) (for the HALL Board v1.0.0-rc.2, to [release hall-board-v1.0.0-rc.2](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/hall-board-v1.0.0-rc.2)) and linked under each board above. Each zip holds one HTML page made by EasyEDA's soldering-assistant viewer. Open it in a browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop browser.
 
 **Schematics, PCB layouts and parts lists** of the competition entry are also in the EasyEDA Spark project on OSHWLab. The editable EasyEDA project follows in a later update.
 
