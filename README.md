@@ -106,9 +106,9 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 
 ## Design Details: Modular Hardware (Designed in EasyEDA Pro)
 
-![Three views of the Inclusia Hub in a row, on white. Left: the black case without its back panel. Six green circuit cards stand upright on the Motherboard, next to a beige fan. Middle: the parts of the Hub float apart, with labels for seven boards: S31 Cards, P4 Cards, Audio OUT Card, Audio IN Card, HALL Board, Motherboard and Power Board. Around them are the front panel with the screen, the top cover, two side walls, the base plate and the back panel. Right: the closed case from behind, with four upright black antennas, twelve round silver audio sockets in two rows, and below them the network, USB-C, power and serial connectors.](images/inclusia-hub-case.jpg)
+![Three computer images made from the case's design files, not photographs: the open case with its boards and cards; an exploded view that names the front panel, the 8-inch screen, the base plate, the lid with two buttons, both side walls, the back panel and the Motherboard with cards; and the closed case from behind, with four antennas and two rows of round sockets.](images/inclusia-hub-case.jpg)
 
-*The Inclusia Hub, a computer image made from its design files, not a photograph: open from behind, exploded view, and closed from behind.*
+*The Inclusia Hub in the case set v1.0.0-rc.2 with the 8-inch screen, computer images made from its design files, not photographs: open with its boards and cards, exploded view, and closed from behind.*
 
 Every circuit board in the Hub is a custom EasyEDA Pro design. The boards sit in a compact CNC-machined aluminium case (**JLCCNC**) with an 8" front touch screen, lid buttons, and rear XLR, control and antenna connectors; the finned side wall is the Power Board's heatsink, the airflow is checked with CFD, and the internal brackets are 3D-printed (**JLC3DP**). At the centre, the **ESP32-P4 Motherboard** (8 layers) runs the live routing matrix and controls seven plug-in card slots. The whole Hub runs on microcontrollers rather than Linux processors, so a restart during a screening is short: on the bench a radio chip was back on air in under 2 s and the encoder in about 2–5 s.
 
@@ -174,7 +174,7 @@ The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim an
 - The relays switch control signals only (max. 30 V DC, 1 A, safety extra-low voltage); never connect 230 V mains
 - Designed to react to the fire alarm (an open contact is an alarm, after about 200 ms; it stays on until staff reset it): mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it
 - No processor and no software on the board: the Hub's main processor runs everything
-- Pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit), not with v1.0.0-rc.1; in the case it needs a new rear panel (enclosure update pending). What changed since v1.0.0-rc.1 is in the [changelog](hall-board/CHANGELOG.md)
+- Pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit), not with v1.0.0-rc.1; in the case it takes the back panel CASE-BP-DE9C-MP of the case set v1.0.0-rc.2 in [`enclosure/`](enclosure/). What changed since v1.0.0-rc.1 is in the [changelog](hall-board/CHANGELOG.md)
 
 **Documents:** [product brief](hall-board/docs/INC-HALL-PB_r3.0_EN.pdf), [datasheet](hall-board/docs/INC-HALL-DS_r3.0_EN.pdf), [design report](hall-board/docs/INC-HALL-AR_r3.0_EN.pdf), [test plan](hall-board/docs/INC-HALL-TP_r3.0_EN.pdf), [build guide](hall-board/docs/INC-HALL-BG_r3.0_EN.pdf), [schematic](hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_SCH.pdf) and [3D model](hall-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`hall-board/manufacturing/`](hall-board/manufacturing/).
 
@@ -309,7 +309,7 @@ The Motherboard is the main board of the Inclusia Hub and joins all the other bo
 - 3-port network switch: the network socket at the back, a second socket inside the box and the processor
 - USB-C service port at the back: a laptop reaches the processor's console and its USB port through a USB hub on the board
 - Fan controller with temperature sensors; a front-panel header; a plug for extra I²C sensors
-- Works with the HALL Board v1.0.0-rc.2. The case in this repository fits the v1.0.0-rc.1 boards only
+- Works with the HALL Board v1.0.0-rc.2. The case set v1.0.0-rc.2 in [`enclosure/`](enclosure/) fits it
 - Status: release candidate v1.0.0-rc.3
 
 **Files:** [schematic](motherboard/schematic/Inclusia_Motherboard_v1.0.0-rc.3_SCH.pdf), manufacturing files (Gerber, BOM, placement) in [`motherboard/manufacturing/`](motherboard/manufacturing/), [what to know before you order or fit parts](motherboard/README.md#before-you-order-or-fit-parts) and the [changelog](motherboard/CHANGELOG.md). The documents and the 3D model of the earlier Motherboard are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard) and describe that board only.
@@ -371,7 +371,7 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 
 ### How to Order
 
-> **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board and the P4 Card v1.0.0-rc.2, the Motherboard v1.0.0-rc.3),
+> **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board, the P4 Card and the case set v1.0.0-rc.2; the Motherboard v1.0.0-rc.3),
 > under development. For the Motherboard, first read
 > [what to know before you order or fit parts](motherboard/README.md#before-you-order-or-fit-parts). The HALL Board v1.0.0-rc.2
 > pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit); the v1.0.0-rc.1 HALL files stay in
@@ -401,10 +401,11 @@ The BOM and CPL files in each `manufacturing/jlcpcb/` folder hold the same data 
 format for every board: UTF-8 CSV with JLCPCB's column names. [`tools/make_jlcpcb_files.py`](tools/make_jlcpcb_files.py)
 writes them, and the automatic checks keep them in step with the order files.
 
-**Case, at JLCCNC and JLC3DP:** read [`enclosure/MANUFACTURING.md`](enclosure/MANUFACTURING.md) first; it asks you not to
-order the case parts yet. The machined parts take the STEP files in [`enclosure/step/`](enclosure/step/) and the drawings in
-[`enclosure/drawings/`](enclosure/drawings/) ([JLCCNC quote page](https://jlccnc.com/cnc-machining-quote)). The printed parts
-take the files in [`enclosure/print_files/`](enclosure/print_files/) ([JLC3DP quote page](https://jlc3dp.com/3d-printing-quote)).
+**Case, at JLCCNC and JLC3DP:** read [`enclosure/README.md`](enclosure/README.md) first: it lists the 18 parts of the
+case set v1.0.0-rc.2, their material and the back panel your HALL Board needs. Each part has its own folder in
+[`enclosure/parts/`](enclosure/parts/) with its STEP file, its drawing (PDF) and, for the printed parts, an STL file.
+Machined parts: [JLCCNC quote page](https://jlccnc.com/cnc-machining-quote); printed parts:
+[JLC3DP quote page](https://jlc3dp.com/3d-printing-quote).
 
 ---
 
@@ -430,7 +431,7 @@ Inclusia Hub is released so any festival, cinema club, school, or municipality c
 
 Every board folder except `motherboard/` holds the order files (Gerber, BOM, placement), the schematic, five documents (product brief, datasheet, design report, test plan, build guide) and the 3D model of the board. See [What each board folder holds](#what-each-board-folder-holds).
 
-- **Enclosure:** [`enclosure/`](enclosure/): the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development. It fits the v1.0.0-rc.1 boards; a back panel for the HALL Board v1.0.0-rc.2 is under development.
+- **Case:** [`enclosure/`](enclosure/): the case set v1.0.0-rc.2 for the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3, with the 8-inch screen. 18 parts, each in its own folder with its STEP file, drawing (PDF), STL file for the printed parts and description; the list of parts to buy, assembly notes, safety and mounting notes and pictures. Two back panels: one for the HALL Board v1.0.0-rc.2, one for v1.0.0-rc.1. Release candidate, under development. The earlier case (Rev O) for the Motherboard v1.0.0-rc.1, with its assembly guide, stays in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/enclosure).
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md): what changed in this repository, and in which release.
 - **Test report:** [INC-HUB-TR-001](docs/INC-HUB-TR-001_r1.0_EN.pdf) (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.
 - **Motherboard:** [`motherboard/`](motherboard/): the schematic (PDF), the order files (Gerber, BOM, placement) and what to know before you order. Release candidate v1.0.0-rc.3. The documents and the 3D model of the earlier version are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard).
