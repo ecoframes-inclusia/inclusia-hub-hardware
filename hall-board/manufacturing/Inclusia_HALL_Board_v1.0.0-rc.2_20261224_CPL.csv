@@ -1,4 +1,4 @@
-﻿Designator,Mid X,Mid Y,Layer,Rotation
+Designator,Mid X,Mid Y,Layer,Rotation
 C601,129.75mm,102.5mm,Top,270
 C602,88.75mm,73mm,Top,0
 C603,86mm,73mm,Top,90
@@ -25,7 +25,7 @@ D641,106.61mm,107.75mm,Top,180
 D670,90mm,103.4mm,Top,0
 D680,73.4mm,100.9mm,Top,0
 J601,68.5mm,80.95mm,Top,0
-J602,101mm,116.26mm,Top,180
+J602,103mm,116.26mm,Top,180
 J603,129mm,112mm,Top,180
 J604,73.5mm,112mm,Top,180
 JP630,109.75mm,103mm,Top,0

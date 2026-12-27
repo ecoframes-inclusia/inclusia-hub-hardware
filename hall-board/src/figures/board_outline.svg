@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875 580" width="875" height="580" font-family="Noto Sans, Arial, sans-serif" font-size="10">
 <title>HALL Board v1.0.0-rc.2 outline, mounting holes and connector positions</title>
 <rect x="0" y="0" width="875" height="580" fill="#ffffff"/>
-<polygon points="90.0,502.2 90.0,94.2 274.0,94.2 274.0,48.0 530.0,48.0 530.0,94.2 725.2,94.2 725.2,502.2 90.0,502.2" fill="#e3f1df" stroke="#2e6b2e" stroke-width="1.5"/>
+<polygon points="90.0,502.2 90.0,94.2 274.0,94.2 274.0,48.0 546.0,48.0 546.0,94.2 725.2,94.2 725.2,502.2 90.0,502.2" fill="#e3f1df" stroke="#2e6b2e" stroke-width="1.5"/>
 <polygon points="152.0,324.6 152.0,316.6 212.0,316.6 212.0,324.6 152.0,324.6" fill="#ffffff" stroke="#2e6b2e" stroke-width="1"/>
 <polygon points="152.0,287.9 152.0,279.9 212.0,279.9 212.0,287.9 152.0,287.9" fill="#ffffff" stroke="#2e6b2e" stroke-width="1"/>
 <polygon points="238.0,466.2 238.0,362.2 246.0,362.2 246.0,466.2 238.0,466.2" fill="#ffffff" stroke="#2e6b2e" stroke-width="1"/>
@@ -13,14 +13,14 @@
 <text x="144.0" y="242.2" font-size="9">Ø2.7 (67.0, 102.0)</text>
 <circle cx="586.0" cy="250.2" r="10.8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
 <text x="572.0" y="254.2" font-size="9" text-anchor="end">Ø2.7 (124.0, 100.5)</text>
-<circle cx="502.0" cy="124.2" r="13.0" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
-<circle cx="302.0" cy="124.2" r="13.0" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+<circle cx="518.0" cy="124.2" r="13.0" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
+<circle cx="318.0" cy="124.2" r="13.0" fill="#ffffff" stroke="#1f4e79" stroke-width="1"/>
 <rect x="138.0" y="402.6" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
 <text x="149.0" y="399.6" fill="#1f4e79" text-anchor="start">J601 DMX</text>
 <rect x="238.0" y="410.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
 <text x="249.0" y="430.2" fill="#1f4e79" text-anchor="start">U602 isolator</text>
-<rect x="398.0" y="120.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
-<text x="402.0" y="148.2" fill="#1f4e79" text-anchor="middle">J602 DE-9 RS-232</text>
+<rect x="414.0" y="120.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="418.0" y="148.2" fill="#1f4e79" text-anchor="middle">J602 DE-9 RS-232</text>
 <rect x="622.0" y="154.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
 <text x="633.0" y="151.2" fill="#1f4e79" text-anchor="start">J603 inputs</text>
 <rect x="178.0" y="154.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
@@ -29,8 +29,8 @@
 <text x="353.0" y="176.0" fill="#1f4e79" text-anchor="start">K670</text>
 <rect x="214.0" y="202.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
 <text x="225.0" y="199.2" fill="#1f4e79" text-anchor="start">K680</text>
-<rect x="486.0" y="458.2" width="8" height="8" fill="none" stroke="#8a5a00" stroke-width="1.2" stroke-dasharray="3,2"/>
-<text x="490.0" y="452.2" fill="#8a5a00" text-anchor="middle">J611 (underside) to MB J610</text>
+<rect x="486.0" y="458.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
+<text x="490.0" y="452.2" fill="#1f4e79" text-anchor="middle">J611 (underside) to MB J610</text>
 <rect x="670.0" y="258.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
 <text x="681.0" y="255.2" fill="#1f4e79" text-anchor="start">U601 0x76</text>
 <rect x="638.0" y="394.2" width="8" height="8" fill="none" stroke="#1f4e79" stroke-width="1.2"/>
@@ -43,7 +43,7 @@
 <text x="58.0" y="275.1" transform="rotate(-90 58.0 275.1)" text-anchor="middle">56.78 mm overall (y 69.0–125.78)</text>
 <line x1="749.2" y1="502.2" x2="749.2" y2="94.2" stroke="#1a1a1a"/>
 <text x="765.2" y="298.2" transform="rotate(-90 765.2 298.2)" text-anchor="middle">51.0 mm (y 69.0–120.0)</text>
-<text x="402.0" y="40.0" text-anchor="middle" font-size="9">DE-9 tab 32.0 mm (x 85.0–117.0), 5.78 mm deep</text>
+<text x="410.0" y="40.0" text-anchor="middle" font-size="9">DE-9 tab 34.0 mm (x 85.0–119.0), 5.78 mm deep</text>
 <text x="30" y="18" font-weight="bold">Top view, motherboard coordinates in mm. Rear panel side at the top (y 120–125.78).</text>
 <text x="30" y="554">Blue: top-side parts (centre points from the pick-and-place). Dashed brown: J611 on the underside.</text>
 <text x="30" y="568">White shapes: holes and milled cut-outs; blue circles: the two DE-9 board-lock holes (plated).</text>

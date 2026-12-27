@@ -166,7 +166,7 @@ The Power Board gives every board in the Inclusia Hub clean, protected power. If
 
 The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim and raise the house lights with the film and talk to the projector. It also lets the Hub react to the venue's fire alarm, so that everyone in the hall is told at once, including people listening on headphones and Deaf and hard-of-hearing people.
 
-- Board: 79.4 × 51.0 mm plus a 32 mm wide DE-9 tab at the rear edge (79.4 × 56.78 mm overall), **4 layers**, 67 parts assembled on the top side (**JLCPCB PCBA**, Economic assembly); the 2 × 8 socket on the underside is fitted by hand. It sits 11.04 mm above the Motherboard and joins it through that socket
+- Board: 79.4 × 51.0 mm plus a 34 mm wide DE-9 tab at the rear edge (79.4 × 56.78 mm overall), **4 layers**, 67 parts assembled on the top side (**JLCPCB PCBA**, Economic assembly); the 2 × 8 socket on the underside is fitted by hand. It sits 11.04 mm above the Motherboard and joins it through that socket
 - No power entry on the board: it takes 5 V, 3.3 V and 12 V from the Motherboard v1.0.0-rc.2 (under development) through the 2 × 8 socket. The Hub's power input (DC barrel jack, USB-C Power Delivery, eFuse) is on the Motherboard v1.0.0-rc.2
 - DMX512 isolation: the isolator chip is rated 5 kVrms for one minute; the rating belongs to the chip, not to the board
 - RS-232: DE-9 male socket on the board (DTE), not isolated
@@ -174,17 +174,17 @@ The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim an
 - The relays switch control signals only (max. 30 V DC, 1 A, safety extra-low voltage); never connect 230 V mains
 - Designed to react to the fire alarm (an open contact is an alarm, after about 200 ms; it stays on until staff reset it): mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it
 - No processor and no software on the board: the Hub's main processor runs everything
-- Works only with the Motherboard v1.0.0-rc.2 (under development); in the case it needs a new rear panel (enclosure update pending). What changed since v1.0.0-rc.1 is in the [changelog](hall-board/CHANGELOG.md)
+- Works only with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (under development); in the case it needs a new rear panel (enclosure update pending). What changed since v1.0.0-rc.1 is in the [changelog](hall-board/CHANGELOG.md)
 
-**Documents:** [product brief](hall-board/docs/INC-HALL-PB_r2.0_EN.pdf), [datasheet](hall-board/docs/INC-HALL-DS_r2.0_EN.pdf), [design report](hall-board/docs/INC-HALL-AR_r2.0_EN.pdf), [test plan](hall-board/docs/INC-HALL-TP_r2.0_EN.pdf), [build guide](hall-board/docs/INC-HALL-BG_r2.0_EN.pdf), [schematic](hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.2_SCH.pdf) and [3D model](hall-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`hall-board/manufacturing/`](hall-board/manufacturing/).
+**Documents:** [product brief](hall-board/docs/INC-HALL-PB_r3.0_EN.pdf), [datasheet](hall-board/docs/INC-HALL-DS_r3.0_EN.pdf), [design report](hall-board/docs/INC-HALL-AR_r3.0_EN.pdf), [test plan](hall-board/docs/INC-HALL-TP_r3.0_EN.pdf), [build guide](hall-board/docs/INC-HALL-BG_r3.0_EN.pdf), [schematic](hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_SCH.pdf) and [3D model](hall-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`hall-board/manufacturing/`](hall-board/manufacturing/).
 
-**Clickable parts list:** [Inclusia_HALL_Board_v1.0.0-rc.2_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/hall-board-v1.0.0-rc.2/Inclusia_HALL_Board_v1.0.0-rc.2_iBOM.html.zip) (23.6 MB, attached to release hall-board-v1.0.0-rc.2): unzip it and open the page in a desktop browser to find each part on the board.
+**Clickable parts list:** [Inclusia_HALL_Board_v1.0.0-rc.2_20261224_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/hall-board-v1.0.0-rc.2/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_iBOM.html.zip) (23.6 MB, attached to release hall-board-v1.0.0-rc.2): unzip it and open the page in a desktop browser to find each part on the board.
 
 **Version v1.0.0-rc.1:** its files, and its clickable parts list, stay in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1).
 
 ![Four labelled views of the HALL Board v1.0.0-rc.2, a green circuit board 79.4 by 56.78 millimetres, on white: the top side with the DMX512 output and the RS-232 DE-9 socket, the rear edge with the contact inputs, the DE-9 and the relay contacts, the board from the front with its two white relays, and the underside with the 2 x 8 socket to the motherboard.](images/hall-board.jpg)
 
-*HALL Board v1.0.0-rc.2, a computer image made from its order files, not a photograph. The contact inputs work alongside the venue's own fire safety and never replace it.*
+*HALL Board v1.0.0-rc.2 (layout of 24 Dec 2026), a computer image made from its order files, not a photograph. The contact inputs work alongside the venue's own fire safety and never replace it.*
 
 ### S31 Card v1.0.0-rc.1
 
@@ -362,7 +362,7 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 
 > **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2),
 > under development and not yet delivered. The Motherboard's order files are still to come. The HALL Board v1.0.0-rc.2
-> works only with the Motherboard v1.0.0-rc.2 (under development); the v1.0.0-rc.1 HALL files stay in
+> works only with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (under development); the v1.0.0-rc.1 HALL files stay in
 > [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/hall-board). You order at your own risk (see the [licence](LICENSE)).
 
 **Boards, at JLCPCB (PCB and assembly):**
@@ -375,7 +375,7 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 | Board | Gerber | Parts list (BOM) | Placement (CPL) |
 |---|---|---|---|
 | Power Board | [Gerber](power-board/manufacturing/Inclusia_Power_Board_v1.0.0-rc.1_GERBER.zip) | [BOM](power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-CPL.csv) |
-| HALL Board v1.0.0-rc.2 | [Gerber](hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.2_GERBER.zip) | [BOM](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_JLCPCB-BOM.csv) | [CPL](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_JLCPCB-CPL.csv) |
+| HALL Board v1.0.0-rc.2 | [Gerber](hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_GERBER.zip) | [BOM](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_JLCPCB-BOM.csv) | [CPL](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_JLCPCB-CPL.csv) |
 | S31 Card | [Gerber](s31-card/manufacturing/Inclusia_S31_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
 | P4 Card | [Gerber](p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
 | Audio IN Card | [Gerber](audio-in-card/manufacturing/Inclusia_Audio_IN_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |

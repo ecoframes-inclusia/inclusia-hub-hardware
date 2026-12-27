@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8">
-<title>INC-HALL-TP rev 2.0: Inclusia Hub HALL Board v1.0.0-rc.2 - Bring-up and Test Plan</title>
+<title>INC-HALL-TP rev 3.0: Inclusia Hub HALL Board v1.0.0-rc.2 - Bring-up and Test Plan</title>
 <meta name="author" content="HALL Board documentation session (AI-assisted, Claude Opus 5.5)">
 <style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
    Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
@@ -13,7 +13,7 @@
 @page {
   size: A4;
   margin: 18mm 15mm 17mm 17mm;
-  @top-left { content: "INC-HALL-TP rev 2.0"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-left { content: "INC-HALL-TP rev 3.0"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
   @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
   @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
@@ -142,10 +142,10 @@ table code { font-size: 1em; }
   <table class="idblock"><caption class="visually-hidden">Document identification</caption>
    <tbody>
     <tr><th scope="row">Document ID</th><td>INC-HALL-TP</td></tr>
-    <tr><th scope="row">Revision</th><td>2.0</td></tr>
+    <tr><th scope="row">Revision</th><td>3.0</td></tr>
     <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
-    <tr><th scope="row">Applies to</th><td>HALL Board v1.0.0-rc.2 (design of 21 Dec 2026; not yet ordered)</td></tr>
-    <tr><th scope="row">Date</th><td>2026-12-21</td></tr>
+    <tr><th scope="row">Applies to</th><td>HALL Board v1.0.0-rc.2 (layout of 24 Dec 2026, Gerber sha256 d07187e4…; not yet ordered)</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-27</td></tr>
     <tr><th scope="row">Language</th><td>English</td></tr>
    </tbody></table>
   <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
@@ -156,24 +156,24 @@ table code { font-size: 1em; }
 <h2 class="unnum">Document control</h2>
 <table class="kv"><caption>Document information</caption><tbody>
  <tr><th scope="row">Title</th><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Bring-up and Test Plan</td></tr>
- <tr><th scope="row">Document ID and revision</th><td>INC-HALL-TP rev 2.0</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-HALL-TP rev 3.0</td></tr>
  <tr><th scope="row">Document type</th><td>Test plan</td></tr>
  <tr><th scope="row">Status</th><td>Preliminary</td></tr>
- <tr><th scope="row">Board and version</th><td>HALL Board v1.0.0-rc.2 (design of 21 Dec 2026; not yet ordered)</td></tr>
- <tr><th scope="row">Date of issue</th><td>2026-12-21</td></tr>
+ <tr><th scope="row">Board and version</th><td>HALL Board v1.0.0-rc.2 (layout of 24 Dec 2026, Gerber sha256 d07187e4…; not yet ordered)</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-27</td></tr>
  <tr><th scope="row">Authors (creator)</th><td>HALL Board documentation session (AI-assisted, Claude Opus 5.5)</td></tr>
- <tr><th scope="row">Reviewers</th><td>Revision 2.0 (rc.2): not yet reviewed (OPEN), Revisions 1.0–1.9 (rc.1): Hardware inspector session (bench bring-up guide of 11 Dec 2026); independent review by a separate Claude session, 13 Dec 2026 (REVIEW_r1.1.md); Google Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026 (REVIEW_r1.2.md)</td></tr>
- <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (approved 2026-12-21)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>rc.2 text: independent review by a separate Claude session, 23 Dec 2026 (REVIEW_r2.0.md, 42 findings); fixes in revision 2.1, Revisions 1.0–1.9 (rc.1): Hardware inspector session (bench bring-up guide of 11 Dec 2026); independent review by a separate Claude session, 13 Dec 2026 (REVIEW_r1.1.md); Google Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026 (REVIEW_r1.2.md)</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (revision 3.0 approved 2026-12-27; revision 2.1 approved 2026-12-24; revision 2.0 approved 2026-12-21)</td></tr>
  <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
  <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
- <tr><th scope="row">Source location</th><td>OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “HALL Board v1.0.0-rc.2”, https://oshwlab.com/info765/project_vvfmarmk (rc.1: board “HALL Board v1.0.0-rc.1” in the same project)</td></tr>
+ <tr><th scope="row">Source location</th><td>GitHub release hall-board-v1.0.0-rc.2 of https://github.com/ecoframes-inclusia/inclusia-hub-hardware (folder hall-board). The OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk, holds the board “HALL Board v1.0.0-rc.2” and follows when its page is published (OPEN). rc.1: release v1.0.0-rc.1 of the same repository</td></tr>
  <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
 </tbody></table>
 <table class="revs"><caption>Revision history</caption>
 <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
-<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review (Claude, 49 findings), fixes applied: 12 V limit on every input until the Power Board rework, stage 0/2 expected values for the barrel sense divider and the GND_IN2 link, J611/J610 continuity before power, jumper-swap and bench-supply steps, gate set-ups</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-13</td><td>Preliminary</td><td>Gemini 4 Neon + Gemini 4 Carbon review, fixes applied: wider safety list, USB-C exception to the bench-supply rule, stage 3 current limit, input 2 in EXT mode, relay contact check after the unbaked reflow, stage 8 prerequisite, T-PD-START probe points in two captures, gate list aligned with INC-HALL-AR, complete measurement log</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-14</td><td>Preliminary</td><td>Names aligned to the Inclusia naming standard 2026-12-14 (former names: HALL board, HALL Hall-control board, HALL mezzanine; EasyEDA documents HALL_mezzanine, HALL_PCB, sheets H1_HALL, H2_INPUTS; files as published in r1.2: SCH_HALL_mezzanine_2026-12-13.pdf, 3D_HALL_PCB_2026-12-13.step; the HALL design master inside the motherboard design project keeps these former names until its rename, so the published schematic comes from INC-HALL-SCH in the public project); stage 0 step 7 (Phoenix plug seating, continuity under tug, edge face) and a rear-panel plug check before stage 8</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: naming corrections after r1.3 (former names: see 1.3): this document states its own revision correctly; printed-mark sentence in INC-HALL-DS and INC-HALL-BG; Power Board and HALL Board written as official names; official titles in the citation and the related documents; company name EcoFrames non-profit organisation. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-15</td><td>Preliminary</td><td>r1.5: Power Board 12 V limit: wording aligned with INC-PWR-TP; withdrawn before release, because the parts change was not yet proven</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-15</td><td>Preliminary</td><td>r1.6: Power Board 12 V limit: it ends when C139 and C140 are confirmed as the 50 V parts in the parts list sent with the order, or replaced. The parts list shows the 50 V parts (checked on 15 Dec 2026); the check on delivery stays. The limit itself is unchanged. INC-PWR-TP carries this step (revision 1.4 of this document said it did not)</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.7</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.8</td><td>2026-12-17</td><td>Preliminary</td><td>Related documents at their new revisions</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.9</td><td>2026-12-18</td><td>Preliminary</td><td>Related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>2.0</td><td>2026-12-21</td><td>Preliminary</td><td>Rewritten for v1.0.0-rc.2 (revision 1.9 stays valid for the rc.1 boards). Removed with the power input: USB-C PD, barrel, eFuse and barrel-flag tests, TP609–TP613, the Power Board leads, gates T-PD-*, G-CAPMIS and the Power Board 12 V limit. New: power from the Motherboard v1.0.0-rc.2 or from bench supplies through J611; owner-fitted J611 check; TX2-5V relays with a warm pick-up test at 4.5 V (gate G-RELAY-HOT); RS-232 loop-back on the on-board DE-9; U601 spare pins and Port 1 = 0xFF; the four extra checks (diode test at D630/D640, drain voltage of Q670/Q680 at release, resistor and coil values)</td><td>HALL Board documentation session</td><td>–</td></tr></tbody></table>
-<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-HALL-TP</td><td>Inclusia Hub HALL Board v1.0.0-rc.1 - Bring-up and Test Plan (for the rc.1 boards)</td><td>1.9</td></tr><tr><td>INC-HALL-DS</td><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet</td><td>2.0</td></tr><tr><td>INC-HALL-AR</td><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Design Analysis and Verification Report</td><td>2.0</td></tr><tr><td>CHANGELOG-HALL-rc.2</td><td>Inclusia Hub HALL Board: changes from v1.0.0-rc.1 to v1.0.0-rc.2</td><td>2026-12-21</td></tr><tr><td>OPEN</td><td>Motherboard v1.0.0-rc.2 bring-up and test plan</td><td>OPEN</td></tr></tbody></table>
-</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-tp-intro"><span class="tnum">1</span> <span class="ttext">Introduction</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-1"><span class="tnum">1.1</span> <span class="ttext">What changed from rc.1</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-2"><span class="tnum">1.2</span> <span class="ttext">Scope and objectives</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-3"><span class="tnum">1.3</span> <span class="ttext">Order of work</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-4"><span class="tnum">1.4</span> <span class="ttext">Rules for every stage</span><span class="tpage">6</span></a></li><li class="toc1"><a href="#sec-tp-equipment"><span class="tnum">2</span> <span class="ttext">Equipment</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-2-1"><span class="tnum">2.1</span> <span class="ttext">Test points</span><span class="tpage">7</span></a></li><li class="toc1"><a href="#sec-tp-safety"><span class="tnum">3</span> <span class="ttext">Safety during tests</span><span class="tpage">8</span></a></li><li class="toc1"><a href="#sec-tp-stages"><span class="tnum">4</span> <span class="ttext">Bring-up stages</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-4-1"><span class="tnum">4.1</span> <span class="ttext">Stage 0: unpowered checks</span><span class="tpage">9</span></a></li><li class="toc2"><a href="#sec-4-2"><span class="tnum">4.2</span> <span class="ttext">Stage 1: first power, HALL Board alone on bench supplies</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-4-3"><span class="tnum">4.3</span> <span class="ttext">Stage 2: on the Motherboard v1.0.0-rc.2, logic and I²C</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-4-4"><span class="tnum">4.4</span> <span class="ttext">Stage 3: relays (TX2-5V)</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-4-5"><span class="tnum">4.5</span> <span class="ttext">Stage 4: contact inputs</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-4-6"><span class="tnum">4.6</span> <span class="ttext">Stage 5: RS-232 on the DE-9 (J602)</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-4-7"><span class="tnum">4.7</span> <span class="ttext">Stage 6: DMX512</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-4-8"><span class="tnum">4.8</span> <span class="ttext">Stage 7: relay pick-up when warm (gate G-RELAY-HOT)</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-4-9"><span class="tnum">4.9</span> <span class="ttext">Stage 8: complete box</span><span class="tpage">15</span></a></li><li class="toc1"><a href="#sec-tp-gates"><span class="tnum">5</span> <span class="ttext">Bench gates</span><span class="tpage">17</span></a></li><li class="toc2"><a href="#sec-5-1"><span class="tnum">5.1</span> <span class="ttext">Review checks (planned)</span><span class="tpage">17</span></a></li><li class="toc1"><a href="#sec-tp-record"><span class="tnum">6</span> <span class="ttext">Record per board and pass decision</span><span class="tpage">18</span></a></li><li class="toc1"><a href="#sec-tp-diffs"><span class="tnum">7</span> <span class="ttext">Differences from revision 1.9 (rc.1)</span><span class="tpage">19</span></a></li><li class="toc1"><a href="#u-annex-a-blank-log"><span class="tnum"></span> <span class="ttext">Annex A: Blank log</span><span class="tpage">20</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">22</span></a></li></ol></nav>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review (Claude, 49 findings), fixes applied: 12 V limit on every input until the Power Board rework, stage 0/2 expected values for the barrel sense divider and the GND_IN2 link, J611/J610 continuity before power, jumper-swap and bench-supply steps, gate set-ups</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-13</td><td>Preliminary</td><td>Gemini 4 Neon + Gemini 4 Carbon review, fixes applied: wider safety list, USB-C exception to the bench-supply rule, stage 3 current limit, input 2 in EXT mode, relay contact check after the unbaked reflow, stage 8 prerequisite, T-PD-START probe points in two captures, gate list aligned with INC-HALL-AR, complete measurement log</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-14</td><td>Preliminary</td><td>Names aligned to the Inclusia naming standard 2026-12-14 (former names: HALL board, HALL Hall-control board, HALL mezzanine; EasyEDA documents HALL_mezzanine, HALL_PCB, sheets H1_HALL, H2_INPUTS; files as published in r1.2: SCH_HALL_mezzanine_2026-12-13.pdf, 3D_HALL_PCB_2026-12-13.step; the HALL design master inside the motherboard design project keeps these former names until its rename, so the published schematic comes from INC-HALL-SCH in the public project); stage 0 step 7 (Phoenix plug seating, continuity under tug, edge face) and a rear-panel plug check before stage 8</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: naming corrections after r1.3 (former names: see 1.3): this document states its own revision correctly; printed-mark sentence in INC-HALL-DS and INC-HALL-BG; Power Board and HALL Board written as official names; official titles in the citation and the related documents; company name EcoFrames non-profit organisation. No technical change</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-15</td><td>Preliminary</td><td>r1.5: Power Board 12 V limit: wording aligned with INC-PWR-TP; withdrawn before release, because the parts change was not yet proven</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-15</td><td>Preliminary</td><td>r1.6: Power Board 12 V limit: it ends when C139 and C140 are confirmed as the 50 V parts in the parts list sent with the order, or replaced. The parts list shows the 50 V parts (checked on 15 Dec 2026); the check on delivery stays. The limit itself is unchanged. INC-PWR-TP carries this step (revision 1.4 of this document said it did not)</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.7</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.8</td><td>2026-12-17</td><td>Preliminary</td><td>Related documents at their new revisions</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.9</td><td>2026-12-18</td><td>Preliminary</td><td>Related documents at their new revisions; wording of the status and of open checks</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>2.0</td><td>2026-12-21</td><td>Preliminary</td><td>Rewritten for v1.0.0-rc.2 (revision 1.9 stays valid for the rc.1 boards). Removed with the power input: USB-C PD, barrel, eFuse and barrel-flag tests, TP609–TP613, the Power Board leads, gates T-PD-*, G-CAPMIS and the Power Board 12 V limit. New: power from the Motherboard v1.0.0-rc.2 or from bench supplies through J611; owner-fitted J611 check; TX2-5V relays with a warm pick-up test at 4.5 V (gate G-RELAY-HOT); RS-232 loop-back on the on-board DE-9; U601 spare pins and Port 1 = 0xFF; the four extra checks (diode test at D630/D640, drain voltage of Q670/Q680 at release, resistor and coil values)</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>2.1</td><td>2026-12-24</td><td>Preliminary</td><td>Fixes from the independent review of revision 2.0 (REVIEW_r2.0.md, 23 Dec 2026): R-ALARM pass without a time figure; stage 7 numbering (7.6 repeats 7.1–7.5 for K680, including the 4.60 V soak); new step 1.7 switches each relay once on the bench before stage 2 (D670/D680 polarity); citations of INC-HALL-DS r2.1 (limitation 11); expected VISO 4.75–5.25 V from the CA-IS3092VW datasheet; stage 3.4 expected 5.8–5.9 V and limit PORT7 + 1.2 V; direct coil-resistance reading in stage 7.2; contact resistance at most 0.2 Ω with nulled leads; J611 fitting as in INC-HALL-BG; opto margin at 5 V from the LTV-357T-C datasheet; USB-A plugs of the Motherboard rc.2 in stage 8 and G-PANEL; the DE-9 tails as the exception to the 2.5 mm lead length; Motherboard sockets of 24 Dec (6.9 mm high): polyimide tape on J1906/J1907 before the HALL Board goes on, DE-9 pins and board locks not cut; related documents at revision 2.1. No change to the board</td><td>HALL Board documentation session</td><td>–</td></tr><tr><td>3.0</td><td>2026-12-27</td><td>Preliminary</td><td>Layout of 24 Dec 2026 (owner decisions of 24 Dec 2026): J602 moved to x 103.00, centred between the terminal blocks, DE-9 tab x 85-119; shell and board locks on their own nets CHASSIS_DE9_A and CHASSIS_DE9_B, joined by the shell and the case (screw posts hold the rear plate); revision strap U601 P17 = 1; Motherboard v1.0.0-rc.2 socket positions; file names and hashes of the new export; 27 Dec 2026: also designed for the Motherboard v1.0.0-rc.3 (checked on the design files of both boards); 5 V supply named PORT7, as on the Motherboard; circuit unchanged; schematic PDF of 27 Dec 2026 (4 pages)</td><td>HALL Board documentation session</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-HALL-TP</td><td>Inclusia Hub HALL Board v1.0.0-rc.1 - Bring-up and Test Plan (for the rc.1 boards)</td><td>1.9</td></tr><tr><td>INC-HALL-DS</td><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet</td><td>3.0</td></tr><tr><td>INC-HALL-AR</td><td>Inclusia Hub HALL Board v1.0.0-rc.2 - Design Analysis and Verification Report</td><td>3.0</td></tr><tr><td>CHANGELOG-HALL-rc.2</td><td>Inclusia Hub HALL Board: changes from v1.0.0-rc.1 to v1.0.0-rc.2</td><td>2026-12-21</td></tr><tr><td>OPEN</td><td>Motherboard v1.0.0-rc.2 bring-up and test plan</td><td>OPEN</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-tp-intro"><span class="tnum">1</span> <span class="ttext">Introduction</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-1"><span class="tnum">1.1</span> <span class="ttext">What changed from rc.1</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-2"><span class="tnum">1.2</span> <span class="ttext">Scope and objectives</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-3"><span class="tnum">1.3</span> <span class="ttext">Order of work</span><span class="tpage">6</span></a></li><li class="toc2"><a href="#sec-1-4"><span class="tnum">1.4</span> <span class="ttext">Rules for every stage</span><span class="tpage">7</span></a></li><li class="toc1"><a href="#sec-tp-equipment"><span class="tnum">2</span> <span class="ttext">Equipment</span><span class="tpage">8</span></a></li><li class="toc2"><a href="#sec-2-1"><span class="tnum">2.1</span> <span class="ttext">Test points</span><span class="tpage">8</span></a></li><li class="toc1"><a href="#sec-tp-safety"><span class="tnum">3</span> <span class="ttext">Safety during tests</span><span class="tpage">9</span></a></li><li class="toc1"><a href="#sec-tp-stages"><span class="tnum">4</span> <span class="ttext">Bring-up stages</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-4-1"><span class="tnum">4.1</span> <span class="ttext">Stage 0: unpowered checks</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-4-2"><span class="tnum">4.2</span> <span class="ttext">Stage 1: first power, HALL Board alone on bench supplies</span><span class="tpage">12</span></a></li><li class="toc2"><a href="#sec-4-3"><span class="tnum">4.3</span> <span class="ttext">Stage 2: on the Motherboard v1.0.0-rc.2, logic and I²C</span><span class="tpage">13</span></a></li><li class="toc2"><a href="#sec-4-4"><span class="tnum">4.4</span> <span class="ttext">Stage 3: relays (TX2-5V)</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-4-5"><span class="tnum">4.5</span> <span class="ttext">Stage 4: contact inputs</span><span class="tpage">14</span></a></li><li class="toc2"><a href="#sec-4-6"><span class="tnum">4.6</span> <span class="ttext">Stage 5: RS-232 on the DE-9 (J602)</span><span class="tpage">15</span></a></li><li class="toc2"><a href="#sec-4-7"><span class="tnum">4.7</span> <span class="ttext">Stage 6: DMX512</span><span class="tpage">16</span></a></li><li class="toc2"><a href="#sec-4-8"><span class="tnum">4.8</span> <span class="ttext">Stage 7: relay pick-up when warm (gate G-RELAY-HOT)</span><span class="tpage">16</span></a></li><li class="toc2"><a href="#sec-4-9"><span class="tnum">4.9</span> <span class="ttext">Stage 8: complete box</span><span class="tpage">17</span></a></li><li class="toc1"><a href="#sec-tp-gates"><span class="tnum">5</span> <span class="ttext">Bench gates</span><span class="tpage">19</span></a></li><li class="toc2"><a href="#sec-5-1"><span class="tnum">5.1</span> <span class="ttext">Review checks (planned)</span><span class="tpage">19</span></a></li><li class="toc1"><a href="#sec-tp-record"><span class="tnum">6</span> <span class="ttext">Record per board and pass decision</span><span class="tpage">20</span></a></li><li class="toc1"><a href="#sec-tp-diffs"><span class="tnum">7</span> <span class="ttext">Differences from revision 1.9 (rc.1)</span><span class="tpage">21</span></a></li><li class="toc1"><a href="#u-annex-a-blank-log"><span class="tnum"></span> <span class="ttext">Annex A: Blank log</span><span class="tpage">22</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">24</span></a></li></ol></nav>
 <main>
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
 SPDX-License-Identifier: CC-BY-SA-4.0 -->
@@ -189,8 +189,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tbody>
 <tr>
 <td><strong>v1.0.0-rc.2</strong> (this document)</td>
-<td><strong>Motherboard v1.0.0-rc.2</strong> (under development, first boards expected early 2027)</td>
-<td>on the Motherboard v1.0.0-rc.2; the HALL Board has none</td>
+<td><strong>Motherboard v1.0.0-rc.2 and v1.0.0-rc.3</strong> (under development; rc.2 was ordered on 27 December 2026, rc.3 is for review and not ordered)</td>
+<td>on the Motherboard; the HALL Board has none</td>
 </tr>
 <tr>
 <td>v1.0.0-rc.1</td>
@@ -206,13 +206,13 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <aside class="callout important" role="note"><p><strong class="cw">Important:</strong> <strong>No readings exist yet, and rc.2 is not yet ordered.</strong> Every “expected” value in this plan is a prediction: <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-D" title="datasheet">[D]</span> datasheet or design document, or <span class="vs vs-T" title="target">[T]</span> target. OPEN marks a value that no source in this document set gives. Results go into a separate test report (<span class="id">INC-HALL-TR-002</span>), never into this plan.</p>
 </aside>
 <h3 id="sec-1-1"><span class="secno">1.1</span> What changed from rc.1</h3>
-<p>rc.2 has no power input. The barrel jack, the <span class="id">USB-C</span> Power Delivery sink, the eFuse and the barrel flag moved to the Motherboard v1.0.0-rc.2, and the Power Board leads now go to the motherboard. <strong>rc.2 only works with the Motherboard v1.0.0-rc.2</strong> [D, CHANGELOG rc.2]. The HALL Board takes 5 V, 3.3 V and 12 V from the motherboard through J611, as rc.1 did. Other changes that this plan tests: through-hole Panasonic <span class="id">TX2-5V</span> relays (5 V coil, no dropping resistor), a <span class="id">DE-9</span> male connector on the board, freed spare pins on the expander U601, and J611 fitted by the owner, not by JLC. <a href="#sec-tp-diffs">section 7</a> lists every change against revision 1.9.</p>
+<p>rc.2 has no power input. The barrel jack, the <span class="id">USB-C</span> Power Delivery sink, the eFuse and the barrel flag moved to the Motherboard v1.0.0-rc.2, and the Power Board leads now go to the motherboard. <strong>rc.2 is designed only for the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3</strong> [D, CHANGELOG rc.2; <span class="id">HALL-RC3-PAIR</span>]. The HALL Board takes 5 V, 3.3 V and 12 V from the motherboard through J611, as rc.1 did. Other changes that this plan tests: through-hole Panasonic <span class="id">TX2-5V</span> relays (5 V coil, no dropping resistor), a <span class="id">DE-9</span> male connector on the board, freed spare pins on the expander U601, and J611 fitted by the owner, not by JLC. <a href="#sec-tp-diffs">section 7</a> lists every change against revision 1.9.</p>
 <h3 id="sec-1-2"><span class="secno">1.2</span> Scope and objectives</h3>
 <p>This plan covers the first two assembled boards of v1.0.0-rc.2 (JLC Economic assembly, top side only, 67 fitted parts; J611 and the six jumper shunts are fitted by the owner) [D, CHANGELOG rc.2; BOM check copy]. It answers three questions:</p>
 <ol>
 <li>Is J611 fitted square, so that the HALL Board sits flat on the Motherboard v1.0.0-rc.2 (gate <span class="id">G-J611</span>)?</li>
 <li>Does each board work as designed (stages 0–7)?</li>
-<li>Do the <span class="id">TX2-5V</span> relays still pull in at 4.5 V when warm (gate <span class="id">G-RELAY-HOT</span>)?</li>
+<li>Do the <span class="id">TX2-5V</span> relays still pull in at 4.50 V when warm, and at 4.60 V after a 1 h hot soak (gate <span class="id">G-RELAY-HOT</span>)?</li>
 </ol>
 <p>The plan keeps the unchanged parts of revision 1.9 (contact inputs, DMX512, I²C) and adds the checks named for rc.2 in the change list (section 6, “4 extra checks”), the copy record and the supervisor's rulings of 21 Dec 2026.</p>
 <h3 id="sec-1-3"><span class="secno">1.3</span> Order of work</h3>
@@ -241,11 +241,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tbody>
 <tr>
 <td>Bench supplies</td>
-<td>Three current-limited outputs: 3.3 V (V3V3), 0–6 V adjustable in 10 mV steps (P1_MB, for stage 7), 12 V (PORT9). Set no output above 12 V; set the P1_MB output never above 5.25 V (<a href="#sec-tp-safety">section 3</a>). A second supply up to 24 V, limit 50 mA, for the EXT input test (stage 4)</td>
+<td>Three current-limited outputs: 3.3 V (V3V3), 0–6 V adjustable in 10 mV steps (PORT7, for stage 7), 12 V (PORT9). Set no output above 12 V; set the PORT7 output never above 5.25 V (<a href="#sec-tp-safety">section 3</a>). A second supply up to 24 V, limit 50 mA, for the EXT input test (stage 4)</td>
 </tr>
 <tr>
 <td>J611 leads</td>
-<td>2.54 mm male jumper leads for the J611 socket (2 × 8, 2.54 mm [D, <span class="id">INC-HALL-DS</span> r1.9]), labelled with the J611 pin number</td>
+<td>2.54 mm male jumper leads for the J611 socket (2 × 8, 2.54 mm [D, <span class="id">INC-HALL-DS</span> r3.0]), labelled with the J611 pin number</td>
 </tr>
 <tr>
 <td>Meters and scope</td>
@@ -291,7 +291,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tbody>
 <tr>
 <td>TP601</td>
-<td>P1_MB (5 V from J611 pins 13, 14)</td>
+<td>PORT7 (5 V from J611 pins 13, 14)</td>
 <td>TP603 (GND)</td>
 <td>86.25, 99.25</td>
 </tr>
@@ -355,11 +355,12 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <h2 id="sec-tp-safety"><span class="secno">3</span> Safety during tests</h2>
 <ul>
 <li>The highest voltage made on the HALL Board is 12 V (PORT9 / WET12V). Outside voltages are 24 V at most on an EXT contact input and the relay contact loads, all safety extra-low voltage. There is no shock hazard. The hazards are a short, a wrong J611 lead, and hot parts in a fault.</li>
-<li><strong>Never plug or unplug J611 with power on.</strong> J611 has no key: turned by 180° it still plugs in and puts the 12 V line on ground. Screw all four standoff screws in before any power [D, <span class="id">INC-HALL-DS</span> r1.9].</li>
-<li><strong>Bench leads on J611 go by J611 pin number</strong> (<a href="#tab-j611pins">Table 4</a>). Never wire by J610 numbering: J610 pin 1 is the 12 V line, J611 pin 1 is ground [D, <span class="id">INC-HALL-DS</span> r1.9]. Never connect bench supplies to J611 while the HALL Board is fitted on the motherboard.</li>
-<li><strong>P1_MB from a bench supply: never above 5.25 V.</strong> Panasonic asks for the TX2 coil to be used within ±5 % of its rated 5 V [D, TX catalogue ASCTB18E]; the coil's maximum allowable voltage is 150 % of rated at 20 °C <span class="vs vs-D" title="datasheet">[D]</span>. Stage 7 goes down to 4.5 V on purpose, as a margin check.</li>
+<li><strong>Never plug or unplug J611 with power on.</strong> J611 has no key: turned by 180° it still plugs in and puts the 12 V line on ground. Screw all four standoff screws in before any power [D, <span class="id">INC-HALL-DS</span> r3.0].</li>
+<li><strong>Bench leads on J611 go by J611 pin number</strong> (<a href="#tab-j611pins">Table 4</a>). Never wire by J610 numbering: J610 pin 1 is the 12 V line, J611 pin 1 is ground [D, <span class="id">INC-HALL-DS</span> r3.0]. Never connect bench supplies to J611 while the HALL Board is fitted on the motherboard.</li>
+<li><strong>PORT7 from a bench supply: never above 5.25 V.</strong> Panasonic asks for the TX2 coil to be used within ±5 % of its rated 5 V [D, TX catalogue ASCTB18E]; the coil's maximum allowable voltage is 150 % of rated at 20 °C <span class="vs vs-D" title="datasheet">[D]</span>. Stage 7 goes down to 4.5 V on purpose, as a margin check.</li>
 <li><strong>Never apply an outside voltage to a contact input that is in INT mode</strong> (internal 12 V wetting fitted): −24 V from outside overloads its two 1 kΩ resistors (about 0.32 W in each 0.25 W part) [C, inspector <span class="id">H-07</span>].</li>
-<li>Relay contacts and inputs are for safety extra-low voltage only. Never connect mains. Keep test loads on J604 at or below 1 A, 30 V DC (the rc.1 board rating, <span class="id">INC-HALL-DS</span> r1.9); the TX2 contact rating is 2 A 30 V DC [D, TX2].</li>
+<li><strong>The <span class="id">DE-9</span> shell floats on the bench.</strong> Without the case, the shell and screw posts of J602 (CHASSIS_DE9_A/_B) are not grounded: wear the wrist strap and do not touch them with a charged hand [D, <span class="id">HALL-RC2-OWN24</span>]. Their only path to ground is the metal case, so the shell's ground (shell to case, shell to GND) is checked only with the case and its rear plate screwed to the posts (stage 8, gate <span class="id">G-PANEL</span>). On the bench alone the shell reads open to GND, as planned (stage 0) [D, <span class="id">HALL-RC2-CHK-005</span>].</li>
+<li>Relay contacts and inputs are for safety extra-low voltage only. Never connect mains. Keep test loads on J604 at or below 1 A, 30 V DC (the HALL Board rating, <span class="id">INC-HALL-DS</span> r3.0); the TX2 contact rating is 2 A 30 V DC [D, TX2].</li>
 <li>Stage 7 warms the board: keep it below 85 °C, the top of the relay's ambient range [D, TX2], and let it cool before handling.</li>
 <li>The box power input (barrel, <span class="id">USB-C</span>) and the Power Board 12 V limit of rc.1 are now matters of the Motherboard v1.0.0-rc.2 and Power Board test plans. Follow them before the HALL Board is fitted.</li>
 <li>ESD: wrist strap and grounded mat.</li>
@@ -385,7 +386,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>13, 14</td>
-<td>P1_MB</td>
+<td>PORT7</td>
 <td>5 V output (both pins)</td>
 </tr>
 <tr>
@@ -408,17 +409,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <h2 id="sec-tp-stages"><span class="secno">4</span> Bring-up stages</h2>
 <h3 id="sec-4-1"><span class="secno">4.1</span> Stage 0: unpowered checks</h3>
 <ol>
-<li><strong>Look.</strong> The back silkscreen reads “INCLUSIA HUB HALL v1.0.0-rc.2” <span class="vs vs-D" title="datasheet">[D]</span>. Relays K670/K680: pin 1 (coil +) as drawn on the silk; the body marking shows the 5 V type (the footprint name in the design files reads “<span class="id">TX2-3V</span>”; it is the same TX2 footprint for every coil, the part is <span class="id">TX2-5V</span> C192257) [D, RC2_COPY_RECORD]. Diodes D630/D640/D670/D680: band (cathode) on pad 1 as drawn [D, copy record; inspector pre-order check C]. J602 <span class="id">DE-9</span> square to the tab edge. No solder bridges at U601, U603 and U604 (TSSOP, 0.65 mm pitch) [D, BOM].</li>
-<li><strong>J611, fitted by the owner on the underside.</strong> J611 is the 2 × 8 female socket, 2.54 mm (rc.1 part C30734 [D, <span class="id">INC-HALL-DS</span> r1.9]; record the part used). It is not in the JLC order [D, CHANGELOG rc.2]. Fit it so that it sits square to the motherboard J610:
-<ol>
-<li>Box off and unpowered (Motherboard v1.0.0-rc.2 test plan). Plug the motherboard QWIIC lead (J301) now if it will be used: it sits under the HALL Board [D, decision log 21 Dec 2026].</li>
-<li>Push J611 fully onto the motherboard J610.</li>
-<li>Lower the HALL Board over it, with J611's pins through the HALL holes from the underside, onto the four 11 mm standoffs. Screw in all four screws.</li>
-<li>Solder the 16 pins from the HALL top side while the board is screwed down. The socket then sits square to J610 (the same method as the rc.1 fallback for <span class="id">G-J611</span>) [D, TP r1.9].</li>
-<li>Remove the screws and lift the HALL Board off. Check: the socket body sits flat on the HALL underside with no gap or tilt; all 16 joints have full fillets on the top side; no bridges.</li>
-</ol>
-</li>
-<li><strong>Through-hole joints</strong> (soldered by JLC: K670/K680, J601, J602 with its board locks and shell tabs, J603, J604, the jumper headers): full fillets, no bridges. <strong>Lead length on the underside at most 2.5 mm</strong> [E, plan of the Motherboard v1.0.0-rc.2 fit gate, which leaves at least 5.8 mm free under the HALL Board <span class="vs vs-C" title="calculated">[C]</span>]. Record any longer lead and ask before trimming. Every reflowed part is rated for at least 260 °C, so no reflow-damage check is needed beyond a normal look [D, inspector pre-order check B].</li>
+<li><strong>Look.</strong> The back silkscreen reads “INCLUSIA HUB HALL v1.0.0-rc.2” <span class="vs vs-D" title="datasheet">[D]</span>. Relays K670/K680: pin 1 (coil +) as drawn on the silk; the body marking shows the 5 V type (the footprint name in the design files reads “<span class="id">TX2-3V</span>”; it is the same TX2 footprint for every coil, the part is <span class="id">TX2-5V</span> C192257) [D, RC2_COPY_RECORD]. Diodes D630/D640/D670/D680: band (cathode) on pad 1 as drawn [D, copy record; inspector pre-order check C]. J602 <span class="id">DE-9</span> square to the tab edge and in the middle between J604 and J603 (layout of 24 Dec 2026). No solder bridges at U601, U603 and U604 (TSSOP, 0.65 mm pitch) or at the resistor arrays RN601–RN605 (0.5 mm pitch) [D, BOM]. This look is the only unpowered check of the D670/D680 polarity: a diode test across the 178 Ω coil cannot show it <span class="vs vs-C" title="calculated">[C]</span>. Step 1.7 checks it with power.</li>
+<li><strong>J611, fitted by the owner on the underside.</strong> J611 is the 2 × 8 female socket, 2.54 mm (rc.1 part C30734 [D, <span class="id">INC-HALL-DS</span> r3.0]; record the part used). It is not in the JLC order [D, CHANGELOG rc.2]. Fit it exactly as <span class="id">INC-HALL-BG</span> r3.0 describes (section “Parts the owner fits”, J611): box off and unpowered; the QWIIC lead (J301) plugged first if it will be used; the Motherboard's <span class="id">USB-A</span> probe pads D+ and D− measured and polyimide tape put on the tops of J1906/J1907 (must); J611 into the HALL holes from the underside; the HALL Board plugged onto J610 and screwed down on the four 11 mm standoffs; two opposite corner pins soldered first, the seating checked, then the other 14 pins. Then remove the screws and lift the HALL Board off. Check: the socket body sits flat on the HALL underside with no gap or tilt; all 16 joints have full fillets on the top side; no bridges.</li>
+<li><strong>Through-hole joints</strong> (soldered by JLC: K670/K680, J601, J602 with its board locks and shell tabs, J603, J604, the jumper headers): full fillets, no bridges. <strong>Lead length on the underside at most 2.5 mm</strong> [E, plan of the Motherboard v1.0.0-rc.2 fit gate, which leaves at least 5.8 mm free under the HALL Board <span class="vs vs-C" title="calculated">[C]</span>]. Exception: the <span class="id">DE-9</span> J602 pin and board-lock tails, at most 3.2 mm below the board as the connector is made; they sit over the Motherboard <span class="id">USB-A</span> sockets J1906/J1907 with 2.54 mm free under the pins and 1.34 mm under the board locks (worst case 1.30 mm and 0.10 mm), so the socket tops get polyimide tape in two layers, at most 0.15 mm in total [D, CONNFLY drawing; C, <span class="id">HALL-DEC-001</span>, 24 Dec 2026]. A board lock touching a <span class="id">USB-A</span> shell does no harm, as both are chassis; the signal pins must not touch. Do not cut the J602 pins or board locks; only a tail more than 3.2 mm below the board is cut back to 3.2 mm (check on the first unit). Record any other longer lead and ask before trimming. Every reflowed part is rated for at least 260 °C, so no reflow-damage check is needed beyond a normal look [D, inspector pre-order check B].</li>
 <li><strong>Resistance, meter both polarities unless a polarity is given</strong>, HALL Board not fitted to anything, jumpers out:</li>
 </ol>
 <table id="tab-s0"><caption><span class="capno">Table 5.</span> Stage 0 resistance checks</caption>
@@ -431,7 +424,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </thead>
 <tbody>
 <tr>
-<td>J611 pin 15 (PORT9), pins 13/14 (P1_MB), pin 9 (V3V3), each to J611 pin 1 (GND)</td>
+<td>J611 pin 15 (PORT9), pins 13/14 (PORT7), pin 9 (V3V3), each to J611 pin 1 (GND)</td>
 <td>not a short. A limit is OPEN: record the first board's values as the reference</td>
 <td>[D, bench guide D0]</td>
 </tr>
@@ -451,9 +444,19 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <td>[D, netlist]</td>
 </tr>
 <tr>
-<td>J602 pin 5 (GND) and the <span class="id">DE-9</span> shell to GND</td>
+<td>J602 pin 5 (GND) to GND</td>
 <td>below 1 Ω</td>
-<td>[D, netlist: pin 5 and shell pins 10, 11 on GND]</td>
+<td>[D, netlist]</td>
+</tr>
+<tr>
+<td>J602 shell (pad 10 or 11) to GND</td>
+<td>open, above 10 MΩ: the shell is on CHASSIS_DE9_A/_B, which have no part to GND on the HALL Board</td>
+<td>[D, netlist of 24 Dec 2026; <span class="id">HALL-RC2-OWN24</span>]</td>
+</tr>
+<tr>
+<td>Board alone, socket fitted: J602 pad 10 (CHASSIS_DE9_A) to pad 11 (CHASSIS_DE9_B), and each screw post to pad 10 or 11</td>
+<td>below 1 Ω each: no copper joins the pads, the metal shell does. Whether the locks are joined to the shell inside the part is not in the drawing (OPEN): this reading settles it</td>
+<td>[D, <span class="id">HALL-RC2-OWN24</span>]</td>
 </tr>
 <tr>
 <td>J602 pins 1, 4, 6, 7, 8 to GND and to each other</td>
@@ -467,8 +470,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>J604 NC–COM of each relay (pins 2–3, 5–6)</td>
-<td>below 1 Ω (contact resistance 100 mΩ maximum; two poles in parallel)</td>
-<td><span class="vs vs-D" title="datasheet">[D]</span> TX2</td>
+<td>null the meter leads first; at most 0.2 Ω, record the value (contact resistance 100 mΩ maximum per contact; two poles in parallel)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TX2; <span class="vs vs-E" title="estimated">[E]</span> 0.2 Ω</td>
 </tr>
 <tr>
 <td>Relay coil: K670 pin 1 to pin 12, K680 pin 1 to pin 12, red lead on pin 1</td>
@@ -476,7 +479,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">TX2-5V</span> coil data; <span class="vs vs-C" title="calculated">[C]</span> limits</td>
 </tr>
 <tr>
-<td>R671/R681: TP601 (P1_MB) to K670 pin 1 and to K680 pin 1</td>
+<td>R671/R681: TP601 (PORT7) to K670 pin 1 and to K680 pin 1</td>
 <td>below 1 Ω (0 Ω link). About 43 Ω means the rc.1 part: stop</td>
 <td>[D, BOM: C17888 0 Ω]</td>
 </tr>
@@ -489,6 +492,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <td>RN602: U601 pin 14 (P11) to GND; U601 pin 15 (P12) to TP602 (V3V3)</td>
 <td>9.5–10.5 kΩ each</td>
 <td>[D, netlist; 4D02WGJ ±5 %]</td>
+</tr>
+<tr>
+<td>RN603: U601 pin 20 (P17, revision strap) to TP602 (V3V3)</td>
+<td>9.5–10.5 kΩ. An open reading means RN603 is missing or not soldered</td>
+<td>[D, netlist of 24 Dec 2026; 4D02WGJ ±5 %]</td>
 </tr>
 <tr>
 <td>R670/R680 gate pull-downs: Q670 pin 1 to pin 2, Q680 pin 1 to pin 2</td>
@@ -519,20 +527,20 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>Red on pin 1, black on pin 2</td>
-<td>higher than the first reading: the opto LED forward voltage, about 1 V</td>
-<td>about 0.6 V here with “OL” the other way: diode reversed (the input would never switch). Limit OPEN (<span class="id">LTV-357T</span> data not in this set)</td>
-<td><span class="vs vs-E" title="estimated">[E]</span>; OPEN</td>
+<td>higher than the first reading: the opto LED forward voltage, about 1 V at the meter current</td>
+<td>about 0.6 V here with “OL” the other way: diode reversed (the input would never switch). <span class="id">LTV-357T-C</span>: 1.2 V typical, 1.4 V maximum at 20 mA <span class="vs vs-D" title="datasheet">[D]</span>; lower at a meter current of about 1 mA <span class="vs vs-E" title="estimated">[E]</span></td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">LTV-357T-C</span>; <span class="vs vs-E" title="estimated">[E]</span></td>
 </tr>
 </tbody>
 </table>
 <ol start="6">
-<li><strong>Jumpers</strong> (shunts fitted by the owner) in the default INT position: JP630 and JP640 on 2–3, JP631 and JP641 on 2–3, JP632 and JP642 fitted [D, <span class="id">INC-HALL-DS</span> r1.9].</li>
-<li><strong><span class="id">DE-9</span> (J602).</strong> The flange sits flat against the board and its front is on the tab edge (design line y 125.78, the motherboard rear line) [D, CHANGELOG rc.2]. Both board locks and the shell tabs are soldered. The 4-40 screw posts are present [D, CONNFLY drawing]. The panel fit is checked in stage 8.</li>
+<li><strong>Jumpers</strong> (shunts fitted by the owner) in the default INT position: JP630 and JP640 on 2–3, JP631 and JP641 on 2–3, JP632 and JP642 fitted [D, <span class="id">INC-HALL-DS</span> r3.0].</li>
+<li><strong><span class="id">DE-9</span> (J602).</strong> The flange sits flat against the board and its front is on the tab edge (design line y 125.78, the motherboard rear line) [D, CHANGELOG rc.2]. Both board locks and the shell tabs are soldered. The two 4-40 screw posts are present [D, CONNFLY drawing]. Record whether they unscrew and the length of their studs (not in the drawing, OPEN): in the box, they go through the rear plate into the socket and must span 1.30 mm [D, <span class="id">HALL-RC2-OWN24</span>]. The panel fit is checked in stage 8.</li>
 <li><strong>DMX lead</strong>, buzz before first use: J601 pin 1 to XLR pin 3, pin 2 to XLR pin 2, pin 3 to XLR pin 1 [D, ORDER_NOTES]. There is no <span class="id">RS-232</span> lead on rc.2.</li>
 <li><strong>Phoenix plugs and the rear edge</strong> (J603, J604). On rc.2 both pin rows sit exactly 8.00 mm from the rear edge (y 120), so the header fronts are flush with the edge and a plug should seat fully [D, change list N1]. Before fitting plugs: the board edge face under J603/J604 is free of break-off-tab residue or burr; file it flush if needed. Push each plug (MC 1,5/x-ST-3,5, not -STF) fully home and check continuity from each screw terminal to the matching board net on every pin. With a wired, tightened plug, give a light tug along the cable and a side wiggle: continuity must hold on every pin throughout (beep or DMM min/max) [D, inspector phoenix-seat check, rc.1].</li>
 </ol>
 <h3 id="sec-4-2"><span class="secno">4.2</span> Stage 1: first power, HALL Board alone on bench supplies</h3>
-<p>HALL Board on the bench, not on the motherboard. Jumpers in INT. Nothing on J601, J602, J603, J604. Supplies off; then set V3V3 to 3.30 V with a 30 mA limit, P1_MB to 5.00 V with a 150 mA limit, PORT9 to 12.0 V with a 20 mA limit [E, limits]. Connect the leads by <a href="#tab-j611pins">Table 4</a> and buzz each lead end to its test point (TP602, TP601, TP606, TP603) before switching on. Switch on V3V3 and P1_MB together; PORT9 last. Switch off in the reverse order.</p>
+<p>HALL Board on the bench, not on the motherboard. Jumpers in INT. Nothing on J601, J602, J603, J604. Supplies off; then set V3V3 to 3.30 V with a 30 mA limit, PORT7 to 5.00 V with a 150 mA limit, PORT9 to 12.0 V with a 20 mA limit [E, limits]. Connect the leads by <a href="#tab-j611pins">Table 4</a> and buzz each lead end to its test point (TP602, TP601, TP606, TP603) before switching on. Switch on V3V3 and PORT7 together; PORT9 last. Switch off in the reverse order.</p>
 <table class="short" id="tab-s1"><caption><span class="capno">Table 7.</span> Stage 1</caption>
 <thead>
 <tr>
@@ -545,7 +553,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tbody>
 <tr>
 <td>1.1</td>
-<td>V3V3 and P1_MB on</td>
+<td>V3V3 and PORT7 on</td>
 <td>TP602 = 3.30 V, TP601 = 5.00 V (the supply values, within 50 mV); neither supply in current limit. Record both supply currents as this board's idle draw (no figure in this set: OPEN)</td>
 <td><span class="vs vs-E" title="estimated">[E]</span> 50 mV; OPEN</td>
 </tr>
@@ -553,13 +561,13 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <td>1.2</td>
 <td>Listen and check J604</td>
 <td>no relay click; NC–COM closed on both relays (U601 pins are inputs after power-up, the gates are held low by 100 kΩ)</td>
-<td>[D, <span class="id">INC-HALL-DS</span> r1.9 timing]</td>
+<td>[D, <span class="id">INC-HALL-DS</span> r3.0 timing]</td>
 </tr>
 <tr>
 <td>1.3</td>
 <td>TP604 (VISO) to TP605 (GNDISO)</td>
-<td>record only (value OPEN: <span class="id">CA-IS3092</span> data not in this set)</td>
-<td>OPEN</td>
+<td>4.75–5.25 V (U602 from 5 V, SEL tied to VISO)</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">CA-IS3092VW</span> datasheet v1.10, section 7.8: 4.75 / 5 / 5.25 V at 0–130 mA</td>
 </tr>
 <tr>
 <td>1.4</td>
@@ -571,7 +579,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <td>1.5</td>
 <td>Short J603 pins 1–2 (INT mode)</td>
 <td>PORT9 current about 5.4 mA; remove the short</td>
-<td>[C, <span class="id">INC-HALL-DS</span> r1.9]</td>
+<td>[C, <span class="id">INC-HALL-DS</span> r3.0]</td>
 </tr>
 <tr>
 <td>1.6</td>
@@ -579,11 +587,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <td>no part warm</td>
 <td><span class="vs vs-E" title="estimated">[E]</span></td>
 </tr>
+<tr>
+<td>1.7</td>
+<td><strong>Each relay once, on the bench, before stage 2.</strong> PORT7 limit stays at 150 mA. Connect the 1 kΩ gate resistor of stage 7 (b) from TP602 (V3V3) to the Q670 gate (Q670 pin 1); then remove it. Repeat with Q680</td>
+<td>K670 clicks and the PORT7 supply current rises by about 28 mA (25.5–31.2 mA); same for K680. A much larger rise, or the supply in current limit, means D670/D680 fitted the wrong way (it would sit straight across PORT7 with the relay on) or a short: stop</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">TX2-5V</span> 28.1 mA; <span class="vs vs-C" title="calculated">[C]</span> spread and diode case</td>
+</tr>
 </tbody>
 </table>
 <h3 id="sec-4-3"><span class="secno">4.3</span> Stage 2: on the Motherboard v1.0.0-rc.2, logic and I²C</h3>
 <p>Box off, motherboard unpowered as its test plan says. Fit the HALL Board on its four standoffs, connectors to the rear, all four screws in before power (gate <span class="id">G-J611</span>).</p>
-<p><strong>Before power, box unpowered, HALL Board fitted:</strong> measure PORT9 (at TP606, through the 0 Ω link R650), P1_MB (TP601) and V3V3 (TP602) each to GND (TP603): no short through the mated J611/J610 pair. This catches a J611 fault after fitting [D, bench guide D0 step 3].</p>
+<p><strong>Before power, box unpowered, HALL Board fitted:</strong> measure PORT9 (at TP606, through the 0 Ω link R650), PORT7 (TP601) and V3V3 (TP602) each to GND (TP603): no short through the mated J611/J610 pair. This catches a J611 fault after fitting [D, bench guide D0 step 3].</p>
 <p>Then power the box as the Motherboard v1.0.0-rc.2 test plan sets for a first power-up, with its current limit (OPEN: values in that plan). Motherboard test firmware running, HALL revision setting at rc.2 (the firmware default) [D, supervisor ruling 21 Dec 2026].</p>
 <table class="short" id="tab-s2"><caption><span class="capno">Table 8.</span> Stage 2</caption>
 <thead>
@@ -600,7 +614,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <td><span class="vs vs-T" title="target">[T]</span></td>
 </tr>
 <tr>
-<td>TP601 (P1_MB) to TP603 (GND)</td>
+<td>TP601 (PORT7) to TP603 (GND)</td>
 <td>4.9–5.05 V</td>
 <td>[D, bench guide A6, rc.1 box]; check against the Motherboard v1.0.0-rc.2 plan: OPEN</td>
 </tr>
@@ -622,7 +636,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tr>
 <td>“HALL present” input on the motherboard (J610 pin 14, meets J611 pin 4 = GND)</td>
 <td>low</td>
-<td>[D, <span class="id">INC-HALL-DS</span> r1.9]</td>
+<td>[D, <span class="id">INC-HALL-DS</span> r3.0]</td>
 </tr>
 <tr>
 <td>Relays at power-up</td>
@@ -679,20 +693,26 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <td>[D, CHANGELOG rc.2]</td>
 </tr>
 <tr>
-<td>P13–P17</td>
+<td>P13–P16</td>
 <td>spare, 10 kΩ to GND (RN602, RN603)</td>
 <td>0</td>
 <td>[C, netlist]</td>
 </tr>
 <tr>
+<td>P17</td>
+<td>revision strap, 10 kΩ to V3V3 (RN603)</td>
+<td>1</td>
+<td>[D, netlist of 24 Dec 2026]</td>
+</tr>
+<tr>
 <td>Whole ports</td>
-<td>port 0 = 0x0C, port 1 = 0x04</td>
+<td>port 0 = 0x0C, port 1 = 0x84</td>
 <td>as listed</td>
 <td><span class="vs vs-C" title="calculated">[C]</span></td>
 </tr>
 </tbody>
 </table>
-<p>A 1 on P05, P06, P07, P10 or P11, or a 0 on P12, is a fail: check RN601/RN602 (stage 0). Record TP615 (UARTB_RX, pulled up by R664) and TP614 (UARTB_TX, idle) against GND: both about the V3V3 level, record only [C, netlist; E, UART idle level].</p>
+<p>A 1 on P05, P06, P07, P10 or P11, or a 0 on P12 or P17, is a fail: check RN601–RN603 (stage 0). Record TP615 (UARTB_RX, pulled up by R664) and TP614 (UARTB_TX, idle) against GND: both about the V3V3 level, record only [C, netlist; E, UART idle level].</p>
 <h3 id="sec-4-4"><span class="secno">4.4</span> Stage 3: relays (<span class="id">TX2-5V</span>)</h3>
 <table class="short" id="tab-s3"><caption><span class="capno">Table 10.</span> Stage 3</caption>
 <thead>
@@ -724,9 +744,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>3.4</td>
-<td><strong>Drain at release.</strong> Scope on Q670 pin 3 (drain), ground spring on Q670 pin 2 (source, GND); DC coupled, 2 V/div, 1 ms/div, trigger on the rising edge. Switch P00 from 1 to 0</td>
-<td>the drain rises to the P1_MB level plus the forward drop of D670, about 5.7 V, then settles at P1_MB. Pass: the peak is at most 1.0 V above the P1_MB level on the same capture. A peak of tens of volts means D670 is missing or open: stop. Keep the screenshot</td>
-<td>[D, decision log 17 Dec 2026: about 5.7 V]; <span class="vs vs-D" title="datasheet">[D]</span> 1N4148W-7-F: 0.855 V max at 10 mA, 1.0 V max at 50 mA; <span class="vs vs-C" title="calculated">[C]</span> limit</td>
+<td><strong>Drain at release.</strong> Scope on Q670 pin 3 (drain), ground spring on Q670 pin 2 (source, GND); DC coupled, 0.5 V/div with a DC offset of about −5 V (or 1 V/div), 1 ms/div, trigger on the rising edge. Switch P00 from 1 to 0</td>
+<td>the drain rises to the PORT7 level plus the forward drop of D670, about 5.8–5.9 V, then settles at PORT7. Pass: the peak is at most 1.2 V above the PORT7 level on the same capture. A peak of tens of volts means D670 is missing or open: stop. Keep the screenshot</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> 1N4148W-7-F (the rc.2 diode): 0.855 V max at 10 mA, 1.0 V max at 50 mA, so about 0.93 V max at 28 mA <span class="vs vs-C" title="calculated">[C]</span>; <span class="vs vs-C" title="calculated">[C]</span> limit</td>
 </tr>
 <tr>
 <td>3.5</td>
@@ -742,9 +762,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>3.7</td>
-<td>Box on again. Switch each relay on and off 10 times, then measure NO–COM (relay on) and NC–COM (relay off) of each</td>
-<td>below 1 Ω each time, and no change between the first and the last reading</td>
-<td><span class="vs vs-D" title="datasheet">[D]</span> TX2 (100 mΩ maximum contact resistance); record</td>
+<td>Box on again. Switch each relay on and off 10 times, then measure NO–COM (relay on) and NC–COM (relay off) of each, meter leads nulled</td>
+<td>at most 0.2 Ω each time, and no change between the first and the last reading; record the values</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> TX2 (100 mΩ maximum contact resistance); <span class="vs vs-E" title="estimated">[E]</span> 0.2 Ω</td>
 </tr>
 </tbody>
 </table>
@@ -787,8 +807,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tr>
 <td>4.5</td>
 <td>EXT mode, 5 V</td>
-<td>P02 reads 0 (venue range 5–24 V). The opto margin at 5 V is not checked on paper (<span class="id">INC-HALL-DS</span> r1.9, limitation 13): a 1 at 5 V is a finding, not a board fault</td>
-<td>[T, ORDER_NOTES]; OPEN</td>
+<td>P02 reads 0 (venue range 5–24 V). On paper the margin is large: about 1.9 mA into the LED needs a transfer ratio of about 17 %, and the <span class="id">LTV-357T-C</span> gives about 150 % or more (<span class="id">INC-HALL-DS</span> r3.0, limitation 11). A 1 at 5 V is a finding: stop and report</td>
+<td>[T, ORDER_NOTES]; <span class="vs vs-C" title="calculated">[C]</span>; <span class="vs vs-D" title="datasheet">[D]</span> <span class="id">LTV-357T-C</span></td>
 </tr>
 <tr>
 <td>4.6</td>
@@ -805,7 +825,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tbody>
 </table>
 <h3 id="sec-4-6"><span class="secno">4.6</span> Stage 5: <span class="id">RS-232</span> on the <span class="id">DE-9</span> (J602)</h3>
-<p>rc.2 has the <span class="id">DE-9</span> male (DTE) on the board. Only RXD (pin 2), TXD (pin 3) and GND (pin 5, shell) are wired; DCD (1), DTR (4), DSR (6), RTS (7) and CTS (8) end on 0 Ω options that are not fitted, and pin 9 is not connected [D, netlist; BOM check copy]. The firmware must therefore run channel A without hardware flow control. The path is SC16IS752 (U604, 0x4D) channel A, then SP3232E (U603), then J602 [D, CHANGELOG rc.2].</p>
+<p>rc.2 has the <span class="id">DE-9</span> male (DTE) on the board. Only RXD (pin 2), TXD (pin 3) and GND (pin 5) are wired (the shell is on CHASSIS_DE9_A/_B, not GND); DCD (1), DTR (4), DSR (6), RTS (7) and CTS (8) end on 0 Ω options that are not fitted, and pin 9 is not connected [D, netlist; BOM check copy]. The firmware must therefore run channel A without hardware flow control. The path is SC16IS752 (U604, 0x4D) channel A, then SP3232E (U603), then J602 [D, CHANGELOG rc.2].</p>
 <table class="short" id="tab-s5"><caption><span class="capno">Table 12.</span> Stage 5</caption>
 <thead>
 <tr>
@@ -887,17 +907,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tr>
 <td>6.5</td>
 <td>TP604 (VISO) to TP605 (GNDISO)</td>
-<td>the same value as stage 1.3; record only</td>
-<td>OPEN</td>
+<td>4.75–5.25 V, close to the stage 1.3 value</td>
+<td><span class="vs vs-D" title="datasheet">[D]</span> <span class="id">CA-IS3092VW</span> datasheet v1.10</td>
 </tr>
 </tbody>
 </table>
 <h3 id="sec-4-8"><span class="secno">4.8</span> Stage 7: relay pick-up when warm (gate <span class="id">G-RELAY-HOT</span>)</h3>
-<p><strong>Why.</strong> The <span class="id">TX2-5V</span> picks up at 75 % of its rated voltage or less, 3.75 V, at 20 °C [D, TX2 coil data]. The coil is copper: its resistance rises by about 0.4 % per °C, and the pick-up voltage rises with it [D, Panasonic relay usage guidelines]. With the coil at 60 °C this gives about 3.75 V × 1.16 = 4.35 V <span class="vs vs-C" title="calculated">[C]</span>. The relay must still pull in at 4.5 V when warm [D, supervisor ruling 21 Dec 2026, CHANGELOG rc.2]. This is a margin check below Panasonic's ±5 % operating band, not an operating point.</p>
-<p><strong>Set-up.</strong> HALL Board off the motherboard, on the bench supplies of stage 1 (V3V3 3.30 V; P1_MB adjustable, limit 150 mA; PORT9 not needed). Nothing on J603. A meter on beep between J604 pins 1–2 (K670) or 4–5 (K680) shows pull-in. Switch the relay gate in one of two ways:</p>
+<p><strong>Why.</strong> The <span class="id">TX2-5V</span> picks up at 75 % of its rated voltage or less, 3.75 V, at 20 °C [D, TX2 coil data]. The coil is copper: its resistance rises by about 0.4 % per °C, and the pick-up voltage rises with it [D, Panasonic relay usage guidelines]. With the coil at 60 °C this gives about 3.75 V × 1.16 = 4.35 V <span class="vs vs-C" title="calculated">[C]</span>. The relay must still pull in at 4.50 V when warm, and at 4.60 V after a 1 h hot soak [D, supervisor rulings 21 Dec 2026, 18:09 and 18:11; CHANGELOG rc.2]. This is a margin check below Panasonic's ±5 % operating band, not an operating point.</p>
+<p><strong>Set-up.</strong> HALL Board off the motherboard, on the bench supplies of stage 1 (V3V3 3.30 V; PORT7 adjustable, limit 150 mA; PORT9 not needed). Nothing on J603. A meter on beep between J604 pins 1–2 (K670) or 4–5 (K680) shows pull-in. Switch the relay gate in one of two ways:</p>
 <ul>
 <li>(a) an I²C adapter on J611 pins 5 (SCL), 7 (SDA) and 1 (GND): write the U601 registers as in stage 2, then P00 or P01; or</li>
-<li>(b) leave U601 unconfigured (its pins are inputs after power-up [D, <span class="id">INC-HALL-DS</span> r1.9]) and connect a 1 kΩ resistor <span class="vs vs-E" title="estimated">[E]</span> from TP602 (V3V3) to the Q670 gate (Q670 pin 1) or the Q680 gate (Q680 pin 1); remove it to switch off.</li>
+<li>(b) leave U601 unconfigured (its pins are inputs after power-up [D, <span class="id">INC-HALL-DS</span> r3.0]) and connect a 1 kΩ resistor <span class="vs vs-E" title="estimated">[E]</span> from TP602 (V3V3) to the Q670 gate (Q670 pin 1) or the Q680 gate (Q680 pin 1); remove it to switch off.</li>
 </ul>
 <table class="short" id="tab-s7"><caption><span class="capno">Table 14.</span> Stage 7</caption>
 <thead>
@@ -911,19 +931,19 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tbody>
 <tr>
 <td>7.1</td>
-<td><strong>Cold pick-up.</strong> Board at room temperature (record it). P1_MB at 3.00 V, gate on. Raise P1_MB in 0.05 V steps until the relay pulls in (beep); record the voltage. Then lower it until the relay drops out; record</td>
+<td><strong>Cold pick-up.</strong> Board at room temperature (record it). PORT7 at 3.00 V, gate on. Raise PORT7 in 0.05 V steps until the relay pulls in (beep); record the voltage. Then lower it until the relay drops out; record</td>
 <td>pull-in at 3.75 V or below. Drop-out 0.5 V or above (record only)</td>
 <td><span class="vs vs-D" title="datasheet">[D]</span> TX2: pick-up ≤ 75 %, drop-out ≥ 10 % of 5 V at 20 °C; <span class="vs vs-E" title="estimated">[E]</span> step size</td>
 </tr>
 <tr>
 <td>7.2</td>
-<td><strong>Warm up.</strong> P1_MB at 5.00 V, relay on. Warm the board in the warm space (board air at most 60 °C) until the coil resistance, 5.00 V divided by the coil current (supply current minus the idle draw of stage 1), is at least 1.16 × R_cold of stage 0</td>
+<td><strong>Warm up.</strong> PORT7 at 5.00 V, relay on. Warm the board in the warm space (board air at most 60 °C) until the coil resistance is at least 1.16 × R_cold of stage 0. Read it directly: switch PORT7 off and, within 5 s, measure K670 pin 1 to pin 12 with the red lead on pin 1, as in stage 0. The supply current alone (5.00 V divided by the supply current minus the idle draw of stage 1) is only a guide: the idle draw includes U602's isolated supply, which changes with temperature, and 1 mA of error is about 3.6 %, or about 9 °C <span class="vs vs-C" title="calculated">[C]</span></td>
 <td>coil at about 60 °C or more; record the time, air temperature and coil resistance. If 1.16 × R_cold is not reached, record the coil temperature reached [C: (R/R_cold − 1)/0.004 + room temperature]; how to judge a lower temperature is OPEN</td>
 <td><span class="vs vs-D" title="datasheet">[D]</span> 0.4 %/°C; <span class="vs vs-C" title="calculated">[C]</span></td>
 </tr>
 <tr>
 <td>7.3</td>
-<td><strong>Hot start at 4.5 V.</strong> Gate off; set P1_MB to 4.50 V (at TP601); gate on within 2 s. Repeat 10 times; between tries, re-warm at 5.00 V for 1 minute if the coil resistance falls below 1.16 × R_cold</td>
+<td><strong>Hot start at 4.5 V.</strong> Gate off; set PORT7 to 4.50 V (at TP601); gate on within 2 s. Repeat 10 times; between tries, re-warm at 5.00 V for 1 minute if the coil resistance falls below 1.16 × R_cold</td>
 <td>the relay pulls in every time: 10 of 10</td>
 <td>[D, ruling 21 Dec 2026]; <span class="vs vs-E" title="estimated">[E]</span> timing</td>
 </tr>
@@ -935,25 +955,27 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>7.5</td>
-<td><strong>Hot soak at 4.6 V.</strong> Relay on at 5.00 V for 1 hour in the warm space (coil hot); then gate off, set P1_MB to 4.60 V, gate on within 2 s; repeat 10 times</td>
+<td><strong>Hot soak at 4.6 V.</strong> Relay on at 5.00 V for 1 hour in the warm space (coil hot); then gate off, set PORT7 to 4.60 V, gate on within 2 s; repeat 10 times</td>
 <td>the relay pulls in every time: 10 of 10</td>
 <td>[D, supervisor ruling 21 Dec 2026: <span class="id">TX2-4</span>.5V C3024411 out of stock at JLC and LCSC, so <span class="id">TX2-5V</span> stays]</td>
 </tr>
 <tr>
-<td>7.5</td>
-<td>Repeat 7.1–7.4 for K680</td>
+<td>7.6</td>
+<td>Repeat 7.1–7.5 for K680</td>
 <td>as above</td>
 <td><span class="vs vs-D" title="datasheet">[D]</span></td>
 </tr>
 </tbody>
 </table>
-<p>If a relay fails 7.3 or 7.4: stop and report to the supervisor with the readings. Panasonic's own note for a 5 V transistor drive is to use the 4.5 V coil type [D, <span class="id">TX-TH</span> sheet, note 2]; any change is a design decision, not a bench step (OPEN).</p>
+<p>If a relay fails 7.3, 7.4 or 7.5: stop and report to the supervisor with the readings. Panasonic's own note for a 5 V transistor drive is to use the 4.5 V coil type [D, <span class="id">TX-TH</span> sheet, note 2]; any change is a design decision, not a bench step (OPEN).</p>
 <h3 id="sec-4-9"><span class="secno">4.9</span> Stage 8: complete box</h3>
-<p>HALL Board on the Motherboard v1.0.0-rc.2 in the box, rear panel fitted. The rear panel for rc.2 needs a <span class="id">DE-9</span> opening, no barrel or <span class="id">USB-C</span> opening, and Phoenix openings moved by about 0.1–0.2 mm (N1); the panel revision is on the Enclosure to-do list (OPEN) [D, CHANGELOG rc.2].</p>
+<p>HALL Board on the Motherboard v1.0.0-rc.2 in the box, rear panel fitted. The rear panel for rc.2 needs a <span class="id">DE-9</span> opening, no barrel or <span class="id">USB-C</span> opening, and Phoenix openings moved by about 0.1–0.2 mm (N1); the panel revision is on the Enclosure to-do list (OPEN) [D, CHANGELOG rc.2]. Since 24 Dec 2026 the two J602 screw posts hold the rear plate. Order of assembly: HALL Board on its four standoffs with the screws loose; rear plate on; the two posts out of J602, through the plate and back into the socket, finger-tight, with the gap between plate and flange filled by shims; then the four HALL screws; the XLR sockets last [D, <span class="id">HALL-RC2-OWN24</span>].</p>
 <p>Once, with the rear panel fitted:</p>
 <ul>
 <li>Plug and unplug each Phoenix plug. The panel opening must not push a plug off-axis or hold it short.</li>
-<li>Fit a <span class="id">DE-9</span> cable plug and tighten its 4-40 screws into J602. The plug must seat fully through the panel opening, and the panel must not press on the <span class="id">DE-9</span> flange.</li>
+<li>Measure with the Motherboard connected and no cable plugged in: a J602 screw post to the case below 1 Ω; J602 shell to GND (TP603) about 0.5 MΩ (the two 1 MΩ resistors of the Motherboard v1.0.0-rc.2 in parallel) [D, <span class="id">HALL-RC2-OWN24</span>]. A reading below 1 kΩ means that the shell touches GND somewhere: stop <span class="vs vs-E" title="estimated">[E]</span>.</li>
+<li>Fit a <span class="id">DE-9</span> cable plug and turn its jack screws finger-tight into the posts. The plug must seat fully home through the panel opening.</li>
+<li>With the <span class="id">DE-9</span> plug in place, plug two <span class="id">USB-A</span> plugs into the Motherboard rc.2 sockets J1906/J1907 under the <span class="id">DE-9</span> tab. All three plugs must seat fully at the same time. The rear-panel openings take plug bodies up to about 16 × 8 mm; the sockets are 18 mm apart, so two such plugs fit side by side on paper [C, <span class="id">HALL-DEC-001</span>]. Before the panel is fitted, look from the side: the <span class="id">DE-9</span> pin tails and board-lock rivets on the HALL underside do not touch the taped <span class="id">USB-A</span> socket bodies (on paper 2.54 mm under the pins and 1.34 mm under the board locks; worst case 1.30 mm and 0.10 mm) [C, <span class="id">HALL-DEC-001</span>, 24 Dec 2026]. The signal pins must not touch; a board lock touching a shell does no harm (both chassis).</li>
 <li>Run gate <span class="id">G-THERM</span>.</li>
 </ul>
 <h2 id="sec-tp-gates"><span class="secno">5</span> Bench gates</h2>
@@ -982,15 +1004,15 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td><span class="id">G-THERM</span></td>
-<td>Closed box, 1 h, both relays on; then a temperature reading on both relay bodies (infrared camera or thermocouple) and a relay off/on at the box's own P1_MB</td>
+<td>Closed box, 1 h, both relays on; then a temperature reading on both relay bodies (infrared camera or thermocouple) and a relay off/on at the box's own PORT7</td>
 <td>both relays pull in again at once; record the relay body temperature. If it is above the coil temperature reached in stage 7, repeat stage 7 at that temperature. No HALL Board part hot to the touch. No thermal model exists for rc.2 (OPEN)</td>
 <td>Owner decision (none defined yet)</td>
 </tr>
 <tr>
 <td><span class="id">G-PANEL</span></td>
-<td>Stage 8 with the rc.2 rear panel</td>
-<td>Phoenix plugs and the <span class="id">DE-9</span> plug seat fully; <span class="id">DE-9</span> screws reach</td>
-<td>Enclosure change</td>
+<td>Stage 8 with the rc.2 rear panel, J602 posts through the plate</td>
+<td>Phoenix plugs, the <span class="id">DE-9</span> plug and two <span class="id">USB-A</span> plugs in J1906/J1907 seat fully together; the posts hold the plate finger-tight and the cable's jack screws reach into them; shell to case below 1 Ω, shell to GND about 0.5 MΩ; polyimide tape on J1906/J1907 and no HALL metal touches them</td>
+<td>Enclosure change, or a Motherboard rc.2 layout change (supervisor)</td>
 </tr>
 </tbody>
 </table>
@@ -1012,12 +1034,12 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tr>
 <td><span class="id">R-LEADS</span></td>
 <td>Before the first fit on the motherboard: lead length of every through-hole part on the underside</td>
-<td>at most 2.5 mm [E, fit-gate plan]</td>
+<td>at most 2.5 mm [E, fit-gate plan]; J602 (<span class="id">DE-9</span>) tails at most 3.2 mm [D; C]</td>
 </tr>
 <tr>
 <td><span class="id">R-ALARM</span></td>
 <td>Fire-alarm input (input 1 or 2 as chosen): open the contact</td>
-<td>firmware enters the alarm state within about 0.5 s, latched until staff reset it [T, owner 7 Dec 2026]</td>
+<td>the firmware enters the alarm state and latches until staff reset it [T, owner 7 Dec 2026]</td>
 </tr>
 </tbody>
 </table>
@@ -1100,6 +1122,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 </tbody>
 </table>
+<p>Revision 3.0 (layout of 24 Dec 2026): stage 0 checks the shell on CHASSIS_DE9_A/_B (open to GND; board alone with the socket fitted, pad 10 to pad 11 below 1 Ω through the shell; posts to the pads) and RN603 to V3V3; stage 2 reads P17 = 1 (port 1 = 0x84); stage 5 counts pin 5 alone as ground; stage 8 and gate <span class="id">G-PANEL</span> follow the panel mount with the posts through the plate, with shell-to-case and shell-to-GND readings; a safety note for the floating shell on the bench [D, <span class="id">HALL-RC2-OWN24</span>].</p>
 <h2 id="u-annex-a-blank-log">Annex A: Blank log</h2>
 <p>Copy one log per board. Write the board serial number, date, room temperature and operator above the table. “Reading”, “Pass” and “Instrument / file” say “pending” until the step is done.</p>
 <table id="tab-log"><caption><span class="capno">Table 18.</span> Log template</caption>
@@ -1126,16 +1149,16 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>S0</td>
-<td>Underside lead length, maximum</td>
+<td>Underside lead length, maximum (J602 tails apart)</td>
 <td>≤ 2.5 mm</td>
-<td>≤ 2.5 mm</td>
+<td>≤ 2.5 mm; J602 ≤ 3.2 mm</td>
 <td>pending</td>
 <td>pending</td>
 <td>pending</td>
 </tr>
 <tr>
 <td>S0</td>
-<td>J611 PORT9 / P1_MB / V3V3 to GND</td>
+<td>J611 PORT9 / PORT7 / V3V3 to GND</td>
 <td>not a short</td>
 <td>OPEN: record as reference</td>
 <td>pending</td>
@@ -1162,18 +1185,18 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>S0</td>
-<td>J602 pin 5 and shell to GND; pins 1, 4, 6, 7, 8 open</td>
-<td>&lt; 1 Ω / open</td>
-<td>&lt; 1 Ω / open</td>
+<td>J602 pin 5 to GND; shell to GND; pad 10 to pad 11 and posts to pads; pins 1, 4, 6, 7, 8 open</td>
+<td>&lt; 1 Ω / open / &lt; 1 Ω / open</td>
+<td>&lt; 1 Ω / &gt; 10 MΩ / &lt; 1 Ω / open</td>
 <td>pending</td>
 <td>pending</td>
 <td>pending</td>
 </tr>
 <tr>
 <td>S0</td>
-<td>Relay NC–COM, both relays</td>
-<td>below 1 Ω</td>
-<td>below 1 Ω</td>
+<td>Relay NC–COM, both relays (leads nulled)</td>
+<td>about 0.05 Ω</td>
+<td>at most 0.2 Ω; record</td>
 <td>pending</td>
 <td>pending</td>
 <td>pending</td>
@@ -1208,6 +1231,15 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tr>
 <td>S0</td>
 <td>RN602: U601 pin 14 to GND; pin 15 to V3V3</td>
+<td>10 kΩ</td>
+<td>9.5–10.5 kΩ</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>RN603: U601 pin 20 (P17) to V3V3</td>
 <td>10 kΩ</td>
 <td>9.5–10.5 kΩ</td>
 <td>pending</td>
@@ -1261,7 +1293,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>S1</td>
-<td>Idle current, V3V3 / P1_MB (bench)</td>
+<td>Idle current, V3V3 / PORT7 (bench)</td>
 <td>OPEN</td>
 <td>record as reference</td>
 <td>pending</td>
@@ -1280,8 +1312,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tr>
 <td>S1</td>
 <td>TP604 VISO to TP605</td>
-<td>OPEN</td>
-<td>record only</td>
+<td>5.0 V</td>
+<td>4.75–5.25 V</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Each relay once on the bench (step 1.7), PORT7 current rise</td>
+<td>28 mA</td>
+<td>25.5–31.2 mA, no current limit</td>
 <td>pending</td>
 <td>pending</td>
 <td>pending</td>
@@ -1297,7 +1338,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>S2</td>
-<td>P1_MB (TP601)</td>
+<td>PORT7 (TP601)</td>
 <td>5.0 V</td>
 <td>4.9–5.05 V</td>
 <td>pending</td>
@@ -1334,8 +1375,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tr>
 <td>S2</td>
 <td>U601 port 0 / port 1 inputs</td>
-<td>0x0C / 0x04</td>
-<td>P05, P06, P07, P10, P11 = 0; P12 = 1</td>
+<td>0x0C / 0x84</td>
+<td>P05, P06, P07, P10, P11 = 0; P12 = 1; P17 = 1</td>
 <td>pending</td>
 <td>pending</td>
 <td>pending</td>
@@ -1361,17 +1402,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <tr>
 <td>S3</td>
 <td>Drain peak at release, Q670 / Q680</td>
-<td>about 5.7 V</td>
-<td>at most P1_MB + 1.0 V</td>
+<td>about 5.8–5.9 V</td>
+<td>at most PORT7 + 1.2 V</td>
 <td>pending</td>
 <td>pending</td>
 <td>pending</td>
 </tr>
 <tr>
 <td>S3</td>
-<td>Contact resistance after 10 cycles</td>
-<td>below 1 Ω</td>
-<td>below 1 Ω, stable</td>
+<td>Contact resistance after 10 cycles (leads nulled)</td>
+<td>about 0.05 Ω</td>
+<td>at most 0.2 Ω, stable</td>
 <td>pending</td>
 <td>pending</td>
 <td>pending</td>
@@ -1398,7 +1439,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <td>S4</td>
 <td>Input 1, EXT 5 V</td>
 <td>reads 0</td>
-<td>record (OPEN margin)</td>
+<td>reads 0</td>
 <td>pending</td>
 <td>pending</td>
 <td>pending</td>
@@ -1495,9 +1536,9 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </tr>
 <tr>
 <td>G</td>
-<td><span class="id">G-PANEL</span>: Phoenix and <span class="id">DE-9</span> plugs through the panel</td>
-<td>seat fully</td>
-<td>seat fully</td>
+<td><span class="id">G-PANEL</span>: Phoenix, <span class="id">DE-9</span> and two <span class="id">USB-A</span> plugs together; HALL underside over the taped <span class="id">USB-A</span> sockets</td>
+<td>seat fully; no contact</td>
+<td>seat fully; tape in place, no metal contact</td>
 <td>pending</td>
 <td>pending</td>
 <td>pending</td>
@@ -1515,12 +1556,12 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 </table>
 <h2 id="u-colophon">Colophon</h2>
 <ul>
-<li><strong>Document</strong>: <span class="id">INC-HALL-TP</span> revision 2.0, Preliminary, 2026-12-21, for HALL Board v1.0.0-rc.2. Revision 1.9 stays the plan for the rc.1 boards.</li>
-<li><strong>Source</strong>: <code>docs_rc2/src/INC-HALL-TP.md</code>, to be produced with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1.</li>
-<li><strong>Design sources</strong>: CHANGELOG_HALL_v1.0.0-rc.2.md, RC2_CHANGE_LIST_2026-12-21.md, RC2_COPY_RECORD_2026-12-21.md, NEXT_REV_HALL.md, the rc.2 check package <code>rc2_check_2026-12-21</code> (netlist, pick-and-place, BOM check copy) and the datasheet extracts of <code>datasheets/hall_rc2_20261221</code> (Panasonic <span class="id">TX2-5V</span> and TX catalogue ASCTB18E, Diodes Inc 1N4148W-7-F, <span class="id">UNI-ROYAL</span> 4D02WGJ and 0402WGF, CONNFLY <span class="id">DS1037-09M</span>).</li>
+<li><strong>Document</strong>: <span class="id">INC-HALL-TP</span> revision 3.0, Preliminary, 2026-12-27, for HALL Board v1.0.0-rc.2. Revision 1.9 stays the plan for the rc.1 boards.</li>
+<li><strong>Source</strong>: <code>docs_rc2/src/INC-HALL-TP.md</code>, made into HTML and PDF with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1.</li>
+<li><strong>Design sources</strong>: CHANGELOG_HALL_v1.0.0-rc.2.md, RC2_CHANGE_LIST_2026-12-21.md, RC2_COPY_RECORD_2026-12-21.md, NEXT_REV_HALL.md, the rc.2 check package <code>rc2_check_2026-12-21</code> (netlist, pick-and-place, BOM check copy) and the datasheet extracts of <code>datasheets/hall_rc2_20261221</code> (Panasonic <span class="id">TX2-5V</span> and TX catalogue ASCTB18E, Diodes Inc 1N4148W-7-F, <span class="id">UNI-ROYAL</span> 4D02WGJ and 0402WGF, CONNFLY <span class="id">DS1037-09M</span>), the Lite-On <span class="id">LTV-357T-C</span> datasheet and the Chipanalog <span class="id">CA-IS3092VW</span> datasheet version 1.10 (<code>datasheets/hall_r21_20261223</code>).</li>
 <li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
-<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub HALL Board v1.0.0-rc.2 - Bring-up and Test Plan</em> (<span class="id">INC-HALL-TP</span>, revision 2.0). EcoFrames non-profit organisation, Greece.</li>
-<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon and Gemini 4 Carbon reviewed the rc.1 revisions of these documents on 13 Dec 2026; each point was checked against the design files and no number was taken from them. Kyriakos Liarakos reviews and decides every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 21 Dec 2026. rc.2 is not yet ordered; values are calculated, estimated or from datasheets, as marked.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub HALL Board v1.0.0-rc.2 - Bring-up and Test Plan</em> (<span class="id">INC-HALL-TP</span>, revision 3.0). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon and Gemini 4 Carbon reviewed the rc.1 revisions of these documents on 13 Dec 2026; each point was checked against the design files and no number was taken from them. Kyriakos Liarakos reviews and decides every design choice and takes responsibility for the content; he approves each release before it is published. Revision 3.0 was approved on 27 Dec 2026; revision 2.1 was approved on 24 Dec 2026 and revision 2.0 on 21 Dec 2026. rc.2 is not yet ordered; values are calculated, estimated or from datasheets, as marked.</li>
 <li><strong>Disclaimer</strong>: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.</li>
 </ul>
 

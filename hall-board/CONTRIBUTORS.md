@@ -30,7 +30,7 @@ measurements as Investigation and Validation, drawings as Visualization.
 The design, analysis and documentation of this board were carried out with the help of generative AI
 models (Anthropic Claude), working as design, review and documentation sessions under the direction of
 Kyriakos Liarakos. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the
-content; he approves each release before it is published (rc.1 documents: revisions approved 15–21 Dec 2026; rc.2 documents revision 2.0: 21 Dec 2026). No measurements exist yet; when they do, the test reports will
+content; he approves each release before it is published (rc.1 documents: revisions approved 15–21 Dec 2026; rc.2 documents revision 2.0: 21 Dec 2026, revision 2.1: 24 Dec 2026, revision 3.0: 27 Dec 2026). No measurements exist yet; when they do, the test reports will
 state how they were made.
 
 ## Acknowledgements and support

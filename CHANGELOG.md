@@ -19,31 +19,33 @@ Details: [HALL Board changelog](hall-board/CHANGELOG.md), [enclosure changelog](
 | Motherboard (order files still to come) | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 | Enclosure (fits the v1.0.0-rc.1 boards) | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 
-The HALL Board v1.0.0-rc.2 works only with the Motherboard v1.0.0-rc.2, which is under development.
+The HALL Board v1.0.0-rc.2 works only with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3, which are under development.
 
 ## [Unreleased]
 
-### Added
-- This changelog.
-- A link to the clickable parts list of the HALL Board v1.0.0-rc.2.
+## [hall-board-v1.0.0-rc.2] - 2026-12-27
 
-### Changed
-- Enclosure documents: they now say that the case fits the v1.0.0-rc.1 boards only. No case part has changed.
-
-## [hall-board-v1.0.0-rc.2] - 2026-12-23
+First released on 2026-12-23 and made again on 2026-12-27 with the layout of 24 December 2026. The files of the first
+release are withdrawn; they stay in the history of the repository.
 
 ### Added
-- HALL Board v1.0.0-rc.2: order files, schematic, 3D model and five documents at revision 2.0. Its clickable parts list
-  is attached to the release.
+- HALL Board v1.0.0-rc.2: order files, schematic, 3D model and five documents at revision 3.0, and its net list for
+  checking. Its clickable parts list is attached to the release.
 - Clickable parts lists for the six boards at v1.0.0-rc.1, attached to release v1.0.0-rc.1.
 - Parts lists and placement files in JLCPCB's format for six boards, and a guide on how to order.
 - Block diagrams on the front pages of the schematics of the six boards.
 - The project website, made from the README files.
 - Automatic checks of licences, checksums, links and the website, and a machine-readable licence for every file (REUSE).
+- This changelog.
+- Safety notes at the top of the READMEs of the Power Board, Audio IN Card, Audio OUT Card, S31 Card and P4 Card.
 
 ### Changed
+- HALL Board v1.0.0-rc.2, layout of 24 December 2026: the serial socket J602 moves by 2 mm, to the middle between
+  the terminal blocks, to fit the new back panel, and its shell has its own net. All its files are new. Details in the
+  [HALL Board changelog](hall-board/CHANGELOG.md).
 - **Breaking:** the HALL Board has no power input any more. The Motherboard v1.0.0-rc.2 takes it over.
 - Captions say that the board pictures are computer images made from the design or order files, not photographs.
+- Enclosure documents: they now say that the case fits the v1.0.0-rc.1 boards only. No case part has changed.
 
 ### Removed
 - The HALL Board v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.

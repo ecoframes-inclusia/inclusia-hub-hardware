@@ -1,9 +1,11 @@
 refs,part,lcsc,rated_v,net,normal_v,worst_case_v,worst_case_basis,ratio_rating_to_worst,result
 C601 C614 C617,100 nF 0402 X7R,C1525,16,V3V3,3.3,5.96,motherboard 5 V fault peak if 3V3 were shorted to 5 V,2.7,PASS
 C606,1 uF 0402,C52923,25,V3V3,3.3,5.96,motherboard 5 V fault peak if 3V3 were shorted to 5 V,4.2,PASS
-C603,100 nF 0402 X7R,C1525,16,P1_MB,5.0,5.96,motherboard 5 V fault peak,2.7,PASS
-C602 C620,10 uF 0603 X5R,C96446,25,P1_MB,5.0,5.96,motherboard 5 V fault peak,4.2,PASS
-C604 C605 C607,10 uF 0603 / 100 nF 0402 / 1 uF 0402,C96446 C1525 C52923,16,VISO (U602 isolated 5 V),5.0,5.5,estimate [E],2.9,PASS
-C610 C611 C612 C613,100 nF 0402 X7R,C1525,16,SP3232E charge pump,6.6,6.6,2 x VCC,2.4,PASS
+C603,100 nF 0402 X7R,C1525,16,PORT7,5.0,5.96,motherboard 5 V fault peak,2.7,PASS
+C602 C620,10 uF 0603 X5R,C96446,25,PORT7,5.0,5.96,motherboard 5 V fault peak,4.2,PASS
+C604 C605 C607,10 uF 0603 / 100 nF 0402 / 1 uF 0402 (lowest rating C605 16 V; C604 and C607 25 V),C96446 C1525 C52923,16,VISO (U602 isolated 5 V),5.0,5.5,estimate [E],2.9,PASS
+C610 C611 C612 C613,100 nF 0402 X7R,C1525,16,SP3232E charge pump,6.6,6.6,2 x VCC in normal use (if 3V3 were shorted to 5 V: about 11.9 V and 1.34x; the SP3232E itself would be past its limits),2.4,PASS
 C615 C616,22 pF 0402 C0G,C1555,50,crystal,3.3,3.3,logic supply,15,PASS
 C630 C640,10 nF 0402 X7R,C15195,50,opto outputs,3.3,3.3,logic supply,15,PASS
+C602 C620 (fallback C92487),10 uF 0603 X5R,C92487,16,PORT7,5.0,5.96,motherboard 5 V fault peak; order-day fallback only,2.68,PASS
+C604 (fallback C92487),10 uF 0603 X5R,C92487,16,VISO (U602 isolated 5 V),5.0,5.5,estimate [E]; order-day fallback only,2.9,PASS
