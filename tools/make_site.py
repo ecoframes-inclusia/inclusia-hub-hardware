@@ -259,8 +259,7 @@ def inline(t):
 BOARDS = [("Power Board", "power-board", "power-board.jpg"), ("HALL Board", "hall-board", "hall-board.jpg"),
           ("S31 Card", "s31-card", "s31-card.jpg"), ("P4 Card", "p4-card", "p4-card.jpg"),
           ("Audio IN Card", "audio-in-card", "audio-in-card.jpg"),
-          ("Audio OUT Card", "audio-out-card", "audio-out-card.jpg"), ("Motherboard", "motherboard", None)]
-ORDERED = "v1.0.0-rc.1"  # the version of the boards ordered so far: only its order files are "as ordered"
+          ("Audio OUT Card", "audio-out-card", "audio-out-card.jpg"), ("Motherboard", "motherboard", "motherboard.jpg")]
 # Clickable parts lists (EasyEDA viewer page in a zip), attached to a GitHub release, not kept in the repository:
 # board folder -> (board version, release, file name, size in MB). Shown only while the board is at that version.
 IBOM = {d: ("v1.0.0-rc.1", "v1.0.0-rc.1", f"Inclusia_{n}_v1.0.0-rc.1_iBOM.html.zip", mb) for d, n, mb in [
@@ -297,9 +296,10 @@ def boards_body(md):
                 links.append(f'<a href="{d}/docs/{f.name}">{label}</a> <span class="rev">r{rev}, PDF</span>')
         sch = next((ROOT / d / "schematic").glob("*.pdf"))
         links.append(f'<a href="{d}/schematic/{sch.name}">Schematic</a> <span class="rev">PDF</span>')
-        z = next((ROOT / d / "3d").glob("*.zip"))
-        links.append(f'<a href="{d}/3d/{z.name}">3D model</a> '
-                     f'<span class="rev">STEP in a zip, {z.stat().st_size / 1e6:.1f} MB</span>')
+        z = next((ROOT / d / "3d").glob("*.zip"), None)  # a board can be published without a 3D model
+        if z:
+            links.append(f'<a href="{d}/3d/{z.name}">3D model</a> '
+                         f'<span class="rev">STEP in a zip, {z.stat().st_size / 1e6:.1f} MB</span>')
         if d in IBOM and IBOM[d][0] == ver:
             _, rel, f, mb = IBOM[d]
             links.append(f'<a href="{HW}/releases/download/{rel}/{f}">Clickable parts list</a> '
@@ -307,10 +307,12 @@ def boards_body(md):
         man = ROOT / d / "manufacturing"
         if man.is_dir():
             def label(p):
+                if "VIAS" in p.name:
+                    return "list of vias to fill and cap (CSV)"
                 return "Gerber" if "GERBER" in p.name else p.suffix[1:].upper() + (" BOM" if "BOM" in p.name else " CPL")
             files = ", ".join(f'<a href="{d}/manufacturing/{p.name}">{label(p)}</a>'
                               for p in sorted(man.iterdir()) if p.is_file())
-            order = f"<p>Order files{', as ordered' if ver == ORDERED else ''}: {files}.</p>"
+            order = f"<p>Order files: {files}.</p>"
             jl = sorted((man / "jlcpcb").glob("*.csv")) if (man / "jlcpcb").is_dir() else []
             if jl:
                 jfiles = ", ".join(f'<a href="{d}/manufacturing/jlcpcb/{p.name}">{"BOM" if "BOM" in p.name else "CPL"}</a>'
@@ -318,7 +320,7 @@ def boards_body(md):
                 order += (f"<p>Ready for JLCPCB assembly, one format for every board: {jfiles} "
                           f'(<a href="./#how-to-order">how to order</a>).</p>')
         else:
-            order = "<p>Order files: still to come.</p>"
+            order = "<p>The order files are not in this repository.</p>"
         fig = (f'<figure><img src="images/{img}" alt="{E(alt)}" loading="lazy">'
                f"<figcaption>{inline(cap)}</figcaption></figure>") if alt else ""
         secs.append(f"""<section class="board" aria-labelledby="{d}"><h3 id="{d}">{E(name)} <span class="rc">{ver}</span></h3>
@@ -336,7 +338,7 @@ def boards_body(md):
 <p class="lead">Every board of the Inclusia Hub, the case and the test report, with their documents. Every document opens
 in your browser. The story of the project, the specifications and how to order are on the <a href="./">Home</a> page.</p>
 <div class="warnbox" role="note"><strong>Project under development.</strong> All boards are release candidates {versions}.
-None has been delivered. None is CE-marked or certified. The Hub runs on 12–24 V DC from an external, certified power
+None is CE-marked or certified. The numbers given for the custom boards are calculated or come from datasheets and design files; there are no measured values of them yet. The Hub runs on 12–24 V DC from an external, certified power
 adapter; no board takes mains voltage. Never connect mains voltage to any board or relay.</div>
 <nav class="toc" aria-label="On this page"><h2 class="toc-title">On this page</h2><ul>
 {"".join(f'<li><a href="#{d}">{E(n)}</a></li>' for n, d, _ in BOARDS)}<li><a href="#enclosure">The case</a></li>
