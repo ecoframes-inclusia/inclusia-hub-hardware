@@ -33,7 +33,7 @@ text after an independent review of revision 2.0.
 
 ### 24 Dec 2026: serial socket centred, shell on its own net, revision strap
 
-The layout of 21 Dec 2026 (Gerber SHA-256 0ecfcd16…) was published and is withdrawn. At the owner's request it was changed
+The layout of 21 Dec 2026 (Gerber SHA-256 0ecfcd16…) was published and is withdrawn. It was changed
 in three places. The version stays v1.0.0-rc.2, so every HALL rc.2 board has this
 layout. No part was added or removed.
 

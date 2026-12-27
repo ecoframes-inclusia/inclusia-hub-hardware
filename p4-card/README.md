@@ -14,7 +14,7 @@ naming standard of 14 Dec 2026 (former names: P4 slot card Rev A, P4 slot card, 
 INC-P4SC, P4_slot_card_STEP.zip); revision 1.5 (16 Dec 2026) gives the source line with the full project name and web
 address and removes two corrected schematic notes from the errata list; revision 1.6 (17 Dec 2026)
 changes the wording of the release to rc1; revision 1.7 (17 Dec 2026)
-gives the corrected widths of the DSI and USB pairs (checked on 17 Dec 2026). Each point was checked against the design files.
+gives the widths of the DSI and USB pairs after the board maker's impedance adjustment (checked on 17 Dec 2026). Each point was checked against the design files.
 **Status: release candidate v1.0.0-rc.1.** Marks in the documents: calculated [C], estimated [E], from a datasheet or
 design document [D], target [T]; OPEN where the sources do not
 settle it.

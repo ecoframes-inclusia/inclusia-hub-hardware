@@ -28,6 +28,7 @@ The HALL Board v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (s
 
 ### Changed
 - Power Board v1.0.0-rc.1: schematic issued 27 December 2026, with notes for reviewers; the circuit is unchanged.
+- Status texts shortened; no change to files, values or safety notes.
 
 ### Removed
 - The Motherboard v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.
