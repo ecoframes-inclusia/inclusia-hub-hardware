@@ -24,7 +24,7 @@ The HALL Board v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (s
 ## [Unreleased]
 
 ### Added
-- Motherboard v1.0.0-rc.3, a design release for review, not ordered: schematic and manufacturing files, with a list of what to know before you order. The first boards were ordered on 27 December 2026 as v1.0.0-rc.2, with the same circuit.
+- Motherboard v1.0.0-rc.3: schematic and manufacturing files, with a list of what to know before you order.
 
 ### Changed
 - Power Board v1.0.0-rc.1: schematic issued 27 December 2026, with notes for reviewers; the circuit is unchanged.

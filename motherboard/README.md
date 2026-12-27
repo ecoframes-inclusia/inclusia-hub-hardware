@@ -7,11 +7,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 The Motherboard is the main board of the Inclusia Hub. It carries the processor module and joins all the other boards and
 cards: seven card slots, the power inputs, the network, USB, microSD, the front panel, the fan and the HALL Board.
 
-**Status: release candidate v1.0.0-rc.3, a design release for review. It is not ordered.
-The first boards were ordered on 27 December 2026 as v1.0.0-rc.2, with the same circuit. They are not yet delivered.**
-No measured values: every number here comes from the design files or a part's datasheet, or is calculated.
-
-> The manufacturing files here are those of v1.0.0-rc.3. They are **not** the files the first boards were ordered from.
+**Status: release candidate v1.0.0-rc.3; no measured values yet (the numbers are calculated or come from datasheets and design files).**
 
 **Read [Before you order or fit parts](#before-you-order-or-fit-parts) first.** The manufacturing files alone do not say everything.
 
@@ -89,6 +85,6 @@ Where a HALL text names only the Motherboard v1.0.0-rc.2, it was written before 
 
 This folder holds no datasheet, test plan or 3D model for v1.0.0-rc.3. The documents and the 3D model of the earlier Motherboard
 are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard). They
-describe that board only: do not use them for v1.0.0-rc.2.
+describe that board only: do not use them for v1.0.0-rc.3.
 
 Licence: hardware CERN-OHL-S-2.0; documents CC BY-SA 4.0.

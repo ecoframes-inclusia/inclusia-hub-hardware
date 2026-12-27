@@ -10,8 +10,7 @@ Each board in this repository has its own version.
 
 ## [v1.0.0-rc.3] - 2026-12-27
 
-Status: release candidate, a design release for review. It is not ordered. No measured values.
-The first boards were ordered on 27 December 2026 as v1.0.0-rc.2, with the same circuit.
+Status: release candidate v1.0.0-rc.3; no measured values yet (the numbers are calculated or come from datasheets and design files).
 The v1.0.0-rc.2 files are not published here. This list compares v1.0.0-rc.3 with v1.0.0-rc.1, the last version in this repository.
 
 ### Added
