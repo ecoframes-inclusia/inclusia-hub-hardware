@@ -20,6 +20,14 @@ the EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening fo
 https://oshwlab.com/info765/project_vvfmarmk, a copy of the as-ordered design. The order files in `order_files/` are the
 manufacturing source.
 
+> [!WARNING]
+> **Safety notes for the Audio IN Card v1.0.0-rc.1.** The documents will get these in their next revision; until then these notes apply.
+> - Fit or remove the card only with the box off and the power plug out.
+> - Phantom power (about 47 V) can harm unbalanced line equipment and some ribbon microphones. Switch it on only for a microphone that needs it.
+> - The phantom lights show the command, not the voltage. After phantom is switched off, the XLR pins need about 11 to 13 s to fall below 5 V (calculated): wait 15 s and measure before you touch them or plug in other equipment.
+> - Before the first power-up, measure TP1005 (V51) to GND without power: about 509 kΩ. Above 550 kΩ, do not apply 12 V (feedback resistor R319 open).
+> - TP1007, the boost switch node, peaks at up to about 80 V: use a scope probe rated 100 V or more, never a meter lead. P48 can stay up for several seconds after power-off.
+
 ## Where the files are in this repository
 
 This README describes the full file set of the board. In this repository the files are arranged like this:

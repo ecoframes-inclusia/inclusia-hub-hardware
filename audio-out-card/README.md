@@ -23,6 +23,13 @@ sound, audio description and interpretation at accessible screenings.
 PCB INC-AOUT-PCB, part library) in the EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”,
 https://oshwlab.com/info765/project_vvfmarmk. The order files in `order_files/` are the manufacturing source.
 
+> [!WARNING]
+> **Safety notes for the Audio OUT Card v1.0.0-rc.1.** The documents will get these in their next revision; until then these notes apply.
+> - Fit or remove the card only with the box off and the power plug out.
+> - Take the headset off before the box is switched on or off: at power-off a step of up to about 5.4 V (calculated) can reach the headphones even when they are muted (to be measured).
+> - XLR outputs 7 and 8 and the headphones share one digital level: raising one raises the other, and muting XLR 7 and 8 does not mute the headset.
+> - Never feed phantom power into the outputs: that the card survives it, powered or not, is not proven yet.
+
 ## Where the files are in this repository
 
 This README describes the full file set of the board. In this repository the files are arranged like this:

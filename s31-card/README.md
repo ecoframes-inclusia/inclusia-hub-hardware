@@ -24,6 +24,13 @@ ESP32-S31-WROOM-3U, fitted by hand) that send the Hub's audio channels as Blueto
 https://oshwlab.com/info765/project_vvfmarmk (schematic, PCB, part library). The order files in
 `order_files/` are generated from it.
 
+> [!WARNING]
+> **Safety notes for the S31 Card v1.0.0-rc.1.** The documents will get these in their next revision; until then these notes apply.
+> - Fit or remove the card only with the box off and the power plug out.
+> - At the first power-up on the bench, use a current-limited 5 V supply: 100 mA without modules, 0.35 A with modules. The card has no fuse.
+> - Never write module eFuses on this card (its rail is 3.35 V; the limit for eFuse writing is 3.3 V), and never burn EFUSE_JTAG_SEL_ENABLE.
+> - Never transmit without an antenna or a 50 Ω load on each module, and not with an Inclusia S31 module before the firmware has its transmit-power ceiling: either can damage the module.
+
 ## Where the files are in this repository
 
 This README describes the full file set of the board. In this repository the files are arranged like this:

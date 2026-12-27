@@ -17,6 +17,15 @@ Naming revision (15 Dec 2026): PB revision 1.2, AR revision 1.3, DS and BG revis
 
 Revision of 17 Dec 2026: PB 1.3, AR 1.4, BG 1.5, DS 1.6 and TP 1.8 give the source line with the full project name and web address. DS 1.6 also corrects the port table (P4 supplies slot S3 with the P4 Card, screen variant; P7 supplies the 8-inch screen panel); DS 1.6 and BG 1.5 state that the 3D model also shows 18 positions that are not fitted; DS 1.6 and PB 1.3 have new pictures of the board as the factory delivers it; BG 1.5 and DS 1.6 name the parts list as ordered, with the 50 V part for C139 and C140. Earlier revisions are in the `superseded_r1.x/` folders.
 
+> [!WARNING]
+> **Known limit of v1.0.0-rc.1:** the 5 V over-voltage trip does not act during the first 0.17 to 0.39 s after plug-in
+> (calculated). Unplugging the adapter clears a trip. If the 5 V converter has failed, plugging in again at 24 V can put more than
+> 16 V on the 5 V bus for up to about 1.5 s (estimate). **After a trip (red light) do not plug the adapter in again: check the 5 V
+> converter first.** The next revision will let the trip act during the reset too.
+
+**Where the documents are out of date:** port P8 supplies card slot S6, not a USB-A port as the documents and the schematic say. The power-on reset takes 0.17 to 0.39 s
+in all (calculated); the documents give only one part of it, 42 to 120 ms.
+
 ## Where the files are in this repository
 
 This README describes the full file set of the board. In this repository the files are arranged like this:

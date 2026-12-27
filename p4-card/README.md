@@ -30,6 +30,15 @@ Hub's 8-inch DSI touch screen. Both variants use the same bare board and the sam
 https://oshwlab.com/info765/project_vvfmarmk (schematic, PCB, part library). The order files in
 `order_files/` are generated from it.
 
+> [!WARNING]
+> **Safety notes for the P4 Card v1.0.0-rc.1.** The documents will get these in their next revision; until then these notes apply.
+> - Fit or remove the card only with the box off and the power plug out.
+> - Bench supply on J601 (P7): 5.0 V with a voltage limit of 5.5 V. This version has no over-voltage cut-off, and the panel regulator U602 is rated 6.0 V.
+> - Do not connect a PC to the bench USB-C port J401 while the card sits in a powered Hub: on this version the higher of the two supplies feeds the card.
+> - Module 2 inputs are protected by 100 Ω only: the Hub firmware must keep the slot drivers off for at least 4 s after the slot 5 V is good (INC-P4-DS, rule for the Hub firmware).
+> - On the Motherboard v1.0.0-rc.2 and later the P7 port also feeds the HALL Board and the front board. A screen overload (about 1.94 to 1.98 A against the port's 1.91 A minimum, calculated and estimated) can switch the port off; the HALL relays then release.
+> - If a module keeps resetting and R115 or R145 is reworked, use 47 kΩ (LCSC C25792), not the 100 kΩ named in INC-P4-BG and INC-P4-DS.
+
 ## Where the files are in this repository
 
 This README describes the full file set of the board. In this repository the files are arranged like this:
@@ -57,7 +66,7 @@ The project is under development; all files are release candidate v1.0.0-rc.1.
 | `INC-P4-BG_r1.7_EN.pdf` | 20 | Build and ordering note: order files with hashes, JLCPCB options with reasons, what the factory fits and what the builder fits, the two variants, ID memory programming, checks before power-up |
 | `Inclusia_P4_Card_v1.0.0-rc.1_SCH.pdf` | 10 | Schematic: front page, cover, and 8 sheets (power, module 1, module 2, USB hub, slot, screen, reset, recovery mux), front page with block diagram, issued 20 Dec 2026 (sheets as issued 16 Dec 2026); it contains no scripts. 1,563,889 bytes, SHA-256 `7adbc6a0ebe57ec0626f4ee35bde4261442478187c4885138e98fee079c14138`. Two power-sheet notes were corrected in this issue (M2 start time, 5 V supply rule). Its remaining text notes are listed in INC-P4-DS |
 | `order_files/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip` | – | Gerber and drill files, 817,738 bytes, SHA-256 `2075412589c3e0eee4e1b9fea9fc76d8a85d40d271f76259bd561ca5574df126` |
-| `order_files/Inclusia_P4_Card_v1.0.0-rc.1_BOM.csv` | – | Bill of materials for JLCPCB assembly, 4,780 bytes, SHA-256 `36cd64828fc5cd07e66b9f2dd7a44e4fc6001512345016c40d99085196aa8dcd` (as ordered, 13 Dec 2026; R115 and R145 10 kΩ, as in the schematic PDF; 100 kΩ is a change for the next board version and a bench rework option, see INC-P4-DS) |
+| `order_files/Inclusia_P4_Card_v1.0.0-rc.1_BOM.csv` | – | Bill of materials for JLCPCB assembly, 4,780 bytes, SHA-256 `36cd64828fc5cd07e66b9f2dd7a44e4fc6001512345016c40d99085196aa8dcd` (as ordered, 13 Dec 2026; R115 and R145 10 kΩ, as in the schematic PDF; the next board version uses 47 kΩ; for a bench rework use 47 kΩ too, see the safety notes above) |
 | `order_files/Inclusia_P4_Card_v1.0.0-rc.1_CPL.csv` | – | Placement file (tab-separated), 40,064 bytes, SHA-256 `d801bc7ce80e484d368f9334d5cee33b79b67c383cec66eece73495ac5c82f1f` |
 | `data/INC-P4-AR_annexB_capacitor_voltage.csv` | – | Data annex of INC-P4-AR: working voltage against rating for every capacitor group |
 | `src/*.md`, `src/make_outline_svg.py` | – | Markdown sources of the five documents; the script that draws the outline figure (MIT) |
@@ -90,7 +99,7 @@ address; the only personal name is the project lead's, as in the other Inclusia 
   was checked against the netlist, copper export, BOM and design files before any change; no number was taken from
   the reviewer unchecked. Board points went to the design team; their decisions are recorded in INC-P4-AR.
 - Gemini reviews of revision 1.1 (14 Dec 2026, `REVIEW_r1.1.md`), two models, rechecked by the boards inspector: one
-  board point (R115/R145 100 kΩ) that is a change for the next board version, while v1.0.0-rc.1 is built as ordered with a bench check and a
+  board point (R115/R145 47 kΩ; the review proposed 100 kΩ) that is a change for the next board version, while v1.0.0-rc.1 is kept as ordered with a bench check and a
   rework option; one Hub firmware rule, bench limits and documentation fixes.
 - Approval: the project lead approves each release before it is published; revision 1.3 was approved on 14 Dec 2026;
   revision 1.4 of all five documents was approved on 15 Dec 2026 and revision 1.5 on 16 Dec 2026; revisions 1.6 and 1.7 were approved on 17 Dec 2026; the current revisions were reissued with the same numbers and new wording of the status and of open checks, approved on 18 Dec 2026.
