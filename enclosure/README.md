@@ -7,7 +7,7 @@
 
 > **This case fits the v1.0.0-rc.1 boards only.** The back panel is made for the HALL Board v1.0.0-rc.1. It does not fit
 > the HALL Board v1.0.0-rc.2, which has its serial socket on the board and no power sockets. A back panel for that board
-> is still to come, so please don't order this one for it. What is open: [CHANGELOG.md](CHANGELOG.md).
+> is under development, so please don't order this one for it. What is open: [CHANGELOG.md](CHANGELOG.md).
 
 ![The closed box seen from the front right: a dark aluminium case with a large screen, two round buttons on the lid and four round feet.](pictures/front_view.png)
 

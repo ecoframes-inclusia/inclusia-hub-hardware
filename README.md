@@ -424,7 +424,7 @@ Inclusia Hub is released so any festival, cinema club, school, or municipality c
 
 Every board folder except `motherboard/` holds the order files (Gerber, BOM, placement), the schematic, five documents (product brief, datasheet, design report, test plan, build guide) and the 3D model of the board. See [What each board folder holds](#what-each-board-folder-holds).
 
-- **Enclosure:** [`enclosure/`](enclosure/): the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development. It fits the v1.0.0-rc.1 boards; a back panel for the HALL Board v1.0.0-rc.2 is still to come.
+- **Enclosure:** [`enclosure/`](enclosure/): the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development. It fits the v1.0.0-rc.1 boards; a back panel for the HALL Board v1.0.0-rc.2 is under development.
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md): what changed in this repository, and in which release.
 - **Test report:** [INC-HUB-TR-001](docs/INC-HUB-TR-001_r1.0_EN.pdf) (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.
 - **Motherboard:** [`motherboard/`](motherboard/): the schematic (PDF), the order files (Gerber, BOM, placement) and what to know before you order. Release candidate v1.0.0-rc.3. The documents and the 3D model of the earlier version are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard).
