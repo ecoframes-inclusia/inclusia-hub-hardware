@@ -28,6 +28,7 @@ The HALL Board v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (s
 
 ### Changed
 - Power Board v1.0.0-rc.1: schematic issued 27 December 2026, with notes for reviewers; the circuit is unchanged.
+- S31 Card, Audio IN Card and Audio OUT Card v1.0.0-rc.1: schematics issued again on 27 December 2026: sheet texts corrected, safety notes added, front-page diagram corrected; the circuit is unchanged.
 - Status texts shortened; no change to files, values or safety notes.
 
 ### Removed
