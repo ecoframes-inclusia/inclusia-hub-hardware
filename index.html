@@ -8,7 +8,7 @@
 <!-- Built by tools/make_site.py from the README files: edit those, not this page. -->
 <title>Inclusia Hub: one screening for everyone, open hardware and firmware</title>
 <meta name="description" content="An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences.">
-<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=263906d6914c7ba501138d0afd06c85cd12a6c50647dbc11be1841bb4c48622c">
+<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=14151d77d3b91b7b6e58379b0ea54767e06eb99bcabaade15c0d41ba37c576f6">
 <link rel="canonical" href="https://inclusia.ecoframes.gr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inclusia Hub">
@@ -241,7 +241,7 @@ We make no claim of Bluetooth or Auracast certification. You use these files at 
 </ul>
 <p>The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim and raise the house lights with the film and talk to the projector. It also lets the Hub react to the venue's fire alarm, so that everyone in the hall is told at once, including people listening on headphones and Deaf and hard-of-hearing people.</p>
 <ul>
-<li>Board: 79.4 × 51.0 mm plus a 32 mm wide DE-9 tab at the rear edge (79.4 × 56.78 mm overall), <strong>4 layers</strong>, 67 parts assembled on the top side (<strong>JLCPCB PCBA</strong>, Economic assembly); the 2 × 8 socket on the underside is fitted by hand. It sits 11.04 mm above the Motherboard and joins it through that socket</li>
+<li>Board: 79.4 × 51.0 mm plus a 34 mm wide DE-9 tab at the rear edge (79.4 × 56.78 mm overall), <strong>4 layers</strong>, 67 parts assembled on the top side (<strong>JLCPCB PCBA</strong>, Economic assembly); the 2 × 8 socket on the underside is fitted by hand. It sits 11.04 mm above the Motherboard and joins it through that socket</li>
 <li>No power entry on the board: it takes 5 V, 3.3 V and 12 V from the Motherboard v1.0.0-rc.2 (under development) through the 2 × 8 socket. The Hub's power input (DC barrel jack, USB-C Power Delivery, eFuse) is on the Motherboard v1.0.0-rc.2</li>
 <li>DMX512 isolation: the isolator chip is rated 5 kVrms for one minute; the rating belongs to the chip, not to the board</li>
 <li>RS-232: DE-9 male socket on the board (DTE), not isolated</li>
@@ -249,14 +249,14 @@ We make no claim of Bluetooth or Auracast certification. You use these files at 
 <li>The relays switch control signals only (max. 30 V DC, 1 A, safety extra-low voltage); never connect 230 V mains</li>
 <li>Designed to react to the fire alarm (an open contact is an alarm, after about 200 ms; it stays on until staff reset it): mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it</li>
 <li>No processor and no software on the board: the Hub's main processor runs everything</li>
-<li>Works only with the Motherboard v1.0.0-rc.2 (under development); in the case it needs a new rear panel (enclosure update pending). What changed since v1.0.0-rc.1 is in the <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/hall-board/CHANGELOG.md">changelog</a>
+<li>Pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit), not with v1.0.0-rc.1; in the case it needs a new rear panel (enclosure update pending). What changed since v1.0.0-rc.1 is in the <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/hall-board/CHANGELOG.md">changelog</a>
 </li>
 </ul>
-<p><strong>Documents:</strong> <a href="hall-board/docs/INC-HALL-PB_r2.0_EN.pdf">product brief</a>, <a href="hall-board/docs/INC-HALL-DS_r2.0_EN.pdf">datasheet</a>, <a href="hall-board/docs/INC-HALL-AR_r2.0_EN.pdf">design report</a>, <a href="hall-board/docs/INC-HALL-TP_r2.0_EN.pdf">test plan</a>, <a href="hall-board/docs/INC-HALL-BG_r2.0_EN.pdf">build guide</a>, <a href="hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.2_SCH.pdf">schematic</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board/3d">3D model</a> (STEP in a zip). Order files (Gerber, BOM, placement) are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board/manufacturing"><code>hall-board/manufacturing/</code></a>.</p>
-<p><strong>Clickable parts list:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/hall-board-v1.0.0-rc.2/Inclusia_HALL_Board_v1.0.0-rc.2_iBOM.html.zip">Inclusia_HALL_Board_v1.0.0-rc.2_iBOM.html.zip</a> (23.6 MB, attached to release hall-board-v1.0.0-rc.2): unzip it and open the page in a desktop browser to find each part on the board.</p>
+<p><strong>Documents:</strong> <a href="hall-board/docs/INC-HALL-PB_r3.0_EN.pdf">product brief</a>, <a href="hall-board/docs/INC-HALL-DS_r3.0_EN.pdf">datasheet</a>, <a href="hall-board/docs/INC-HALL-AR_r3.0_EN.pdf">design report</a>, <a href="hall-board/docs/INC-HALL-TP_r3.0_EN.pdf">test plan</a>, <a href="hall-board/docs/INC-HALL-BG_r3.0_EN.pdf">build guide</a>, <a href="hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_SCH.pdf">schematic</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board/3d">3D model</a> (STEP in a zip). Order files (Gerber, BOM, placement) are in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board/manufacturing"><code>hall-board/manufacturing/</code></a>.</p>
+<p><strong>Clickable parts list:</strong> <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/hall-board-v1.0.0-rc.2/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_iBOM.html.zip">Inclusia_HALL_Board_v1.0.0-rc.2_20261224_iBOM.html.zip</a> (23.6 MB, attached to release hall-board-v1.0.0-rc.2): unzip it and open the page in a desktop browser to find each part on the board.</p>
 <p><strong>Version v1.0.0-rc.1:</strong> its files, and its clickable parts list, stay in <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1">release v1.0.0-rc.1</a>.</p>
 <p><img src="images/hall-board.jpg" alt="Four labelled views of the HALL Board v1.0.0-rc.2, a green circuit board 79.4 by 56.78 millimetres, on white: the top side with the DMX512 output and the RS-232 DE-9 socket, the rear edge with the contact inputs, the DE-9 and the relay contacts, the board from the front with its two white relays, and the underside with the 2 x 8 socket to the motherboard." loading="lazy"></p>
-<p><em>HALL Board v1.0.0-rc.2, a computer image made from its order files, not a photograph. The contact inputs work alongside the venue's own fire safety and never replace it.</em></p>
+<p><em>HALL Board v1.0.0-rc.2 (layout of 24 Dec 2026), a computer image made from its order files, not a photograph. The contact inputs work alongside the venue's own fire safety and never replace it.</em></p>
 <h3 id="s31-card-v100-rc1">S31 Card v1.0.0-rc.1</h3>
 <p><strong>Key Specifications</strong></p>
 <ul>
@@ -415,7 +415,7 @@ We make no claim of Bluetooth or Auracast certification. You use these files at 
 <blockquote>
 <p><strong>Before you order:</strong> every board and the case are release candidates (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2),
 under development and not yet delivered. The Motherboard's order files are still to come. The HALL Board v1.0.0-rc.2
-works only with the Motherboard v1.0.0-rc.2 (under development); the v1.0.0-rc.1 HALL files stay in
+pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit); the v1.0.0-rc.1 HALL files stay in
 <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/hall-board">release v1.0.0-rc.1</a>. You order at your own risk (see the <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/LICENSE">licence</a>).</p>
 </blockquote>
 <p><strong>Boards, at JLCPCB (PCB and assembly):</strong></p>
@@ -443,9 +443,9 @@ works only with the Motherboard v1.0.0-rc.2 (under development); the v1.0.0-rc.1
 </tr>
 <tr>
 <td>HALL Board v1.0.0-rc.2</td>
-<td><a href="hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.2_GERBER.zip">Gerber</a></td>
-<td><a href="hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_JLCPCB-BOM.csv">BOM</a></td>
-<td><a href="hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_JLCPCB-CPL.csv">CPL</a></td>
+<td><a href="hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_GERBER.zip">Gerber</a></td>
+<td><a href="hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_JLCPCB-BOM.csv">BOM</a></td>
+<td><a href="hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_JLCPCB-CPL.csv">CPL</a></td>
 </tr>
 <tr>
 <td>S31 Card</td>

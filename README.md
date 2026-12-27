@@ -174,7 +174,7 @@ The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim an
 - The relays switch control signals only (max. 30 V DC, 1 A, safety extra-low voltage); never connect 230 V mains
 - Designed to react to the fire alarm (an open contact is an alarm, after about 200 ms; it stays on until staff reset it): mute the film sound, bring the house lights to full, pause the film, show a message on the screen and on every smartphone, and play a short recorded message on every LE Audio broadcast and in the smartphone app. It works alongside the venue's own fire safety and never replaces it
 - No processor and no software on the board: the Hub's main processor runs everything
-- Works only with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (under development); in the case it needs a new rear panel (enclosure update pending). What changed since v1.0.0-rc.1 is in the [changelog](hall-board/CHANGELOG.md)
+- Pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit), not with v1.0.0-rc.1; in the case it needs a new rear panel (enclosure update pending). What changed since v1.0.0-rc.1 is in the [changelog](hall-board/CHANGELOG.md)
 
 **Documents:** [product brief](hall-board/docs/INC-HALL-PB_r3.0_EN.pdf), [datasheet](hall-board/docs/INC-HALL-DS_r3.0_EN.pdf), [design report](hall-board/docs/INC-HALL-AR_r3.0_EN.pdf), [test plan](hall-board/docs/INC-HALL-TP_r3.0_EN.pdf), [build guide](hall-board/docs/INC-HALL-BG_r3.0_EN.pdf), [schematic](hall-board/schematic/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_SCH.pdf) and [3D model](hall-board/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`hall-board/manufacturing/`](hall-board/manufacturing/).
 
@@ -362,7 +362,7 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 
 > **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2),
 > under development and not yet delivered. The Motherboard's order files are still to come. The HALL Board v1.0.0-rc.2
-> works only with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (under development); the v1.0.0-rc.1 HALL files stay in
+> pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit); the v1.0.0-rc.1 HALL files stay in
 > [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/hall-board). You order at your own risk (see the [licence](LICENSE)).
 
 **Boards, at JLCPCB (PCB and assembly):**

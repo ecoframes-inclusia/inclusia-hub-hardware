@@ -19,7 +19,7 @@ Details: [HALL Board changelog](hall-board/CHANGELOG.md), [enclosure changelog](
 | Motherboard (order files still to come) | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 | Enclosure (fits the v1.0.0-rc.1 boards) | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 
-The HALL Board v1.0.0-rc.2 works only with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3, which are under development.
+The HALL Board v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit).
 
 ## [Unreleased]
 
