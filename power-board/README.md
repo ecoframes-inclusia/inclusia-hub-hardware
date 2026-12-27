@@ -23,8 +23,8 @@ Revision of 17 Dec 2026: PB 1.3, AR 1.4, BG 1.5, DS 1.6 and TP 1.8 give the sour
 > 16 V on the 5 V bus for up to about 1.5 s (estimate). **After a trip (red light) do not plug the adapter in again: check the 5 V
 > converter first.** The next revision will let the trip act during the reset too.
 
-**Where the documents are out of date:** port P8 supplies card slot S6, not a USB-A port as the documents and the schematic say. The power-on reset takes 0.17 to 0.39 s
-in all (calculated); the documents give only one part of it, 42 to 120 ms.
+**Where the documents are out of date:** port P8 supplies card slot S6, not a USB-A port as the documents and the schematic of 20 December 2026 say. The power-on reset takes 0.17 to 0.39 s
+in all (calculated); the documents give only one part of it, 42 to 120 ms. The schematic of 27 December 2026 in this folder is right.
 
 ## Where the files are in this repository
 
@@ -54,7 +54,7 @@ The project is under development; all files are release candidate v1.0.0-rc.1.
 | `data/INC-PWR-AR_annexB_design_rule_checks.csv` | — | All 305 automated design-rule checks (value, limits, result) from `schematic/test_results.json` |
 | `src/*.md` | — | Markdown sources of the five documents |
 | `src/INC-PWR-PB_r1.3_EN.html`, `src/INC-PWR-DS_r1.6_EN.html`, `src/INC-PWR-AR_r1.4_EN.html`, `src/INC-PWR-TP_r1.8_EN.html`, `src/INC-PWR-BG_r1.5_EN.html` | — | HTML versions (open in a browser from `src/`, so the figures load) |
-| `Inclusia_Power_Board_v1.0.0-rc.1_SCH.pdf` | 15 | Schematic: front page, overview, and 13 sheets (power inputs, converters, ride-through, ports P1–P9, standby, button logic, hub link, notes), front page with block diagram, issued 20 Dec 2026 (sheets as issued 16 Dec 2026) with the standard title block; it contains no scripts. 1,708,682 bytes, SHA-256 `982b97523b7b7ccb8895c80b024c14fb2bf351b6163cc7f6fda65248475d3ab4` |
+| `Inclusia_Power_Board_v1.0.0-rc.1_SCH.pdf` | 15 | Schematic: front page, overview, and 13 sheets (power inputs, converters, ride-through, ports P1–P9, standby, button logic, hub link, notes), front page with block diagram, issued 27 Dec 2026 (notes for reviewers added on 24 Dec 2026; circuit unchanged) with the standard title block; it contains no scripts. 1,712,672 bytes, SHA-256 `acc26099909fffae51c4ab9c8423e09d5b751a6e48b4f6c1702ab4d5760d0221` |
 | `3d/Inclusia_Power_Board_v1.0.0-rc.1_STEP.zip` | — | 3D model of the board (STEP, zipped; export of final6, 55.5 MB unzipped; holes not modelled; renamed only) |
 | `src/figures/` | — | Block diagram (SVG, real text) and two pictures of the board as the factory delivers it (JPEG, shown from its order files of December 2026, not-fitted parts left out) |
 | `CONTRIBUTORS.md` | – | Contributors and the statement on AI assistance |

@@ -13,7 +13,7 @@ A **Board** is fixed in the box. A **Card** plugs into a slot.
 | P4 Card v1.0.0-rc.1 (encoder variant, slot S4; screen variant, slot S3) | INC-P4 | Inclusia_P4_Card_v1.0.0-rc.1 |
 | Audio IN Card v1.0.0-rc.1 | INC-AIN | Inclusia_Audio_IN_Card_v1.0.0-rc.1 |
 | Audio OUT Card v1.0.0-rc.1 | INC-AOUT | Inclusia_Audio_OUT_Card_v1.0.0-rc.1 |
-| Motherboard v1.0.0-rc.1 (planned, not in this release) | INC-MB | Inclusia_Motherboard_v1.0.0-rc.1 |
+| Motherboard v1.0.0-rc.3 | INC-MB | Inclusia_Motherboard_v1.0.0-rc.3 |
 
 "rc" means release candidate: a design document, not a finished or certified product.
 

@@ -1,4 +1,4 @@
-EcoFrames Inclusia Hub - Motherboard v1.0.0-rc.1
+EcoFrames Inclusia Hub - Motherboard v1.0.0-rc.3
 
 Copyright (C) 2026 EcoFrames non-profit organisation and contributors
 
@@ -10,8 +10,8 @@ https://ohwr.org/cern_ohl_s_v2.txt
 Covered Source: the schematic, PCB layout, Gerber and drill files, BOM,
 pick-and-place and 3D files of the Motherboard.
 
-Source Location: https://oshwlab.com/info765/project_vvfmarmk
-(board "Motherboard v1.0.0-rc.1")
+Source Location: https://github.com/ecoframes-inclusia/inclusia-hub-hardware
+(folder "motherboard", Motherboard v1.0.0-rc.3)
 As this Notice specifies under section 4 of the licence, any Product made
 from this source, or from a modified version of it, must visibly and
 securely display this Source Location (or the Source Location of the

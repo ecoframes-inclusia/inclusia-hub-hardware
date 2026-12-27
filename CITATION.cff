@@ -8,7 +8,7 @@ version: "v1.0.0-rc.1"
 license: CERN-OHL-S-2.0
 repository-code: "https://github.com/ecoframes-inclusia/inclusia-hub-hardware"
 url: "https://inclusia.ecoframes.gr/"
-abstract: "Release-candidate boards for a multilingual film-screening system: Power Board, HALL Board, S31 Card, P4 Card, Audio IN Card, Audio OUT Card, and the Motherboard (documents public, order files still to come). Release candidates, under development, not yet delivered, not certified."
+abstract: "Release-candidate boards for a multilingual film-screening system: Power Board, HALL Board, S31 Card, P4 Card, Audio IN Card, Audio OUT Card, and the Motherboard. Release candidates, under development, not yet delivered, not certified."
 keywords:
   - open hardware
   - accessibility

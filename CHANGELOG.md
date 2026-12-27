@@ -8,7 +8,7 @@ The main changes in this repository, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each board has its own version, so a release can cover one
 board only. Everything here is a release candidate, under development.
 
-Details: [HALL Board changelog](hall-board/CHANGELOG.md), [enclosure changelog](enclosure/CHANGELOG.md).
+Details: [HALL Board changelog](hall-board/CHANGELOG.md), [Motherboard changelog](motherboard/CHANGELOG.md), [enclosure changelog](enclosure/CHANGELOG.md).
 
 ## Current versions
 
@@ -16,12 +16,21 @@ Details: [HALL Board changelog](hall-board/CHANGELOG.md), [enclosure changelog](
 |---|---|---|
 | HALL Board | v1.0.0-rc.2 | [hall-board-v1.0.0-rc.2] |
 | Power Board, S31 Card, P4 Card, Audio IN Card, Audio OUT Card | v1.0.0-rc.1 | [v1.0.0-rc.1] |
-| Motherboard (order files still to come) | v1.0.0-rc.1 | [v1.0.0-rc.1] |
+| Motherboard | v1.0.0-rc.3 | main branch, [Unreleased] |
 | Enclosure (fits the v1.0.0-rc.1 boards) | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 
 The HALL Board v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit).
 
 ## [Unreleased]
+
+### Added
+- Motherboard v1.0.0-rc.3, a design release for review, not ordered: schematic and manufacturing files, with a list of what to know before you order. The first boards were ordered on 27 December 2026 as v1.0.0-rc.2, with the same circuit.
+
+### Changed
+- Power Board v1.0.0-rc.1: schematic issued 27 December 2026, with notes for reviewers; the circuit is unchanged.
+
+### Removed
+- The Motherboard v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.
 
 ## [hall-board-v1.0.0-rc.2] - 2026-12-27
 

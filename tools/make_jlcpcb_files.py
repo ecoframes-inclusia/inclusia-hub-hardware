@@ -23,7 +23,8 @@ import sys
 import zipfile
 from pathlib import Path
 
-BOARDS = ["power-board", "hall-board", "s31-card", "p4-card", "audio-in-card", "audio-out-card"]
+BOARDS = ["power-board", "hall-board", "s31-card", "p4-card", "audio-in-card", "audio-out-card",
+          "motherboard"]
 BOM_COLS = ["Comment", "Designator", "Footprint", "LCSC Part #", "Quantity", "Manufacturer Part", "Manufacturer"]
 CPL_COLS = ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"]
 

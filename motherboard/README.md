@@ -2,75 +2,93 @@
 SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
 SPDX-License-Identifier: CC-BY-SA-4.0
 -->
-# Inclusia Hub Motherboard v1.0.0-rc.1: attachment documents
+# Inclusia Hub Motherboard v1.0.0-rc.3: schematic and manufacturing files
 
-For the OSHWLab project page. First issued on 19 Dec 2026 with the Inclusia documentation standard INC-STD-DOC rev 0.2,
-from the design state SL8B (import package r4, 18 Dec 2026). Current revisions describe the design state of this release,
-SL8D (import package SL8D_R6, imported into the original project on 19 Dec 2026), and the order files exported after that import:
-PB 1.4, DS 1.4, AR 1.4, TP 1.4, BG 1.5. They also carry the design team's decisions of 19 Dec 2026 (default jumper
-fitting, mounting-hole names, no live card insertion, slot lines while a slot is off).
+The Motherboard is the main board of the Inclusia Hub. It carries the processor module and joins all the other boards and
+cards: seven card slots, the power inputs, the network, USB, microSD, the front panel, the fan and the HALL Board.
 
-**Status: Preliminary, release candidate; under development; no measured values. Every number is calculated [C],
-estimated [E], from a datasheet or design document [D] or a target [T]; where sources disagree the text says OPEN.**
-The order files were exported from the design project after the import; INC-MB-BG Annex B lists their SHA-256 and that of
-the schematic PDF, and INC-MB-AR (EV-49, EV-50) records their checks.
+**Status: release candidate v1.0.0-rc.3, a design release for review. It is not ordered.
+The first boards were ordered on 27 December 2026 as v1.0.0-rc.2, with the same circuit. They are not yet delivered.**
+No measured values: every number here comes from the design files or a part's datasheet, or is calculated.
 
-**Release set of 19 Dec 2026** for v1.0.0-rc.1. Every file of this folder, except this list itself, is
-listed with its SHA-256 in `SHA256SUMS.txt`. A changed file needs a new revision and a new list.
+> The manufacturing files here are those of v1.0.0-rc.3. They are **not** the files the first boards were ordered from.
+
+**Read [Before you order or fit parts](#before-you-order-or-fit-parts) first.** The manufacturing files alone do not say everything.
+
+## Which boards go with it
+
+| Part | Goes with the Motherboard v1.0.0-rc.3 |
+|---|---|
+| HALL Board v1.0.0-rc.2 | Yes. It works with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 |
+| HALL Board v1.0.0-rc.1 | Designed to work, with its own power inputs left unused (checked from the design files only) |
+| Power Board, S31 Card, P4 Card, Audio IN Card, Audio OUT Card v1.0.0-rc.1 | Designed to work (checked from the design files only) |
+| The case in [`enclosure/`](../enclosure/) | No. It fits the v1.0.0-rc.1 boards only |
+
+Where a HALL text names only the Motherboard v1.0.0-rc.2, it was written before v1.0.0-rc.3.
+
+## Before you order or fit parts
+
+> **Safety.** The Hub runs on 12–24 V DC from an external, certified power adapter. Never connect mains voltage to any
+> connector. You use these files at your own risk (see [LICENSE](LICENSE)).
+
+**Power**
+
+1. Never connect a 24 V supply to the barrel jack J1902 without the Power Board connected.
+2. J1902 is rated 5 A. On this board a fuse (F1901, 4 A) protects only the branch from the jack to the USB-A supply; the fuses of
+   the main path are on the Power Board. Use a supply with its own current limit, or put a 5 A fuse in the lead. With a 12 V
+   supply, keep the input below 5 A.
+3. The 12 V jumpers of the slots (JP1101 to JP1701) ship open. Fit one only for a card that needs 12 V, at most 0.5 A per card.
+
+**Cards in the slots**
+
+4. The slots have no key pin. Plug a card in by the pin 1 mark, and only with the box switched off and unplugged.
+5. 3.3 V: slots 4 and 6 give up to 0.5 A. The other slots give up to 0.1 A, including the board's own buffers in that slot. A card
+   that needs more than 0.1 A goes in slot 4 or 6, or makes its own 3.3 V from the 5 V pins.
+
+**Firmware**
+
+6. The [public firmware](https://github.com/ecoframes-inclusia/inclusia-hub-firmware) runs today on ESP32 development boards. Its
+   support for the boards of the Inclusia Hub is under development.
+
+**Ordering the board**
+
+7. 8 layers, stack-up JLC08161H-3313, 1.6 mm, ENIG. **The vias must be epoxy filled and capped.** The Gerber files cannot say
+   this: choose it in the order form and write it in the order remark. 757 of the 3,753 vias touch a solder pad; they are listed
+   in `manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_VIAS_FILLED_CAPPED.csv`.
+8. The Gerber files hold the bare board, 185.2 × 125.78 mm, without edge rails. Agree on rails with the board maker before
+   assembly. The rear sockets stand 2.5 mm over the edge: keep a gap free there.
+9. The zero point of the placement file is the lower left corner of the board. Check the placement preview before you confirm.
+10. The CHASSIS copper is in separate groups on purpose. The metal case and its screws join them. Make it as drawn.
+
+**Parts**
+
+11. The board has 1,009 part positions: 942 parts placed by the assembler, all on the top side; the processor module U201, fitted
+    by hand; and 66 positions that stay empty on purpose.
+12. R505 and R506 must stay empty.
+13. **R1919 is a 1 mΩ part (LCSC C7467246), not a 0 Ω link.** Never leave it out, and never use a common 0 Ω
+    resistor such as C17888: it is not rated for the current.
+14. The 3.3 V parts differ from slot to slot. Slots 4 and 6 have a converter; slots 1, 2, 3, 5 and 7 have a regulator. Never fit
+    both in one slot.
+15. U201 (Waveshare ESP32-P4-Core-32MB) is fitted by hand after assembly. The assembler puts no part and no solder paste there.
+16. U1912 needs the 31 openings of the paste layer as drawn. Without them the chip gets no solder.
 
 ## Files
 
-| File | Pages | What it is for |
-|---|---|---|
-| `docs/INC-MB-PB_r1.4_EN.pdf` | 6 | Product brief: what the board does for an accessible screening, in plain language (start here) |
-| `docs/INC-MB-DS_r1.4_EN.pdf` | 30 | Datasheet: features, block diagram, connectors and the slot pin map, per-slot capabilities, jumpers and probe pads, ratings, rails and protection, thermal, mechanical drawing, I²C map and firmware rules, known limitations, evidence IDs (Annex A) |
-| `docs/INC-MB-AR_r1.4_EN.pdf` | 20 | Design analysis and verification report: design-file checks, TDM timing, clocks, pairs, power budgets, spacing, decoupling, grounding, ESD, I²C, assembly risks, review findings, open items, bench gates, evidence register (EV-01 to EV-51), capacitor voltage check |
-| `docs/INC-MB-TP_r1.4_EN.pdf` | 18 | Bring-up and test plan: safety, equipment, stages 0–7 with pass limits traced to their source, 13 bench gates, corrections to the bench bring-up guide, blank measurement log |
-| `docs/INC-MB-BG_r1.5_EN.pdf` | 19 | Build and ordering note: order files, JLCPCB options, assembly requests, hand steps (processor module, key pins), checks on arrival, polarity annex, SHA-256 of the order files and the schematic PDF |
-| `schematic/Inclusia_Motherboard_v1.0.0-rc.1_SCH.pdf` | 27 | Schematic with cover, for checking and repair (EasyEDA Pro export, JavaScript removed; SHA-256 also in INC-MB-BG Annex B) |
-| `3d/Inclusia_Motherboard_v1.0.0-rc.1_STEP.zip` | – | 3D model of the board, zipped STEP (EasyEDA Pro export; SHA-256 also in INC-MB-BG Annex B) |
-| `3d/README.md` | – | Note on the 3D model: the shapes of purchased parts in it are not covered by our licence |
-| `data/INC-MB-AR_annexB_capacitor_voltage.csv` | – | Capacitor voltage check: every capacitor, its two nets, worst-case voltage, rated voltage and margin (217 rows) |
-| `data/INC-MB-BG_annex_polarity.csv` | – | Polarity and orientation of the 134 polarised parts, for the arrival check |
-| `src/*.md` | – | Markdown sources of the five documents |
-| `src/make_outline_svg.py` | – | The script that draws the outline figure (MIT) |
-| `src/figures/` | – | Block diagram and outline drawing (SVG with real text; the outline is drawn from the outline Gerber, the hole list of the copper file and the CPL) |
-| `SHA256SUMS.txt` | – | SHA-256 of every file of the release set (format of `sha256sum`; check with `sha256sum -c SHA256SUMS.txt`) |
-| `CONTRIBUTORS.md` | – | Contributors and the statement on AI assistance |
-| `NOTICE` | – | Licence notice for the hardware (CERN-OHL-S v2): copyright, what is covered, Source Location |
-| `LICENSE` | – | Full text of the CERN Open Hardware Licence Version 2 - Strongly Reciprocal |
+| File | What it is for |
+|---|---|
+| `schematic/Inclusia_Motherboard_v1.0.0-rc.3_SCH.pdf` | Schematic, @PAGES@ pages |
+| `manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_GERBER.zip` | Gerber and drill files, without edge rails |
+| `manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_BOM.xlsx` | Parts list: 151 lines, 145 order codes, 942 parts |
+| `manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_CPL.xlsx` | Placement file: 942 placements |
+| `manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_VIAS_FILLED_CAPPED.csv` | The 757 vias that touch a solder pad |
+| `manufacturing/jlcpcb/` | The same parts list and placement file in one CSV format for every board |
+| `CHANGELOG.md` | What changed from v1.0.0-rc.1 to v1.0.0-rc.3 |
+| `CONTRIBUTORS.md` | Contributors and the statement on AI assistance |
+| `NOTICE`, `LICENSE` | Licence notice and full text of the hardware licence |
+| `SHA256SUMS.txt` | SHA-256 of every other file in this folder; check with `sha256sum -c SHA256SUMS.txt` |
 
-Still to come: the order files (Gerber, BOM, CPL); their SHA-256 are in
-INC-MB-BG Annex B. The schematic PDF is in `schematic/`. The documents carry no prices, order numbers, tax number
-or address; the only personal name is the project lead's.
+This folder holds no datasheet, test plan or 3D model for v1.0.0-rc.3. The documents and the 3D model of the earlier Motherboard
+are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard). They
+describe that board only: do not use them for v1.0.0-rc.2.
 
-## Checks run
-
-- veraPDF 1.30.3: all five current documents pass PDF/UA-1 (106 rules, 0 failed) and PDF/A-2a (153 rules, 0 failed),
-  20 Dec 2026.
-- Tagged PDF with real headings and bookmarks, alternative text on every figure, a text version of the block diagram,
-  table captions and header rows, document language en-GB, embedded Noto Sans.
-- Every number was taken from the import package, the test-import and real-import exports, the inspector's reports, the firmware
-  notes, the decision log or the part datasheets. Document-level evidence IDs (MB-NET, MB-PKG, MB-CHK, MB-DS and
-  others) are listed in INC-MB-DS Annex A; the check register (EV-01 to EV-51) is in INC-MB-AR Annex A. Every
-  evidence ID used in the five documents resolves to one of these lists.
-- The front pages carry no order, test or approval claim.
-- Approval: the project lead approves each release before it is published; the current revisions (PB, DS, AR and TP 1.4, BG 1.5) were approved on 2026-12-19.
-
-## Rebuild
-
-Paths are relative to this folder. `<INC-STD-DOC>` stands for the folder of the Inclusia documentation standard
-(INC-STD-DOC rev 0.2), which holds the build tools.
-
-```text
-cd src
-python make_outline_svg.py
-python <INC-STD-DOC>/tools/docbuild.py INC-MB-DS.md --out ../docs
-python <INC-STD-DOC>/tools/verapdf_check.py ../docs/INC-MB-DS_r1.4_EN.pdf ua1
-python <INC-STD-DOC>/tools/verapdf_check.py ../docs/INC-MB-DS_r1.4_EN.pdf 2a
-```
-
-docbuild needs Python 3.12 with the packages of the documentation standard and Microsoft Edge for printing; veraPDF
-needs a Java 10+ runtime. A table row with an empty cell fails PDF/UA-1 (rule 7.2-43); write “–” instead.
-
-Licence: documents CC BY-SA 4.0; hardware CERN-OHL-S-2.0; scripts MIT.
+Licence: hardware CERN-OHL-S-2.0; documents CC BY-SA 4.0.

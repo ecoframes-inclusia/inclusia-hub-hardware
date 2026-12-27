@@ -14,8 +14,8 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 
 > ## WARNING: project under development. Release candidates, not yet delivered
 > This project is **under development**. Files, documents and numbers can still change.
-> All six boards are **release candidates (v1.0.0-rc.1)**. The six boards were ordered from the board maker on or before 18 December 2026;
-> the Motherboard is a release candidate v1.0.0-rc.1, under development; its documents are in [`motherboard/`](motherboard/) and its order files are still to come. **None has been delivered. None is CE-marked or
+> All six boards are **release candidates** (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2). The six v1.0.0-rc.1 boards were ordered from the board maker on or before 18 December 2026, and the HALL Board v1.0.0-rc.2 is not ordered;
+> the Motherboard is a release candidate v1.0.0-rc.3, a design release for review, not ordered (the first boards were ordered on 27 December 2026 as v1.0.0-rc.2, with the same circuit); its schematic and manufacturing files are in [`motherboard/`](motherboard/). **None has been delivered. None is CE-marked or
 > certified.** The Hub runs on 12–24 V DC from an external, certified power adapter (24 V recommended); no board takes mains voltage. Never connect mains voltage to any board or relay.
 > We make no claim of Bluetooth or Auracast certification. You use these files at your own risk (see the licence).
 
@@ -24,8 +24,8 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 - **What it is:** one open-source box in the projection booth. The film plays once; every person chooses their own audio or subtitle version on their own smartphone, Auracast™-ready earbuds or hearing aids, at their own volume and in sync with the picture.
 - **Who it serves:** blind and low-vision, Deaf and hard-of-hearing, Deafblind, neurodivergent, multilingual and older audience members, all in the same screening.
 - **Measured on the prototype:** 4 sound versions at once from one ESP32-S31 radio, in 2 Bluetooth® LE Audio broadcasts; audio within about 20 ms of the hall sound (bench test).
-- **Designed for Spark 2026:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, release candidates (the HALL Board at v1.0.0-rc.2, the others at v1.0.0-rc.1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
-- **Open source:** hardware under CERN-OHL-S-2.0. Each board folder in this repository holds its product brief, schematic PDF, 3D model and order files.
+- **Designed for Spark 2026:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, release candidates (the HALL Board at v1.0.0-rc.2, the Motherboard at v1.0.0-rc.3, the others at v1.0.0-rc.1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
+- **Open source:** hardware under CERN-OHL-S-2.0. Each board folder in this repository holds the schematic PDF and the order files; all but the Motherboard folder also hold the product brief and the 3D model.
 - **Follow the project:** [YouTube @inclusiahub](https://www.youtube.com/@inclusiahub)
 
 ## A World First: One Screening for Everyone
@@ -143,7 +143,7 @@ The Power Board gives every board in the Inclusia Hub clean, protected power. If
 - 12 V rail: TI TPS552872-Q1 buck-boost converter that holds 12.0 V from any 12–24 V input, for the analogue audio cards and the fan
 - The two converters switch in step at about 400 kHz: no beat tones, and the switching noise stays far above the audio band
 - Ride-through: three 470 µF capacitors keep the Hub running for about 16 ms on a 24 V adapter at typical load, about 11 ms when busy and 1.2–2.1 ms on 12 V (simulated)
-- 9 outputs, each with its own electronic fuse (TI TPS259470A), current limit, over-voltage cut-off and fault flag, for the Motherboard, the card slots, the 8-inch screen, a USB port, the audio cards and the fan
+- 9 outputs, each with its own electronic fuse (TI TPS259470A), current limit, over-voltage cut-off and fault flag, for the Motherboard, the card slots, the 8-inch screen, the audio cards and the fan
 - Lid power button with a latch, standby regulator and power-on reset; the Hub reads port faults, card presence and 4 temperature sensors, and can switch any output off
 - Cooling: a 0.8 mm gap pad to the finned side wall, six heatsinks and a 92 mm fan, checked with CFD simulation
 - Design checks: 305 automated checks; a mutation test caught 8 of 8 deliberate faults; schematic matches the expected netlist (421 parts, 207 nets); 0 DRC errors; the order Gerbers show 0 opens and 0 shorts; simulated with full Motherboard loads (phase margin at least 41.8° on 5 V and 68.9° on 12 V); input filter stable with a 16.1 dB margin
@@ -167,7 +167,7 @@ The Power Board gives every board in the Inclusia Hub clean, protected power. If
 The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim and raise the house lights with the film and talk to the projector. It also lets the Hub react to the venue's fire alarm, so that everyone in the hall is told at once, including people listening on headphones and Deaf and hard-of-hearing people.
 
 - Board: 79.4 × 51.0 mm plus a 34 mm wide DE-9 tab at the rear edge (79.4 × 56.78 mm overall), **4 layers**, 67 parts assembled on the top side (**JLCPCB PCBA**, Economic assembly); the 2 × 8 socket on the underside is fitted by hand. It sits 11.04 mm above the Motherboard and joins it through that socket
-- No power entry on the board: it takes 5 V, 3.3 V and 12 V from the Motherboard v1.0.0-rc.2 (under development) through the 2 × 8 socket. The Hub's power input (DC barrel jack, USB-C Power Delivery, eFuse) is on the Motherboard v1.0.0-rc.2
+- No power entry on the board: it takes 5 V, 3.3 V and 12 V from the Motherboard (v1.0.0-rc.2 or v1.0.0-rc.3) through the 2 × 8 socket. The Hub's power input (DC barrel jack, USB-C Power Delivery, eFuse) is on that Motherboard
 - DMX512 isolation: the isolator chip is rated 5 kVrms for one minute; the rating belongs to the chip, not to the board
 - RS-232: DE-9 male socket on the board (DTE), not isolated
 - Each contact input takes a volt-free contact or an isolated 5–24 V signal
@@ -286,26 +286,34 @@ The Audio OUT Card sends the sound of the Inclusia Hub out of the box. It turns 
 
 *Audio OUT Card v1.0.0-rc.1, a computer image made from its order files, not a photograph.*
 
-### Motherboard v1.0.0-rc.1
+### Motherboard v1.0.0-rc.3
 
 **Key Specifications**
 
 - One processor for the whole Hub: an ESP32-P4 module (Waveshare ESP32-P4-Core-32MB), fitted by hand after assembly
-- 7 card slots in the Raspberry Pi 40-pin order, each with its own switched 5 V with a current reading and its own 3.3 V supply; 12 V on slots S1, S2, S4 and S6
+- 7 card slots in the Raspberry Pi 40-pin order, all with the same signals, each with its own switched 5 V, 3.3 V and 12 V
 - 3 digital audio buses (TDM A, B and C) to the cards
-- Ethernet 10/100 (RJ45), USB-C service port and microSD
+- 2 power inputs: a DC barrel jack and USB-C Power Delivery (20 V)
+- Ethernet 10/100 (RJ45), 3 USB-A ports, USB-C service port and microSD
 
 The Motherboard is the main board of the Inclusia Hub and joins all the other boards and cards. It lies at the bottom of the box: the Power Board plugs into its side, the cards stand in its seven slots, and the HALL Board sits above its rear part. It carries the sound between the cards, so one soundtrack can go to many listeners at once, and it powers and watches every card.
 
-- Board: 185.2 × 125.3 × 1.6 mm, **8 layers**, **ENIG**, **via-in-pad (POFV)**, 652 parts, 629 of them placed by **JLCPCB PCBA** on the top side
-- Power from the Power Board through a 40-pin header: eight 5 V ports and one 12 V port; the processor rail (about 3.39 V) and the logic rail (about 3.33 V) each come from their own step-down converter (calculated)
-- A card's signal lines stay switched off until the processor has read what the card is; a current monitor on every slot
-- 3-port network switch: the network socket at the back, one port to the card in slot S7 and one to the processor
+- Board: 185.2 × 125.78 × 1.6 mm, **8 layers**, **ENIG**, **via-in-pad (POFV)**, 1,009 part positions, 942 parts placed by **JLCPCB PCBA** on the top side
+- The two power inputs feed the Power Board, which returns eight 5 V ports and one 12 V port through a 40-pin header
+- A card's signal lines stay switched off until the processor has read what the card is; five current and voltage monitors watch the supplies
+- 3.3 V per slot: up to 0.5 A in slots 4 and 6, up to 0.1 A in the others, including the board's own buffers in that slot; 12 V goes to a card only when its jumper is fitted
+- 3 USB-A ports with their own 5 V converter: 2.5 A in all for long use, up to 2 A on port 1
+- 3-port network switch: the network socket at the back, a second socket inside the box and the processor
 - USB-C service port at the back: a laptop reaches the processor's console and its USB port through a USB hub on the board
-- Fan controller with temperature sensors; a front-panel header for buttons, a rotary knob, a talk button and lights; a plug for extra I²C sensors
-- Status: release candidate v1.0.0-rc.1; under development; documents public; order files still to come; no measured values yet (the numbers are calculated or come from datasheets and design files)
+- Fan controller with temperature sensors; a front-panel header; a plug for extra I²C sensors
+- Works with the HALL Board v1.0.0-rc.2. The case in this repository fits the v1.0.0-rc.1 boards only
+- Status: release candidate v1.0.0-rc.3, a design release for review. It is not ordered. The first boards were ordered on 27 December 2026 as v1.0.0-rc.2, with the same circuit; they are not yet delivered. No measured values yet (the numbers are calculated or come from datasheets and design files)
 
-**Documents:** [product brief](motherboard/docs/INC-MB-PB_r1.4_EN.pdf), [schematic](motherboard/schematic/Inclusia_Motherboard_v1.0.0-rc.1_SCH.pdf) and [3D model](motherboard/3d/Inclusia_Motherboard_v1.0.0-rc.1_STEP.zip) (STEP in a zip, 19.6 MB), and the [datasheet](motherboard/docs/INC-MB-DS_r1.4_EN.pdf), [design report](motherboard/docs/INC-MB-AR_r1.4_EN.pdf), [test plan](motherboard/docs/INC-MB-TP_r1.4_EN.pdf) and [build guide](motherboard/docs/INC-MB-BG_r1.5_EN.pdf).
+**Files:** [schematic](motherboard/schematic/Inclusia_Motherboard_v1.0.0-rc.3_SCH.pdf), manufacturing files (Gerber, BOM, placement) in [`motherboard/manufacturing/`](motherboard/manufacturing/), [what to know before you order or fit parts](motherboard/README.md#before-you-order-or-fit-parts) and the [changelog](motherboard/CHANGELOG.md). The documents and the 3D model of the earlier Motherboard are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard) and describe that board only.
+
+![Top view of the Motherboard v1.0.0-rc.3, a green circuit board 185.2 by 125.78 millimetres, on white: seven long black card sockets side by side at the front, the square processor module on the right, the 40-pin Power Board header on the right edge, and at the rear edge a USB-C power socket, the barrel jack, three USB-A ports, the microSD slot, the network socket and the USB-C service port](images/motherboard.jpg)
+
+*Motherboard v1.0.0-rc.3, a computer image made from its design files, not a photograph. The processor module is fitted by hand.*
 
 ### Synchronisation and Latency
 
@@ -360,8 +368,9 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 
 ### How to Order
 
-> **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2),
-> under development and not yet delivered. The Motherboard's order files are still to come. The HALL Board v1.0.0-rc.2
+> **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2, the Motherboard v1.0.0-rc.3),
+> under development and not yet delivered. For the Motherboard, first read
+> [what to know before you order or fit parts](motherboard/README.md#before-you-order-or-fit-parts). The HALL Board v1.0.0-rc.2
 > pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit); the v1.0.0-rc.1 HALL files stay in
 > [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/hall-board). You order at your own risk (see the [licence](LICENSE)).
 
@@ -380,6 +389,7 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 | P4 Card | [Gerber](p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
 | Audio IN Card | [Gerber](audio-in-card/manufacturing/Inclusia_Audio_IN_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
 | Audio OUT Card | [Gerber](audio-out-card/manufacturing/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
+| Motherboard v1.0.0-rc.3 (for review, not ordered) | [Gerber](motherboard/manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_GERBER.zip) | [BOM](motherboard/manufacturing/jlcpcb/Inclusia_Motherboard_v1.0.0-rc.3_JLCPCB-BOM.csv) | [CPL](motherboard/manufacturing/jlcpcb/Inclusia_Motherboard_v1.0.0-rc.3_JLCPCB-CPL.csv) |
 
 The BOM and CPL files in each `manufacturing/jlcpcb/` folder hold the same data as the order files one folder up, in one
 format for every board: UTF-8 CSV with JLCPCB's column names. [`tools/make_jlcpcb_files.py`](tools/make_jlcpcb_files.py)
@@ -412,12 +422,12 @@ Inclusia Hub is released so any festival, cinema club, school, or municipality c
 
 ### Project Files
 
-Every board folder holds the order files (Gerber, BOM, placement), the schematic, five documents (product brief, datasheet, design report, test plan, build guide) and the 3D model of the board. See [What each board folder holds](#what-each-board-folder-holds).
+Every board folder except `motherboard/` holds the order files (Gerber, BOM, placement), the schematic, five documents (product brief, datasheet, design report, test plan, build guide) and the 3D model of the board. See [What each board folder holds](#what-each-board-folder-holds).
 
 - **Enclosure:** [`enclosure/`](enclosure/): the case parts and 3D-print parts (STEP/STL), drawings (PDF), engraving files, assembly guide, list of bought parts and step pictures. Release candidate v1.0.0-rc.1, under development. It fits the v1.0.0-rc.1 boards; a back panel for the HALL Board v1.0.0-rc.2 is still to come.
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md): what changed in this repository, and in which release.
 - **Test report:** [INC-HUB-TR-001](docs/INC-HUB-TR-001_r1.0_EN.pdf) (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.
-- **Motherboard:** [`motherboard/`](motherboard/): the five documents (product brief, datasheet, design analysis, test plan, build and ordering note), the schematic (PDF) and the 3D model (STEP). Release candidate v1.0.0-rc.1, under development. The order files (Gerber, BOM, placement) are still to come.
+- **Motherboard:** [`motherboard/`](motherboard/): the schematic (PDF), the order files (Gerber, BOM, placement) and what to know before you order. Release candidate v1.0.0-rc.3, a design release for review; it is not ordered. The documents and the 3D model of the earlier version are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard).
 - **Clickable parts lists:** one per ordered board, attached to [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1) (for the HALL Board v1.0.0-rc.2, to [release hall-board-v1.0.0-rc.2](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/hall-board-v1.0.0-rc.2)) and linked under each board above. Each zip holds one HTML page made by EasyEDA's soldering-assistant viewer. Open it in a browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop browser.
 
 **Schematics, PCB layouts and parts lists** of the competition entry are also in the EasyEDA Spark project on OSHWLab. The editable EasyEDA project follows in a later update.
@@ -442,8 +452,7 @@ BOM, placement file (CPL), Gerber files, 3D model (STEP). The editable EasyEDA p
 | P4 Card | INC-P4 | [`p4-card/`](p4-card/) |
 | Audio IN Card | INC-AIN | [`audio-in-card/`](audio-in-card/) |
 | Audio OUT Card | INC-AOUT | [`audio-out-card/`](audio-out-card/) |
-
-The Motherboard is under development and not part of this release.
+| Motherboard (README, schematic PDF, BOM, CPL and Gerber files only) | INC-MB | [`motherboard/`](motherboard/) |
 
 ## Licences
 
