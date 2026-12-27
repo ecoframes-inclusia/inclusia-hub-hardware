@@ -9,6 +9,10 @@ cards: seven card slots, the power inputs, the network, USB, microSD, the front 
 
 **Status: release candidate v1.0.0-rc.3.**
 
+![Top view of the Motherboard v1.0.0-rc.3 on white, with its printed labels readable. Along the top edge, from the left: “USB-C IN 20 V”, “DC IN 24 V, CENTER +”, “USB-A 1, 2 A”, “USB-A 2, 0.5 A” and “USB-A 3, 0.5 A” with the line “ALL USB-A: 2.5 A MAX”, the microSD slot, the BOOT button, “ETHERNET 1”, “USB-C SERVICE, NO POWER IN” and the RESET button. Below them the “POWER BOARD IN 1” and “IN 2” sockets on the left and “FAN 12 V” on the right. In the middle the board name “INCLUSIA HUB MOTHERBOARD v1.0.0-rc.3, CERN-OHL-S-2.0, Designed in Dryopi 2026” and the “HALL BOARD” header. Along the bottom the seven card sockets “SLOT 1” to “SLOT 7”. On the left edge the “FRONT” header; on the right edge the “POWER BOARD” header, and beside it the processor module marked ESP32-P4-Core, “SCREEN 5 V” and “ETHERNET 2”](../images/motherboard-top.jpg)
+
+*Motherboard v1.0.0-rc.3 from above, a computer image made from its design files, not a photograph. The processor module is fitted by hand.*
+
 **Read [Before you order or fit parts](#before-you-order-or-fit-parts) first.** The manufacturing files alone do not say everything.
 
 ## Which boards go with it
@@ -73,7 +77,7 @@ Where a HALL text names only the Motherboard v1.0.0-rc.2, it was written before 
 
 | File | What it is for |
 |---|---|
-| `schematic/Inclusia_Motherboard_v1.0.0-rc.3_SCH.pdf` | Schematic, @PAGES@ pages |
+| `schematic/Inclusia_Motherboard_v1.0.0-rc.3_SCH.pdf` | Schematic, 30 pages |
 | `manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_GERBER.zip` | Gerber and drill files, without edge rails |
 | `manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_BOM.xlsx` | Parts list: 151 lines, 145 order codes, 942 parts |
 | `manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_CPL.xlsx` | Placement file: 942 placements |

@@ -311,7 +311,7 @@ The Motherboard is the main board of the Inclusia Hub and joins all the other bo
 
 **Files:** [schematic](motherboard/schematic/Inclusia_Motherboard_v1.0.0-rc.3_SCH.pdf), manufacturing files (Gerber, BOM, placement) in [`motherboard/manufacturing/`](motherboard/manufacturing/), [what to know before you order or fit parts](motherboard/README.md#before-you-order-or-fit-parts) and the [changelog](motherboard/CHANGELOG.md). The documents and the 3D model of the earlier Motherboard are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard) and describe that board only.
 
-![Top view of the Motherboard v1.0.0-rc.3, a green circuit board 185.2 by 125.78 millimetres, on white: seven long black card sockets side by side at the front, the square processor module on the right, the 40-pin Power Board header on the right edge, and at the rear edge a USB-C power socket, the barrel jack, three USB-A ports, the microSD slot, the network socket and the USB-C service port](images/motherboard.jpg)
+![The Motherboard v1.0.0-rc.3, a green circuit board 185.2 by 125.78 millimetres, seen at an angle on white. Seven long black card sockets stand side by side across the front. Along the back edge are a USB-C power socket, the barrel jack, three USB-A ports, the microSD slot, the network socket and the USB-C service port. On the right are the square processor module with its silver cover and the 40-pin Power Board header with gold pins; the board name is printed in the middle](images/motherboard.jpg)
 
 *Motherboard v1.0.0-rc.3, a computer image made from its design files, not a photograph. The processor module is fitted by hand.*
 
