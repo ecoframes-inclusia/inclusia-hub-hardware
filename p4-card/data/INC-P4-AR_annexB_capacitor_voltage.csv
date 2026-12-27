@@ -1,32 +1,38 @@
 # SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
 # SPDX-License-Identifier: CC-BY-SA-4.0
-# INC-P4-AR rev 1.4 Annex B. Capacitor voltage check, P4 Card v1.0.0-rc.1, order files of 13 Dec 2026.
-# Nets from the order netlist (198 parts, 127 nets); parts and ratings from the BOM (manufacturer part numbers).
-# Markers: C = calculated, D = datasheet or design document, E = estimate. ratio = rating / worst voltage.
-# Fault bounds: slot 5 V at most 5.96 V for < 105 us and 5.70 V steady (Power Board); P7 at most 5.86 V (OVLO maximum, Power Board);
-# a 3.3 V net is given the 5 V node's bound as its fault case (a regulator pass switch failing short).
+# INC-P4-AR rev 2.0 (draft) Annex B. Capacitor voltage check, P4 Card v1.0.0-rc.2, schematic of 21 Dec 2026 (236 parts, 164 nets).
+# Made and checked by INC-P4-AR_r2_annexB.py against the rc.2 netlist and BOM. Nothing is measured.
+# Markers: C = calculated, D = datasheet or design document, E = estimated. ratio = rating / worst voltage.
+# Fault bounds: slot 5 V at most 5.96 V for < 105 us and 5.70 V steady (Power Board); P7 at most 5.86 V (port OVLO maximum, Power Board);
+# a 3.3 V net is given the 5 V node bound as its fault case (a regulator pass switch failing short).
 refs,qty,value,dielectric,rated_V,manufacturer_part,lcsc,net,normal_max_V,normal_source,worst_V,worst_case,ratio_worst,result
-C101,1,1 uF,X5R,25,CL05A105KA5NQNC,C52923,SLOT5V,5.08,D Power Board bus maximum,5.96,slot 5 V fault < 105 us (D Power Board),4.2,PASS
-C102,1,1 uF,X5R,25,CL05A105KA5NQNC,C52923,VBUS_F,5.25,D USB bench source,5.69,USB-C hot-plug peak with the S3 fix (C S3),4.4,PASS
-C103,1,47 uF,X5R,10,CL31A476MPHNNNE,C96123,VBUS_F,5.25,D USB bench source,5.69,USB-C hot-plug peak with the S3 fix (C S3),1.76,PASS (within rating; 2.0x the 5 V working voltage)
-"C104,C105,C401",3,1 uF,X5R,25,CL05A105KA5NQNC,C52923,5V_OR,5.25,D,5.96,slot 5 V fault (D Power Board),4.2,PASS
-"C112,C142",2,10 uF,X5R,25,CL10A106MA8NRNC,C96446,5V_OR,5.25,D,5.96,slot 5 V fault (D Power Board),4.2,PASS
-"C113,C119,C143,C149",4,100 nF,X7R,16,empty in the BOM (review note N2; 16 V per the parts check),C1525,5V_OR,5.25,D,5.96,slot 5 V fault (D Power Board),2.7,PASS
-"C111,C141",2,270 pF,C0G,50,CC0402JRNPO9BN271,C107003,VMOD1/VMOD2 to feedback node,2.90,C VMOD 3.489 V (C1 plus power-save rise) minus VFB 0.594 V,5.96,fault bound,8.4,PASS
-"C114,C115,C144,C145",4,10 uF,X5R,25,CL10A106MA8NRNC,C96446,VMOD1/VMOD2,3.489,C C1 plus power-save rise (P2),5.96,fault bound (buck high-side switch short),4.2,PASS
-"C201,C202,C203,C301,C302,C303",6,100 nF,X7R,16,empty in the BOM (review note N2),C1525,VMOD1/VMOD2,3.489,C C1 plus power-save rise (P2),5.96,fault bound,2.7,PASS
-"C521-C527,C541-C547",14,100 nF,X7R,16,empty in the BOM (review note N2),C1525,VMOD1/VMOD2,3.489,C C1 plus power-save rise (P2),5.96,fault bound,2.7,PASS
-"C117,C147",2,10 nF,X7R,50,CL05B103KB5NNNC,C15195,SUP1_VDD/SUP2_VDD,3.489,C (VMOD through 1 kOhm),5.96,fault bound,8.4,PASS
-"C118,C148",2,10 nF,X7R,50,CL05B103KB5NNNC,C15195,CHIP_PU1/CHIP_PU2,3.489,C,5.96,fault bound,8.4,PASS
-C150,1,10 uF,X5R,25,CL10A106MA8NRNC,C96446,VMOD2_EN,5.25,C (charges towards 5V_OR through 1 MOhm),5.96,slot 5 V fault,4.2,PASS
-"C402,C403",2,1 uF,X5R,25,CL05A105KA5NQNC,C52923,HUB_3V3,3.333,D TLV75733P,5.96,fault bound (LDO pass switch short),4.2,PASS
-C404,1,100 nF,X7R,16,empty in the BOM (review note N2),C1525,HUB_3V3,3.333,D TLV75733P,5.96,fault bound,2.7,PASS
-C405,1,10 uF,X5R,25,CL10A106MA8NRNC,C96446,HUB_3V3,3.333,D TLV75733P,5.96,fault bound,4.2,PASS
-C501,1,100 nF,X7R,16,empty in the BOM (review note N2),C1525,3V3_SLOT,3.3,D slot standard,5.96,generic fault bound (E),2.7,PASS
-"C601,C602",2,47 uF,X5R,10,CL31A476MPHNNNE,C96123,P7_IN,5.35,C S4 live plug-in overshoot,5.86,P7 OVLO maximum (D Power Board),1.71,PASS (within rating; 2.0x the 5 V working voltage)
-C603,1,100 nF,X7R,16,empty in the BOM (review note N2),C1525,P7_IN,5.35,C S4,5.86,P7 OVLO maximum (D Power Board),2.7,PASS
-C604,1,1 uF,X5R,25,CL05A105KA5NQNC,C52923,PANEL_5V,5.35,C S4,5.86,P7 OVLO maximum (D Power Board),4.3,PASS
-C605,1,1 uF,X5R,25,CL05A105KA5NQNC,C52923,PANEL_3V3,3.333,D TLV75733P,5.86,fault bound (LDO pass switch short),4.3,PASS
-C606,1,100 nF,X7R,16,empty in the BOM (review note N2),C1525,PANEL_3V3,3.333,D TLV75733P,5.86,fault bound,2.7,PASS
-C607,1,100 nF,X7R,16,empty in the BOM (review note N2),C1525,IR_VS,3.489,C (VMOD1 through 100 Ohm),5.96,fault bound,2.7,PASS
-"C116,C146",0,10 uF,X5R,25,CL10A106MA8NRNC,C96446,VMOD1/VMOD2,,not fitted,,not fitted,,n/a
+C101,1,1 uF,X5R,25,CL05A105KA5NQNC,C52923,SLOT5V,5.08,D Power Board bus maximum,5.96,slot 5 V fault < 105 us (D Power Board),4.19,PASS
+C102,1,1 uF,X5R,25,CL05A105KA5NQNC,C52923,VBUS_F,5.25,D USB bench source,5.69,"USB-C hot-plug peak (C rc.1 S3; network unchanged, not re-run with the TPS2116)",4.39,PASS
+C103,1,47 uF,X5R,10,CL31A476MPHNNNE,C96123,VBUS_F,5.25,D USB bench source,5.69,as C102,1.76,PASS (within rating; 2.0x the 5 V working voltage)
+"C104,C105,C401",3,1 uF,X5R,25,CL05A105KA5NQNC,C52923,5V_OR,5.25,D,5.96,slot 5 V fault < 105 us (D Power Board),4.19,PASS
+"C119,C149",2,100 nF,X7R,16,CL05B104KO5NNNC,C1525,5V_OR,5.25,D,5.96,slot 5 V fault < 105 us (D Power Board),2.68,PASS
+"C112,C142",2,10 uF,X5R,25,CL10A106MA8NRNC,C96446,5V_M1/5V_M2,5.25,D (5V_OR less the 50 mOhm shunt drop),5.96,slot 5 V fault < 105 us (D Power Board),4.19,PASS (net changed in rc.2 (behind the shunts))
+"C113,C143",2,100 nF,X7R,16,CL05B104KO5NNNC,C1525,5V_M1/5V_M2,5.25,D,5.96,slot 5 V fault < 105 us (D Power Board),2.68,PASS (net changed in rc.2 (behind the shunts))
+"C111,C141",2,270 pF,C0G,50,CC0402JRNPO9BN271,C107003,VMOD1_FB/VMOD1_FBT/VMOD2_FB/VMOD2_FBT,2.9,C VMOD 3.489 V minus VFB 0.594 V,5.96,slot 5 V fault < 105 us (D Power Board),8.39,PASS (feed-forward; top node now behind the 10 ohm R120/R150)
+"C114,C115,C144,C145",4,10 uF,X5R,25,CL10A106MA8NRNC,C96446,VMOD1/VMOD2,3.49,C C1 plus power-save rise,5.96,fault bound (buck high-side switch short),4.19,PASS
+"C201,C202,C203,C301,C302,C303",6,100 nF,X7R,16,CL05B104KO5NNNC,C1525,VMOD1/VMOD2,3.49,C,5.96,fault bound,2.68,PASS
+"C521,C522,C523,C524,C525,C526,C527,C541,C542,C543,C544,C545,C546,C547",14,100 nF,X7R,16,CL05B104KO5NNNC,C1525,VMOD1/VMOD2,3.49,C,5.96,fault bound,2.68,PASS
+"C505,C506",2,100 nF,X7R,16,CL05B104KO5NNNC,C1525,VMOD2,3.49,C,5.96,fault bound,2.68,PASS (new in rc.2: U507/U508 supply)
+"C117,C147",2,10 nF,X7R,50,CL05B103KB5NNNC,C15195,SUP1_VDD/SUP2_VDD,3.49,C (VMOD through 1 kOhm),5.96,fault bound,8.39,PASS
+"C118,C148",2,10 nF,X7R,50,CL05B103KB5NNNC,C15195,CHIP_PU1/CHIP_PU2,3.49,C,5.96,fault bound,8.39,PASS
+C150,1,10 uF,X5R,25,CL10A106MA8NRNC,C96446,VMOD2_EN,5.25,C (charges towards 5V_OR through 1 MOhm),5.96,slot 5 V fault < 105 us (D Power Board),4.19,PASS
+"C402,C403",2,1 uF,X5R,25,CL05A105KA5NQNC,C52923,HUB_3V3,3.33,D TLV75733P,5.96,fault bound (LDO pass switch short),4.19,PASS
+C405,1,10 uF,X5R,25,CL10A106MA8NRNC,C96446,HUB_3V3,3.33,D TLV75733P,5.96,fault bound (LDO pass switch short),4.19,PASS
+C404,1,100 nF,X7R,16,CL05B104KO5NNNC,C1525,HUB_3V3,3.33,D TLV75733P,5.96,fault bound,2.68,PASS
+"C501,C502,C503",3,100 nF,X7R,16,CL05B104KO5NNNC,C1525,3V3_SLOT,3.3,D slot standard,5.96,generic fault bound (E),2.68,"PASS (C502, C503 new in rc.2 (U504, U505))"
+"C601,C602",2,47 uF,X5R,10,CL31A476MPHNNNE,C96123,P7_IN,5.35,C S4 live plug-in overshoot (rc.1),5.86,P7 OVLO maximum of the port (D Power Board),1.71,PASS (within rating; 2.0x the 5 V working voltage)
+C603,1,100 nF,X7R,16,CL05B104KO5NNNC,C1525,P7_IN,5.35,C,5.86,P7 OVLO maximum of the port (D Power Board),2.73,PASS
+C604,1,1 uF,X5R,25,CL05A105KA5NQNC,C52923,PANEL_5V,5.35,C,5.86,P7 OVLO maximum of the port (D Power Board),4.27,PASS (U601 cuts off at 5.48-5.84 V (C); the port bound is kept)
+C609,1,100 nF,X7R,16,CL05B104KO5NNNC,C1525,PANEL_5V,5.35,C,5.86,P7 OVLO maximum of the port (D Power Board),2.73,PASS (new in rc.2: U606 input)
+C610,1,10 uF,X5R,25,CL10A106MA8NRNC,C96446,AUX_5V,5.35,C (follows PANEL_5V through U606),5.86,P7 OVLO maximum of the port (D Power Board),4.27,PASS (new in rc.2: J605 pin 1)
+C608,1,10 nF,X7R,50,CL05B103KB5NNNC,C15195,PNL_DVDT,5.35,E (soft-start pin below the input),5.86,P7 bound used as a cap (E),8.53,PASS (new in rc.2: U601 CdVdt)
+C605,1,1 uF,X5R,25,CL05A105KA5NQNC,C52923,PANEL_3V3,3.33,D TLV75733P,5.86,fault bound (LDO pass switch short),4.27,PASS
+C606,1,100 nF,X7R,16,CL05B104KO5NNNC,C1525,PANEL_3V3,3.33,D TLV75733P,5.86,fault bound,2.73,PASS
+C607,1,100 nF,X7R,16,CL05B104KO5NNNC,C1525,IR_VS,3.49,C (VMOD1 through 100 Ohm),5.96,fault bound,2.68,PASS
+C106,0,47 uF 1206 pad (C96123 when fitted),,,,,VBUS_F,,not fitted,,not fitted,,n/a
+"C116,C146",0,10 uF (C96446 when fitted),,,,,VMOD1/VMOD2,,not fitted,,not fitted,,n/a

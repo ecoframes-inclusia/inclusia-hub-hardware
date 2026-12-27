@@ -21,6 +21,7 @@ cards: seven card slots, the power inputs, the network, USB, microSD, the front 
 |---|---|
 | HALL Board v1.0.0-rc.2 | Yes. It works with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 |
 | HALL Board v1.0.0-rc.1 | Designed to work, with its own power inputs left unused (checked from the design files only) |
+| P4 Card v1.0.0-rc.2 | Yes. It pairs with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7 circuit) |
 | Power Board, S31 Card, P4 Card, Audio IN Card, Audio OUT Card v1.0.0-rc.1 | Designed to work (checked from the design files only) |
 | The case in [`enclosure/`](../enclosure/) | No. It fits the v1.0.0-rc.1 boards only |
 

@@ -10,7 +10,7 @@ A **Board** is fixed in the box. A **Card** plugs into a slot.
 | Power Board v1.0.0-rc.1 | INC-PWR | Inclusia_Power_Board_v1.0.0-rc.1 |
 | HALL Board v1.0.0-rc.2 | INC-HALL | Inclusia_HALL_Board_v1.0.0-rc.2 |
 | S31 Card v1.0.0-rc.1 | INC-S31 | Inclusia_S31_Card_v1.0.0-rc.1 |
-| P4 Card v1.0.0-rc.1 (encoder variant, slot S4; screen variant, slot S3) | INC-P4 | Inclusia_P4_Card_v1.0.0-rc.1 |
+| P4 Card v1.0.0-rc.2 (encoder build, slot S4; screen build, slot S3; combined build, slot S4) | INC-P4 | Inclusia_P4_Card_v1.0.0-rc.2 |
 | Audio IN Card v1.0.0-rc.1 | INC-AIN | Inclusia_Audio_IN_Card_v1.0.0-rc.1 |
 | Audio OUT Card v1.0.0-rc.1 | INC-AOUT | Inclusia_Audio_OUT_Card_v1.0.0-rc.1 |
 | Motherboard v1.0.0-rc.3 | INC-MB | Inclusia_Motherboard_v1.0.0-rc.3 |

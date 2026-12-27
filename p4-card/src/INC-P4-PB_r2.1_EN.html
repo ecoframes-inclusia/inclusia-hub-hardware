@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-P4-PB rev 2.1: Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief</title>
+<meta name="author" content="Inclusia Hub design team (AI-assisted, Claude Opus 5.5)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-P4-PB rev 2.1"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+</style></head>
+<body class="layout-brief">
+
+<header class="briefhead">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Product brief</p>
+  <h1 class="title">Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief</h1>
+  <p class="briefid">INC-P4-PB rev 2.1 · <span class="status st-preliminary">Preliminary</span>
+   · Inclusia Hub P4 Card v1.0.0-rc.2, all builds: encoder (slot S4), screen (slot S3) and combined (slot S4); schematic and board of 24 Dec 2026 · 2026-12-27</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>One plug-in card design, three uses in the Inclusia Hub: with two ESP32-P4 modules it compresses up to 16 audio streams for smartphones (encoder); with one it drives the Hub&#x27;s 8-inch touch screen (screen build); the combined build does both in one slot. Release candidate v1.0.0-rc.2; revision 2.1 of 27 Dec 2026 (Preliminary, approved on 27 Dec 2026).</p></section>
+</header>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-page1"><span class="secno">1</span> Name, purpose and features</h2>
+<p><strong>Inclusia Hub P4 Card v1.0.0-rc.2 (encoder build, slot S4; screen build, slot S3; combined build, slot S4)</strong>: one plug-in card design that, depending on what is fitted and loaded, prepares the film's sound for the audience's smartphones, runs the Hub's touch screen, or does both. The Hub is an open-source box for accessible cinema screenings.</p>
+<p><strong>Status: release candidate v1.0.0-rc.2. Revision 2.1 of 27 Dec 2026, Preliminary, approved on 27 Dec 2026. Calculated or from datasheets; no measured values yet.</strong> Release v1.0.0-rc.1 (documents revision 1.7) does not change.</p>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Key features</h3>
+<ul>
+<li>Marks: <span class="vs vs-D" title="datasheet">[D]</span> from a datasheet or design document, <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-T" title="target">[T]</span> a design target; OPEN marks a question not settled yet.</li>
+<li><strong>One bare board and one parts list for every build</strong> <span class="vs vs-D" title="datasheet">[D]</span>. The factory fits the same 228 parts on every card [C, netlist and placement]; the builder adds one or two <strong>Waveshare ESP32-P4-Core-32MB</strong> modules (U201, U301) by hand, with solder paste on every pad:
+<ul>
+<li><strong>encoder build (planned for slot S4)</strong>: both modules encode;</li>
+<li><strong>screen build (planned for slot S3)</strong>: module 1 only, with the leads to the screen, the panel power and the infrared receiver;</li>
+<li><strong>combined build (planned for slot S4)</strong>: module 1 runs the screen and module 2 encodes up to 16 streams (designed for this). rc.2 has the hardware for it; it is offered as a product build only after the bench numbers <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ul>
+</li>
+<li><strong>Designed for Motherboard v1.0.0-rc.2 and v1.0.0-rc.3</strong> and fits every card slot (S1 to S7) of them <span class="vs vs-D" title="datasheet">[D]</span>. Planned: the encoder and combined builds in slot S4, the screen build in slot S3, beside the screen lead J102.</li>
+<li><strong>New in rc.2</strong> [D]:
+<ul>
+<li>a 10-pin connector (J605) for a small extra display (5 V supply on pin 1, 3.3 V signals, at most 0.23 A), with its own 5 V current limit of 234–303 mA <span class="vs vs-C" title="calculated">[C]</span>;</li>
+<li>card monitors on the slot ID bus: current into each module's 5 V supply, the panel feed voltage, and the temperature between the modules;</li>
+<li>the panel feed passes an eFuse (TPS259470A) with a current limit of 1.31–1.69 A <span class="vs vs-C" title="calculated">[C]</span> and a backup over-voltage cut-off at 6.07–6.63 V <span class="vs vs-C" title="calculated">[C]</span>; the main over-voltage protection is the Hub's P7 port cut-off at 5.64–5.86 V <span class="vs vs-D" title="datasheet">[D]</span>;</li>
+<li>the slot 5 V has priority over the bench <span class="id">USB-C</span> 5 V while the slot is above about 3.7–4.4 V (3.65–4.42 V with 1 % resistors) <span class="vs vs-C" title="calculated">[C]</span> (priority switch U101);</li>
+<li>the Hub's audio and SPI lines cannot drive module 2 while it is unpowered (input gate U507, U508);</li>
+<li>both modules can signal the Hub on the slot's interrupt line (INT_N).</li>
+</ul>
+</li>
+<li>An ID memory tells the Hub which build sits in the slot and how much power it needs <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>A <span class="id">USB-C</span> port and a small USB hub reach both modules for bench work with the lid off <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ul>
+<h3 id="sec-1-2"><span class="secno">1.2</span> What the card does for a screening</h3>
+<p>Many people hear a film better on their own earbuds, or want another language or audio description, on their smartphone. The P4 Card:</p>
+<ul>
+<li><strong>as the encoder</strong>, compresses up to <strong>16 audio streams</strong> from the Hub's two digital audio buses to the Opus format for the smartphones <span class="vs vs-T" title="target">[T]</span>, and passes them to the Hub's main processor over the slot's SPI bus;</li>
+<li><strong>as the screen build</strong>, drives the 8-inch touch screen on the Hub's front and reads the infrared remote receiver;</li>
+<li><strong>as the combined build</strong>, does both in one slot (the screen on module 1, 16 streams on module 2), leaving a slot free;</li>
+<li><strong>is designed to keep heavy loads off until the Hub says “go”</strong> after every start (encoding; panel power; the extra display's power) <span class="vs vs-T" title="target">[T]</span>; the firmware is still to be checked on this card;</li>
+<li><strong>is open hardware</strong>: a cinema, a school or a community group can build, repair and adapt it.</li>
+</ul>
+<p>How many smartphones can listen depends on the Hub's network (OPEN). Block diagram: <a href="#fig-pbblock">Figure 1</a>.</p>
+<h2 id="sec-page2"><span class="secno">2</span> Specifications, status and contacts</h2>
+<table class="short" id="tab-pbspec"><caption><span class="capno">Table 1.</span> Key specifications (from the rc.2 design files; none measured yet)</caption>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processor</td>
+<td>Waveshare ESP32-P4-Core-32MB module: <span class="id">ESP32-P4</span> at 400 MHz, 32 MB PSRAM, 32 MB flash; chip revision v3.1 or later <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Audio input (encoder)</td>
+<td>TDM buses A and B from the Hub, to both modules; first firmware release planned at 8 channels × 16 bit, 6.144 MHz bit clock <span class="vs vs-T" title="target">[T]</span></td>
+</tr>
+<tr>
+<td>Screen output (screen and combined builds)</td>
+<td>2-lane MIPI DSI on a 22-pin 0.5 mm flat cable; touch on I²C; infrared receiver lead <span class="vs vs-D" title="datasheet">[D]</span>. Extra display on J605: UART, or SPI with DC, reset and one spare line; 3.3 V logic signals, 5 V supply on pin 1 <span class="vs vs-D" title="datasheet">[D]</span>, at most 0.23 A <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Power, encoder</td>
+<td>Slot 5 V: about 0.53 A busy, 0.7 A peak; 0.23–0.33 A before “go” [E, as rc.1]. Lasting current is limited by a firmware rule for heat: 0.56 A at most, with the card pressed by its spring strip and the faster fan; less without them (<span class="id">INC-P4-DS</span>) <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Power, combined</td>
+<td>Slot 5 V peak about 0.7–0.75 A or more (estimated; the sum of the estimates is 0.63–0.73 A), against the 0.85–1.17 A current limit of slot S4 (Power Board port) [D, slot standard; design decision log, 21 Dec 2026]; card heat about 3.5–3.8 W <span class="vs vs-E" title="estimated">[E]</span>; whether it fits the lasting current limit is OPEN; bench values needed before the build is offered</td>
+</tr>
+<tr>
+<td>Power, panel feed</td>
+<td>From the P7 lead (J601): at most 0.8 A in total in normal use for the panel 5 V, the panel 3.3 V and the extra display, a firmware budget rule <span class="vs vs-D" title="datasheet">[D]</span>. Nothing measures the P7 current: the firmware keeps the rule by limiting the backlight and the extra display. Backlight capped at 0.4 A of panel current until the panel-voltage check passes in the Hub <span class="vs vs-D" title="datasheet">[D]</span>; the card's only hardware limit for the sum is the eFuse, 1.31–1.69 A <span class="vs vs-C" title="calculated">[C]</span>; the extra display may draw at most 0.23 A, its own switch limits at 0.23–0.30 A <span class="vs vs-C" title="calculated">[C]</span>. On Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 the P7 port also feeds the HALL Board and the front board, so a screen overload can switch the port off and the HALL Board's relays then release <span class="vs vs-E" title="estimated">[E]</span></td>
+</tr>
+<tr>
+<td>Monitors</td>
+<td>INA3221 at 0x43 (module 1 and module 2 supply current, P7 voltage); TMP112 at 0x4B (between the modules), on the slot ID bus <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Size</td>
+<td>65.0 × 100.0 × 1.6 mm, 6 layers <span class="vs vs-D" title="datasheet">[D]</span>; 236 parts in the schematic: 228 factory-fitted (BOM 59 lines, 52 part codes, 27 of them JLCPCB Extended), 2 hand-fitted modules, 6 pads left empty <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+</tbody>
+</table>
+<figure id="fig-pbblock"><svg role="img" aria-label="Block diagram of the P4 Card in two bands, slot interface, modules and screen connections above, power, reset and USB below; the text version below gives the same content." focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="760" height="640" font-family="Inclusia Sans" font-size="10">
+  <title>P4 Card v1.0.0-rc.2 block diagram</title>
+  <defs>
+    <marker id="f1-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="640" fill="#ffffff"/>
+  <text x="12" y="20" font-weight="bold" font-size="11">Slot interface, modules, screen and extra display connections</text>
+  <line x1="12" y1="374" x2="748" y2="374" stroke="#999" stroke-dasharray="1,3"/>
+  <text x="12" y="392" font-weight="bold" font-size="11">Power, reset and USB</text>
+
+  
+  <rect x="12" y="30" width="150" height="334" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#000">
+    <text x="20" y="48" font-weight="bold">J501 slot header</text>
+    <text x="20" y="62">2 × 20, to the Motherboard</text>
+    <text x="20" y="84">5 V: pins 2, 4</text>
+    <text x="20" y="99">slot 3.3 V: pins 1, 17</text>
+    <text x="20" y="114">ID bus: pins 27, 28</text>
+    <text x="20" y="129">UART: in 8, out 10</text>
+    <text x="20" y="144">RESET_N 11, BOOT_N 13</text>
+    <text x="20" y="159">AUX1 37: module select</text>
+    <text x="20" y="174">TDM A: pins 12, 35, 40</text>
+    <text x="20" y="189">TDM B: pins 18, 22, 29</text>
+    <text x="20" y="204">SPI: SCLK 23, MOSI 19,</text>
+    <text x="20" y="217">MISO 21</text>
+    <text x="20" y="232">CE0 24 to M1, CE1 26 to M2</text>
+    <text x="20" y="247">INT_N 16: ready line,</text>
+    <text x="20" y="260">driven by Q502 or Q503</text>
+    <text x="20" y="275">PRES_N 39: grounded</text>
+    <text x="20" y="290">7 more ground pins</text>
+    <text x="20" y="312">No other pin is used</text>
+  </g>
+
+  
+  <g stroke="#5b2c83" fill="#efe6f6">
+    <rect x="186" y="30" width="200" height="64" rx="4"/>
+    <rect x="186" y="100" width="200" height="56" rx="4"/>
+    <rect x="186" y="162" width="200" height="56" rx="4"/>
+    <rect x="186" y="224" width="200" height="82" rx="4"/>
+    <rect x="186" y="312" width="200" height="52" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="194" y="45" font-weight="bold">Slot ID bus, slot 3.3 V only</text>
+    <text font-size="9" x="194" y="58">U501 AT24CS02 ID memory 0x50 (JP501)</text>
+    <text font-size="9" x="194" y="71">U504 INA3221 0x43: M1, M2 5 V current,</text>
+    <text font-size="9" x="194" y="84">P7 voltage. U505 TMP112 0x4B</text>
+    <text x="194" y="115" font-weight="bold">Header resistors</text>
+    <text font-size="9" x="194" y="128">TDM, SCLK, MOSI: 100 Ω + 100 kΩ down</text>
+    <text font-size="9" x="194" y="140">UART in, CE0, CE1: 100 Ω + 100 kΩ up</text>
+    <text font-size="9" x="194" y="152">RESET_N, BOOT_N, AUX1: 10 kΩ up</text>
+    <text x="194" y="177" font-weight="bold">M2 input gate, on VMOD2 (Ioff)</text>
+    <text font-size="9" x="194" y="190">U507 SN74LVC244A: TDM A, B, SCLK, MOSI</text>
+    <text font-size="9" x="194" y="202">U508 SN74LVC1G125: CE1</text>
+    <text font-size="9" x="194" y="214">M1 takes the same lines directly</text>
+    <text x="194" y="239" font-weight="bold">Module select and recovery mux</text>
+    <text font-size="9" x="194" y="252">AUX1 high or open: M1; low: M2 (Q501)</text>
+    <text font-size="9" x="194" y="264">per module SN74LVC1G125 × 5, 1G32 × 2:</text>
+    <text font-size="9" x="194" y="276">UART gates, CHIP_PU and GPIO35 pull-</text>
+    <text font-size="9" x="194" y="288">downs, MISO gate opened by the</text>
+    <text font-size="9" x="194" y="300">module's own chip select</text>
+    <text x="194" y="327" font-weight="bold">INT_N ready line</text>
+    <text font-size="9" x="194" y="340">Q502 (gate M1 GPIO33) and Q503</text>
+    <text font-size="9" x="194" y="352">(gate M2 GPIO33), open drain, wired-OR</text>
+  </g>
+
+  
+  <rect x="410" y="30" width="338" height="186" rx="4" fill="#f4f8fc" stroke="#1f4e79"/>
+  <text x="418" y="44" font-weight="bold" fill="#1f4e79">Two module sites (modules hand-fitted)</text>
+  <g stroke="#1f4e79" fill="#dbe9f7">
+    <rect x="420" y="50" width="155" height="158" rx="4"/>
+    <rect x="585" y="50" width="155" height="158" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="428" y="66" font-weight="bold">U201: module M1</text>
+    <text x="428" y="80">every build; on VMOD1</text>
+    <text x="428" y="93">ESP32-P4-Core-32MB</text>
+    <text x="428" y="108">TDM A and B in (slave)</text>
+    <text x="428" y="121">SPI slave on CE0</text>
+    <text x="428" y="134">UART0 via the recovery mux</text>
+    <text x="428" y="147">USB: hub port 1</text>
+    <text x="428" y="162">Screen lines: DSI, panel I²C,</text>
+    <text x="428" y="175">panel switch, IR</text>
+    <text x="428" y="188">Extra display: UART, SPI,</text>
+    <text x="428" y="201">DC, RST, IO, aux power</text>
+    <text x="593" y="66" font-weight="bold">U301: module M2</text>
+    <text x="593" y="80">encoder and combined builds</text>
+    <text x="593" y="93">same module, on VMOD2</text>
+    <text x="593" y="108">TDM A and B in through</text>
+    <text x="593" y="121">the gate; SPI slave on CE1</text>
+    <text x="593" y="134">UART0 via the recovery mux</text>
+    <text x="593" y="147">USB: hub port 2</text>
+    <text x="593" y="162">GPIO29 to M1 through</text>
+    <text x="593" y="175">R206 1 kΩ (“M2 up”)</text>
+    <text x="593" y="188">GPIO30, 31: 0 Ω links,</text>
+    <text x="593" y="201">not fitted</text>
+  </g>
+  <rect x="436" y="222" width="304" height="76" rx="4" fill="#e6f2e6" stroke="#2e6b2e"/>
+  <g fill="#000">
+    <text x="444" y="237" font-weight="bold">Screen connections (fitted on every card)</text>
+    <text font-size="9" x="444" y="250">J603 22-pin 0.5 mm FPC: 2-lane DSI, touch I²C, panel 3.3 V (U602)</text>
+    <text font-size="9" x="444" y="262">J601 P7 in → U601 TPS259470A eFuse (1.31–1.69 A, over-voltage</text>
+    <text font-size="9" x="444" y="274">cut-off 6.07–6.63 V, soft start) → J602 panel 5 V out</text>
+    <text font-size="9" x="444" y="286">J604 IR receiver lead; U603 ESD. P7 never joins the slot 5 V</text>
+  </g>
+  <rect x="436" y="304" width="304" height="60" rx="4" fill="#fff6d6" stroke="#8a6d00"/>
+  <g fill="#000">
+    <text x="444" y="319" font-weight="bold">J605 extra display, 10-pin 1.25 mm, latching</text>
+    <text font-size="9" x="444" y="332">M1 UART + SPI + DC, RST, IO; 33 Ω / 1 kΩ; U604, U605 ESD</text>
+    <text font-size="9" x="444" y="344">pin 1: 5 V from the panel 5 V through U606 TPS2553</text>
+    <text font-size="9" x="444" y="356">(at most 0.23 A; limit 0.23–0.30 A; off until M1 enables it)</text>
+  </g>
+
+  
+  <g stroke="#1a1a1a" fill="none">
+    <line x1="162" y1="62" x2="184" y2="62" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="128" x2="184" y2="128" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="252" x2="184" y2="252" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="184" y1="338" x2="162" y2="338" marker-end="url(#f1-ah)"/>
+    <line x1="386" y1="128" x2="418" y2="128" marker-end="url(#f1-ah)"/>
+    <polyline points="386,250 402,250 402,200 418,200" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <polyline points="426,208 426,334 434,334" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="426" y1="260" x2="434" y2="260" marker-end="url(#f1-ah)"/>
+  </g>
+
+  
+  <rect x="12" y="404" width="150" height="44" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#000">
+    <text x="20" y="421" font-weight="bold">Slot 5 V</text>
+    <text x="20" y="435">J501 pins 2, 4</text>
+  </g>
+  <rect x="12" y="462" width="150" height="62" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#000">
+    <text x="20" y="479" font-weight="bold">J401 USB-C</text>
+    <text x="20" y="493">bench use, lid off</text>
+    <text x="20" y="506">U401 ESD; sink (Rd 5.1 kΩ)</text>
+  </g>
+  <rect x="186" y="404" width="200" height="88" rx="4" fill="#fbe3e3" stroke="#9b1c1c"/>
+  <g fill="#000">
+    <text x="194" y="421" font-weight="bold">U101 TPS2116 priority mux</text>
+    <text x="194" y="435">→ card 5 V (5V_OR)</text>
+    <text x="194" y="448">slot 5 V first; USB-C VBUS only</text>
+    <text x="194" y="461">when the slot 5 V is absent or low</text>
+    <text x="194" y="474">2 × 0.1 Ω + 47 µF damp the</text>
+    <text x="194" y="487">USB-C plug-in ring</text>
+  </g>
+  <rect x="420" y="404" width="155" height="76" rx="4" fill="#fbe3e3" stroke="#9b1c1c"/>
+  <rect x="585" y="404" width="155" height="76" rx="4" fill="#fbe3e3" stroke="#9b1c1c"/>
+  <g fill="#000">
+    <text x="428" y="421" font-weight="bold">U111 TPS62825 → VMOD1</text>
+    <text x="428" y="435">3.334–3.489 V</text>
+    <text x="428" y="448">starts with the card 5 V</text>
+    <text x="428" y="461">input through R561 50 mΩ</text>
+    <text x="428" y="474">(INA3221 channel 1)</text>
+    <text x="593" y="421" font-weight="bold">U141 TPS62825 → VMOD2</text>
+    <text x="593" y="435">same rail design</text>
+    <text x="593" y="448">enable delayed (R143, C150)</text>
+    <text x="593" y="461">input through R562 50 mΩ</text>
+    <text x="593" y="474">(INA3221 channel 2)</text>
+  </g>
+  <rect x="420" y="490" width="320" height="48" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <g fill="#000">
+    <text x="428" y="507" font-weight="bold">Reset, per module</text>
+    <text x="428" y="521">TPS3839G33 drives CHIP_PU through 47 kΩ; TPS3700 watches</text>
+    <text x="428" y="534">the card 5 V (falling 3.85–4.20 V) and forces a full reset</text>
+  </g>
+  <rect x="186" y="504" width="200" height="74" rx="4" fill="#dbe9f7" stroke="#1f4e79"/>
+  <g fill="#000">
+    <text x="194" y="521" font-weight="bold">Service hub</text>
+    <text x="194" y="535">U403 TLV75733P → hub 3.3 V</text>
+    <text x="194" y="548">U402 CH334F, Y401 12 MHz</text>
+    <text x="194" y="561">port 1 → M1, port 2 → M2</text>
+    <text x="194" y="574">(USB-Serial-JTAG)</text>
+  </g>
+  <g stroke="#1a1a1a" fill="none">
+    <line x1="162" y1="426" x2="184" y2="426" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="478" x2="184" y2="478" marker-end="url(#f1-ah)"/>
+    <line x1="162" y1="514" x2="184" y2="538" marker-start="url(#f1-ah)" marker-end="url(#f1-ah)"/>
+    <line x1="386" y1="428" x2="418" y2="428" marker-end="url(#f1-ah)"/>
+    <polyline points="400,428 400,398 662,398 662,402" marker-end="url(#f1-ah)"/>
+  </g>
+  <text x="148" y="550" font-size="9">data</text>
+  <text x="12" y="604" font-size="9">The ID bus parts run from the slot 3.3 V; the panel and extra-display feeds from P7; all else from the card 5 V, VMOD1 or VMOD2. LEDs: D101 power, D201, D301 modules.</text>
+  <text x="12" y="618" font-size="9">Encoder build (S4): both modules. Screen build (S3): M1 only, plus the screen leads. Combined build (S4): M1 runs the screen, M2 encodes up to 16 streams (designed for this).</text>
+  <text x="12" y="632" font-size="9">Same bare board and same factory-fitted parts for every build.</text>
+</svg><figcaption><span class="capno">Figure 1.</span> What the P4 Card v1.0.0-rc.2 connects</figcaption></figure>
+<p><strong>Text version.</strong></p>
+<ul>
+<li>The slot header J501 brings 5 V, the slot 3.3 V, the ID bus, a serial link, reset, boot, a module-select line, two digital audio buses, the SPI bus with two chip selects, and the interrupt line INT_N.</li>
+<li>The Hub talks with the ID memory U501 (0x50) and the monitors U504 (INA3221, 0x43) and U505 (TMP112, 0x4B) over the ID bus, which carries data both ways. A select line (AUX1) and a small gate network per module route the serial link, reset and boot to one module at a time. The audio, SPI and chip-select lines to module 2 pass a gate (U507, U508) that is powered by module 2's own supply.</li>
+<li>Module M1 (U201) is fitted in every build. Module M2 (U301) is fitted in the encoder and combined builds. Both can pull INT_N low (Q502, Q503).</li>
+<li>Screen connections: module M1 (U201) works with the flat cable J603 (display and touch), the infrared lead J604 and the extra display connector J605; signals go both ways on these links. The P7 lead J601 feeds the panel power lead J602 through the eFuse U601 (TPS259470A), and J605 pin 1 gets 5 V through its own limit switch U606. They are fitted on every card.</li>
+<li>Power: the switch U101 feeds the card 5 V from the slot when the slot 5 V is present (above about 3.7–4.4 V), otherwise from the bench <span class="id">USB-C</span>; the USB 5 V never reaches the slot. A 50 mΩ shunt per module (R561, R562) feeds two regulators (U111, U141) that make a 3.39 V supply for each module; supervisors hold each module in reset until its supply is good and on a 5 V brown-out.</li>
+<li>USB: the <span class="id">USB-C</span> port exchanges data both ways through a USB hub (U402) with both modules, for bench programming.</li>
+</ul>
+<table class="short" id="tab-pbfacts"><caption><span class="capno">Table 2.</span> Status, licences, contact and citation</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>Release candidate v1.0.0-rc.2. Revision 2.1 of 27 Dec 2026, Preliminary, approved on 27 Dec 2026. Board data: 6 layers, 1185 vias, 164 nets with 0 open and 0 shorts, smallest gap between nets 0.148 mm <span class="vs vs-C" title="calculated">[C]</span>; the manufacturer's impedance value for the pairs is OPEN: it needs the production file. Not for sale.</td>
+</tr>
+<tr>
+<td><strong>Compliance</strong></td>
+<td>No radio. EMC and safety testing: OPEN. No unit leaves the project before this is settled.</td>
+</tr>
+<tr>
+<td><strong>Licences and source</strong></td>
+<td>Hardware <span class="id">CERN-OHL-S-2</span>.0; documents CC <span class="id">BY-SA</span> 4.0; scripts MIT. The complete source is the EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk.</td>
+</tr>
+<tr>
+<td><strong>Contact</strong></td>
+<td>EcoFrames non-profit organisation, Greece, through the OSHWLab project page.</td>
+</tr>
+<tr>
+<td><strong>How to cite</strong></td>
+<td>EcoFrames (2026). <em>Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief</em> (<span class="id">INC-P4-PB</span>, revision 2.1). EcoFrames non-profit organisation, Greece.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Words used.</strong> <em>Module</em>: a small ready-made processor board soldered onto the card. <em>Opus</em>: an open audio compression format. <em>TDM</em>: one wire set that carries several audio channels in turn. <em>DSI</em>: the display link of the screen. <em>SPI</em>: a fast serial bus between the card and the Hub's main processor. <em>eFuse</em>: an electronic switch that limits current and cuts off over-voltage.</p>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> Prototype for use inside the Inclusia Hub only. Fit or remove the card only with the box switched off and its power plug out; plug or unplug the screen cable and leads only with the box switched off. The screen power lead is made by the builder and nothing on the card protects the panel against a reversed lead: before the first connection, check + and − at the panel plug with a meter against the panel's own marking, and check the P7 lead for J601 the same way: a reversed P7 lead can damage the monitor U504. J601 and J602 are the same 2-pin connector: label the P7 lead, because a P7 lead put into J602 feeds the panel directly, past the cut-off and the current limit. Feed J601 from the Hub's P7 port; if a bench supply is needed, set it to 5.0 V with its voltage limit at 5.5 V at most. The <span class="id">USB-C</span> port J401 is for bench work: do not connect a PC to it while the card is in a powered Hub until bench step T12.3 (<span class="id">INC-P4-TP</span>) has passed, and after that only for service. Use only <span class="id">ESP32-P4</span> modules with chip revision v3.1 or later. The extra display connector J605 carries 5 V on pin 1 and 3.3 V logic signals: use only a display that takes a 5 V supply and 3.3 V signals and draws at most 0.23 A; never connect a display whose supply pin wants 3.3 V. Read <span class="id">INC-P4-BG</span> before fitting the modules and <span class="id">INC-P4-TP</span> before the first power-up.</p>
+</aside>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-P4-PB</span> revision 2.1, Preliminary, 2026-12-27 (approved 2026-12-27). Release candidate v1.0.0-rc.2.</li>
+<li><strong>Source</strong>: <code>src/INC-P4-PB.md</code>, made with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1. Counts by <code>data/INC-P4-PB-TP-BG_r2_counts.py</code> from the frozen rc.2 netlist and BOM export of 22 Dec 2026 and the placed model of the same day.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief</em> (<span class="id">INC-P4-PB</span>, revision 2.1). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>AI assistance</strong>: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. Kyriakos Liarakos reviews and decides every design choice and approves each release before it is published; this revision was approved on 27 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+
+</main>
+
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-P4-PB rev 2.1</td></tr>
+ <tr><th scope="row">Document type</th><td>Product brief</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub P4 Card v1.0.0-rc.2, all builds: encoder (slot S4), screen (slot S3) and combined (slot S4); schematic and board of 24 Dec 2026</td></tr>
+ <tr><th scope="row">Date of issue</th><td>2026-12-27</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Inclusia Hub design team (AI-assisted, Claude Opus 5.5)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Schematic sheets against the documents, 27 Dec 2026</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (revision 2.1 approved 2026-12-27)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk (the complete design source)</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review (REVIEW_r1.0.md) applied: header resistors and the 5 V OR described as ordered, order status wording, panel current</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-14</td><td>Preliminary</td><td>Gemini review of revision 1.1 and the boards inspector&#x27;s recheck applied (REVIEW_r1.1.md): USB-C bench use, related revisions</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-14</td><td>Preliminary</td><td>Correction to the ordered state in the related documents (v1.0.0-rc.1 kept as ordered); related revisions</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: names aligned to the Inclusia naming standard 2026-12-14</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-17</td><td>Preliminary</td><td>Related documents at their new revisions</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.7</td><td>2026-12-18</td><td>Preliminary</td><td>Related documents at their new revisions; wording of the status and of open checks (last revision for v1.0.0-rc.1)</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>2.0</td><td>2026-12-24</td><td>Draft</td><td>Draft for v1.0.0-rc.2: combined build, aux display connector J605, card monitors, panel eFuse with over-voltage cut-off, slot-priority power mux, module 2 input gate, INT_N from both modules; counts from the rc.2 netlist. Not approved</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>2.1</td><td>2026-12-27</td><td>Preliminary</td><td>Review of the schematic sheets against the documents (27 Dec 2026, 34 rows, 11 safety points) applied as far as it concerns rc.2: P7 current not measured (0.8 A is a firmware budget rule), J605 pin 1 is 5 V and at most 0.23 A, bench supply on J601 5.0 V with a 5.5 V limit (T12.7a stops at 5.5 V), shared P7 port on Motherboard v1.0.0-rc.2 and rc.3, box off before fitting, module lands bare gold (paste on every pad), TPS2116 values settled; block diagram links two-way. Approved 2026-12-27</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-P4-DS</td><td>Inclusia Hub P4 Card v1.0.0-rc.2 - Datasheet</td><td>2.1</td></tr><tr><td>INC-P4-TP</td><td>Inclusia Hub P4 Card v1.0.0-rc.2 - Bring-up and Test Plan</td><td>2.1</td></tr><tr><td>INC-P4-BG</td><td>Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note</td><td>2.1</td></tr></tbody></table>
+</section>
+</body></html>

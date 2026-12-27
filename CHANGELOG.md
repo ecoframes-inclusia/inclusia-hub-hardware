@@ -8,31 +8,37 @@ The main changes in this repository, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each board has its own version, so a release can cover one
 board only. Everything here is a release candidate, under development.
 
-Details: [HALL Board changelog](hall-board/CHANGELOG.md), [Motherboard changelog](motherboard/CHANGELOG.md), [enclosure changelog](enclosure/CHANGELOG.md).
+Details: [HALL Board changelog](hall-board/CHANGELOG.md), [P4 Card changelog](p4-card/CHANGELOG.md), [Motherboard changelog](motherboard/CHANGELOG.md), [enclosure changelog](enclosure/CHANGELOG.md).
 
 ## Current versions
 
 | Part | Version | Release |
 |---|---|---|
 | HALL Board | v1.0.0-rc.2 | [hall-board-v1.0.0-rc.2] |
-| Power Board, S31 Card, P4 Card, Audio IN Card, Audio OUT Card | v1.0.0-rc.1 | [v1.0.0-rc.1] |
+| P4 Card | v1.0.0-rc.2 | main branch, [Unreleased] |
+| Power Board, S31 Card, Audio IN Card, Audio OUT Card | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 | Motherboard | v1.0.0-rc.3 | main branch, [Unreleased] |
 | Enclosure (fits the v1.0.0-rc.1 boards) | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 
-The HALL Board v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit).
+The HALL Board v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit). The P4 Card
+v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7 circuit).
 
 ## [Unreleased]
 
 ### Added
 - Motherboard v1.0.0-rc.3: schematic and manufacturing files, with a list of what to know before you order.
+- P4 Card v1.0.0-rc.2: order files, schematic, 3D model and five documents at revision 2.1. Details in the
+  [P4 Card changelog](p4-card/CHANGELOG.md).
 
 ### Changed
 - Power Board v1.0.0-rc.1: schematic issued 27 December 2026, with notes for reviewers; the circuit is unchanged.
 - S31 Card, Audio IN Card and Audio OUT Card v1.0.0-rc.1: schematics issued again on 27 December 2026: sheet texts corrected, safety notes added, front-page diagram corrected; the circuit is unchanged.
 - Status texts shortened; no change to files, values or safety notes.
+- The P4 Card picture shows v1.0.0-rc.2.
 
 ### Removed
 - The Motherboard v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.
+- The P4 Card v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.
 
 ## [hall-board-v1.0.0-rc.2] - 2026-12-27
 

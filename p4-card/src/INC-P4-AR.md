@@ -1,45 +1,41 @@
 ---
 doc_id: INC-P4-AR
-title: "Inclusia Hub P4 Card v1.0.0-rc.1 - Design Analysis and Verification Report"
-subtitle: "What was checked before the first order of v1.0.0-rc.1, from the requirements to the routed 6-layer board, with every result traced to its source"
+title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Design Analysis and Verification Report"
+subtitle: "What has been checked so far for v1.0.0-rc.2: the changes from rc.1, the analyses redone for the new parts, the checks of the finished layout, and what stays OPEN until the bench"
 doc_type: Design analysis report
-board: "P4 Card (encoder variant, slot S4; screen variant, slot S3)"
-board_version: "v1.0.0-rc.1"
-applies_to: "Inclusia Hub P4 Card v1.0.0-rc.1 (encoder variant, slot S4; screen variant, slot S3), order files of 13 Dec 2026 (copper state 7aa0bac99262e505; Gerber archive SHA-256 starts 2075412589c3e0ee)"
-revision: "1.7"
+board: "P4 Card (encoder build, slot S4; screen build, slot S3; combined build, slot S4)"
+board_version: "v1.0.0-rc.2"
+applies_to: "Inclusia Hub P4 Card v1.0.0-rc.2, all builds: schematic of 21 Dec 2026 (236 parts, 164 nets, 762 pins), J605 part swap and placement of 22 Dec 2026; board routed and order files checked on 24 Dec 2026"
+revision: "2.1"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-27
 lang: en-GB
 language_name: English
 authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent AI-assisted review of revision 1.0, 13 Dec 2026 (REVIEW_r1.0.md); every point checked against the design files", "Gemini 4 Neon and Gemini 4 Carbon review of revision 1.1, 14 Dec 2026, every point checked against the design files and rechecked by the boards inspector"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+reviewers: ["Schematic sheets against the documents, 27 Dec 2026"]
+approver: "Kyriakos Liarakos (revision 2.1 approved 2026-12-27)"
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk (the complete design source)"
+source_location: "EasyEDA Pro project of P4 Card v1.0.0-rc.2 (private while in design; to be shared on the OSHWLab page of “EcoFrames Inclusia Hub — One Screening for Everyone” with the release). The v1.0.0-rc.1 source is public at https://oshwlab.com/info765/project_vvfmarmk"
 summary: >-
-  Before ordering, the P4 Card v1.0.0-rc.1 was checked from its requirements to the routed 6-layer board: worst-case
-  calculations, four circuit simulations (three failed as first drawn and pass with the adopted changes),
-  pre-layout checks, an independent net check of the Gerber files (0 opens, 0 shorts) and the design-rule
-  check. Three items found while writing this report, two found in the review of revision 1.1 (one of them is a v1.0.0-rc.1 limitation with a bench check and a two-resistor rework) and the open questions go to the bench. Nothing is
-  measured yet.
-keywords: [verification, design review, ESP32-P4, power path, reset, simulation, derating, impedance, open hardware, Inclusia]
+  Analysis report of the P4 Card v1.0.0-rc.2. It lists the changes from rc.1, checks the schematic netlist and
+  BOM by script, and redoes the analyses that the new parts touch: slot-priority power mux, panel eFuse,
+  extra-display supply, card monitors, slot 5 V budget and heat of the combined build, capacitor voltages and
+  reflow ratings. Five items were found while
+  writing it. Release candidate v1.0.0-rc.2; revision 2.1 of 27 Dec 2026, Preliminary, approved on 27 Dec 2026.
+keywords: [verification, design review, ESP32-P4, power path, eFuse, INA3221, TMP112, derating, reflow, open hardware, Inclusia]
 revisions:
-  - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (REVIEW_r1.0.md) applied; technical-lead decisions P1–P6", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.2", date: 2026-12-14, status: Preliminary, change: "Gemini review of revision 1.1 (two models) and the boards inspector's recheck applied (REVIEW_r1.1.md); technical-lead decisions of 14 Dec 2026: R115/R145 100 kΩ, Hub driver rule, R607 and JP501", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.3", date: 2026-12-14, status: Preliminary, change: "As-built correction: the BOM change of revision 1.2 was not applied; R115/R145 stay 10 kΩ (bench check and rework option), no-paste note for the module lands, Hub rule without a ready line", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: names aligned to the Inclusia naming standard 2026-12-14 (former names: P4 slot card Rev A, P4 slot card, P4 slot card PCB, Encoder S4 card, INC-P4SC, P4_slot_card_STEP.zip)", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.6", date: 2026-12-17, status: Preliminary, change: "Wording of the release changed to rc1; related documents at their new revisions", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.7", date: 2026-12-18, status: Preliminary, change: "Pair widths of DSI and USB as adjusted by the manufacturer, production file checked on 17 Dec 2026; related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-18, status: Preliminary, change: "Last revision for P4 Card v1.0.0-rc.1 (approved 18 Dec 2026); kept unchanged in docs_oshwlab", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.0", date: 2026-12-24, status: Draft, change: "First draft for P4 Card v1.0.0-rc.2: rc.2 changes, file checks by script, analyses redone for the new parts, findings F1–F5; copper checks added from the order-file export of 24 Dec 2026", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.1", date: 2026-12-27, status: Preliminary, change: "Review of the schematic sheets against the documents (27 Dec 2026, 34 rows, 11 safety points) applied as far as it concerns rc.2: P7 current not measured (0.8 A is a firmware budget rule), J605 pin 1 is 5 V and at most 0.23 A, bench supply on J601 5.0 V with a 5.5 V limit (T12.7a stops at 5.5 V), shared P7 port on Motherboard v1.0.0-rc.2 and rc.3, box off before fitting, module lands bare gold (paste on every pad), TPS2116 values settled; block diagram links two-way. Approved 2026-12-27", by: Inclusia Hub design team, ecn: "–"}
 related:
   - {id: INC-STD-DOC, title: "Inclusia board documentation standard", rev: "0.1"}
-  - {id: INC-P4-PB, title: "Inclusia Hub P4 Card v1.0.0-rc.1 - Product Brief", rev: "1.7"}
-  - {id: INC-P4-DS, title: "Inclusia Hub P4 Card v1.0.0-rc.1 - Datasheet", rev: "1.7"}
-  - {id: INC-P4-TP, title: "Inclusia Hub P4 Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.7"}
-  - {id: INC-P4-BG, title: "Inclusia Hub P4 Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.7"}
+  - {id: INC-P4-PB, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief", rev: "2.1"}
+  - {id: INC-P4-DS, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Datasheet", rev: "2.1"}
+  - {id: INC-P4-TP, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Bring-up and Test Plan", rev: "2.1"}
+  - {id: INC-P4-BG, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note", rev: "2.1"}
+  - {id: INC-P4-AR, title: "Inclusia Hub P4 Card v1.0.0-rc.1 - Design Analysis and Verification Report (previous board version)", rev: "1.7"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -47,65 +43,66 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Summary {#sec-summary}
 
-> [!IMPORTANT] **Status: Preliminary. Manufacturing order submitted 2026-12-13; under development; no measured values.** Every value in this report is calculated [C], estimated [E], taken from a datasheet or design document [D], or a target [T]. Unknowns are marked OPEN.
+> [!IMPORTANT] **Status: release candidate v1.0.0-rc.2. Revision 2.1 of 27 Dec 2026, Preliminary, approved on 27 Dec 2026. Calculated or from datasheets; no measured values yet.** Every value is calculated [C], estimated [E], taken from a datasheet or design document [D], or a target [T]. Copper results come from the board and Gerber export of 24 Dec 2026. The board maker’s impedance value for the pairs is OPEN.
 
-**What the card is.** The **Inclusia Hub P4 Card v1.0.0-rc.1 (encoder variant, slot S4; screen variant, slot S3)** is a 65 × 100 mm, 6-layer plug-in card for the Inclusia Hub motherboard. It carries one or two Waveshare ESP32-P4-Core-32MB modules, fitted by hand. With two modules in slot S4 it is the **encoder**: both modules take the Hub's two TDM audio buses and return compressed (Opus) audio over the slot SPI link. With one module in slot S3 it is the **screen variant**: module 1 drives the Hub's 8-inch touch panel over 2-lane MIPI DSI, switches the panel's own 5 V feed (lead P7 from the Power Board) and reads an infrared receiver. One bill of materials and one Gerber set serve both; the variant is set by what is fitted and written into the ID EEPROM. Each module has its own TPS62825 buck (3.39 V nominal), TPS3839 supervisor and 5 V brown-out detector; module 2 starts 0.70–3.71 s after power [C]. A CH334F USB hub on the top-edge USB-C lets both modules be flashed on the bench, and the slot UART, RESET_N and BOOT_N reach the module chosen by the AUX1 pin.
+**What the card is.** The **Inclusia Hub P4 Card v1.0.0-rc.2** is a 65 × 100 mm, 6-layer plug-in card for the Inclusia Hub. It carries one or two Waveshare ESP32-P4-Core-32MB modules, fitted by hand. One bare board and one parts list serve three builds: the **encoder** (slot S4, both modules compress the Hub's TDM audio to Opus), the **screen build** (slot S3, module M1 drives the 8-inch DSI touch screen and switches the panel's P7 supply) and, new in rc.2, the **combined build** (slot S4, M1 runs the screen and M2 encodes up to 16 streams (designed for this); card type 0x0006) [D]. The card is designed for **Motherboard v1.0.0-rc.2 and v1.0.0-rc.3** and fits every card slot (S1 to S7) of these Motherboards [D, Motherboard netlist: J1301 and J1401 carry the same signals on all 40 pins]. Planned: encoder and combined build in S4, screen build in S3, beside the screen lead J102. The card fits Motherboard v1.0.0-rc.1 too; there the P7 port feeds only the screen lead.
 
-**Result.** The order files match the schematic: 198 parts, 127 nets and 616 pins in the netlist; the BOM has 45 lines and 188 placed parts; the CPL has 198 rows, all on the top side, and its 10 extra rows are exactly the documented not-fitted parts and the two modules [C]. The independent design review's Gerber net check found 0 opens and 0 shorts on all 6 layers; the EasyEDA design-rule check after save and reopen shows 0 connection errors and 156 accepted spacing and pair items. Simulation S1 passed as drawn; S2, S3 and S4 **failed as first drawn** and pass with the adopted changes, all made with JLC Basic parts. Several margins stay below 10 % on paper (@tab-margins); each has a bench pulse test in INC-P4-TP.
+**What changed from rc.1.** A slot-priority power mux (TPS2116) replaces the two ideal diodes; an SN74LVC244A buffer and a gate on M2's own rail protect M2's slot inputs; the INT_N ready line is driven by both modules; an INA3221 current monitor and a TMP112 temperature sensor sit on the slot ID bus; a TPS259470A eFuse replaces the panel switch; a new connector J605 feeds an optional extra display; and the supervisor resistors are 47 kΩ (@sec-changes).
 
-**Found while writing this report** (@sec-found): the routed copper of the slot TDM and SPI lines is longer than the card's 60 mm rule (65–250 mm), and the DSI escapes on layer 1 are outside the impedance table; both were accepted for v1.0.0-rc.1 by the technical lead on 13 Dec 2026, with the bench check pending (T6.2, T6.2b, T6.3, T4.10). The module temperature estimate was made for 1 oz inner copper while the board was ordered with 0.5 oz; accepted the same day, with a bench thermocouple check (T8.1).
+**Result so far.** The netlist and BOM were checked by script: 236 parts, 164 nets, 762 pins, no single-pin net; 228 parts placed by the factory, 6 positions not fitted, 2 module sites fitted by hand [C]. The slot header J501 uses the same 31 pins as rc.1 [C]. The analyses that the new parts touch were redone by the script `data/INC-P4-AR_r2_calc.py` from the inputs in the rc.2 sources, and every one passes on paper (@tab-key). Every capacitor is within its rating at the worst fault bound (Annex B). Every new reflowed part has a 260 °C rating except the 2N7002, which stays on the order-day list (@sec-assembly).
 
-**Found in the review of revision 1.1** (@sec-found): with a reset held by a button or the slot, the 10 kΩ from each supervisor's output to CHIP_PU loads the supervisor's own supply, which could start a reset loop at the low VMOD corner (N4). Version v1.0.0-rc.1 is kept as ordered with 10 kΩ (decision of the project lead, 14 Dec 2026): the bench checks every card, a module that keeps resetting gets R115 or R145 changed to 100 kΩ, and the next board version fits 100 kΩ. The Hub's TDM and SPI lines can drive module 2 while it is still unpowered (N5); the motherboard keeps its slot S4 drivers off for at least 4 s after slot power good (decision of the technical lead, 14 Dec 2026).
+**Found while writing this report** (@sec-found): after a P7 over-voltage the panel eFuse could stay off at a normal P7 with the first divider values (F1, closed by the divider ruling of 22 Dec 2026); the extra-display budget leaves out the panel 3.3 V, which brought the margin to U601's minimum limit down to 0.11 A (F2, closed on paper by the 0.8 A rule for the P7 lead of 24 Dec 2026); the feedback 10 Ω resistors are called “not fitted” in two sources but must be fitted (F3); the slot 3.3 V figures count a second temperature sensor that was removed (F4); and the combined-build current is carried as a rounded-up planning figure (F5). None needs a schematic change; F1 and F2 are decided and keep a bench check. A review of 27 Dec 2026 compared the schematic sheets with the documents; its rows are applied as far as they concern rc.2 (@sec-found).
 
-**Revision 1.1** applies an independent review of the revision 1.0 documents. Each point was checked against the design files before a change. The main corrections: the start-up surge of S1 is at most 0.48 A (0.7 A is the budget); VMOD can read up to 3.489 V in power-save mode; the paste layer opens the module lands; the panel current changes layer through a 0.30/0.60 mm via; the slot UART reaches GPIO38 during reset; and the two ideal diodes select the higher supply. The technical lead's decisions P1–P6 are in @tab-decisions. **Revision 1.2** applies a review of the revision 1.1 documents by two AI models and the boards inspector's recheck (P4SC-REV-007): findings N4 and N5, the R607 rating, the JP501 paste opening, the SPI edge check in N1 and the decisions of 14 Dec 2026.
+**What kind of evidence this is.** This is a design-stage report, not a test report. The evidence has three kinds:
 
-**What kind of evidence this is.** This is a design freeze before fabrication, not a test report. The manufacturing order was submitted on 13 Dec 2026; the board is under development, with no measured values yet. The evidence has three kinds:
-
-1. **Checks of the design files**: netlist, BOM, CPL, Gerber and drill files and the board's copper export, compared with each other, with the part datasheets and with the slot standard. These are exact.
-2. **Calculations and simulations** with part tolerances (voltage windows, timing, currents, temperatures, transients). Each names its inputs.
-3. **Bench gates**: the questions only hardware can answer, listed in @sec-open and set up in the test plan INC-P4-TP.
+1. **Checks of the design files** by script: netlist, BOM and the placement export, compared with each other and with the rc.2 sources. These are exact. The routed copper was checked the same way on 24 Dec 2026 (Gerber net check, DRC, drill, paste and silk checks), and checked a second time with separate scripts by the design team's board inspector (@tab-filechecks, CHK-R2-10).
+2. **Calculations** with part tolerances. Each names its inputs; the inputs are the values in the rc.2 sources, which were not re-read from the datasheets for this revision.
+3. **Bench gates**: the questions only hardware can answer (@sec-open), set up in INC-P4-TP.
 
 Table: Key results {#tab-key}
 
 | Topic | Result | Marker and evidence |
 |---|---|---|
-| Netlist of the order set | 198 parts, 127 nets, 616 pins; 127 of 127 nets as intended before layout | [C] P4SC-CHK-001, P4SC-CHK-008 |
-| Gerber net check (independent review) | 0 opens, 0 shorts on 6 layers; 820 vias and 51 plated through-holes | [C] P4SC-REV-004 |
-| EasyEDA design-rule check after save and reopen | 0 connection errors; 156 accepted items (140 part outlines, 14 hole-to-track gaps of at least 0.275 mm, 2 USB pair sections) | [C] P4SC-CHK-002 |
-| BOM against CPL | 45 lines, 188 parts; CPL 198 rows, all top side; the 10 rows without a BOM line are the not-fitted list | [C] P4SC-CHK-008 |
-| Module rail | set-point 3.334–3.449 V worst case; up to 3.489 V in power-save mode at normal module loads, 19 mV over the 3.47 V window, accepted for v1.0.0-rc.1 (P2); ESP32-P4 supply 3.0–3.6 V | [C] C1; [D] ESP32-P4 |
-| Module 2 start | CHIP_PU2 released 0.70–3.71 s after power; at least 343 ms after module 1 | [C] S1 |
-| Supervisor supply with a reset held | 10 kΩ as ordered: 3.034–3.175 V, inside the 3.003–3.126 V threshold, reset loop possible at VMOD 3.334 V (as ordered); with 100 kΩ (rework option, next board version): at least 3.30 V | [C] N4 |
-| Module 2 inputs before its rail is up | about 25 mA per driven line into module 2's input clamps; the Hub keeps its S4 drivers off for at least 4 s after slot power good | [C] N5; [D] motherboard rule |
-| 5 V current, encoder | 0.23–0.33 A before the Hub's “go” (limit 0.35 A); about 0.53 A busy; about 0.7 A peak (target 0.7 A, slot fuse at least 0.80 A) | [E] C9 |
-| Simulations | S1 PASS; S2, S3 and S4 FAIL as drawn, PASS with the adopted changes | [C] S1–S4 |
-| Panel switch (screen variant) | limit 1.318–1.540 A; a hard short keeps P7 at or below 5.5 A, under its 5.73 A fast trip | [C] S4 |
-| Capacitor voltage | every fitted capacitor within its rating at the worst fault bound; lowest ratio 1.7 (the 47 µF 10 V parts), 2.7 or more for all others | [C] Annex B |
-| Impedance | DSI 99.6 Ω on L3; USB 90.0 Ω on L1 and 90.6 Ω on L3 (field solver); the manufacturer adjusted the widths slightly, production file checked on 17 Dec 2026 (@tab-pairs-made) | [C] P4SC-LAY-001 |
-| Independent reviews | schematic PASS with 4 severity-3 notes; rc1 order set PASS, no severity-1 item open; review of the revision 1.0 documents applied in revision 1.1; review of the revision 1.1 documents applied in revision 1.2 | [D] P4SC-REV-001, P4SC-REV-004, P4SC-REV-005, P4SC-REV-006, P4SC-REV-007 |
-| Found while writing this report and in its review | slot line lengths, DSI layer-1 escapes and the copper weight of the thermal estimate: accepted for v1.0.0-rc.1, bench checks pending; supervisor supply (N4): as ordered, bench check and rework option; module 2 back-feed (N5): motherboard rule | @sec-found |
+| Netlist (schematic of 21 Dec 2026) | 236 parts, 164 nets, 762 pins; 0 single-pin nets | [C] CHK-R2-01 |
+| BOM against netlist | Frozen export of 22 Dec 2026: 61 lines, 228 parts, 54 part codes (27 JLCPCB Extended), J605 included; after the divider ruling (F1): 59 lines, 52 codes; not fitted: C106, C116, C146, JP501, R207, R208; hand-fitted: U201, U301 | [C] CHK-R2-02 |
+| Slot header J501 | 31 pins connected, the same pins as rc.1; INT_N (pin 16) now driven | [C] CHK-R2-03 |
+| Panel eFuse U601 current limit | 1.515 A nominal, 1.317–1.692 A; under the P7 port's 1.91 A minimum, above the 1.25 A uncapped panel; on Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 the port also feeds the HALL Board and the front board | [C] @sec-screen |
+| Panel eFuse over-voltage cut-off (backup) | R608 47 kΩ, R609 1 kΩ + R610 10 kΩ (ruling 22 Dec 2026): trips at 6.069–6.629 V, releases at 5.519–6.049 V; main protection is the Hub's P7 port cut-off at 5.64–5.86 V | [C] @sec-screen; F1 |
+| Panel soft start | 0.06–0.28 V/ms: rise 18–83 ms; inrush 0.132 A or less into 470 µF | [C] @sec-screen |
+| Extra-display switch U606 | limit 234 / 266 / 303 mA (minimum / nominal / maximum) | [C] @sec-screen |
+| P7 budget with the extra display | 0.8 A or less in total at J601 (61 % of U601's 1.317 A minimum limit), a firmware rule; the P7 current is not measured: panel 5 V 0.4 A + panel 3.3 V 0.1 A + extra display at most 0.23 A (U606 limits at 0.23–0.30 A) | [C], [D] F2 |
+| Slot 3.3 V load | 0.366 mA typical, 0.496 mA maximum running; 1.490 mA during an ID read; about 3.82 mA during a bench write (0.33 mA of it through R512); limit 5 mA | [C] @sec-monitors |
+| ID bus addresses | ID memory 0x50/0x58, INA3221 0x43, TMP112 0x4B; 0x43 and 0x4B stay free of the addresses reserved by the Motherboard and slot standard (0x20, 0x21, 0x40, 0x41, 0x42, 0x48, 0x49, 0x4A, 0x4C, 0x70, 0x71 and the EEPROM block) | [D], [C] @sec-monitors |
+| Combined build, slot 5 V | 0.7–0.75 A or more at peak (planning figure; the sum of the estimates is 0.63–0.73 A) against 0.85 A | [E] @sec-thermal; F5 |
+| Card heat, combined build | 3.50–3.81 W | [E] @sec-thermal |
+| Current shunts | 25 mV and 12.5 mW at 0.5 A; 0.8 mA per monitor step | [C] @sec-power |
+| Module rails | 3.334–3.449 V static, up to 3.489 V in power-save mode, the normal mode of these modules (as rc.1); the 10 Ω in the feedback top adds 0.125 mV | [C] @sec-power |
+| Capacitor voltage | 65 capacitors: 62 fitted, all within rating at the worst fault bound; lowest ratio 1.71 (47 µF, 10 V on P7) | [C] Annex B |
+| Reflow rating of new parts | 260 °C [D] for all new parts except the 2N7002 (no rating; order-day list); J605 accepted at 255 ± 5 °C | [D] @sec-assembly |
+| Routed copper | 164 nets, 0 open, 0 shorts in the Gerber files; 1185 vias; no phantom holes | [C] @tab-filechecks |
 
 ## Scope and method {#sec-scope}
 
 ### Design state
 
-- EasyEDA Pro project “EcoFrames Inclusia Hub — One Screening for Everyone”: board “P4 Card v1.0.0-rc.1” with the schematic INC-P4-SCH and the PCB INC-P4-PCB, copper state `7aa0bac99262e505` (a hash of all copper, read back after the last save).
-- Order set of 13 Dec 2026, 05:35: Gerber archive (817,738 bytes, SHA-256 starts `2075412589c3e0ee`), BOM (45 lines, 188 parts), CPL (198 rows), netlist (198 parts, 127 nets, 616 pins), and the copper export used for P4SC-CHK-009. The release publishes the same three order files as `order_files/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip`, `Inclusia_P4_Card_v1.0.0-rc.1_BOM.csv` and `Inclusia_P4_Card_v1.0.0-rc.1_CPL.csv`, byte-identical to the files uploaded for the order (ordered as `Gerber_Encoder_6L_final.zip`, `BOM.csv` and `CPL.csv`).
-- Board: 65.0 × 100.0 × 1.6 mm, 6 layers, stack-up JLC06161H-3313 (1 oz outer, 0.5 oz inner copper) with impedance control, ENIG finish, green mask, white silk, filled and capped via-in-pad (POFV); JLCPCB Economic assembly on the top side only; photo confirmation and bake not requested [D, order notes].
-- **Design history.** The card was designed for 4 layers (JLC041611-7628, 1 oz inner). On 12 Dec 2026 the project lead moved it to 6 layers, because the 4-layer route could not be completed: with the no-via-in-pad rule, 52 of 97 nets failed the first routing pass [D, decision S7]. Earlier design notes that show 4 layers, the 4-layer DSI width or two BOMs are superseded.
-- The schematic PDF of the release is `Inclusia_P4_Card_v1.0.0-rc.1_SCH.pdf`, exported from this design state after the names were aligned and the sheets were laid out more clearly (parts, nets and copper unchanged).
-- **Supervisor resistors as ordered (N4).** R115 and R145 are 10 kΩ, as in the schematic PDF and the order files of 13 Dec 2026. A change to 100 kΩ was planned before assembly in revision 1.2 of this report but not applied: v1.0.0-rc.1 is kept as ordered (decision of the project lead, 14 Dec 2026). The limitation, its bench check and the rework (100 kΩ, LCSC C25741, two parts per card) are in finding N4; the next board version fits 100 kΩ.
+- EasyEDA Pro project of the P4 Card v1.0.0-rc.2: schematic INC-P4-SCH (9 pages) of 21 Dec 2026, exported as a netlist (236 parts, 164 nets, 762 pins) and a BOM (60 lines, 227 parts) at 23:44; the frozen export of 22 Dec 2026 (after the J605 swap and the placement tweaks) has the same netlist and a BOM of 61 lines and 228 parts [D]. This report uses the frozen export.
+- 22 Dec 2026: J605 moved from hand fitting to factory fitting (decision of the project lead): 228 factory parts, 54 part codes [C]; 52 after the divider ruling of 22 Dec 2026 (F1). 27 codes are JLCPCB Extended [C, the frozen BOM against the JLC classes of the parts check of 21 Dec 2026, plus C138719 and C2845405, Extended].
+- Placement of 22 Dec 2026, saved and reopened (snapshot “reopen2”): both module sites 0.5 mm higher than in rc.1, J501 6.66 mm from the M1 land [D].
+- **Routing finished** on 23 Dec 2026 in the three steps of the routing plan (power and sense lines, signals, finish); order files exported and checked on 24 Dec 2026.
+- Stack-up and finish as rc.1: JLC06161H-3313, 6 layers, 1.6 mm, 1 oz outer and 0.5 oz inner copper, ENIG, controlled impedance [D].
+- **What rc.2 keeps from rc.1.** The module bucks, supervisors, brown-out watches, M2 enable delay, recovery mux, USB hub, panel LDO and the slot header pins are unchanged. Their analyses in INC-P4-AR r1.7 (C1–C11, S1, S2) still apply unless this report says otherwise; each is named where it is used.
 
 ### Markers
 
-[C] calculated or checked by script from stated inputs, [E] estimated, [D] from a part datasheet or a design document, [T] a target or limit set by the design team, the slot standard or a requirement. [M] measured: none yet. A number without a marker is a count or a file fact. OPEN means not known yet.
+[C] calculated or checked by script from stated inputs, [E] estimated, [D] from a part datasheet or a design document, [T] a target or limit set by the design team, the Motherboard's slot standard or a requirement. [M] measured: none. A number without a marker is a count or a file fact. OPEN means not known yet.
 
 ### How the checks were made
 
-- **The design team's own scripts**: a worst-case tolerance stack over every corner (C1–C11), four circuit simulations in Python with scripts and outputs kept (S1–S4), a netlist check against the design model (127 of 127 nets), a design-rule check that caught 18 of 18 planted errors, a BOM check, a label check, a route checker (clearance and open nets), a read-back of the board after every change (copper hash, part pins), a body-gap check for the part-outline DRC items, a via-in-pad list, a silk overlap audit, and a test that decodes the back-side QR code from the Gerber back view.
-- **The independent design review** is a separate AI-assisted reviewer that only reads the files. It checked the schematic (10 Dec 2026), every part value and pin against the datasheets (11 Dec), wrote the bench bring-up guide (11 Dec), inspected the routed order set with its own Gerber net check (13 Dec, 04:37) and re-checked the rc1 set (13 Dec, 05:49). Its findings are graded severity 1 (must fix), 2 (must decide) or 3 (note).
-- **Checks made for this report** (P4SC-CHK-008 to P4SC-CHK-010): BOM against CPL; the lengths of the fast and slot nets from the copper export; and the voltage of every capacitor from the netlist (Annex B).
-- Only the design-rule checker was mutation-tested (18 planted errors caught); the other scripts were not.
+- `data/INC-P4-AR_r2_calc.py` reads the rc.2 netlist and BOM, counts parts, nets and pins, maps the J501 and J605 pins and the module pads used, and redoes the analyses of @sec-analysis. It writes every result with its marker to `data/INC-P4-AR_r2_calc_results.csv`.
+- `data/INC-P4-AR_r2_annexB.py` checks every capacitor's net, value and part against the netlist and BOM, checks that each capacitor is in exactly one row, and writes Annex B (`data/INC-P4-AR_annexB_capacitor_voltage.csv`).
+- `data/INC-P4-AR_r2_wordcheck.py` checks the wording of these documents (Markdown and PDF) against the release rules.
+- The datasheet values used are those stated in the rc.2 sources (change list, extra-display proposal, ID record draft), which name their datasheet tables; they were not re-read from the datasheets for this revision.
+- No review from outside the design team exists yet. Inside the team, a second reviewer checked the order files of 24 Dec 2026 with separate scripts, and a schematic reviewer compared the schematic sheets with these documents on 27 Dec 2026 (@sec-found). The supervisor's rulings on the change list, the floor plan and the routing plan are listed in @tab-decisions.
 
 ### Abbreviations
 
@@ -113,311 +110,352 @@ Table: Abbreviations used in this report {#tab-abbr}
 
 | Term | Meaning |
 |---|---|
-| 5V_OR | The card's 5 V node after the two ideal diodes (slot 5 V or bench USB-C 5 V) |
-| AUX1 | Slot pin 37; high or open selects module 1 for recovery, low selects module 2 |
+| 5V_OR | The card 5 V: output of the priority mux U101 (slot 5 V first, bench USB-C 5 V second); the name is kept from rc.1 |
+| 5V_M1, 5V_M2 | 5V_OR behind the 50 mΩ current shunts, at the input of each module's buck |
+| AUX_5V | 5 V for the extra display on J605 pin 1, from U606 |
+| AUX1 | Slot pin 37; high or open selects M1 for recovery, low selects M2 |
 | BOM, CPL | Bill of materials; component placement list |
-| CARD_DIS_S4 | Motherboard line that switches off its drivers to slot S4 (high = off) |
+| CdVdt | Capacitor that sets the eFuse's output slew rate (soft start) |
 | CHIP_PU | Enable input of the ESP32-P4; low holds the chip in reset |
-| CRC | Cyclic redundancy check of a data frame |
+| Combined build | M1 runs the screen, M2 encodes up to 16 streams (designed for this), in slot S4 (card type 0x0006) |
 | DNP | Do not place: a footprint left empty on purpose |
 | DRC, ERC | Design-rule check, electrical rule check |
 | DSI | MIPI Display Serial Interface (the panel's video link) |
+| eFuse | Electronic fuse: a switch with current limit, over-voltage cut-off and soft start (U601, TPS259470A) |
 | EMC, ESD | Electromagnetic compatibility; electrostatic discharge |
-| ENIG | Electroless nickel, immersion gold (pad finish) |
-| FFC | Flexible flat cable (the 22-pin, 0.5 mm display cable) |
 | go | The Hub's link message that allows heavy load after each module boot |
-| ILIM, OVLO | Current limit; over-voltage lock-out |
-| Ioff | An input that draws no current when its own supply is off |
+| ID bus | The slot's I²C lines on pins 27/28, read by the Hub only |
+| ILIM, OVLO | Current limit; over-voltage lock-out (cut-off) |
+| Ioff | An input or output that draws no current when its own supply is off |
 | KILL7, FLT7 | Off switch and fault flag of the Power Board's panel feed P7 |
-| P7 | The Power Board's 5 V panel feed, on its own lead (screen variant only) |
-| PNL_EN | Module 1's enable line for the panel switch U601 (high = panel on) |
-| POFV | Plated over filled via: a via inside a pad, filled with epoxy and capped with copper |
-| PSM | Power-save mode of the buck converter, below about 0.53 A per buck, so at every normal module load |
-| ROM loader | The chip's built-in boot program used for flashing |
-| SMD | Surface-mount device (a part or pad without a hole) |
+| M1, M2 | Module 1 (U201, lower site, every build) and module 2 (U301, upper site) |
+| P7 | The Power Board's 5 V panel feed, on its own lead (screen and combined builds) |
+| PR1 | Priority input of the TPS2116 mux |
+| PSM | Power-save mode of the buck converter, at every normal module load |
+| R1, R2, R3 | The steps of the rc.2 routing plan (power, signals, finish) |
+| ROM loader | The chip's own flashing program in its read-only memory |
 | SUP1_VDD, SUP2_VDD | Supply node of each module's TPS3839 supervisor (VMOD through 1 kΩ) |
 | TDM | Time-division multiplexed audio bus |
-| tRST | Minimum low time of CHIP_PU for a clean reset (1 ms) |
 | VMOD1, VMOD2 | The 3.39 V module rails |
 | X5R, X7R, C0G | Ceramic capacitor types: 85 °C, 125 °C, and temperature-stable |
 
+## Changes from rc.1 {#sec-changes}
+
+The change list (draft 2 of 21 Dec 2026) names its items by letter (A–E) and carries numbered items from the next-revision list. The extra display has its own proposal. Every change below was accepted by the supervisor on 21 Dec 2026 unless the table says otherwise [D].
+
+Table: What changed from v1.0.0-rc.1 to v1.0.0-rc.2 {#tab-changes}
+
+| Item | rc.1 | rc.2 | Why |
+|---|---|---|---|
+| A, combined build | encoder or screen build | adds the combined build, card type 0x0006; screen on SPI CE0, encoder on SPI CE1; the slot UART stays with M1 | one card in one slot does both jobs; the product build waits for the bench numbers |
+| B, INT_N (with item 20) | driver not fitted; the Hub polls | Q502 (gate M1 GPIO33) and Q503 (gate M2 GPIO33) wired-OR on INT_N, gates held low by R517/R519 100 kΩ; R206 1 kΩ joins M1 and M2 GPIO29 | a hardware “ready” line (rc.1 finding N5) |
+| C, card monitors | none | INA3221 U504 (0x43) with 50 mΩ shunts R561/R562 in each buck input and P7 voltage on channel 3; TMP112 U505 (0x4B) between the modules; C502/C503 | the Hub sees module currents, the P7 voltage and the board temperature in the field |
+| D, screen link on SPI | screen link on the slot UART | firmware only; no hardware change | – |
+| E, panel power | TPS2553 switch, limit 1.318–1.540 A | TPS259470A eFuse: limit 1.31–1.69 A, backup over-voltage cut-off 6.07–6.63 V, soft start 10 nF | about 70–110 mΩ less in the P7 path [C, change list]; card-side over-voltage cut-off |
+| Extra display | none | J605 (10-pin, 1.25 mm, latching); U606 TPS2553 5 V switch (0.23–0.30 A); ESD arrays U604/U605; series and bias resistors R611–R623; C609/C610 | an optional second screen driven by M1 |
+| 26, power mux | two LM66100 ideal diodes: the higher supply wins (rc.1 P3) | TPS2116 slot-priority mux U101 with divider R106/R107 | the slot always has priority |
+| 29, supervisor resistors | R115/R145 10 kΩ (rc.1 N4) | 47 kΩ | no supervisor trip with a reset held; CHIP_PU stays high with the reset gate leaking |
+| 30, M2 input gate | M2 inputs driven through 100 Ω only (rc.1 N5) | U507 SN74LVC244A (TDM A/B, SCLK, MOSI) and U508 SN74LVC1G125 (CE1) on VMOD2, power-off protected; the CE1 pull-up moves to the slot side (VMOD1) | the slot cannot drive an unpowered M2 |
+| 24, slot line routing | CE0 249.5 mm; TDM and SPI lines 65–135 mm | rules: CE0 direct; CE1, SCLK, MOSI and TDM each under 20 pF; no CE0 run parallel to DSI | rc.1 finding N1; result: CE0 81.5 mm, others 73.6–99.7 mm after the resistors [C] (line loads, R8) |
+| 33, paste | the paste layer opened the module lands and JP501 (rc.1 P1) | no paste on U201/U301 and JP501 in the footprints | the files match the hand-fitting intent; no opening there in the Gerber paste layer of 24 Dec 2026 [C] |
+| 6 | no pad | C106, a not-fitted 1206 pad for a second 47 µF on VBUS_F | room for more damping if the bench asks for it |
+| 11 | no injection point | R120/R150 10 Ω in each buck's feedback top | loop measurement on the bench; fitted (F3) |
+| 31 | R607 0402, 1/16 W | R607 1206, 1/4 W (100 Ω) | the shorted infrared lead stays within rating |
+| 7, 8 | single power vias accepted | 2 or more vias at each power layer change, PANEL_5V and P7_IN included | panel path done: P7_IN on L1 without a via, PANEL_5V through two 0.30/0.60 mm vias [C]; slot 5 V still has single vias (finding below) |
+| 14 | 0.198 mm drill on the small vias | drills set in mm: 0.20/0.45 mm signal, 0.30/0.60 mm power | the manufacturer's via classes |
+| 15–17 | AUX1 and CE1 in the L4 ground; J501 6.16 mm from the M1 land | AUX1 and CE1 off L4; 6.66 mm | unbroken ground; stencil room |
+| 35 | design pair widths | the manufacturer's adjusted DSI and USB widths: now in the drawn copper (207 track pieces changed on 24 Dec 2026, width only) | rc.1 production-file step |
+| 27, 28 | – | **on HOLD**: VMOD set-point (27) and the UART gate during reset (28) | waits for the motherboard and the rc.1 bench |
+
 ## Requirements and design decisions {#sec-req}
 
-The card requirements were set in phase 1 (R1–R21, P4SC-REQ-001) and the main choices in phase 2 (D1–D7, P4SC-DEC-001). @sec-results gives the result for each requirement.
+The card requirements R1–R21 of rc.1 (INC-P4-AR r1.7) stay. rc.2 changes or adds the following; @sec-results gives the result for each.
 
-Table: Card requirements (short form) {#tab-req}
+Table: Requirements changed or added for rc.2 {#tab-req}
 
-| ID | Requirement |
+| ID | Requirement for rc.2 |
 |---|---|
-| R1 | Waveshare ESP32-P4-Core-32MB modules; chip revision v3.1 or later; firmware at 400 MHz |
-| R2 | Module carrier rules: pads 51–53 open; pad 54 the only pull-up reference for GPIO 39–48; CHIP_PU driven by the card in every state (the module has no pull-up on it) |
-| R3 | ID EEPROM on slot pins 27/28 at 0x50, powered from 3V3_SLOT only, write protection that can be opened; ID record v1 (variant, currents, TDM formats) |
-| R4 | Go after boot: before the go the card draws at most 0.35 A at 5 V and at most 0.05 A from the aux lead |
-| R5 | Recovery: slot UART, RESET_N and BOOT_N reach the module chosen by AUX1; the other keeps running; no slot signal on a strap pin during reset; no DTR/RTS auto-reset |
-| R6 | Bench USB-C service hub; the bench 5 V and the slot 5 V joined by ideal diodes; the bench 5 V never reaches slot pins 2/4 |
-| R7 | Unused slot pins not connected; INT_N transistor footprint not fitted; PRES_N (pin 39) to ground |
-| R8 | TDM A and B to both modules as slave inputs; first release 8 × 16 bit at 6.144 MHz; per line at most 60 mm, at most 20 pF, at most 2 inputs |
-| R9 | Opus out over the slot SPI: CE0 to module 1, CE1 to module 2, each MISO gated by its own chip select |
-| R10, R11 | Timing by firmware (no hardware); 2–3 spare module-to-module links, not fitted |
-| R12, R13a | 2-lane DSI to a 22-pin 0.5 mm FFC, 100 Ω pairs over unbroken ground; touch and backlight over the FFC's I²C |
-| R14a | Panel 5 V from P7 through a card switch, off until the go; P7 and the slot 5 V never joined |
-| R15a, R16a | Infrared receiver lead; the screen link on the slot UART (pins 8/10) |
-| R13 | Slot 5 V only; one buck per module (the motherboard's VMOD design); a supervisor per module; module 2 enabled after module 1; at most 47 µF on the slot 5 V |
-| R14 | Encoder at most 0.7 A peak, about 0.5 A busy; screen variant about 0.3–0.4 A plus the panel on P7 |
-| R17 | 65 × 100 × 1.6 mm; slot header pin 1 at the front; top-side assembly; parts at most 12 mm high |
-| R18 | Heat recipe (modules low and at the front, ground vias at every ground castellation); every part at least 10 K below its rating at a 35 °C room, fan on |
-| R19 | 3 mm edge strips clear for the card guides |
-| R20 | ENIG, controlled impedance for the DSI pairs, copper at least 0.3 mm from the edges, common parts with the other boards |
-| R21 | Every slot pin checked against the slot standard v0.8 |
+| R3 (changed) | The slot ID bus also carries the card monitors (INA3221, TMP112) on the slot 3.3 V; no monitor on an address reserved by the Motherboard and its slot standard (section 6.4): 0x20, 0x21, 0x40, 0x41, 0x42, 0x48, 0x49, 0x4A, 0x4C, 0x70, 0x71 and the EEPROM block; slot 3.3 V load at most 5 mA; ID record with the rc.2 additions |
+| R4 (changed) | Before the go: at most 0.35 A from the slot 5 V and at most 0.05 A from P7; the panel eFuse and the extra-display switch off |
+| R6 (changed) | The slot 5 V has priority over the bench USB-C 5 V; the bench 5 V never reaches slot pins 2/4 |
+| R7 (changed) | INT_N driven open-drain by either module (wired-OR) |
+| R8 (changed) | M2's slot inputs gated by power-off-protected parts on VMOD2; per line under 20 pF; CE0 routed direct |
+| R14 (changed) | Combined build: peak slot 5 V against 0.85 A [D, change list] |
+| R14a (changed) | Panel 5 V from P7 through an eFuse whose limit stays under the P7 port's 1.91 A minimum; over-voltage protection by the Hub's P7 port cut-off, with a card-side backup cut-off |
+| Extra display | 3.3 V logic lines with series resistors and ESD parts; its own current-limited 5 V, off until M1 enables it; no back-feed above a few mA into an unpowered M1 |
+| Reflow | Every new reflowed part rated for a 260 °C peak, or on the order-day list (card rule for JLC Economic assembly at 255 ± 5 °C) |
 
-Table: Design decisions (by the project lead, or by the AI-assisted technical lead of the Hub acting for him; see CONTRIBUTORS) {#tab-dec}
+Table: Rulings for rc.2 (by the project lead, or by the AI-assisted technical lead of the Hub acting for him) {#tab-decisions}
 
-| ID | Decision | Why |
+| Date | Ruling | By |
 |---|---|---|
-| D1 | Module 2's buck enable delayed by an RC from 5V_OR (1 MΩ, 10 µF, 1N4148W discharge diode) | Keeps module 2 independent of module 1; the boot peaks do not add (C4, S1) |
-| D2 | No 3 ms UART0 hold-off gate; the gates select the module only | GPIO37/38 act as straps only when GPIO35 and GPIO36 are both low, and GPIO36 has a 10 kΩ pull-up on the module, so the slot UART cannot change the boot mode [D, ESP32-P4 strapping, P4-Core schematic]; see P5 in @tab-decisions |
-| D3 | TLV75733P LDO on the card for the panel 3.3 V and the touch pull-ups | The touch chip's absolute maximum is 3.47 V, too close to VMOD; no usable 3.3 V reaches slot S3 [D] |
-| D4 | TPS2553 panel switch; TPS25530 as the fallback if the panel needs more than about 1.25 A | The switch limit stays under P7's 1.91 A minimum, so a panel short stays on the card (threshold moved from 1.45 A by S4) |
-| D5 | DSI pairs on inner layer L3 over solid ground | Espressif hardware design guidelines; keeps the front-edge heat path unbroken |
-| D6 | One BOM and one Gerber set for both variants | One order; the variant comes from the fitted modules and the ID record |
-| D7 | JLC Economic assembly | The card build standard v2 of the Hub |
-| 6L | 6 layers, JLC06161H-3313 (12 Dec 2026) | The 4-layer route could not be completed (S7) |
-| VIP | Filled and capped via-in-pad, 0.20/0.45 mm vias (12 Dec 2026) | Fine-pitch escapes and decoupling on 6 layers |
-| L4 | AUX1 and CE1 routed on L4, the inner ground layer, with stitching (project lead's idea, accepted 13 Dec 2026) | The last two open nets could not be routed on the signal layers within their length targets |
-| W1 | The 6 V parts accepted against the slot's 5.96 V fault peak (unified waiver, 10 Dec 2026) | The Power Board confirmed the peak lasts less than 105 µs [D] |
+| 21 Dec 2026 | Scope accepted: items A–D, musts 20, 24, 29, 30, 33, and the section-4 items; every new reflowed part needs a 260 °C check; items 27 and 28 on HOLD | technical lead |
+| 21 Dec 2026 | Combined build: hardware support in rc.2; the product build waits for the bench numbers. Card type 0x0006 | technical lead; project lead (code) |
+| 21 Dec 2026 | ID record: a combined-build code and a “card monitors present” flag; slot 3.3 V limit stays at 5 mA | technical lead |
+| 21 Dec 2026 | Monitor addresses option A: INA3221 at 0x43 (A0 to the ID clock), one TMP112 at 0x4B (ADD0 to the ID clock); the second TMP112 (U506) removed; M2's die temperature comes from the module through the firmware | technical lead |
+| 21 Dec 2026 | Panel eFuse TPS259470A approved, with conditions: 260 °C rating, current limit [C], soft start [C] | technical lead |
+| 21 Dec 2026 | P7 shunt R563 removed; U504 channel 3 reads the P7 voltage only. Nothing measures the P7 current: R309 on the Motherboard is only a place to measure the screen current by hand (corrected by the review of 27 Dec 2026) | project lead |
+| 21 Dec 2026 | Over-voltage divider R608 100 kΩ / R609 12 kΩ + R610 15 kΩ, all Basic parts; changed on 22 Dec 2026 to 47 kΩ / 1 kΩ + 10 kΩ (F1) (confirmed in the frozen netlist: R608 P7_IN to PNL_OVLO, R609 GND to PNL_OVLO_B, R610 PNL_OVLO_B to PNL_OVLO) | project lead |
+| 22 Dec 2026 | J605 fitted by the factory | project lead |
+| 24 Dec 2026 | P7 lead: total at J601 (panel 5 V, panel 3.3 V and extra display) at most 0.8 A in normal use; panel 5 V 0.4 A until T4.1 passes, then up to 0.7 A while the extra display is off; 0.4 A while it is on, extra display 0.3 A or less (since 27 Dec 2026: at most 0.23 A). Replaces the 0.8 A cap for the panel alone. Firmware rule | technical lead |
+| 22 Dec 2026 | J605 reflow: the 255 ± 5 °C, 20 s soldering-heat test meets the card rule | technical lead |
+| 15 Dec 2026 (rc.1) | Backlight cap 0.4 A until bench test T4.1 passes in the Hub | technical lead |
+| 22 Dec 2026 | J602 16 mm from U601 (aim 15 mm or less): accepted as an exception | technical lead |
+| 27 Dec 2026 | Review of the schematic sheets against the documents accepted (@sec-found): extra display at most 0.23 A; the Hub keeps the 4 s rule for every card; T12.7a ramps P7 to 5.5 V at most; a bench supply on J601 is 5.0 V with its voltage limit at 5.5 V at most | technical lead |
 
 ## Design-file checks {#sec-filechecks}
 
-Table: Checks of the schematic, BOM, CPL, Gerber, drill and copper files {#tab-filechecks}
+Table: Checks of the rc.2 schematic, BOM, placement and order files {#tab-filechecks}
 
 | ID | Check | Result |
 |---|---|---|
-| P4SC-CHK-001 | Before layout: ERC, netlist against the design model, design rules with planted errors, BOM, label lint | ERC 0 errors, 5 attribute-match warnings; 127 of 127 nets, 198 parts, 616 pins; 18 of 18 planted errors caught; BOM 0 fails (2 cosmetic notes); label lint 0. Gate result 32 PASS, 0 FAIL, 26 OPEN or NOT RUN, 2 not applicable; part audit 4 WAIVED (the 6 V parts) [C] |
-| P4SC-CHK-002 | EasyEDA DRC after save, close and reopen of the rc1 board | 156 items, 0 connection errors. Accepted: 140 part-to-part spacings (outline boxes; the bodies are at least 0.05 mm apart by the body-gap script); 14 hole-to-track gaps of 0.275–0.298 mm on 0.20/0.45 mm vias against the 0.25 mm rule of that via class (copper gap at least 0.15 mm [C]); 2 module-2 USB pair sections of ±1.27 mm each, matched end to end across R303/R304 (skew 0.000 mm [C]) |
-| P4SC-CHK-003 | Read-back of the board after the last change | Copper state `7aa0bac99262e505` equal to the plan; the same after save, close and reopen; 198 parts [C] |
-| P4SC-CHK-004 | Via-in-pad list | 131 vias in or touching SMD pads, all on the pad's own net, 0 next to another net's pad [C] |
-| P4SC-CHK-005 | Order-set manifest and checks | File hashes and counts recorded; set checks: no failures [C] |
-| P4SC-CHK-006 | Back-side QR code decoded from the Gerber back view | 0 module differences to the plan; decodes; back texts read correctly [C] |
-| P4SC-CHK-007 | Silk audit after the designator clean-up | 0 labels closer than 0.15 mm to another; 31 passive labels hidden; all 52 IC, transistor, diode, inductor, connector and switch labels visible [C] |
-| P4SC-CHK-008 | BOM against CPL, made for this report | BOM 45 lines (43 distinct LCSC codes: 22 Basic, 21 Extended; two codes sit on two lines each), 188 designators; CPL 198 rows, all top side; every BOM designator is in the CPL; the 10 CPL rows without a BOM line are C116, C146, JP501, Q502, R206, R207, R208, R517, U201 and U301, the not-fitted list of the order notes; 55 capacitors fitted, 2 not fitted [C] |
-| P4SC-CHK-009 | Lengths of the fast and slot nets from the copper export, made for this report | DSI and USB pairs, @sec-usb; slot TDM and SPI lines above the 60 mm rule, @sec-found [C] |
-| P4SC-CHK-010 | Voltage of every capacitor against its rating, made for this report | Annex B [C] |
-| P4SC-REV-001 … 005 | Independent reviews (@sec-decisions) | No severity-1 or severity-2 item open in the rc1 order set |
+| CHK-R2-01 | Netlist counts by script | 236 parts, 164 nets, 762 connected pins; 0 single-pin nets [C] |
+| CHK-R2-02 | BOM against netlist by script | Frozen BOM export of 22 Dec 2026: 61 lines, 228 parts, 54 part codes; netlist parts without a BOM line: C106, C116, C146, JP501, R207, R208 (not fitted) and U201, U301 (hand-fitted) [C] |
+| CHK-R2-03 | Slot header J501 pin map | 31 pins connected, the same pins and functions as rc.1 (@tab-pins) [C] |
+| CHK-R2-04 | J605 pin map | 12 pins connected (10 contacts and 2 shell tabs): @tab-j605 [C] |
+| CHK-R2-05 | Module pad use | U201 (M1) 51 pads, U301 (M2) 30 pads; new on M1: pads 14 and 15 (extra-display power enable and fault), 16 and 17 (extra-display UART), 67–72 (extra-display SPI, DC, RST, IO); pad 45 drives Q502 on M1 and Q503 on M2 [C] |
+| CHK-R2-06 | Capacitor nets, values and ratings | 65 capacitors: 62 fitted, 3 not fitted (C106, C116, C146); each in exactly one Annex B row; nets and part codes match [C] |
+| CHK-R2-07 | Placement against the floor plan | Header to M1 land 6.66 mm; parts 5 mm or more from the module lands except the listed ring exceptions; guide strips clear [D, floor plan and layout plan] |
+| CHK-R2-08 | ERC, DRC, connection check of the routed board, Gerber and drill checks, silk re-audit, BOM against CPL | ERC: warnings only. Gerber connection check: 164 nets, 0 open, 0 shorts. Paste: no opening on U201, U301, JP501. Silk: 157 labels printed, 79 hidden, no text on openings. BOM and CPL: the same 228 parts [C, export of 24 Dec 2026] |
+| CHK-R2-09 | Phantom holes | The footprints of J401 and U601 carry hole fields at 8 spots that must not be drilled [D, routing plan]: none is drilled in the export of 24 Dec 2026 [C] |
+| CHK-R2-10 | Second check of the order files with separate scripts | 164 nets, 762 connected pins: 0 open, 0 shorts. Smallest gap between two nets 0.148 mm (between via rings); filled area to another net 0.25 mm; copper to edge at least 0.30 mm; via hole to other copper 0.272 mm; hole to hole 0.30 mm. 1185 vias and 51 part holes, none extra. Pair track / gap read from the Gerber: DSI L1 0.138 / 0.362 mm, L3 0.125 / 0.297 mm; USB L1 0.170 / 0.316 mm, L3 0.150 / 0.250 mm. Narrow solder-mask dams: U601 0.090 mm (2 places), J401 0.098–0.099 mm (11 places), below the manufacturer's 0.10 mm: look for bridges [C, second check of the order files, 24 Dec 2026] |
 
 ## Analysis by topic {#sec-analysis}
 
+All results in this section were recomputed by `data/INC-P4-AR_r2_calc.py` unless they are marked as carried from rc.1.
+
 ### Power path and rails {#sec-power}
 
-**Topology.** The slot 5 V (J501 pins 2 and 4, net SLOT5V) and the bench USB-C VBUS meet in two LM66100 ideal diodes, wired as TI's dual ideal-diode ORing circuit for continuous output power (LM66100 datasheet §9.2.2, Fig. 17), to form 5V_OR. The pair selects the higher supply: the slot keeps the load until VBUS_F is 0–80 mV higher (turn-off threshold of U101, whose CE is VBUS_F [D, LM66100; netlist]), and the bench 5 V never reaches the slot pins. **Decision (technical lead, 13 Dec 2026, P3):** “the higher supply feeds the card” is accepted for the bench-only port; do not connect J401 to a PC while the card is in a powered Hub; next board version: a priority power mux (TPS2116). VBUS first passes 2 × 0.1 Ω in series and a 47 µF capacitor (net VBUS_F; the S3 change). 5V_OR feeds the two TPS62825 bucks (0.47 µH) for VMOD1 and VMOD2, the hub LDO U403 (TLV75733P, HUB_3V3 for the CH334F), the two TPS3700 brown-out detectors and the module 2 enable RC. 3V3_SLOT (pins 1 and 17) powers only the ID EEPROM. On the screen variant, P7 enters on J601 and passes the TPS2553 switch U601 to the panel 5 V (J602) and to the panel LDO U602 (panel 3.3 V on FFC pin 1); P7 never meets the slot 5 V [D, netlist].
+**Topology.** The slot 5 V (J501 pins 2 and 4, net SLOT5V) and the bench USB-C VBUS (after 2 × 0.1 Ω and 47 µF, net VBUS_F) meet in the TPS2116 priority mux U101 [D, netlist: pin 1 GND, 2 and 7 output 5V_OR, 3 and 5 SLOT5V, 4 PR1, 6 VBUS_F]. The divider R106 100 kΩ / R107 33 kΩ sets PR1 = 0.248 × SLOT5V [C]; while PR1 is above the mux's reference the slot feeds the card, otherwise VBUS_F does. With the reference 0.92–1.08 V [D, TPS2116 §6.5] the switch-over lies at 0.92–1.08 V × (1 + 100k/33k) = 3.71–4.35 V, 4.03 V nominal, or 3.65–4.42 V with 1 % resistors [C]: a slot voltage below about 3.7–4.4 V counts as absent. U101 blocks reverse current on both inputs: blocking starts when the output is 42 mV (70 mV maximum) above the used input, and the leakage out of an input is 0.001 µA at 25 °C and 0.15 µA at 105 °C, typical, no maximum given [D, TPS2116 §6.5, §7.3.4]. 5V_OR feeds the two buck inputs through the 50 mΩ shunts R561 (5V_M1) and R562 (5V_M2), the hub LDO U403, the brown-out watches, the power LED and the M2 enable delay [D]. The slot 3.3 V (pins 1 and 17) powers only the three ID bus parts. P7 enters on J601 and passes the eFuse U601 to the panel 5 V (J602), the panel LDO U602 and the extra-display switch U606; P7 never meets the slot 5 V [D, netlist]. They are never joined, because the slot switch on the Motherboard blocks reverse current only while it is off [D, sheet 06].
 
 Table: Power path calculations {#tab-power}
 
 | ID | What | Result | Limit | Verdict |
 |---|---|---|---|---|
-| C1 | VMOD set-point: feedback 594–606 mV and ±50 nA [D, TI]; 221 kΩ / 47.5 kΩ, 0.1 %, 25 ppm/K (0.225 % with temperature) | 3.334–3.449 V [C]; nominal 3.392 V | 3.33–3.47 V module-rail window [D, motherboard requirement]; 3.6 V absolute maximum [D] | PASS for the set-point: 4 mV above the floor, 21 mV below the top. In power-save mode (below about 0.53 A per buck, C3, so at every normal module load) VMOD rises about 10 mV typical, up to 40 mV [D, motherboard component check], to at most 3.489 V [C]: 19 mV over the window. Accepted for v1.0.0-rc.1 (P2): inside the ESP32-P4 supply range of 3.0–3.6 V [D, ESP32-P4 datasheet Tables 5-1/5-2, through the project's part notes] |
-| C2 | 5V_OR brown-out trip: TPS3700 with 47 kΩ / 5.1 kΩ (1.5 %: 1 % initial plus 100 ppm/K over 50 K), thresholds 387–400 mV falling, 396–404 mV rising [D] | falling 3.847–4.200 V; rising 3.936–4.242 V [C] | rising at most 4.40 V (weak USB port) [E]; falling at least 3.80 V (the buck needs at least 3.48 V in) | PASS: 158 mV (3.6 %) on the rising side |
-| C3 | Inductor: 0.47 µH ±20 %, saturation 4.95 A at a 30 % drop [D, INPAQ]; buck limit 2.74–3.9 A with 60 ns delay [D, TI] | peak 1.26 A at 0.5 A busy; 4.9 A in a hard output short [C] | 4.95 A | PASS in normal running (25 %); at the rating in a short (99 %), fault only, inside the buck's hiccup mode |
-| C4 | Module 2 enable RC: 1 MΩ ±1.5 % (1 % initial plus 100 ppm/K over 50 K), 10 µF ±25 %, EN threshold 0.4–1.0 V, 5V_OR 4.40–5.25 V [D] | delay 585–3360 ms; stagger to module 1 355–3590 ms [C] | stagger above 0 | PASS. A 1 µF capacitor gave −171 to +566 ms (module 2 could boot first) and failed |
-| C5 | Capacitance on the slot 5 V | 24.4 µF nominal [C, netlist], less after DC bias; surge about 66 mA from the slot's 1.9 ms soft start plus about 0.15 A for the first buck [C/E] | at most 47 µF [D, slot standard]; 0.35 A before the go | PASS, 48 % |
-| C6 | LDO and switch temperatures | panel LDO at 100 mA: at most 100 °C on the JEDEC model (231 °C/W), about 72 °C with board copper; hub LDO about 67 °C; TPS2553 at 0.8 A about +6 K [C] | 125 °C minus 10 K | PASS, at least 25 K |
-| S3 | Bench USB-C hot-plug, with the change | 5.69 V at the LM66100 input, 5.54 V on 5V_OR [C] | 5.8 V target, 6.0 V absolute maximum [D] | PASS, 5 % and 4 % |
+| C1 (rc.1) | VMOD set-point, 221 kΩ / 47.5 kΩ 0.1 % | 3.334–3.449 V; up to 3.489 V in power-save mode [C, rc.1] | 3.33–3.47 V module-rail window; 3.6 V absolute maximum [D] | as rc.1: accepted on the ESP32-P4's 3.0–3.6 V (rc.1 P2); in power-save mode, the normal mode of these modules, a reading up to 3.489 V is good; 3.489 V is above the 3.47 V limit of the touch chip [D], so the touch part is not fed from VMOD1; lowering it is item 27, on HOLD |
+| C1a | 10 Ω (R120/R150) in the feedback top: 0.594 V / 47.5 kΩ × 10 Ω | VMOD 0.125 mV higher [C] | – | negligible |
+| C2 (rc.1) | 5V_OR brown-out, TPS3700 with 47 kΩ / 5.1 kΩ | falling 3.847–4.200 V; rising 3.936–4.242 V [C, rc.1] | rising at most 4.40 V; falling at least 3.80 V | PASS, unchanged |
+| C4 (rc.1) | M2 enable delay, 1 MΩ and 10 µF | M2 leaves reset 0.70–3.71 s after power [C, rc.1]; with 47 kΩ on CHIP_PU each release takes up to about 1 ms longer | stagger above 0 | PASS, unchanged |
+| C5 | Capacitance on the slot side: C101, C104, C105, C401 (1 µF), C112, C142 (10 µF), C113, C119, C143, C149 (100 nF) | 24.4 µF nominal [C, netlist], the same parts as rc.1 | at most 47 µF [D, the Motherboard's slot standard] | PASS, 52 % |
+| P1 | Priority divider | PR1 = 0.248 × SLOT5V; 1.26 V at 5.08 V, 1.23 V at 4.97 V [C]; switch-over at 3.71–4.35 V, 4.03 V nominal (3.65–4.42 V with 1 % resistors) [C] | mux reference 0.92–1.08 V [D, TPS2116 §6.5] | PASS on paper: a normal slot is above it; bench step T12.3 checks it |
+| P2 | Shunts R561/R562, 50 mΩ | 12.5 mV / 3.1 mW at 0.25 A; 18.5 mV / 6.8 mW at 0.37 A; 25 mV / 12.5 mW at 0.5 A [C] | buck input stays above the brown-out release | PASS: 25 mV is 0.5 % of 5 V |
+| P3 | Shunt in a card 5 V fault, at the upper end of the S3/S4 slot limit, 0.85–1.17 A [D, slot standard §5.1] | 68 mW at 1.17 A [C] | 0.5 W rating of the WSLP0805 series [D, change list] | PASS, 14 % |
 
-**Why the rail sits at 3.39 V.** It is the motherboard's VMOD design, copied unchanged. The TPS3839G33 supervisor resets at 3.003–3.126 V [D]; 3.39 V nominal keeps a normal load dip clear of that window, and the 3.6 V absolute maximum of the module stays 111 mV above the worst case in power-save mode (3.489 V) [C].
+**Why the slot side did not grow.** The mux sits where the ideal diodes were, and the 47 µF on VBUS_F still sits behind it. C112 and C142 moved behind the shunts but still count against the slot (C5). The M2 enable capacitor sits behind 1 MΩ and does not count.
 
-**Not on the slot 5 V.** The 47 µF on VBUS_F sits behind its ideal diode, the panel parts hang on P7, and the module 2 enable capacitor sits behind 1 MΩ, so none counts against the 47 µF rule (C5). With the bench USB-C plugged in, the source sees about 25 µF plus 47 µF, above the 10 µF attach rule of USB 2.0 [E]; the port is for bench use only, so this is recorded, not waived (OPEN, G3 of the pre-layout gate).
+**Bench port.** With the USB-C cable in and the slot off, the card runs from VBUS through the mux. The slot 5 V pins stay unpowered [D]. The USB attach capacitance (about 25 µF plus 47 µF) is above USB 2.0's 10 µF rule, as in rc.1 [E]; the port is for bench use only. Do not connect a PC to J401 while the card is in a powered Hub until bench step T12.3 has passed; after that, only for service. The slot-first rule holds only while the slot is above about 3.7–4.4 V (3.65–4.42 V with 1 % resistors) [C]; below that the PC feeds the card.
 
-### Reset, enable and start order {#sec-reset}
+### Reset, start order, INT_N and the M2 input gate {#sec-reset}
 
-- **Supervisor per module.** A TPS3839G33 watches the module rail and drives CHIP_PU through 10 kΩ (R115, R145, as ordered; 100 kΩ after the rework of finding N4, and in the next board version), with a fast discharge path of 470 Ω and a 1N4148W, and 10 nF on CHIP_PU; the module has no pull-up or capacitor of its own on this pad [D, P4-Core schematic]. CHIP_PU is released 120–350 ms after the rail passes 3.003–3.126 V [D, TI]; with 100 kΩ × 10 nF it would reach 75 % of VMOD about 1.4 ms after the supervisor's output goes high [C]. The supervisor's own supply is VMOD through 1 kΩ with 10 nF (the S2 change). 100 kΩ would be an exception to the 10 kΩ pull-up rule for carrier boards; the supervisor still drives CHIP_PU in every state.
-- **Reset levels (C7).** The supervisor sinks 6.2 mA through the 470 Ω path (TI recommends at most 8 mA); CHIP_PU falls to 0.40 V at most, below the 0.75 V input-low limit [D]; the fall time constant is 4.7 µs, far shorter than the 1 ms minimum reset. A reset from the slot through the recovery switch (SN74LVC1G125 and 100 Ω) pulls CHIP_PU to at most 0.14 V with a 34 mA peak (50 mA rating) [C; C7 used 10 kΩ, so the level is lower with 100 kΩ]. 470 Ω replaced 330 Ω, which would have sunk 8.8 mA. After the diode stops conducting, the 100 kΩ pulls CHIP_PU the rest of the way down with τ = 1 ms (0.1 ms with 10 kΩ), far inside the 120 ms minimum reset [C].
-- **Brown-out (S2 change).** The TPS3700 output no longer pulls CHIP_PU directly. It pulls the supervisor's supply node through 4.7 kΩ to 2.75–2.89 V, below the supervisor's threshold, so a 5 V brown-out always gives the full 120–350 ms reset. The cost is a reset about 25 µs later on a sudden power loss; VMOD is still at least 3.10 V at that moment [C, S2].
-- **Start order (S1).** Module 1's CHIP_PU is released 121.7–353.2 ms after power, module 2's 0.696–3.713 s (after the 100 kΩ rework each rise takes up to about 1.4 ms longer [C, N4]); the stagger is 343–3591 ms in the worst case and at least 417 ms in 200,000 Monte Carlo runs [C]. Firmware on the Hub side must wait at least 4 s before it talks to module 2, then poll (review EN-02).
-- **Recovery switch (R5).** AUX1 (pin 37) has a 10 kΩ pull-up to VMOD1, so open means module 1. A 2N7002 (Q501) inverts it to NSEL1. Per module, SN74LVC1G125 gates pass the slot UART, the MISO line (enabled by the module's own chip select) and the reset and boot pull-downs; SN74LVC1G32 gates combine RESET_N and BOOT_N with the selection (10 × 1G125 and 4 × 1G32 in total). The UART gates follow the selection only (U521 enabled by NSEL1, U541 by AUX1 [D, netlist]), so the selected module sees the slot UART line, idle high through R518, on U0RXD = GPIO38 while it is in reset. This cannot change the boot mode, because GPIO36 is pulled up on the module (decision D2). BOOT_N reaches GPIO35 only as a deliberate download request. **Decision (technical lead, 13 Dec 2026, P5):** harmless; it depends on the module keeping its GPIO36 pull-up, so it is recorded as a module-revision dependency in the slot standard's next-revision list.
-- **AUX1 has no series resistor**, an exception to the slot's series-resistor rule: it drives only Ioff gate inputs and the 2N7002 gate. If the motherboard drives AUX1 high while VMOD1 is off, the 10 kΩ pull-up feeds at most 0.33 mA into VMOD1, the same accepted case as RESET_N and BOOT_N [C, order notes].
-- **Bench buttons** SW201/SW202 (module 1) and SW301/SW302 (module 2) act through 100 Ω on the same pull-down nodes; CHIP_PU then falls to about 0.03 V (3.489 V × 100 Ω / 10.1 kΩ) [C]. While a button holds the reset, the supervisor supply sags to 3.03–3.18 V as ordered, or by at most 34 mV after the 100 kΩ rework (N4).
+- **Supervisor resistors (item 29).** R115 and R145 are 47 kΩ (C25792) [D, ruling of 23 Dec 2026; netlist and BOM of 24 Dec 2026]. With a reset held, the supervisor supply sags by about 69 mV and stays at 3.265 V or more, about 139 mV above the highest threshold (3.126 V) [C]. The reset loop that rc.1 allowed at the low VMOD corner cannot occur. CHIP_PU rises with τ = 0.47 ms (47 kΩ × 10 nF) and passes 75 % of VMOD about 0.7 ms after the supervisor releases, or about 1 ms with the worst-case leakage below [C]. The first rc.2 value was 100 kΩ: the SN74LVC1G125 reset gate may leak up to 10 µA when off [D], which could hold CHIP_PU at 2.32 V, below the 2.50 V input-high level; with 47 kΩ the worst case is 2.85 V [C]. The rework value is 47 kΩ (C25792), never 100 kΩ. 47 kΩ is an exception to the 10 kΩ pull-up rule for carrier boards; the supervisor still drives CHIP_PU in every state.
+- **Brown-out path and start order** as rc.1 (S1, S2): M1 leaves reset 120–350 ms after VMOD1 is good; M2 0.70–3.71 s after slot power [C, rc.1]. M2 leaves reset 0.34–3.6 s after M1 (343 ms by simulation, 355 ms by hand) [C].
+- **M2 input gate (item 30).** The six TDM lines, SCLK and MOSI reach M2 through U507 (SN74LVC244A) and CE1 through U508 (SN74LVC1G125), both on VMOD2 with their output enables tied to ground [D, netlist]. Both have power-off protection (Ioff) [D], so a slot line driven high while VMOD2 is off no longer pushes current into M2. Through a 100 Ω header resistor alone, a driven line puts about 27 mA ((3.45 V − 0.7 V) / 100 Ω) into a module without supply [C]; in rc.1 this reached M2 (finding N5). M1 still sits behind the 100 Ω resistors only: its protection is that the Motherboard keeps its drivers off until it has read the card ID [D, slot standard v0.8.3, power-on order]. The allowed input current of the ESP32-P4 pins is OPEN. Both steps apply: first the card ID, then for this card the ready line INT_N. The Hub keeps the 4 s rule (slot drivers off for at least 4 s after the slot 5 V is good) for every card, because it also meets rc.1 cards, which need it and have no INT_N; an rc.2 card on its own would not need it, because U507 and U508 protect M2. The gate adds 1–5 ns on M2's lines, equal on SCLK and MOSI because they share one package [E, D]. The CE1 pull-up (R545, 100 kΩ) is on the slot side, to VMOD1, so CE1 idles high whether M2 is powered or not [D, netlist]. U508's output also enables M2's MISO gate U547 [D].
+- **INT_N (items B and 20).** Q502 and Q503 (2N7002) pull INT_N low, wired-OR; their gates are held low by R517 and R519 (100 kΩ) when the driving module is off or in reset [D]. The pull-up is on the Hub. With the card unpowered, INT_N sits at 3.3 V − 2 × 80 nA × 10 kΩ = 3.298 V against the Hub's 2.31 V input-high level [C, inputs from the change list]. PASS. A bench limit for this case is at least 0.9 × the pull-up rail (2.97 V with 3.3 V) [C], not 3.30 V, which a 3.3 V pull-up cannot reach.
+- **M2 “up” link.** R206 (1 kΩ) joins M1 GPIO29 and M2 GPIO29; M2 drives, M1 reads [D]. If M2 drove it high into an unpowered M1, the current would be at most (3.489 V − about 0.6 V) / 1 kΩ ≈ 2.9 mA [C]; in normal use M1 is always powered first.
+- **Recovery mux (R5)** as rc.1. The UART gate during reset still follows the module selection only (item 28, on HOLD); harmless while the module keeps its GPIO36 pull-up (rc.1 decision P5).
+- **BOOT_N and the reset edges.** The Hub holds BOOT_N low 10 ms or more after the reset release; the chip needs 3 ms or more [D, firmware brief 2.7]. The edges on RESET_N, BOOT_N and NSEL1 are slower than the gate datasheet asks: accepted; the bench check is one clean reset [D, sheet 08].
 
-**Firmware rules that protect the hardware** (the firmware is still to be checked on this card): keep the panel switch off from power-up until the go; cap the backlight at about 0.8 A of panel current (the panel's 50 °C limit in the thermal model, and its MX1.25 power contact of about 1 A); wait at least 4 s before using module 2, then poll; use KILL7 and FLT7 as the box-level backstop for P7 [D, firmware rule H1]. **Added 14 Dec 2026 (technical lead):** drive the touch I²C open-drain with no internal pull-ups, and start it only after PNL_EN is high, so module 1 never feeds the switched-off panel 3.3 V through the 2.2 kΩ pull-ups (TP T4.11); on the Hub side, keep CARD_DIS_S4 high (S4 drivers off) for at least 4 s after slot power good, then check that both modules answer within about 10 s of power-up, else switch the lines off again (N5, TP T11.3). Version v1.0.0-rc.1 has no hardware “ready” line; the next board version fits Q502, R517 and R206 (1 kΩ) so the card can signal “ready” on INT_N.
+### Card monitors on the slot ID bus {#sec-monitors}
 
-### Current budget and thermal {#sec-thermal}
+**Parts and addresses.** U504 INA3221 has A0 on the ID clock line (address 0x43) and U505 TMP112 has ADD0 on the ID clock line (address 0x4B) [D, netlist: U504 pin 5 and U505 pin 4 on ID_SC]. The ID memory U501 stays at 0x50 with its serial number at 0x58 [D]. The Motherboard and its slot standard reserve 0x20, 0x21, 0x40, 0x41, 0x42, 0x48, 0x49, 0x4A, 0x4C, 0x70, 0x71 and the EEPROM block [D, slot standard v0.8.3 §6.4; Motherboard netlist]; the card's 0x43 and 0x4B stay free of them. The technical lead checked the motherboard's rc.2 netlist: 0x43 and 0x4B are free on the slot branch and the upstream bus, and the motherboard adds a rule to keep them free [D].
 
-Table: 5 V current of the encoder (worst variant) on the slot 5 V {#tab-budget}
+**INA3221 channels** [D, netlist]: channel 1 across R561 (5V_OR to 5V_M1), channel 2 across R562 (5V_OR to 5V_M2), channel 3 on P7_IN (voltage only, no shunt). With a 40 µV shunt step, one step is 0.8 mA [C]. Nothing measures the P7 current: on the Motherboard, R309 (10 mΩ) in the screen lead is only a place to measure the screen current by hand, and the HALL Board and front-board current do not pass through it [D, Motherboard netlist]. The alert outputs are not used.
 
-| State | 5 V current | Limit | Verdict |
+**Unpowered parts on a live bus.** The INA3221's inputs may sit at the card 5 V while its supply (slot 3.3 V) is off: TI states that the bus voltages may be present with the supply off, and the input rating is −0.3 to +26 V with no supply condition [D, change list item C]. On the ID bus, the INA3221's SDA/SCL are rated 6 V and the TMP112's 4 V; neither loads the bus when unpowered [D]. The Hub opens a slot's ID branch only alone and only with the slot 5 V on [D].
+
+Table: Slot 3.3 V load (one TMP112) {#tab-3v3}
+
+| Case | INA3221 | TMP112 | AT24CS02 | Total | Limit |
+|---|---|---|---|---|---|
+| Running, typical | 350 µA | 10 µA | 6 µA standby | 0.366 mA [C] | 5 mA |
+| Running, maximum | 450 µA | 40 µA | 6 µA | 0.496 mA [C] | 5 mA |
+| ID read, maximum | 450 µA | 40 µA | 1.0 mA | 1.490 mA [C] | 5 mA |
+| Bench write (JP501 bridged), maximum | 450 µA | 40 µA | 3.0 mA | about 3.82 mA, with 0.33 mA through R512 [C] | 5 mA |
+
+The part currents are the datasheet values quoted in the change list [D]; the AT24CS02 figures are 5 V values, so the 3.3 V current is lower. While JP501 is bridged, R512 (10 kΩ from the slot 3.3 V to ID_WP) draws 0.33 mA more (3.3 V / 10 kΩ) [C, netlist]: about 3.82 mA in total, still under 5 mA. The ID record's slot 3.3 V field (2 mA) covers the 1.49 mA of an ID read [C]. The slot 3.3 V carries C501, C502 and C503 (100 nF each): 0.3 µF against the 10 µF rule [C].
+
+**Bus load.** The card has three parts and no pull-ups on the ID bus; the Hub's pull-ups set the rise time. The pin capacitance of the three parts and the total are OPEN (datasheet values not in the sources). The routed lengths are 131.7 mm (data) and 138.4 mm (clock) [C]; at 0.154–0.18 pF/mm the tracks alone carry about 20–25 pF [E].
+
+### Current budget and heat {#sec-thermal}
+
+Table: Slot 5 V current per build {#tab-budget}
+
+| Build and state | Slot 5 V | Limit | Verdict |
 |---|---|---|---|
-| Ramp and module 1 soft start (module 2 off) | about 0.2 A [C/E] | 0.35 A before the go [T, R4] | PASS |
-| Both modules booted and idle, before the go | 0.23–0.33 A [E] | 0.35 A | PASS, 6 %; bench K4 |
-| Start-up surges (S1) | shorter than 1 ms; typical 0.18–0.27 A, worst corner 0.48 A [C] | 0.7 A peak budget; slot fuse minimum 0.80 A [D] | PASS |
-| Busy (16 streams) | about 0.53 A [E] | goes into the ID record | record |
-| Peak | about 0.7 A [E] | 0.7 A target; slot fuse 0.80–1.11 A [D, slot standard] | at the target (0 %); 0.10 A under the fuse minimum |
+| Any build, before the go | 0.23–0.33 A [E, rc.1] | 0.35 A [T, slot rule] | PASS on paper, 6 % (rc.1 C9) |
+| Encoder, busy (16 streams split 8/8) | about 0.53 A [E] | goes into the ID record | record |
+| Encoder, peak | about 0.7 A [E] | 0.7 A target; slot S4 limit 0.85 A [D, design decision log, 21 Dec 2026] | at the target, as rc.1 |
+| Screen build | about 0.3–0.4 A [E] | – | PASS |
+| Combined build, peak | M1 screen 0.27–0.37 A, M2 at 16 streams 0.33 A or more (not measured), logic 0.03 A: sum 0.63–0.73 A [C from E]; planning figure 0.7–0.75 A or more [E] | 0.85 A, the limit of slot S4 (Power Board port) [D, design decision log, 21 Dec 2026] | about 0.10–0.15 A margin [E]; bench (F5) |
 
-Inputs: no measured P4-Core current exists; the module figures are estimates (0.10–0.15 A idle, about 0.25 A busy, about 0.33 A peak per module at 5 V), taken at the 5 V side as 0.75 × the 3.39 V current (90 % buck efficiency) [E]. The card logic adds about 0.03 A [E]. The 5 V arrives on 2 header pins rated 2.5 A each [D]. The **screen variant** draws about 0.3–0.4 A from the slot [E]; its panel takes about 0.8 A at the backlight cap (1.15 A uncapped) plus at most 0.1 A for the panel LDO, so about 0.9 A on P7 with the backlight capped and at most 1.25 A uncapped, against the TPS2553's 1.5 A rating and 1.318 A minimum limit and P7's 1.91 A minimum [C]. The ID record takes the measured values (TP step T7.4).
+Inputs: no measured P4-Core current exists. The M2 figure comes from a bench kit running the 16-stream encoder at about 85 % processor load, with the current not measured [D, change list item A]. The card's INA3221 measures both module currents on the bench and in the field; the ID record takes the measured values.
 
-Table: Temperatures at a 35 °C room, fan on (C11; module case from the thermal model) {#tab-heat}
+**Heat.** At 0.70–0.75 A and 5.00–5.08 V the combined build takes 3.50–3.81 W from the slot [E]; in rc.1 the encoder was about 2.7 W busy and 3.5 W at peak [C, rc.1]. The new parts add little [C]: the two shunts 12 mW together in that case; U606 about 13 mW at 0.3 A (140 mΩ maximum on-resistance [D]); U601 about 34 mW at 1.1 A, taking the 28.3 mΩ typical on-resistance given for this eFuse family in the change list [D, C].
+
+Table: Temperatures at a 35 °C room, fan on {#tab-heat}
 
 | Part | Rating | Expected | Margin |
 |---|---|---|---|
-| P4-Core module | not stated by Waveshare (K6); ESP32-P4 chip in an 85 °C class [E] | case about 69–71 °C (encoder), with a gap pad under each module; the screen variant about 1 K warmer [E, thermal model; 6-layer board between the 4-layer 1 oz and 0.5 oz cases, N3] | about 14–16 K if 85 °C applies [E] |
-| TPS3839G33 | 85 °C | about 60–65 °C, at least 5 mm from the module on its cool side | at least 20 K |
-| TPS62825 | 125 °C junction | about 75 °C junction | 50 K |
-| CH334F | 85 °C ambient | about 55 °C (top-edge zone) | 30 K |
-| Crystal, ID EEPROM, LEDs, connectors, buttons | 85 °C | at most 60 °C | at least 25 K |
-| TLV75733P panel (U602) / hub (U403) | 125 °C junction | junction at most 100 °C on the JEDEC model, about 72 °C with board copper / about 63–67 °C (C6) | at least 25 K |
-| TPS2553 | 125 °C junction; the 1.5 A rating and the current limit are specified up to 105 °C [D] | about 66 °C at 0.8 A | 39 K to 105 °C |
-| Panel (not on the card) | 50 °C | 50.3–50.8 °C at full backlight | firmware cap at about 0.8 A [E, thermal model] |
+| P4-Core module, at about 0.53 A per card (at 0.70 A) | chip: ambient −40 to 85 °C next to it, no junction limit published [D, ESP32-P4 datasheet v0.7]; module: not stated | shield: loose card about 81 °C (93 °C); with the strip about 77 °C (87 °C); with the strip and the faster fan about 74 °C [C] | against the 75 °C target at usual load: −6 K, −2 K, +1 K |
+| P4-Core module, combined build | as above | OPEN: M2 runs near full load with the screen on | bench |
+| TPS259470A, TPS2553 (U606), INA3221, TMP112, SN74LVC244A | not in the rc.2 sources; 125 °C is usual for these parts [E] | about 72–76 °C, loose card, usual load [E, from the parts beside them]: each dissipates 34 mW or less | about 50 K [E] |
+| X5R capacitors C114, C115, C144, C145 | 85 °C | loose card about 75 °C, heavy 85 °C; with the strip about 71 °C, heavy 80 °C [C] | loose and heavy: none; known limit |
+| TPS3839, CH334F, crystal | 85 °C ambient | air beside them, loose card: 64 °C, heavy 71 °C [C] | at least 14 K |
+| ID memory | 85 °C case [D, DS20006330] | loose card 72 °C, heavy 80 °C [C] | 13 K; heavy 5 K |
+
+The box heat calculation of 24 Dec 2026 replaces the rc.1 figures. The contact between the card edge and its guide matters most: for long heavy use the card must be pressed against its guide by the spring strip and pad, never by the pad alone [D, design decision log, 24 Dec 2026]. Lasting current per card until the bench: loose card 0.38 A (0.28 A in a busy Hub); with the strip 0.50 A (0.40 A); with the strip and the faster fan 0.56 A (0.46 A) [C]. A thermal film (about 2 K) and a heat sink (about 1.7 K at the chip) bring little and are kept in reserve [C]. The TMP112 between the modules reports the board temperature to the Hub; M2's die temperature comes from the ESP32-P4's own sensor, only while M2 runs [D]. The ground pours lie on all six layers [C, copper export]; their effect on the module temperature is a bench question.
+
+### Screen and extra-display power {#sec-screen}
+
+**Panel eFuse U601 (item E).** TPS259470A with RILM = R601 2.2 kΩ, CdVdt = C608 10 nF, over-voltage divider R608 47 kΩ over R609 1 kΩ + R610 10 kΩ [D, ruling of 22 Dec 2026; netlist and BOM of 24 Dec 2026]. Its enable is PNL_EN (M1 GPIO27, 100 kΩ pull-down R602, so the panel is off at power-up); its fault output is PNL_FLT_N (10 kΩ pull-up R603) [D]. The input keeps 2 × 47 µF plus 100 nF (C601–C603) [D].
+
+Table: Panel eFuse calculations {#tab-efuse}
+
+| What | Inputs | Result | Limit | Verdict |
+|---|---|---|---|---|
+| Current limit | ILIM = 3334 / RILM [D, TI eq. 7]; tolerance interpolated from the table points 0.850–1.150 A at 3.32 kΩ and 1.800–2.200 A at 1.65 kΩ [D] | 1.515 A nominal; 1.317–1.692 A [C] (the change list rounds to 1.31–1.69 A) | above 1.25 A (uncapped panel); below 1.91 A (P7 port minimum) | PASS: 5 % above, 0.22 A below |
+| Over-voltage cut-off (backup) | VOV(R) 1.183–1.223 V, VOV(F) 1.076–1.116 V, leakage ±0.1 µA [D]; divider 47 kΩ / 1 kΩ + 10 kΩ, 1 % with temperature (±1.65 %) | trip 6.069–6.629 V; release 5.519–6.049 V [C] | release above a normal P7 of about 5.3 V [E]; U606 below 7.0 V; U602 and the panel protected by the P7 port cut-off (5.64–5.86 V) | PASS (ruling F1-A); U606 95 % at the backup trip |
+| Divider current | 5.3 V / 127 kΩ | 41.7 µA [C] | – | – |
+| Soft-start slew | slew scaled from TI's table (1.8 nF: 0.87 V/ms; 3.3 nF: 0.5 V/ms) [D]; IdVdt spread 0.81–3.82 µA [D] | 0.157–0.165 V/ms typical; 0.06–0.28 V/ms over the spread [C] | – | – |
+| Panel 5 V rise | 5 V / slew | 18–83 ms [C] | – | – |
+| Inrush | 470 µF × 0.28 V/ms | 0.132 A or less [C] | 1.317 A minimum limit | PASS |
+| Largest panel capacitance | 1.31 A / 0.28 V/ms | about 4.7 mF [C] (the change list says 4 mF) | panel input capacitance OPEN | PASS for any value up to 4.7 mF |
+
+After an over-voltage event the eFuse restarts in current limit without its soft start [D], so the limit still bounds the restart current. Its fault timer pin ITIMER is left open (shortest blanking); whether the panel's start current needs more is a bench question (OPEN). Pin 3 (AUXOFF) stays open on purpose [D, sheet 06].
+
+**Bench supply on J601.** Feed J601 only from the Hub's P7 port (5.64–5.86 V protection) [D]. If a bench supply is needed: 5.0 V, with its voltage limit at 5.5 V at most. U602 is rated 6.0 V absolute maximum [D, TLV757P §5.1]. The card's own cut-off (off at 6.07–6.63 V, on again at 5.52–6.05 V [C]) lies above that rating, so it cannot protect U602; it is a backup only. Bench step T12.7a ramps P7 from 5.0 V to 5.5 V and back, never higher, and meters PNL_OVLO at 5.0 V and 5.5 V; T12.7b checks the cut-off by driving the divider node (R608 pin 1 / TP16) with P7 at a normal 5.0 V. No trip test with P7 above 5.5 V.
+
+**P7 path drop.** The P7 chain from the Power Board to the panel is about 430–480 mΩ [C/E, technical lead's note of 15 Dec 2026]; the backlight therefore starts capped at 0.4 A until bench test T4.1 passes in the Hub. The eFuse saves about 70–110 mΩ of it against the TPS2553 [C, change list]. J602 sits 16 mm from U601 (accepted exception). P7_IN runs from J601 to U601 on L1 (0.8 mm, 0.3 mm at the pin) without a via; PANEL_5V goes from U601 through two 0.30/0.60 mm vias to L6 (0.8 mm) and on to J602 [C, copper export].
+
+**Extra-display switch U606.** TPS2553 from PANEL_5V (pin 6) to AUX_5V (pin 1, J605 pin 1), RILIM R621 100 kΩ, enable AUX_PWR_EN (M1 GPIO12) with the 100 kΩ pull-down R622, fault AUX_FLT_N (M1 GPIO13) with the 10 kΩ pull-up R623 to VMOD1, input 100 nF (C609), output 10 µF (C610) [D, netlist]. TI's equations for the limit (IOS = 25230 × R^−1.016, 23950 × R^−0.977, 22980 × R^−0.94, R in kΩ) [D] give 234 / 266 / 303 mA at 100 kΩ [C]. The display may use at most 0.23 A, the lowest limit, so it never trips U606; 0.30 A is the upper end of the limiter, not a usable load. U606 is a second limiter because the eFuse type of U601 cannot be set below 0.5 A [D, sheet 06]. The display's 5 V shares the P7 path: about 90 mV more drop at 0.3 A, the upper end of the limiter [E].
+
+**Rule for the sum:** total at J601 (panel 5 V, panel 3.3 V and extra display) at most 0.8 A in normal use [D, design decision log, 24 Dec 2026]. This is a firmware budget rule: the P7 current is not measured, and the firmware keeps the rule by limiting the backlight level and the extra display. Until bench step T4.1 has passed in the Hub, the panel 5 V stays at 0.4 A or less (backlight cap). The current per backlight step comes from bench step T4.6: OPEN until then. The only hardware limit for the sum is U601, 1.317–1.692 A [C].
+
+Table: P7 load through U601 {#tab-p7}
+
+| Panel state | Panel 5 V | Panel 3.3 V | Extra display | Total | Against 1.317 A |
+|---|---|---|---|---|---|
+| Extra display on (any time), at its allowed 0.23 A | 0.4 A | 0.1 A | 0.23 A | 0.73 A [C] | 55 %, margin 587 mA |
+| Extra display at U606's 303 mA upper limit (a bound, not a usable load) | 0.4 A | 0.1 A | 0.303 A | 0.803 A [C] | 61 %, margin 514 mA |
+| Extra display off, after T4.1 | 0.7 A | 0.1 A | 0 A | 0.8 A [C] | 61 %, margin 517 mA |
+| Not allowed: the earlier 0.8 A panel cap with the extra display on | 0.8 A | 0.1 A | 0.303 A | 1.203 A [C] | 91 %, margin 114 mA; breaks the 0.8 A rule (F2) |
+| Not allowed: backlight not capped, extra display on | 1.15 A | 0.1 A | 0.303 A | 1.553 A [C] | above the limit |
+
+**On the Motherboard side.** The card is designed for Motherboard v1.0.0-rc.2 and v1.0.0-rc.3. On these the P7 port also feeds the HALL Board 5 V and the front 5 V: normal use about 1.24 A in total [E]; a screen overload can reach about 2.09 A (1.69 A + about 0.40 A) against the port's 1.91 A minimum [C from E]. Then the port can switch off first: the HALL Board and the front board lose their 5 V and the HALL relays release; the hub processor stays on. In a Hub with these Motherboards a short or overload on J602 is made only as bench step T4.12, with nothing connected to the HALL relay contacts. The 1 A and 1.25 A panel loads of the bench steps are short bench readings above the normal limit; in the Hub about 0.44 A for the HALL Board and the front board comes on top of the 0.8 A [C from E]. “No P7 trip” holds only on Motherboard v1.0.0-rc.1, where the P7 port feeds only the screen lead: there a panel fault at U601's maximum limit, 1.692 A, stays 0.22 A under the 1.91 A P7 minimum [C], [D].
+
+**Lead mistakes.** Fit or remove the card only with the box off and the power plug out [D, design decision log, 19 Dec 2026]. J602 pin 1 is +5 V and pin 2 ground. The screen lead (XH to MX1.25) is made by the builder, and nothing on the card protects the panel against a reversed lead [D, netlist]: before the first connection, check + and − at the panel plug with a meter against the panel's own marking, and the P7 lead the same way: a reversed P7 lead puts a negative voltage on the monitor U504, whose inputs take no more than −0.3 V [D, INA3221 datasheet §6.1]; the eFuse U601 withstands down to −15 V [D, TPS25947 datasheet]. J601 (P7 in) and J602 (panel 5 V out) are the same 2-pin XH connector and can be swapped. Then P7 feeds the panel net directly: the screen stays dark, U602 and U606 get supply before the firmware's go, and the eFuse's 1.31–1.69 A limit and its 6.07–6.63 V cut-off are by-passed: the card cannot switch it off. No damage is expected: U601 blocks reverse current [D, TPS25947 §8.1]. The P7 lead is labelled “P7 IN, J601”.
+
+**Extra-display lines.** Table @tab-j605 gives the pin map [C, netlist]. Outputs from M1 pass 33 Ω; the two lines that the display drives (RX, IO) pass 1 kΩ, so a display with its own supply pushes at most (3.3 V − 0.6 V) / 1 kΩ = 2.7 mA into an unpowered M1 [C]. AUX_CS idles high (10 kΩ to VMOD1) and AUX_RST low (10 kΩ to ground), so a display stays deselected and in reset until M1 sets it up [D]. All eight lines have TPD4E05U06 arrays at the connector [D]. M1's GPIO12, 13, 20, 21 and 49–54 are 3.3 V pads from power-up (VDDPST_1, 2 and 6 on the module's 3.3 V) [D, P4-Core schematic]. J605 pin 1 carries 5 V (AUX_5V, from the panel 5 V through U606) [D, netlist], while the signals are 3.3 V logic: the display must take a 5 V supply and have 3.3 V signals. Never connect a display whose supply pin wants 3.3 V. A display with 5 V logic needs a level shifter in the lead [D]. The routing rule puts the lines on L6, 3 × the line width away from the DSI and USB pairs, over solid ground [D]. As routed, the two fastest lines run 87.0 mm (SCLK) and 84.3 mm (MOSI) on L6 [C].
+
+Table: Extra-display connector J605 (HC-GH-10PWT, 10 contacts, 1.25 mm) {#tab-j605}
+
+| Pin | Net | Card part in the line | M1 |
+|---|---|---|---|
+| 1 | AUX_5V | U606 output, C610 10 µF | – |
+| 2 | GND | – | – |
+| 3 | AUX_TX | R611 33 Ω, U604 | GPIO20 |
+| 4 | AUX_RX | R617 1 kΩ, U604 | GPIO21 |
+| 5 | AUX_SCLK | R612 33 Ω, U604 | GPIO49 |
+| 6 | AUX_MOSI | R613 33 Ω, U604 | GPIO50 |
+| 7 | AUX_CS | R614 33 Ω, R619 10 kΩ to VMOD1, U605 | GPIO51 |
+| 8 | AUX_DC | R615 33 Ω, U605 | GPIO52 |
+| 9 | AUX_RST | R616 33 Ω, R620 10 kΩ to ground, U605 | GPIO53 |
+| 10 | AUX_IO | R618 1 kΩ, U605 | GPIO54 |
+| shell tabs | GND | – | – |
+
+**Infrared supply (item 31).** R607 is now a 1206 part rated 1/4 W [D, part series]. A shorted infrared lead puts 0.123 W into it (3.489 V² / 99 Ω) [C, rc.1]: 49 % of the rating. This closes the rc.1 R607 item.
 
 ### Slot buses: SPI, TDM, UART, ID {#sec-interfaces}
 
-Table: Slot header J501 as used by the card (slot standard v0.8) {#tab-pins}
+Table: Slot header J501 as used by the card (the Motherboard's slot standard; same pins as rc.1) {#tab-pins}
 
 | Function | Pins |
 |---|---|
-| 5 V in; 3V3_SLOT (ID EEPROM only) | 2, 4; 1, 17 |
+| 5 V in; slot 3.3 V (ID bus parts only) | 2, 4; 1, 17 |
 | UART to the selected module (in, out) | 8, 10 |
 | RESET_N, BOOT_N, AUX1 | 11, 13, 37 |
 | TDM A (bit clock, word select, data) | 12, 35, 40 |
 | TDM B (bit clock, word select, data) | 18, 22, 29 |
 | SPI MOSI, MISO, SCLK, CE0, CE1 | 19, 21, 23, 24, 26 |
-| ID EEPROM data, clock | 27, 28 |
-| INT_N (driver not fitted; firmware polls) | 16 |
+| ID bus data, clock | 27, 28 |
+| INT_N (ready line, driven in rc.2) | 16 |
 | Ground (pin 39 also the presence pin) | 6, 9, 14, 20, 25, 30, 34, 39 |
 | Not connected | 3, 5, 7, 15, 31, 32, 33, 36, 38 |
 
-- **TDM in (R8).** Bus A and bus B reach both modules as slave inputs, through 100 Ω at the header, with 100 kΩ pull-downs. C8 estimated 11–17 pF per line for at most 60 mm of 4-layer microstrip (0.08–0.12 pF/mm), 2 module inputs of 2–5 pF each and 0.5 pF for the resistor pad [E]. With 100 Ω and 20 pF the edge is about 4.4 ns (10–90 %) against the 81 ns half period at 6.144 MHz [C]. The first release uses 8 × 16 bit at 6.144 MHz [D]; 8 × 32 at 12.288 MHz needs a solution for the ESP32-P4 slave clock limit first (about 7.8 MHz, about 10 MHz on revision 3 [E]; K2). The routed lengths are in @sec-found.
-- **SPI out (R9).** SCLK and MOSI reach both modules; CE0 selects module 1, CE1 module 2. Each module's MISO passes an SN74LVC1G125 enabled by its own chip select, then 22 Ω, so a deselected module never drives MISO. The card's share of the MISO path is about 6 ns (gate delay 1.0–4.5 ns, 22 Ω × about 25 pF, trace) of the motherboard's 45–60 ns round trip [E]; a chip-select change cannot overlap if the master leaves more than 5 ns between chip selects (disable at most 5.0 ns, enable at least 1.0 ns [D]). The Opus load is about 2.05 Mbit/s (16 × 128 kbit/s) plus framing, about 15–25 % of a 10–16 MHz link [E]. The ESP32-P4 slave clock-to-output time and its maximum slave clock were not found (K3, bench).
-- **UART.** Pins 8 and 10 pass the same gates (at most 5 ns added) plus 22 Ω at the transmit output; the screen link runs at up to 4 Mbaud (250 ns per bit) [C].
-- **ID EEPROM (R3).** AT24CS02 at 0x50 (0x58 for the ID page) on 3V3_SLOT. The card has no I²C pull-ups (the motherboard has them). WP is held high by 10 kΩ (R512), so the EEPROM is protected; JP501 is a bare two-pad footprint, shorted with tweezers only while the record is written [D, order notes]. The paste layer opens its two pads too (@sec-assembly).
-- **INT_N.** The open-drain driver Q502 and its pull-down R517 are not fitted; the firmware polls (TP step T6.6).
+- **Line loads (R8, item 24).** Each Hub-driven line now sees M1's pad and one gate input (U507 or U508) instead of two module pads. The rule is under 20 pF per line, CE0 routed direct and no CE0 run parallel to DSI [D]. In rc.1 the routed lines carried 13–42 pF (rc.1 N1) [C, rc.1]. Slot lines after their 100 Ω resistors: CE0 81.5 mm, CE1 99.7 mm, SCLK 87.3 mm, MOSI 87.0 mm, TDM A 73.6–76.1 mm, TDM B 77.8–87.1 mm [C, copper export]. At 0.154–0.18 pF/mm (the rc.1 figure for CE0) the tracks alone carry about 13–15 pF (CE0), 15–18 pF (CE1) and 11–16 pF (SCLK, MOSI, TDM) [E]; the input pins come on top. CE0 is not the direct 50 mm route that was planned, but about a third of rc.1. CE1 can pass 20 pF with its pins [E]. The totals are OPEN: the pin capacitances are missing; the bench checks the edges. CE0 keeps at least 6.2 mm from every DSI track, edge to edge, on the same layer and on the other signal layers, so it does not run beside the DSI pairs [C, copper export].
+- **Edges.** With 100 Ω at the header, about 35 Ω of driver resistance [E] and 20 pF, the 10–90 % edge is about 6 ns against the 81 ns half period of the 6.144 MHz bit clock and the 31 ns half period of a 16 MHz SPI clock [C].
+- **MISO hand-over** as rc.1: each module's MISO passes a 1G125 opened only by its own chip select; the gate turns off within 5.0 ns, so the Hub needs a gap of more than 5 ns between CE0 and CE1 [D].
+- **SPI timing.** The card's share of the MISO round trip was about 4–9 ns on rc.1 [C/E, change list]; M2's gate adds 1–5 ns on its SCLK. On rc.2 M1’s MISO path is 38.5 mm to its gate and M2’s 37.4 mm; the shared slot side is 78.1 mm [C]. The ESP32-P4 slave clock-to-output time and maximum slave clock are still not in the sources (bench).
+- **Screen link on CE0 (item D)** is firmware only.
 
-### USB service port, DSI and the stack-up {#sec-usb}
+### USB, DSI and the stack-up {#sec-usb}
 
-- **Hub.** The CH334F (U402) runs in its 3.3 V mode from HUB_3V3 (TLV75733P U403 on 5V_OR, 3.267–3.333 V [D]). Its 12 MHz crystal (YXC X322512MMB4SI, load 10 pF) needs no load capacitors. The OVCUR# input has a 10 kΩ pull-up (R403, review EN-01). The upstream port from J401 passes a TPD4E05U06 ESD array (U401); J401 has 5.1 kΩ CC pull-downs. The module ports have 22 Ω in series (R203/R204, R303/R304).
-- **Stack-up.** JLC06161H-3313, 6 layers, 1.6 mm, 1 oz outer and 0.5 oz inner copper [D, JLCPCB]. L1 signals and parts; L2 solid ground; L3 signals (DSI, USB); L4 solid ground (plus AUX1 and CE1, @tab-layout); L5 power pours (5V_OR, VMOD1, VMOD2) with a ground fill; L6 slow signals and power. Fast nets stay off L6 [D, decision S7]. Heat: the 2 oz of inner copper in total (1.5 oz of it in solid ground) puts the board between the two modelled 4-layer cases, module case about 69–71 °C [E]; accepted without a thermal re-run, bench check T8.1 (N3).
-
-Table: Impedance-controlled widths (P4SC-LAY-001) {#tab-imp}
-
-| Pair | Layer | Width / gap | Impedance | Source |
-|---|---|---|---|---|
-| DSI, 100 Ω differential | L3 | 0.127 / 0.295 mm | 99.6 Ω [C] | field solver calibrated on the manufacturer's calculator for this stack-up, within 1–2.6 %; 0.127 mm is the smallest width the EasyEDA pair rule accepts |
-| USB, 90 Ω differential | L1 | 0.174 / 0.312 mm | 90.0 Ω [C] | as above |
-| USB, 90 Ω differential | L3 | 0.153 / 0.247 mm | 90.6 Ω [C] | as above |
-
-The manufacturer fine-tuned the DSI and USB pair widths for its own process; the centre lines did not move. Its production file was checked on 17 Dec 2026: every pair stays within ±10 % of its target by calculation [C]. Nothing is measured on a board yet. The published Gerber files keep the design widths, so ask your manufacturer for the adjusted widths.
-
-Table: Pair widths before and after the manufacturer's adjustment {#tab-pairs-made}
-
-| Pair | Layer | Design width / gap | Adjusted width / gap | Impedance after adjustment |
-|---|---|---|---|---|
-| DSI, 100 Ω | L1 (escapes) | 0.168 / 0.332 mm, 92.6 Ω | 0.138 / 0.361 mm | 97–101 Ω [C] |
-| DSI, 100 Ω | L3 | 0.127 / 0.295 mm, 99.6 Ω | 0.125 / 0.297 mm | 96–100 Ω [C] |
-| USB, 90 Ω | L1 | 0.174 / 0.312 mm, 90.0 Ω | 0.170 / 0.315 mm | 88–91 Ω [C] |
-| USB, 90 Ω | L3 | 0.153 / 0.247 mm, 90.6 Ω | 0.150 / 0.250 mm; about 9 mm of USB_DP/USB_DN stays at 0.153 mm | 87–95 Ω [C] |
-
-The ranges are calculated for two etching cases [C]. They leave out the solver's own error of 1–2.6 %; even with it, every pair stays within ±10 % of its target.
-
-- **Pair lengths (P4SC-CHK-009).** Each DSI line is 69.71–70.15 mm long; P and N of each pair are equal within 0.001 mm; 55.5–62.0 mm of each line runs on L3 at the controlled width [C]. The upstream USB pair is 37.2 mm (P and N 0.017 mm apart), the module 1 pair 98.6 mm and the module 2 pair 48.6 mm end to end, both with 0.000 mm skew [C]. The independent review found all USB, DSI and bit-clock nets at least 1.0 mm from the board edge except at the connectors.
-- **Ground under the pairs.** L3 lies between two solid ground planes (L2, L4), so a pair on L3 has a continuous reference; the 16 nets that cross the AUX1/CE1 slot in L4 are all slow (no DSI, USB or clock) [C, order notes].
-
-### Screen variant power {#sec-screen}
-
-- **Panel switch.** TPS2553 (U601) with RILIM 18.0 kΩ (0603, 1 %): limit 1.318–1.540 A [C, S4]. Its input has 2 × 47 µF plus 100 nF (C601–C603). Module 1 drives its enable (PNL_EN, 100 kΩ pull-down, so the panel is off at power-up) and reads its fault output (PNL_FLT_N, 10 kΩ pull-up).
-- **P7 from the Power Board** [D]: limit 1.91–2.58 A; fast trip at 3 × the limit within 500 ns; timer 1.02–3.51 ms; thermal retry 110 ms; OVLO 5.64–5.86 V; firmware off switch KILL7 and fault flag FLT7, which switch the whole P7 port including the motherboard's expansion feed.
-- **Panel 3.3 V.** The panel LDO (U602) is fed from the switched panel 5 V, so “panel off until go” switches the panel's 3.3 V too. A mirrored ribbon that shorts 3.3 V to ground is handled by the LDO's foldback (755 mA typical) and thermal shutdown; firmware sees the touch I²C fail and turns the switch off [D, TI].
-- **Touch and infrared.** The touch I²C has 2.2 kΩ pull-ups to the panel 3.3 V and a TPD4E05U06 ESD array (U603) with the infrared line. The infrared receiver is fed from VMOD1 through 100 Ω (R607), which limits a lead short to at most 36 mA (3.489 V / 99 Ω) [C]. R607 is a 0402 part rated 1/16 W [D, resistor series]; a shorted lead puts 0.123 W into it (3.489² / 99 Ω) [C], about twice its rating. **Decision (technical lead, 14 Dec 2026):** the bench short of TP T4.9 lasts at most 1 s; the next board version uses a larger package or a higher value.
-- **Panel 5 V via.** The panel current leaves U601 on L1 and changes to L6 through one 0.30/0.60 mm via at (29.44, 80.18) on its way to J602 [C, copper export: net PANEL_5V has 6 vias; the five 0.20/0.45 mm vias, two of them in U602's pads at (34.05, 78.4) and (35.95, 78.4), carry only the panel LDO's current of at most 0.1 A]. The order notes named the 0.20 mm via at (34.05, 78.4) as the panel's layer change; revision 1.0 of this report repeated that. A 0.30 mm via carries about 1.3 A at +10 K [E: the order notes' 1 A for a 0.20 mm via, scaled to the larger barrel], which covers the uncapped 1.25 A on paper. **Decision (technical lead, 13 Dec 2026, P4):** the backlight cap stays, resting on the panel's MX1.25 power contact (about 1 A per contact [E, distributor data]) and the panel temperature; the next board version keeps at least 2 vias on the panel 5 V. Bench: the via row of TP stage 6.
+- **Hub and USB** as rc.1: CH334F (U402) from its own LDO U403, 12 MHz crystal without load capacitors, TPD4E05U06 (U401) at the port, 22 Ω in each module's pair [D]. The hub runs from 3.3 V because its V5 pin is rated 5.5 V and 5V_OR can peak at 5.96 V in a Hub converter fault [D, sheet 04].
+- **Widths (item 35).** The drawn copper has the widths the manufacturer set for rc.1: DSI 100 Ω, L1 0.138 / 0.361 mm and L3 0.125 / 0.297 mm; USB 90 Ω, L1 0.170 / 0.315 mm and L3 0.150 / 0.250 mm [D; C, saved board of 24 Dec 2026]. A short piece of USB_DP/USB_DN at the USB-C socket J401 is 0.200 mm wide. If the manufacturer adjusts the widths under impedance control, the production file is checked before it is confirmed. rc.1 calculated 96–101 Ω and 87–95 Ω for these widths [C, rc.1].
+- **Routing rules** [D, routing plan]: clearance 0.15 mm; copper to edge 0.30 mm; vias 0.20/0.45 mm for signals and 0.30/0.60 mm for power; power tracks 0.4 mm or wider on L1/L6; fast nets (DSI, USB) on L1/L3; no new via in or touching an SMD pad; 2 vias or more at each power layer change.
+- **Results** [C, copper export]: DSI pairs 69.2–69.7 mm long, 2 vias per line; P and N within 0.01 mm over the full path, pair to pair 0.54 mm. USB: port to hub 37.2 mm; hub to M1 98.1 mm; hub to M2 48.1 mm, P and N within 0.01 mm over the full path. The impedance calculated for these widths is 96–101 Ω (DSI) and 87–95 Ω (USB) [C, rc.1]; the manufacturer's own value is OPEN: it needs the production file.
+- **Copper resistance** [C, second check of the order files, 24 Dec 2026]: slot 5 V from J501 to U101 about 90 mΩ (90 mV at 1 A, 180 mV at 2 A); module 3.3 V 55 mV (M1) and 30 mV (M2) at 1 A; panel 5 V 22 mV at 1.5 A. The measured drops are OPEN: bench.
 
 ### Simulations {#sec-sim}
 
-Python models of the power path, with the part tolerances at every corner; scripts and outputs are kept with the design (P4SC-SIM-001).
+The four rc.1 simulations (INC-P4-AR r1.7, S1–S4) were not re-run for rc.2.
 
-Table: Simulations S1–S4 {#tab-sim}
+Table: Status of the rc.1 simulations for rc.2 {#tab-sim}
 
-| ID | Scenario | As first drawn | Change adopted | With the change | Bench |
-|---|---|---|---|---|---|
-| S1 | Power-up stagger and pre-go current, encoder (corners plus 200,000 Monte Carlo runs) | **PASS**: stagger 343–3591 ms (Monte Carlo minimum 417 ms); steady pre-go at most 0.33 A; surges shorter than 1 ms, typical 0.18–0.27 A, worst corner 0.48 A, inside the 0.7 A peak budget | none | – | T5.6, T5.7, T7.2 |
-| S2 | Slot 5 V dips against the TPS3700 and TPS3839 (6 corners × 1254 dips) | **FAIL**: CHIP_PU pulses of 40 µs to 1 ms (shorter than tRST) for dips of about 0.8–2 V and 0.1–1 ms; 212–383 failing dips per corner; a possible dip through the LM66100 body diode [E] | TPS3700 output moved to the supervisor's supply node: 1 kΩ, 10 nF and 4.7 kΩ (all Basic, already on the BOM) | **PASS**: 0 failing dips in 6 corners; CHIP_PU low at most 0.4 V; reset about 25 µs later on a sudden loss, VMOD at least 3.10 V then | T3.4–T3.7 |
-| S3 | Bench USB-C hot-plug ringing (864 runs) | **FAIL**: up to 7.45 V at the LM66100 input and 7.38 V on 5V_OR (6.0 V absolute maximum) | 2 × 0.1 Ω in series with VBUS and 47 µF, 10 V on the LM66100 input | **PASS**: at most 5.69 V and 5.54 V; drop on a weak bench port 66–106 mV | T3.1, T3.2, T2.7 |
-| S4 | Panel short against P7's fast trip | **FAIL**: the P7 lead rings with the small switch input capacitance, P7 sees 6.6–8.9 A and trips (taking the motherboard's expansion feed with it); a steady short at the old 15.0 kΩ limit plus the 0.25 A expansion feed reaches 2.08 A, above P7's 1.91 A | 2 × 47 µF, 10 V at the TPS2553 input; RILIM 15.0 kΩ to 18.0 kΩ | **PASS**: P7 at most 5.5 A on every short (trip at 5.73 A); steady 1.79 A, below 1.91 A; live plug-in overshoot at most 7 % | T4.2–T4.5 |
+| ID | Scenario | rc.1 result | Does it still apply? |
+|---|---|---|---|
+| S1 | Power-up stagger and pre-go current | PASS | Yes: the M2 delay, bucks and supervisors are unchanged; 47 kΩ adds up to about 1 ms per release |
+| S2 | Slot 5 V dips against the TPS3700 and TPS3839 | PASS with the S2 change | Mostly: the reset network is unchanged, but the dip through the input stage was estimated for the LM66100 body diode. Re-check with the TPS2116: OPEN |
+| S3 | Bench USB-C hot-plug ringing | PASS with 2 × 0.1 Ω (R102, R103) and 47 µF (C103): 5.69 V or less, 7.45 V without them [C] | The damping network is unchanged; the mux input differs. Re-run: OPEN. Do not remove R102, R103 or C103 in repair |
+| S4 | Panel short against P7's fast trip | PASS with 2 × 47 µF and the TPS2553 limit | Replaced by the eFuse. Its peak current in a hard short against the P7 port's 5.73 A fast trip is not yet checked: OPEN |
 
-**What the simulations assume.** The S3 and S4 margins assume 15–20 µF effective per 47 µF, 10 V part at 5 V [E]; the DC-bias curve was not read (OPEN, bench T2.7). If it is lower, a second capacitor on VBUS_F would help, but v1.0.0-rc.1 has no pad for it (next-revision item 6). The body-diode dip of S2 is an estimate and is settled on the bench (T3.5). **Not simulated**: the buck control loop (v1.0.0-rc.1 has no injection point), the load step, the input filter against the buck input impedance, the button and logic timing beyond N4, and the unpowered-neighbour cases (pre-layout gates D3 and D5–D7: NOT RUN; D4 closed by a static check, @sec-prelayout; the Hub driving an unpowered module 2 is N5). The buck output network (2 × 10 µF plus 100 nF at the buck, plus about 40 µF on the module [E]) is inside TI's checked table; the load step is a bench gate (T2.3).
-
-Table: Margins below 10 % and their bench test {#tab-margins}
-
-| Item | Margin | Bench step |
-|---|---|---|
-| C1 VMOD floor | 4 mV (0.1 %) | T2.3 |
-| C1 VMOD top in power-save mode | 19 mV over the 3.47 V window (accepted, P2); 111 mV under 3.6 V | T1.2, T2.2 |
-| C2 rising brown-out trip against 4.40 V | 3.6 % | T2.1, T3.2 |
-| C3 inductor in a hard short | 1 % (fault only) | T2.5 |
-| C9 pre-go current; peak | 6 %; 0 % | T7.1, T7.3 |
-| C10 6 V parts at the 5.96 V fault | 1–2 % (waived) | T3.3 |
-| S3 LM66100 input; 5V_OR against the trip | 5 %; 4 % | T3.1, T3.2 |
-| S4 P7 peak; P7 steady | 4 %; 6 % | T4.3, T4.4 |
-| Panel need 1.25 A against the 1.318 A switch minimum | 5.6 % | T4.2, T4.6 |
-
-### Pre-layout checks {#sec-prelayout}
-
-The pre-layout gate (P4SC-CHK-001, 11 Dec 2026) had 32 PASS, 0 FAIL, 26 OPEN or NOT RUN and 2 not applicable rows; no check failed. How its open questions ended:
-
-- **Test points** (none in the netlist): 15 bare test pads TP1–TP15 were added in the layout, with no BOM line (S5, review EN-P1).
-- **FFC contact side** (EN-03, K8): not an order blocker; checked on the bench with both cable types before any panel power (TP step T0.5).
-- **DC bias of the 47 µF parts**: OPEN, bench T2.7. **No pad for a second 47 µF on VBUS_F**: not added; next revision.
-- **Slot header and the module stencil**: J501 sits 6.16 mm from the U201 land against a 6.5 mm stencil ring. Revision 1.0 planned a hand stencil trimmed to at most 6 mm; under decision P1 the modules are fitted without new paste, so no hand stencil is used. The next board version keeps the 6.5 mm (@sec-nextrev).
-- **Unpowered neighbours (D4).** The card's pull-ups into a switched-off Hub (card powered from the bench USB-C, or a slot powered while the Hub logic is not): the motherboard's S4 parts are Ioff types on the slot 3.3 V, so only µA-level leakage flows; harmless. Closed by the boards inspector's static check of 14 Dec 2026 [D]. The reverse case, the Hub driving the unpowered module 2, is N5.
-- **ERC warnings** (5 attribute-match warnings): not explained in writing in the records read for this report (OPEN, cosmetic).
-- **Firmware brief**: the rules are listed in @sec-reset; a separate firmware brief file was not found (OPEN).
-- **Order-day items**: reflow ratings and stock, @sec-assembly.
-
-### Layout and order-set verification {#sec-layout}
-
-Table: Checks of the routed board {#tab-layout}
-
-| Check | Result |
-|---|---|
-| Gerber net check (independent review) | 0 opens, 0 shorts on all 6 layers; 263 copper nets, 818 pads, 1691 plated-hole joins; AUX1 and CE1 closed on L4 [C] |
-| Holes | 871 plated holes: 820 vias (340 of 0.20/0.45 mm, 480 of 0.30/0.60 mm) and 51 through-hole pins; no other-net copper within 0.20 mm of a via or 0.30 mm of a through-hole [C] |
-| Via-in-pad (POFV) | 131 vias in or touching SMD pads, all on the pad's net; 93 of them have their drill inside a pad; aspect ratio 8:1; at least 0.45 mm from every plated or non-plated hole (minimum found 3.59 mm) [C] |
-| Mask dams | 0 vias closer than 0.10 mm to a mask opening; 3 closer than 0.152 mm. Two ground vias were moved before the export (dam 0.084 and 0.090 mm, now 0.112 and 0.111 mm) [C] |
-| Copper to the board edge | at least 0.300 mm [C] |
-| Card guide strips (3 mm at both long edges, up to 84 mm height) | no via, track centre line or part pad inside them [C, copper export] |
-| Power vias | 10 single 0.20/0.45 mm vias on power feeds below 1 A accepted (SLOT5V at most 0.7 A peak, USB 5 V at most 0.7 A, 3V3_SLOT below 0.1 A) [C]; the independent review counted 70 power islands on one via, all below 1 A, and passed them as listed; module rails have 4 paths at each buck output; the panel 5 V changes layer through a 0.30/0.60 mm via (@sec-screen) |
-| AUX1 and CE1 on L4 | AUX1 31.4 mm, CE1 54.5 mm on L4; L4 ground still one piece of 585 mm² with 337 ground vias; stitching vias at most 9.1 mm apart along the slot; a ground via within 0.66–0.90 mm of each layer change, 1.20 mm at one CE1 via (slow line, accepted) [C] |
-| Outline and silk | 65.0 × 100.0 mm; 0 text-on-text spots (40 before the clean-up); label ink lost to pads at most 31 % per label, legibility only [C] |
-| rc1 set re-check | every Gerber layer pixel-identical to the inspected set except the silk text; drill files identical; PASS [C, P4SC-REV-005] |
+**Not simulated:** the buck loop (now with an injection point, R120/R150, for the bench), the INT_N timing, the U606 short, and the eFuse start with the real panel.
 
 ### Assembly: placement, reflow and hand-fitting {#sec-assembly}
 
-- **Placement.** 188 parts on the top side by JLCPCB Economic assembly. The 10 CPL rows without a BOM line are not placed on purpose; the manufacturer is told “do not place” for exactly these: Q502 and R517 (INT_N driver), C116 and C146 (third buck output capacitor), R206–R208 (spare module links), JP501 (write-protect footprint), U201 and U301 (consigned modules) [D, order notes; C, P4SC-CHK-008].
-- **Reflow.** Economic assembly uses a fixed 255 ± 5 °C profile. The parts without a published 260 °C rating are on the order-day question list for the manufacturer: CH334F, the 12 MHz crystal, the tact switch, 1N4148W, 2N7002 and the JUSHUO FPC connector (its specification shows only a 260 ± 5 °C, 5 s solder-heat test). The answers are OPEN in this report. Photo confirmation and baking were not requested (project lead's default) [D, order notes].
-- **Through-hole connectors.** J501, J601, J602 and J604 are in the BOM. If one is missing on delivery, the project lead fits it before the first power (TP stage 0).
-- **Module lands.** The design intent was no factory paste on U201 and U301 [D, order notes], but the paste layer of the order files opens all 152 module pads (76 per module) [C, Gerber paste layer], and the assembly remark only says “do not place”. Version v1.0.0-rc.1 is kept as ordered, so the lands are expected to arrive tinned; anyone ordering this design should ask the manufacturer not to print paste on U201, U301 and JP501, and the next board version removes them from the paste layer. **Decision (technical lead, 13 Dec 2026, P1):** the modules are fitted without new paste. Bare lands: flux, then iron or hot air per the module maker's hand-soldering guidance. Tinned lands: wick each land flat first, flux, then the same method. Inspect for bridges and check VMOD and GND for shorts before power. Each module is soldered once. The module footprint is identical to the motherboard's P4-Core footprint on all 76 pads [D, parts and pins check].
-- **JP501 paste.** The paste layer also opens both JP501 pads (two openings of 0.54 × 0.58 mm, 0.27 mm apart) [C, Gerber paste layer, checked by the boards inspector], so the write-protect jumper could arrive bridged, which would leave the ID EEPROM writable. Version v1.0.0-rc.1 is kept as ordered; TP T0.6 checks JP501 open with an ohmmeter, and a bridge is removed with wick before the ID record is written. The next board version removes JP501 from the paste layer.
-- **Inspection without X-ray.** The test-pad field gives each module's rail, CHIP_PU, boot pin and UART; a module that boots, prints its ROM log, enters the ROM loader and enumerates on USB is soldered on those pads. The ground pads cannot be proven without X-ray; the heat run is the indirect check.
-- **Silk.** 31 small passive labels are hidden; the assembly reference drawing of the order set shows every part [D, order notes].
-- **Stock.** The TPS3839G33 has no second source in SOT-23-3; its stock and that of the INPAQ inductor and the JUSHUO connector were checked on order day [D, order notes].
+- **Placement.** 228 parts on the top side by JLCPCB Economic assembly. Not placed on purpose: C106 (second VBUS_F capacitor), C116 and C146 (third buck output capacitors), JP501 (write-protect link), R207 and R208 (spare module links). U201 and U301 are fitted by hand [C, CHK-R2-02].
+- **Paste (item 33).** The footprints of U201, U301 and JP501 have no paste openings; JLCPCB prints no paste there [D, layout plan]. Checked on the Gerber paste layer of 24 Dec 2026: 0 paste shapes at U201 and U301 (76 mask openings each), 700 on the whole board [C]. So the two module lands are bare gold (ENIG) and carry no solder, and JP501 stays open.
+- **Module fitting.** The modules are fitted after assembly and need solder paste on every pad; each is soldered once (no second reflow). Maker profile of the sister module ESP32-P4-Module [D]: lead-free, peak about 238–241 °C, above 217 °C for about 70–80 s, solder once. At U301 a flat stencil can lie on the card. At U201, 14 small parts stand close to the land, so a flat stencil of the usual size does not lie flat: use a stencil with openings over those parts, or put the paste on the module. No fitting method has been tried on this version yet. The module must lie flat: press it flat on the card while the solder melts, with no solder or flux residue under it; a gap of only 0.1 mm under the module can cost up to 0.09 A of the lasting current [C]. Inspect and check VMOD and GND for shorts before power. The eleven extra-display resistors near M1 (3.63 mm or more from its land) are covered with polyimide tape during hot-air work [D, floor plan].
+
+Table: Reflow rating of every new reflowed part (card rule: 260 °C, JLC Economic profile 255 ± 5 °C) {#tab-reflow}
+
+| Part | Designators | Rating | Result |
+|---|---|---|---|
+| INA3221AIRGVR | U504 | moisture level 1, 260 °C [D] | PASS |
+| TMP112AIDRLR | U505 | moisture level 1, 260 °C [D] | PASS |
+| SN74LVC244APWR | U507 | moisture level 1, 260 °C [D] | PASS |
+| SN74LVC1G125DBVR | U508 | as rc.1 (same part already on the card) [D] | PASS |
+| WSLP0805R0500FEA, 50 mΩ | R561, R562 | resistance to soldering heat +260 °C, 10–12 s [D] | PASS |
+| TPS2116DRLR | U101 | moisture level 1, 260 °C [D] | PASS |
+| TPS259470ARPWR | U601 | moisture level 2, 260 °C, 1 year floor life [D] | PASS; keep the reel sealed |
+| TPS2553DRVR | U606 | moisture level 1, 260 °C [D] | PASS |
+| TPD4E05U06 | U604, U605 | as rc.1 (U401, U603) [D] | PASS |
+| HC-GH-10PWT | J605 | 250–260 °C peak, 20 s; passed a 255 ± 5 °C, 20 s soldering-heat test; use within 24 h of opening the bag [D] | accepted by the technical lead (22 Dec 2026) |
+| 2N7002 | Q502, Q503 (Q501 as rc.1) | no published 260 °C rating [D] | on the order-day list, as in rc.1 |
+| 0402 thick-film resistors and 0402/0603 ceramic capacitors | the new 0402 resistors (R519, R609, R610, R611–R623 and others) and the new capacitors C502–C610 | as the rc.1 parts of the same series [E] | PASS on the rc.1 basis |
+| 1206 thick-film resistor | R607 | as the 0402 parts of the same maker [E] | PASS on that basis; order-day check |
+
+The rc.1 parts without a published 260 °C rating stay on the order-day list: CH334F, the 12 MHz crystal, the tact switches, 1N4148W, 2N7002 and the FPC connector [D].
 
 ### Component stress {#sec-stress}
 
-Fault cases: slot 5 V steady up to 5.70 V (the Power Board's over-voltage trip) and 5.96 V for less than 105 µs; P7 up to 5.86 V (OVLO maximum); VMOD at most 3.489 V in power-save mode [D, Power Board; C, C1, P2].
+Fault cases as rc.1: slot 5 V up to 5.70 V steady and 5.96 V for less than 105 µs; P7 up to 5.86 V (port OVLO maximum); VMOD at most 3.489 V [D, Power Board; C, rc.1]. New in rc.2: a backup cut-off of PANEL_5V at 6.07–6.63 V [C]; the main protection stays the P7 port cut-off.
 
-Table: Voltage and current stress (C10) {#tab-stress}
+Table: Voltage and current stress of the new or changed parts {#tab-stress}
 
 | Part | Rating | Worst stress | Use | Result |
 |---|---|---|---|---|
-| TPS62825 input | 6.0 V absolute maximum (5.5 V recommended) [D] | 5.96 V peak, 5.70 V steady | 99 %, 95 % | waived (W1), same as the motherboard's VMOD |
-| TLV75733P input, hub (slot side) / panel (P7 side) | 6.0 V absolute maximum [D] | 5.96 V / 5.86 V | 99 % / 98 % | waived (W1) |
-| LM66100 input and output | 6.0 V absolute maximum [D] | 5.96 V | 99 % | waived (W1) |
-| TPS2553 input | 7.0 V absolute maximum (6.5 V recommended) [D] | 5.86 V | 84 % | PASS |
-| TPS3700 supply / sense input | 20 V / 7 V [D] | 5.96 V / 0.57 V | 30 % / 8 % | PASS |
-| SN74LVC1G125 / 1G32 | 6.5 V [D] | 3.49 V supply; slot inputs at most 3.6 V | 55 % | PASS |
-| CH334F (3.3 V mode) | 4.0 V absolute maximum [D] | 3.333 V | 83 % | PASS |
-| TPD4E05U06 | 5.5 V working voltage [D] | at most 3.6 V | 65 % | PASS |
-| Inductor (C3) | saturation 4.95 A [D] | 4.9 A in a hard short | 99 % | at the rating, fault only |
-| TPS3839 output | 8 mA recommended [D] | 6.2 mA | 78 % | PASS |
-| SN74LVC1G125 output (CHIP_PU pull-down) | ±50 mA [D] | 34 mA peak | 68 % | PASS |
-| 1N4148W / 2N7002 | 100 V / 60 V [D] | at most 5.96 V | below 10 % | PASS |
-| R607 (0402, infrared supply) | 1/16 W [D] | 0.123 W with the infrared lead shorted [C] | about 200 % | short at most 1 s on the bench (T4.9); larger in the next board version (14 Dec 2026) |
-| JST XH contacts (P7 in, panel out) | 3 A [D] | at most 1.25 A | 42 % | PASS |
-| FPC pin 1 (panel 3.3 V) | 0.5 A per contact [D] | at most 0.1 A (design load) | 20 % | PASS |
+| TPS2116 inputs and output | 6 V absolute maximum, 5.5 V recommended [D, TPS2116 §6.1, §6.3] | 5.96 V (slot fault, less than 105 µs) | 99 % | accepted: the same case as the other 6 V parts |
+| TPS259470A input | not in the rc.2 sources | 5.86 V | – | OPEN (the family is used on the Power Board at the same voltage) |
+| TLV75733P (U602) and TPS2553 (U606) behind the eFuse | 6.0 V / 7.0 V absolute maximum [D] | 5.86 V steady (P7 port cut-off); 6.63 V at most if the port's cut-off fails (card backup cut-off) | 98 % / 84 % (U606 95 % in the backup case) | U602 under the W1 waiver as rc.1 (98 %) |
+| INA3221 inputs | −0.3 to +26 V [D] | 5.96 V | 23 % | PASS |
+| INA3221 SDA/SCL; TMP112 SDA/SCL | 6 V; 4 V [D] | slot logic at most 3.6 V | 60 %; 90 % | PASS |
+| SN74LVC244A, SN74LVC1G125 inputs | 6.5 V [D] | 3.6 V | 55 % | PASS |
+| WSLP0805 shunts | 0.5 W [D] | 68 mW at 1.17 A, the upper end of the S3/S4 slot limit [C] | 14 % | PASS |
+| R607 (1206) | 1/4 W [D] | 0.123 W with the infrared lead shorted | 49 % | PASS (rc.1: about 200 %) |
+| 2N7002 (Q502, Q503) | 60 V [D] | 3.3 V on INT_N | below 10 % | PASS |
+| J605 contacts | not in the rc.2 sources | 0.303 A on pin 1 | – | OPEN |
+| TPD4E05U06 (U604, U605) | 5.5 V working voltage [D] | 3.489 V | 63 % | PASS |
 | Every fitted capacitor | 10–50 V [D] | worst voltage of its net, fault bounds included | at most 59 % | PASS (Annex B) |
 
 ### Reliability {#sec-rel}
@@ -426,231 +464,169 @@ Not applicable at this stage: no failure-rate prediction was made. Long-term str
 
 ## Found while writing this report {#sec-found}
 
-N1–N3 come from the order files and the design notes, but were not found in the routing or review records. All three were decided by the technical lead of the Hub on 13 Dec 2026 (accepted for v1.0.0-rc.1, each with a bench check). N4 and N5 were found in the review of revision 1.1 (P4SC-REV-007) and decided on 14 Dec 2026.
+**F1. The panel eFuse may stay off after a P7 over-voltage (old divider).** After a cut-off the TPS259470A turns on again only when its OV pin falls below VOV(F), 1.076–1.116 V [D]. Over the divider tolerance this is a P7 level of 4.982–5.333 V [C]. The script checked five P7 levels: at 4.9 V the eFuse always turns on again; at 5.0, 5.1, 5.2 and 5.3 V it depends on the part (OV pin 1.046–1.145 V) [C]. A normal P7 is about 5.0–5.3 V [E], so after a real over-voltage on P7 the panel (and the extra display) can stay off until P7 falls further, for example when the Hub switches P7 off and on with KILL7. The cut-off itself works as intended. **For decision (technical lead):** accept it as the intended behaviour after a Power Board fault, with a Hub rule (cycle P7 with KILL7 when the panel stays dark after an over-voltage), or move the divider. Bench (changed on 27 Dec 2026): P7 is never raised above 5.5 V; the cut-off is checked at the divider node with P7 at 5.0 V (T12.7b, INC-P4-TP). **Ruling (supervisor, 22 Dec 2026, F1-A):** R608 47 kΩ, R609 1 kΩ, R610 10 kΩ (all three already on the BOM). Release 5.519–6.049 V, trip 6.069–6.629 V [C], so F1 is closed. The panel's over-voltage protection is the Hub's P7 port cut-off (5.64–5.86 V); the card's cut-off is a backup. BOM 59 lines, 52 part codes.
 
-**N1. Slot TDM and SPI lines are longer than the card's 60 mm rule (P4SC-CHK-009).** The rule for each motherboard-driven line is at most 60 mm, at most 20 pF and at most 2 inputs (R8; the same load figures apply to SCLK, MOSI and the chip selects, C8). The copper export of the rc1 board gives:
+**F2. The extra-display budget leaves out the panel 3.3 V.** The extra-display proposal adds 0.8 A (backlight cap) and 0.3 A (extra display) and gives 84 % of the 1.31 A minimum limit. The panel LDO takes up to 0.1 A more from the same PANEL_5V [D, rc.1]. With it: 1.203 A, 91 % of the 1.317 A minimum limit, margin 114 mA [C]. **Closed on paper by the rule of 24 Dec 2026:** total at J601 (panel 5 V, panel 3.3 V and extra display) at most 0.8 A in normal use [D, design decision log, 24 Dec 2026], so the panel 5 V stays at 0.4 A while the extra display is on (@tab-p7). It is a firmware rule, so the bench gate stays. **T4.4:** the rulings of 22 Dec 2026 counted an expansion feed on this port; the figures of 24 Dec 2026 replace them: Motherboard v1.0.0-rc.1 feeds only the screen lead from P7; on Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 the HALL Board and front-board load on P7 has its own test, T4.12, made with nothing connected to the HALL relay contacts.
 
-Table: Routed copper and load of the motherboard-driven slot lines {#tab-lengths}
+**F3. The feedback 10 Ω resistors must be fitted.** The next-revision list (item 11) and the change list call R120 and R150 “not-fitted 10 Ω in each buck feedback top”. In the netlist each sits in series between VMOD and the top of its feedback divider (VMOD1 to VMOD1_FBT, VMOD2 to VMOD2_FBT) [D, netlist], so without them the buck would have no feedback. The BOM fits both (10 Ω, 0402) [D]. This report follows the netlist and BOM: fitted. Their effect on VMOD is 0.125 mV [C].
 
-| Net | J501 pin | Header to series resistor (mm) | Series resistor to the modules (mm) | Total (mm) | Vias | Load: trace plus 2 inputs of 2–5 pF and the resistor pad |
-|---|---|---|---|---|---|---|
-| TDMA_BCLK | 12 | 21.5 | 47.1 | 68.6 | 3 | 13.2–19.2 pF |
-| TDMA_WS | 35 | 30.8 | 49.4 | 80.3 | 4 | 15.1–21.1 pF |
-| TDMA_DOUT | 40 | 19.6 | 51.8 | 71.4 | 4 | 13.9–19.9 pF |
-| TDMB_BCLK | 18 | 17.5 | 54.0 | 71.5 | 3 | 13.6–19.6 pF |
-| TDMB_WS | 22 | 13.6 | 56.3 | 69.9 | 3 | 13.4–19.4 pF |
-| TDMB_DOUT | 29 | 6.5 | 58.3 | 64.8 | 3 | 12.9–18.9 pF |
-| SPI_SCLK | 23 | 28.1 | 60.7 | 88.8 | 4 | 16.1–22.1 pF |
-| SPI_MOSI | 19 | 21.6 | 67.1 | 88.7 | 5 | 15.7–21.7 pF |
-| CE1 | 26 | 22.9 | 111.8 | 134.7 | 10 | 21.6–27.6 pF |
-| CE0 | 24 | 15.9 | 233.7 | 249.5 | 18 | 36.1–42.1 pF |
+**F4. The slot 3.3 V figures count a removed sensor.** The change list gives 0.37 mA typical and 0.53 mA maximum running, 1.53 mA during an ID read and 3.53 mA during a bench write, and about 0.4 µF on the slot 3.3 V. These count two TMP112s and C504; U506 and C504 are not in the frozen netlist or BOM (option A). With one TMP112: 0.366 / 0.496 / 1.490 mA, about 3.82 mA during a bench write (0.33 mA of it through R512 into the bridged JP501, added by the review of 27 Dec 2026) and 0.3 µF [C]. Both sets pass; this report, the datasheet, the test plan and the build guide use the one-TMP112 set.
 
-Lengths are the sum of all copper on each net, both modules' branches included [C]. The trace capacitance comes from the calibrated 6-layer field solver used for the impedance widths: 0.116 pF/mm on L1 and 0.134 pF/mm on L3 for the 0.15 mm tracks [C]; the inputs are 2–5 pF each and the resistor pad 0.5 pF (C8) [E]. The TDM lines sit at the 20 pF rule; SCLK, MOSI and CE1 slightly above it; **CE0 is about twice the rule.** CE0 needs only to join R509, the M1 module pad 13, R525 and the M1 MISO gate (all within x 32.5–54.9, y 10.8–36.3 mm), but the router took it round the module (233.7 mm on L1 and L3). Its 138 mm on L3 shares the DSI layer: no part of it runs parallel to a DSI line for more than 2.3 mm within 2 mm, and the closest approach is 0.43 mm at one point [C, copper export]. **Effect** [C/E]: each line sees the 100 Ω at the header plus the output resistance of the motherboard driver (about 35 Ω [E]); the 10–90 % edge is 2.2 × R × C. **TDM lines** (at most about 21 pF): edge about 6 ns against the 81 ns half period of the 6.144 MHz bit clock. **SPI_SCLK and SPI_MOSI** (about 22 pF): τ about 3 ns, edge about 7 ns against the 31 ns half period of a 16 MHz SPI clock. **CE0** (about 42 pF): edge about 13 ns; as a select line it has to settle only before the first clock edge, so it costs set-up time, not data. The SPI comparison was checked by the boards inspector. The expected risk is slower edges, not a logic error. On the motherboard each slot's chip selects are separate nets with their own buffers, so the loads of other slots do not add [D, motherboard design; confirmation by the motherboard design pending]. **Decision (13 Dec 2026):** accepted for v1.0.0-rc.1 as a known exception (CE0 about 36–42 pF against the 20 pF rule). Proof on the bench: TP steps T6.2 (0 CRC errors at 16 MHz) and T6.2b (edges at the far module). Next revision: a direct CE0 route of about 50 mm.
+**F5. Combined-build current.** The sum of the estimates in the change list is 0.63–0.73 A [C from E]; the change list carries “0.7–0.75 A or more” as the planning figure, with a margin of about 0.10–0.15 A to 0.85 A [E]. The 0.85 A is the limit of slot S4 (Power Board port); the decision log keeps it in its newest entry (21 Dec 2026). This report keeps the larger planning figure. The real value comes from the card's own monitor on the bench.
 
-**N2. DSI escapes on layer 1.** Each DSI line runs 8.2–14.6 mm on L1 at 0.168 mm width with a 0.332 mm gap (the escapes at the module and at the connector) and the rest on L3 at the controlled 0.127/0.295 mm [C, copper export]. The same field solver gives **92.6 Ω** differential for the L1 escapes, 7.4 % under 100 Ω and inside the ±10 % class [C]; the widths were also given to the manufacturer in the PCB remark for confirmation. The manufacturer adjusted these escapes to 0.138 mm with a 0.361 mm gap, which gives 97–101 Ω [C]; the 92.6 Ω applies to the design files only. **Decision (13 Dec 2026):** accepted. Bench: TP step T4.10 (stable picture) and risk K9.
+**Review of 27 Dec 2026 (schematic sheets against the documents).** The rc.2 schematic sheets were compared with the rc.2 documents and with the public rc.1 documents: 34 rows (Part 1: 22, of them 6 safety; Part 2: 12, of them 5 safety). All are applied in revision 2.1 as far as they concern rc.2. In this report: the P7 current is not measured; the extra display may use at most 0.23 A; the PR1 switch-over, the U101 rating, the reserved I²C list and the BOOT_N hold time are settled; the slot limit is 0.85–1.17 A; the Hub keeps the 4 s rule; the card is for Motherboard v1.0.0-rc.2 and v1.0.0-rc.3. Open points it leaves: the allowed input current of the ESP32-P4 pins, the current per backlight step (bench T4.6) and the stencil for the U201 site of rc.2 (@sec-open).
 
-**N3. The module temperature estimate was made for 1 oz inner copper (decided).** The thermal model gave the module case about 69 °C (encoder) with 1 oz inner copper and about 71 °C with 0.5 oz, and stated that 1 oz is needed; the screen variant runs about 1 K warmer [E, thermal model, 4-layer board]. The board was ordered as 6 layers with 0.5 oz inner copper. **Decision (technical lead, 13 Dec 2026): accepted as ordered, no thermal re-run.** The 6-layer board has 2 oz of inner copper in total (L2–L5 at 0.5 oz each), 1.5 oz of it in solid ground (L2, L4 and the L5 fill), so it sits between the two modelled 4-layer cases: about 69–71 °C [E]; the sensitivity is about 2 K, and the margin to an assumed 85 °C rating about 14–16 K. The bench thermocouple step T8.1 checks it. 1 oz inner copper is a candidate for the next board version only if the bench value comes within 10 K of the module rating.
+**Other differences between the sources** (no effect on the design; this report uses the newest source):
 
-**N4. Supervisor supply sag while a reset is held (found in the review of revision 1.1).** The circuit per module [D, netlist]: VMOD1 → R114 1 kΩ → SUP1_VDD (C117 10 nF; R119 4.7 kΩ from the brown-out output BO1_OUT) → U112 TPS3839G33, whose push-pull output drives CHIP_PU1 through R115 (C118 10 nF on CHIP_PU1). The buttons and the recovery switch pull CHIP_PU1 low through R522 100 Ω. Module 2 is the same (R144, C147, R149, U142, R145, C148, R542). The supervisor's thresholds are VIT− 3.003 / 3.08 / 3.126 V (minimum / typical / maximum), its detection delay 20 µs typical with no maximum, and its reset time 120–350 ms [D, TPS3839].
+- Extended part types: 25 (change list, 21 Dec 22:30), 26 (after the J605 choice) and 27 (layout plan). Settled by script on the frozen BOM: 27 Extended, 27 Basic of 54 codes; after the divider ruling 27 Extended, 25 Basic of 52 codes [C].
+- BOM size: the change list's section 5 gives 54 lines and 209 parts; the export of 21 Dec 23:44 has 60 lines and 227 parts. Settled by the frozen export of 22 Dec 2026: 61 lines, 228 parts, 54 codes; 59 lines and 52 codes after the divider ruling (F1) [C].
+- Over-voltage divider: the change list text still contains an earlier 82 kΩ / 22 kΩ choice. The netlist and BOM of 24 Dec 2026 have the ruled values: R608 47 kΩ (C25792), R609 1 kΩ (C11702), R610 10 kΩ (C25744) [C] (F1).
+- J605 pin 1: the extra-display proposal's pin table shows PANEL_5V. Settled by the frozen netlist: AUX_5V, behind U606 [D].
+- Card bottom edge above the main board: 9.4 mm in the rc.1 datasheet (from an older version of the Motherboard's slot standard), 8.5 mm in its current version (seated height on the header body). This report uses 8.5 mm.
+- Slot limit for the combined build: an older decision-log entry (18 Dec 2026) gave a lower slot minimum. The limit of slots S3 and S4 is the Power Board port, 0.85–1.17 A; the slot switch U1402 has no current limit of its own [D, slot standard §5.1; Motherboard netlist]. The newest entry (21 Dec 2026) keeps 0.85 A. This report uses 0.85 A.
+- P7 lead: 75 mm in the rc.1 build note, 300 mm in the harness notes; the decision log of 21 Dec 2026 checks 215 mm needed of 300 mm in S4. This report uses 300 mm.
+- Panel eFuse name: the change list says TPS259470A in places; the BOM part is TPS259470ARPWR (TPS259470A). The TPS2553 is now only U606 (extra display).
+- eFuse limit 1.31 A (change list, rounded) against 1.317 A (script); largest panel capacitance 4 mF (change list, rounded down) against 4.7 mF (script). Both roundings are on the safe side.
 
-- **With R115 = 10 kΩ, as ordered.** While a reset is held, the supervisor's output sources about 0.30 mA into CHIP_PU, and the 1 kΩ drops SUP1_VDD to 0.910 × VMOD: 3.034 / 3.086 / 3.138 / 3.175 V at VMOD 3.334 / 3.392 / 3.449 / 3.489 V [C]. That is inside the threshold window, so a supervisor can trip during a long press and stretch the reset by up to its reset time after the release.
-- **When the supervisor's output goes high again** (after a trip, or at power-up) it charges C118 from 0 V through R115, and SUP1_VDD dips: at VMOD 3.334 V it reaches 3.093 V and stays below a 3.126 V part for about 37 µs, longer than the 20 µs typical detection delay [C, transient model; re-run for this report: 3.092 V, 38 µs]. At that corner a reset loop was possible (release, dip, trip, 120–350 ms reset, release again). At VMOD 3.392 V and above the dip stays above 3.126 V [C].
-- **With R115 = 100 kΩ.** The sag is 33 mV: SUP1_VDD at least 3.301 V while a reset is held and at least 3.303 V at the release, about 175 mV above the highest threshold [C]. CHIP_PU then rises with τ = 1 ms (100 kΩ × 10 nF) and reaches 75 % of VMOD about 1.4 ms after the release [C].
-- **Alternative rejected:** R114 at 100 Ω would shrink the sag, but the brown-out divider (R114 with R119 4.7 kΩ) would then hold SUP1_VDD at 4.7 / 4.8 × 3.334 V = 3.27 V, above 3.126 V, so a 5 V brown-out would no longer reset the module [C].
-- **Origin.** The S2 change added R114; its effect on the supervisor's output load was not checked then.
+## Rc.1 findings and how rc.2 answers them {#sec-decisions}
 
-**Decision:** Version v1.0.0-rc.1 is kept as ordered with R115 and R145 at 10 kΩ (decision of the project lead, 14 Dec 2026); the change to 100 kΩ recommended by the technical lead is a rework option on the bench and a change for the next board version. The brown-out path stays as it is (R114 at 100 Ω would stop the brown-out reset). 100 kΩ is an exception to the 10 kΩ pull-up rule for carrier boards; the supervisor still drives CHIP_PU. Bench: TP T0.7 (value), T5.4, T5.2 and T5.6a (as ordered: no repeated reset; after a rework: SUP_VDD at least 3.25 V while a reset is held, CHIP_PU up within about 5 ms of the release). A module that keeps resetting: R115 or R145 → 100 kΩ (LCSC C25741) and repeat.
+Table: rc.1 findings and decisions carried into rc.2 {#tab-rc1}
 
-**N5. Module 2's inputs can be driven before module 2 is powered (found in the review of revision 1.1).** The six TDM lines and SPI_SCLK and SPI_MOSI reach both modules, and CE1 reaches module 2 (U301 pad 13), through 100 Ω only, with 100 kΩ pull-downs and no Ioff gate [D, netlist: R501–R508, R510]. VMOD2 is off for the 0.59–3.36 s enable delay of module 2 (C4) and is held low by the TPS62825's active discharge (75–400 mA while EN is low and the input is present [D, TPS62825]). A line driven high in that window pushes about 25 mA into U301's input clamps [C: (3.3 V − about 0.7 V) / 100 Ω]. **Decision (technical lead, 14 Dec 2026):** the motherboard keeps CARD_DIS_S4 high for at least 4 s after slot power good [D, motherboard decision log of 14 Dec 2026]; its S4 drivers are LVC244 buffers enabled by that line, so they stay high-impedance [D, boards inspector]. Bench: TP T11.3. Next board version: gate module 2's slot inputs and add a hardware “ready” line on INT_N.
-
-## Review findings and decisions {#sec-decisions}
-
-Table: Findings and decisions (made by the project lead, or by the AI-assisted technical lead of the Hub acting for him; see CONTRIBUTORS) {#tab-decisions}
-
-| ID (severity) | Finding | Decision | Re-check |
+| rc.1 item | rc.1 finding | rc.2 | Status |
 |---|---|---|---|
-| EN-01 (3, schematic review, 10 Dec) | CH334F over-current input needs a pull-up | R403 10 kΩ added | netlist 127 of 127 [C] |
-| EN-02 (3) | Module 2 starts up to 3.71 s after power | Firmware waits at least 4 s, then polls | bench T5.6 |
-| EN-03 (3) | FFC contact side and pin 1 at the panel not proven | Not an order blocker; both cable types bought; bench T0.5 before any panel power; the next board version mirrors J603 if needed | bench |
-| EN-04 (3) | Flash paths, brown-out, module 2 delay and panel limit not documented | Written into the card test plan (now INC-P4-TP) | not needed |
-| EN-P1 (11 Dec) | No test pads; modules fitted by hand without X-ray | 15 bare test pads TP1–TP15 (S5) | Gerber |
-| Parts and pins check (11 Dec) | Every part value and pin against its datasheet | PASS; module footprint identical to the motherboard's on all 76 pads; capacitors at least 2 × the 5 V working voltage | not needed |
-| E1 (routing review) | AUX1 has no series resistor | Accepted exception: AUX1 drives only Ioff inputs and a MOSFET gate; pull-up back-feed at most 0.33 mA | closed in the rc1 review |
-| E2 (routing review) | USB-C J401 pads showed a hole field | Land checked against the HRO drawing: plain SMD pads; the field is a library artefact that is not drilled | Gerber: no such holes |
-| E3 (routing review) | Via-in-pad list incomplete | Completed: 131 rows | closed |
-| E4 (3) | Some nets have automatic names in the flying-probe file | Connectivity correct; name every net in the next board version | open (cosmetic) |
-| E5 (routing review) | Ground pour 0.275 mm from the outline | Pour inset changed; copper now at least 0.300 mm from the edge | closed |
-| N1 (2, order-set review, 13 Dec) | 8 placeable parts off the BOM but not listed as not fitted | Not-fitted list with reasons added to the order notes; “do not place” for exactly those | closed in the re-check |
-| N2 (3) | BOM line for C1525 (100 nF) has an empty manufacturer part field | Cosmetic: the manufacturer matches by its own part code; fill it in the next board version | open (cosmetic) |
-| S1 (3) | Silk labels overlap and lose ink to pads | 86 labels moved, 31 passive labels hidden, assembly reference drawing added | 0 text-on-text; closed |
-| Mask dams (own check before export) | Two ground vias 0.084/0.090 mm from other-net pads | Moved by 0.02–0.03 mm (0.112/0.111 mm) | DRC and read-back |
-| DRC classes (12 Dec) | Hole-to-track below 0.30 mm on the small vias | Rule 0.25 mm for the 0.20/0.45 via class only | 14 items, at least 0.275 mm |
-| Power tracks across the header keep-out (12 Dec) | VMOD1, USB 5 V, UART, 3V3_SLOT and SLOT5V cross the J501 channel keep-out | Accepted for v1.0.0-rc.1; route around in the next board version | not needed |
-| Single power vias (12 Dec) | Power feeds on one via | 8 second vias added, 3 vias enlarged (one of them the panel 5 V via at (29.44, 80.18)); 10 single vias below 1 A accepted | route check |
-| INT_N (13 Dec) | Interrupt driver not needed by the firmware | Q502 and R517 not fitted; firmware polls | bench T6.6 |
-| Third buck output capacitor | 2 × 10 µF plus 100 nF is inside TI's table | C116, C146 not fitted | bench T2.3 |
-| Inductor | INPAQ part at its saturation current in a hard short | INPAQ fitted; TDK TFM252012ALMA-R47MTAA (5.8 A) is the fallback | bench T2.5 |
-| N1, N2 of this report | @sec-found | Accepted for v1.0.0-rc.1 by the technical lead, 13 Dec 2026: CE0 as a known exception (about 36–42 pF against the 20 pF rule); DSI L1 escapes at 92.6 Ω in the design files (97–101 Ω after the manufacturer's adjustment, @tab-pairs-made) | bench T6.2, T6.2b, T6.3, T4.10 |
-| N3 of this report | Thermal estimate made for 1 oz inner copper; board ordered with 0.5 oz | Accepted as ordered, no thermal re-run (technical lead, 13 Dec 2026); 1 oz inner copper in the next board version only if the bench comes within 10 K of the rating | bench T8.1 |
-| P1 (review of r1.0, 13 Dec) | The paste layer opens all 152 module pads; the order intent was no paste | Version v1.0.0-rc.1 kept as ordered: the lands are expected tinned. Fitting without new paste: flux, iron or hot air; tinned lands wicked flat first; inspect and check for shorts before power | TP T0.6, H.2, H.3, H.5 |
-| P2 | VMOD up to 3.489 V in power-save mode, 19 mV over the 3.47 V window | Limit 3.334–3.489 V for every reading, with or without modules; accepted for v1.0.0-rc.1 (ESP32-P4 supply 3.0–3.6 V [D]) | TP T1.2, T2.2, P4 |
-| P3 | The ideal-diode pair selects the higher supply, not the slot | Accepted for the bench-only port; do not connect J401 to a PC while the card is in a powered Hub; next board version: priority power mux (TPS2116) | TP safety rules |
-| P4 | The panel current changes layer through the 0.30/0.60 mm via at (29.44, 80.18), not the 0.20 mm via at (34.05, 78.4) | Infrared check moved to that via; the backlight cap rests on the panel's MX1.25 contact (about 1 A) and the panel temperature; the next board version keeps at least 2 vias | TP stage 6, via row |
-| P5 | The slot UART reaches GPIO38 of the selected module during reset | Harmless because GPIO36 is pulled up on the module (D2); recorded as a module-revision dependency in the slot standard's next-revision list | TP T5.9 |
-| P6 | The 0.5 A bench limit was only 4 % above the 0.48 A worst surge | Bench current limit with modules 0.6 A | TP rules, stage 3 |
-| N4 (review of r1.1, 14 Dec) | With a reset held, the 10 kΩ from the supervisor output to CHIP_PU pulls the supervisor's supply into its threshold window; a reset loop was possible at VMOD 3.334 V | Version v1.0.0-rc.1 kept as ordered at 10 kΩ (project lead); bench check on every card; rework R115/R145 to 100 kΩ (C25741) if a module keeps resetting; next board version: 100 kΩ; brown-out path unchanged | TP T0.7, T5.4, T5.2, T5.6a |
-| N5 | The Hub's TDM, SPI and CE1 lines can drive module 2 through 100 Ω while VMOD2 is off (about 25 mA per line) | The motherboard keeps CARD_DIS_S4 high for at least 4 s after slot power good; the next board version gates module 2's inputs and adds a hardware ready line | TP T11.3 |
-| R607 | 0402, 1/16 W; a shorted infrared lead gives 0.123 W | Bench short at most 1 s; next board version: larger package or higher value | TP T4.9 |
-| JP501 paste | The paste layer opens JP501's pads as well as the module lands | Version v1.0.0-rc.1 kept as ordered; JP501 checked open on the bench, a bridge removed with wick; the next board version removes it from the paste layer | TP T0.6 |
-| Pull-up back-feed (D4) | Card pull-ups into a switched-off Hub | Harmless: the motherboard's S4 parts are Ioff types on the slot 3.3 V, µA-level leakage (boards inspector); D4 closed | not needed |
-| Touch I²C firmware | Module 1 could feed the switched-off panel 3.3 V through the touch pull-ups | Open-drain, no internal pull-ups, touch start only after PNL_EN is high | TP T4.11 |
+| P3 | The ideal-diode pair selected the higher supply | TPS2116 slot-priority mux | closed in the schematic; switch-over at about 3.7–4.4 V (3.65–4.42 V with 1 % resistors) [C, TPS2116 §6.5]; bench step T12.3 |
+| N4 | Supervisor supply sag with 10 kΩ | 47 kΩ (first rc.2 value 100 kΩ) | closed: ruling of 23 Dec 2026; 47 kΩ in the netlist and BOM of 24 Dec 2026 [C] |
+| N5 | Hub lines drive an unpowered M2 | U507/U508 on VMOD2 with Ioff; ready line on INT_N | closed in the schematic |
+| N1 | Slot lines over the 60 mm / 20 pF rule; CE0 249.5 mm | CE0 direct; every line under 20 pF | improved: CE0 81.5 mm; CE1 (99.7 mm) may pass 20 pF with its pins [E]: bench |
+| N2 | DSI escapes on L1 at 92.6 Ω in the design files | drawn at 0.138 mm on L1, the width the manufacturer set for rc.1; 0.138 / 0.362 mm in the Gerber [C] | closed in the design files; the manufacturer's value needs the production file |
+| N3 | Thermal estimate for 1 oz inner copper | thermal fill under the modules; TMP112 in the field | OPEN (bench) |
+| P1, JP501 paste | Paste on the module lands and JP501 | no paste in the footprints | closed: no openings in the Gerber paste layer [C] |
+| P4 | Panel current through one via | 2 vias or more | closed: two 0.30/0.60 mm vias [C] |
+| R607 | 0402 part at about 200 % with a shorted lead | 1206, 49 % | closed |
+| INT_N | Driver not fitted | Q502/Q503 fitted | closed |
+| E4 | Automatic net names | every net named (item 4) | see CHK-R2-01 |
+| P2 | VMOD up to 3.489 V | unchanged (item 27 on HOLD) | accepted as rc.1 |
+| P5 | Slot UART reaches GPIO38 during reset | unchanged (item 28 on HOLD) | accepted as rc.1 |
 
 ## Results against the card requirements {#sec-results}
 
-Table: Card requirements and how the design meets them {#tab-results}
+Table: Card requirements and how the rc.2 design meets them {#tab-results}
 
 | Requirement | Design result | Status |
 |---|---|---|
-| R1 modules | ESP32-P4-Core-32MB on the motherboard's footprint; chip revision checked at fitting | PASS on paper; bench H.1, T5.8 |
-| R2 carrier rules | CHIP_PU driven by the supervisor in every state, through 10 kΩ as ordered (100 kΩ after the N4 rework and in the next board version: an exception to the 10 kΩ rule); module footprint as on the motherboard | PASS on paper (independent schematic and pin review); N4 is a v1.0.0-rc.1 limitation with a bench check, T0.7, T5.4 |
-| R3 ID EEPROM | AT24CS02 at 0x50 on 3V3_SLOT; protected by default; tweezers-only write | PASS on paper; bench T6.1 |
-| R4 pre-go current | 0.23–0.33 A [E] against 0.35 A | PASS on paper, 6 %; bench T7.1 |
-| R5 recovery | AUX1 switch with 1G125/1G32 gates; the slot UART reaches GPIO38 during reset, and the boot mode is protected by the module's GPIO36 pull-up (D2, P5) | PASS on paper; bench T5.2–T5.9 |
-| R6 bench USB-C | two ideal diodes, the higher supply feeds the card (P3); the bench 5 V never reaches the slot pins; reverse leakage at most 2.7 µA [D] | PASS on paper; bench T1.4, T5.1 |
-| R7 unused pins | 9 unused pins isolated (independent check); PRES_N to ground | PASS [C] |
-| R8 TDM | both modules, 100 Ω at the header; routed copper 65–80 mm per line | 60 mm rule exceeded; accepted for v1.0.0-rc.1 (N1); bench check pending (T6.3) |
-| R9 SPI | CE0/CE1, MISO gated per module; routed copper 89–250 mm | PASS on paper for the logic; length accepted for v1.0.0-rc.1 (N1); bench check pending (T6.2, T6.2b) |
-| R12, R13a DSI and touch | L3 pairs 99.6 Ω; touch I²C on the FFC with its own 3.3 V | PASS on paper; L1 escapes at 92.6 Ω in the design files accepted (N2), 97–101 Ω after the manufacturer's adjustment; bench check pending (T4.10) |
-| R14a panel power | TPS2553, off until the go; P7 separate from the slot 5 V | PASS on paper; bench T4.1–T4.8 |
-| R13 supplies | one TPS62825 and one supervisor per module; RC delay for module 2; 24.4 µF on the slot 5 V | PASS [C] |
-| R14 current | about 0.7 A peak against the 0.7 A target | PASS on paper, 0 % margin; bench T7.3 |
-| R17 outline | 65.0 × 100.0 × 1.6 mm; top-side assembly; 6 layers instead of 4 (decision 6L) | PASS with the recorded change |
-| R18 heat | module case about 69–71 °C (encoder), screen variant about 1 K warmer [E]; module rating not stated | OPEN (K6); 0.5 oz inner copper accepted (N3); bench T8.1 |
-| R19 guide strips | no via, track centre line or part pad in the strips | PASS [C] |
-| R20 build | ENIG; controlled impedance; copper at least 0.300 mm from the edge. Changed by decision: Economic assembly (D7) and 0.20 mm vias with via-in-pad (VIP) | PASS with the recorded changes |
-| R21 slot pins | 40 of 40 against slot standard v0.8; J501 pin nets confirmed by the independent review | PASS [C] |
+| R1 modules | as rc.1; both sites 0.5 mm higher | PASS on paper |
+| R2 carrier rules | CHIP_PU driven by the supervisor through 47 kΩ in every state (an exception to the 10 kΩ rule) | PASS on paper |
+| R3 ID bus | ID memory 0x50, INA3221 0x43, TMP112 0x4B; no reserved address; slot 3.3 V 1.49 mA or less outside a bench write | PASS on paper [C]; record parser OPEN (integ) |
+| R4 before the go | 0.23–0.33 A [E]; eFuse and U606 off by pull-downs | PASS on paper, 6 % |
+| R5 recovery | as rc.1 | PASS on paper |
+| R6 bench USB-C | slot priority by the TPS2116; the bench 5 V never reaches the slot pins | PASS on paper; switch-over at about 3.7–4.4 V (3.65–4.42 V with 1 % resistors) [C]; bench step T12.3 |
+| R7 unused pins, INT_N | 9 pins unused; INT_N wired-OR, 3.298 V when unpowered | PASS [C] |
+| R8 TDM | M2 inputs gated with Ioff; load rule under 20 pF | gate PASS; tracks 11–16 pF without pins [E]; bench |
+| R9 SPI | CE0/CE1, MISO gated per module | PASS on paper for the logic; lengths as routed 81.5–99.7 mm [C]; bench |
+| R12, R13a DSI and touch | widths drawn as the manufacturer set them for rc.1; 96–101 Ω calculated [C, rc.1] | PASS on paper; production file and bench picture test OPEN |
+| R13 supplies | one buck and supervisor per module; 24.4 µF on the slot side | PASS [C] |
+| R14 current | encoder about 0.7 A peak; combined build 0.7–0.75 A or more against 0.85 A [E] | PASS on paper; bench |
+| R14a panel power | eFuse limit 1.317–1.692 A, under P7's 1.91 A; backup cut-off 6.069–6.629 V, release 5.519–6.049 V | PASS on paper (F1 closed by ruling) |
+| Extra display | own 5 V switch 0.23–0.30 A, display load at most 0.23 A; pin 1 is 5 V, signals 3.3 V logic; series resistors and ESD; 2.7 mA or less back-feed | PASS on paper; F2 bench gate |
+| R17 outline | 65.0 × 100.0 × 1.6 mm, top-side assembly, parts 12 mm or less | PASS [D] |
+| R18 heat | shield at usual load about 81 °C loose, 77 °C with the strip, 74 °C with strip and faster fan [C]; combined build 3.50–3.81 W [E] | OPEN until the bench |
+| R19 guide strips | no parts in the strips | PASS [D] |
+| R21 slot pins | 31 pins connected, same as rc.1 | PASS [C] |
+| Reflow | every new reflowed part 260 °C, J605 accepted, 2N7002 on the list | PASS [D] |
 
 ## Open items and bench gates {#sec-open}
 
-Table: What only hardware, the manufacturer or a test lab can settle (set-ups and pass limits in INC-P4-TP) {#tab-open}
+Table: What only the manufacturer, the bench or a test lab can settle {#tab-open}
 
-| Item | Question | Why the files cannot settle it |
+| Item | Question | Why the files cannot settle it yet |
 |---|---|---|
-| G-RAIL, G-STEP | VMOD 3.334–3.489 V (power-save rise included); above 3.141 V in a 0.45 A step | 4 mV floor margin; the power-save rise is not specified by TI; no loop model |
-| G-SHORT | Inductor at most 4.95 A in a hard short | Saturation is soft; at the rating on paper |
-| G-EN, EN-02 | One clean enable rise; module 2 released 0.70–3.71 s after power | Slow RC edge through a threshold with hysteresis; no slew rule from TI |
-| G-SUP (N4) | As ordered (10 kΩ): no reset loop at power-up or after a held reset; after a 100 kΩ rework: supervisor supply at least 3.25 V while a reset is held | The loop depends on the actual VMOD and threshold of each card; the supervisor's detection delay has no maximum |
-| G-M2IN (N5) | No Hub drive into module 2 before it is powered | Depends on the motherboard firmware rule |
-| G-DIP, G-BROWNOUT | No CHIP_PU pulse shorter than 1 ms on any dip; trips inside 3.847–4.242 V | Ideal-diode body-diode dips are an estimate |
-| G-HOTPLUG | VBUS_F at most 5.69 V; 47 µF parts at least 15 µF at 5 V | DC-bias curve not read; cable behaviour |
-| G-OV | 6 V parts survive the 5.96 V / 5.70 V fault | Waived on paper |
-| G-FIT, K7 | Hand-fitted modules; chip v3.1 or later boots at 400 MHz | No X-ray; first run of revision-3 silicon on this card |
-| G-MUX | Each module flashes from the slot; 2N7002 at 3.4 V gate drive | The transistor's on-resistance is not given at 3.4 V |
-| G-SPI, K3 | 0 CRC errors at 10 and 16 MHz | ESP32-P4 slave timing not found; routed lengths (N1) |
-| G-TDM, K2 | 8 × 16 at 6.144 MHz bit-exact; higher formats | ESP32-P4 slave clock limit about 7.8–10 MHz [E]; routed lengths (N1) |
-| G-POWER, K4, K5 | Pre-go at most 0.35 A; peak at most 0.7 A; measured values in the ID record | No measured module current |
-| G-HEAT, K6 | Module case at most the rating minus 10 K (75 °C if 85 °C applies), read at 30 and 60 min of a 1 h run at full encode load, corrected to a 35 °C room | Module rating not stated; the 6-layer board is bracketed by the model, not modelled (N3, accepted) |
-| G-FFC, K8 | Cable pin 1 to panel pin 1 | Depends on the real cable and panel |
-| G-DSI, K9 | Stable picture; touch | DSI route past the module 2 site; L1 escapes (N2) |
-| G-PANEL | Switch limit 1.318–1.540 A; no P7 trip; panel at most 1.25 A | Real panel current and switch peak |
-| G-VIA | Panel 5 V via at (29.44, 80.18) at most +10 K at the backlight cap | Single via; estimate only |
-| Module lands (P1) | Tinned on delivery (expected) | The paste layer opens the module pads; v1.0.0-rc.1 is kept as ordered |
-| Manufacturer | Impedance widths within ±10 %; stencil without the U201/U301 pads (P1); reflow answers for the 6 parts without a 260 °C rating | Production-file step and order-day answers |
-| K1 | Module supply for 3 or 4 modules per Hub | Checked by the project lead with the module maker |
-| EMC, ESD, safety (not a bench gate) | Conformity of the complete Hub | Needs a test lab |
-
-## Lessons for the next revision {#sec-nextrev}
-
-None of these blocks the v1.0.0-rc.1 order. They come from the next-revision list (P4SC-NR-001); “after bench” means the v1.0.0-rc.1 bench result decides.
-
-- **Silk and documentation:** re-place the dense designators (or use a fabrication drawing); label the test pads, bring TP2 back into the field and add pads for HUB_3V3, PANEL_3V3, 5V_OR and VBUS_F; name every net; fill the C1525 manufacturer field.
-- **Power and protection:** a priority power mux (TPS2116) on the two 5 V inputs (P3); a not-fitted pad for a second 47 µF on VBUS_F; at least 2 vias of 0.30/0.60 mm on the panel 5 V; second vias on the other single power vias; a not-fitted 10 Ω in each buck's feedback top for loop measurement; places for an RC snubber on the switch nodes and a ferrite on the panel 5 V if the near-field scan asks for them; after bench: a higher-saturation inductor or a re-tuned set-point if a margin measures tight, and the TPS25530 if the panel draws more than about 1.25 A.
-- **Layout and manufacturing:** place to the default spacing so the DRC is clean without accepted classes; use 0.25/0.30 mm drills where there is room and keep 0.20 mm only for via-in-pad; leave a routing channel on a signal layer instead of routing AUX1 and CE1 in the L4 ground; route power around the header keep-out; keep the module land at least 6.5 mm from J501 so the stencil fits; take the module pads and JP501's pads out of the paste layer, so the files match the hand-fitting intent (P1); set the pour-to-edge clearance at the start.
-- **After bench:** mirror the J603 pin order if the real cable needs it (EN-03); fit the INT_N driver only if the firmware wants it; add a series resistor on AUX1 only if a test shows a problem; add copper or thermal vias under the modules if the case exceeds 75 °C.
-- **From this report:** a direct CE0 route of about 50 mm, and shorter slot routes or an agreed rule (N1); DSI escape widths in the impedance table (N2); 1 oz inner copper only if the bench module temperature comes within 10 K of the rating (N3).
-- **From the review of revision 1.1 (14 Dec 2026):** R115/R145 at 100 kΩ in the schematic and BOM (N4); gate module 2's slot inputs, so that nothing drives them before VMOD2 is up, and fit Q502, R517 and R206 (1 kΩ) so the card can signal “ready” on INT_N (N5); R607 in a larger package or with a higher value; module lands and JP501 out of the paste layer.
+| Copper left open | Pair impedance; line loads with the input pins; voltage drops of the supply paths; module temperature | Missing: the manufacturer's production file; the pin capacitances; measurements on the first cards |
+| Files left open | Public file names, 3D model package and schematic PDF | Release step |
+| G-MUX5V | TPS2116 switch-over on the bench (expected about 3.7–4.4 V; 3.65–4.42 V with 1 % resistors; T12.3); its Basic status | Level and rating now from the datasheet (TPS2116 §6.1, §6.3, §6.5); the real level needs the bench; the Basic status is not in the rc.2 sources |
+| G-HOTPLUG, G-DIP | S3 and S2 with the TPS2116 | Not re-run |
+| G-PANEL | eFuse limit, soft start with the real panel, ITIMER, hard short against P7's fast trip | S4 not re-run for the eFuse |
+| G-OV (F1) | Divider reading at P7 5.0 V and 5.5 V (T12.7a: P7 from 5.0 V to 5.5 V and back, never higher); OVLO pin trip and release by driving the divider node with P7 at 5.0 V (T12.7b) | P7 itself is never raised above 5.5 V: U602 is rated 6.0 V and the card cut-off (6.07–6.63 V) lies above it |
+| G-AUX (F2) | Panel 5 V at 0.4 A plus panel 3.3 V plus extra display at 0.23 A or less: at most 0.8 A at J601, no eFuse limit at that level; the firmware keeps the sum by limiting the backlight and the extra display; current per backlight step (T4.6) | Nothing measures the P7 current; the step current needs the bench; 0.51 A under U601's minimum limit on paper |
+| G-POWER | Module currents in each build, the combined build against 0.85 A, the ID record values | No measured module current |
+| G-HEAT | Module shield at 75 °C or less with the strip and the faster fan; combined build | Calculated only; no module rating from Waveshare |
+| G-ID | ID record parser and registry entries (integ) | Hub software |
+| G-SPI, G-TDM | SPI at 10–16 MHz with M2's gate; TDM at 6.144 MHz | Module slave timing not in the sources |
+| G-FFC | Cable pin 1 to panel pin 1 | Depends on the real cable |
+| Enclosure | Room for the J605 plug, the S4/S5 finger window for the P7 lead, the J602 lead length, the infrared receiver position | Enclosure design |
+| G-FIT | First fitting of the P4-Core module; paste on the U201 land | No fitting method has been tried on this version yet. At U201, 14 small parts stand close to the land, so a flat stencil of the usual size does not lie flat: a stencil with openings over those parts, or paste on the module |
+| Parts | J605 contact rating; module ESD and moisture ratings; M1 GPIO absolute maximum; allowed input current of the ESP32-P4 pins (behind the 100 Ω header resistors); 2N7002 reflow rating; card mass | Not in the sources |
+| EMC, ESD, safety | Conformity of the complete Hub, with the new extra-display cable entry | Needs a test lab |
 
 ## Limits of this evidence {#sec-limits}
 
-- No measurement exists. Every current, temperature, transient and margin is a design value until the bench gates pass.
-- The module currents are estimates; no measured P4-Core current exists (K5). The pre-go margin is 6 % and the peak margin 0 % on paper.
-- The module temperature rating is not stated by Waveshare (K6). The module temperature of the 6-layer board with 0.5 oz inner copper is bracketed by two 4-layer model cases, not modelled itself (N3, accepted with a bench check).
-- The S3 and S4 margins depend on the effective capacitance of the 47 µF, 10 V parts at 5 V, which was estimated, not read from a curve.
-- The impedance widths come from a field solver calibrated on the manufacturer's calculator; the manufacturer adjusted the widths slightly, and its production file was checked on 17 Dec 2026 (@tab-pairs-made); no impedance is measured yet. The DSI escapes on L1 come out at 92.6 Ω (N2) and were given to the manufacturer in the PCB remark.
-- The slot line lengths exceed the card rule (N1). The design estimate C8 used 4-layer values; the routed check N1 uses the 6-layer field solver.
-- VMOD can read up to 3.489 V in power-save mode, 19 mV above the motherboard's module-rail window; accepted for v1.0.0-rc.1 (P2). The size of the power-save rise is a design-note value, not a TI specification.
-- The module lands may arrive tinned (P1) until the manufacturer confirms the stencil.
-- The bench USB-C port presents more than USB 2.0's 10 µF attach limit; it is a bench port only.
-- Six parts have no published 260 °C reflow rating; the manufacturer's answers are not part of this report.
-- The 6 V parts (bucks, LDOs, ideal diodes) run at 98–99 % of their absolute maximum in the slot fault case; this rests on the Power Board's bound of less than 105 µs at 5.96 V.
-- No EMC, ESD or safety test exists; they are done on the complete Hub with a test lab. The card has no radio.
-- These documents were written from the design records by the design team with AI assistance. The documents themselves were reviewed in revision 1.0 by an independent AI-assisted reviewer (P4SC-REV-006) and in revision 1.1 by two further AI models with the boards inspector's recheck (P4SC-REV-007); each point was checked against the design files before a change. The project lead approves each release before it is published; this revision was approved on 18 Dec 2026.
+- Every current, temperature and margin is a design value until the bench gates pass.
+- The slot 5 V feed from J501 to U101 is one 0.5 mm track with single 0.20 mm vias, about 90 mΩ: 90 mV at 1 A, 180 mV at 2 A [C]. It is accepted for rc.2, checked on the bench, and wider in the next version.
+- The impedance of the DSI and USB pairs depends on the width change that the manufacturer makes under impedance control.
+- The datasheet values come from the rc.2 sources, which quote their datasheet tables; they were not re-read for this revision.
+- The module currents are estimates; the combined-build margin to 0.85 A is about 0.10–0.15 A on paper.
+- The module temperature rating is not stated by Waveshare; the chip's 85 °C applies to the air next to it. The heat calculation is a few K uncertain. On a loose card in heavy use, four X5R capacitors reach their 85 °C rating and the space under the shield can go above 85 °C [C].
+- The rc.1 simulations S2, S3 and S4 were not re-run for the new mux and eFuse.
+- No review of the rc.2 documents from outside the design team exists yet. These documents were written from the design records by the design team with AI assistance. The project lead approves each release before it is published; this revision was approved on 27 Dec 2026.
 
 ## Annex A: Evidence register {-}
 
-The evidence files are the design repository's internal records and are not part of the public release. The public release carries these documents, the schematic PDF, the order files (`order_files/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip`, `Inclusia_P4_Card_v1.0.0-rc.1_BOM.csv`, `Inclusia_P4_Card_v1.0.0-rc.1_CPL.csv`) and `data/INC-P4-AR_annexB_capacitor_voltage.csv`. No 3D model of the card is published.
+The files below are the design repository's internal records and are not part of the public release; the scripts and their result files are.
 
-Table: Evidence IDs and their content {#tab-register}
+Table: Sources and scripts used in this report {#tab-register}
 
-| ID | Content |
+| Source | Content |
 |---|---|
-| P4SC-REQ-001 | Card requirements R1–R21 and risks K1–K9, phase 1 |
-| P4SC-DEC-001 | Phase 2 part choices and decisions D1–D7 |
-| P4SC-CALC-001 | Phase 3 worst-case calculations C1–C11, inputs from the Power Board, the thermal model and the enclosure design, and the layer decisions S5–S7 |
-| P4SC-SIM-001 | Simulation report S1–S4 with scripts and outputs |
-| P4SC-CHK-001 | Pre-layout verification report (ERC, netlist against the model, design rules, BOM, label lint, part audit) |
-| P4SC-CHK-002 | EasyEDA DRC after save and reopen, with the triage of the accepted items |
-| P4SC-CHK-003 | Read-back of the board after the last change (copper state hash, parts) |
-| P4SC-CHK-004 | Via-in-pad list |
-| P4SC-CHK-005 | Order-set manifest and set checks |
-| P4SC-CHK-006 | Back-side QR test on the Gerber back view |
-| P4SC-CHK-007 | Silk audit |
-| P4SC-CHK-008 | BOM and CPL cross-check made for this report |
-| P4SC-CHK-009 | Fast and slot net lengths from the copper export, made for this report |
-| P4SC-CHK-010 | Capacitor voltage check made for this report (Annex B) |
-| P4SC-LAY-001 | Layout and order notes: stack-up, impedance widths, design-rule classes, via and stencil notes |
-| P4SC-REV-001 | Independent schematic inspection, 10 Dec 2026 (EN-01 to EN-04) |
-| P4SC-REV-002 | Independent part-value and pin check, 11 Dec 2026 |
-| P4SC-REV-003 | Independent bench bring-up guide, 11 Dec 2026, encoder part |
-| P4SC-REV-004 | Independent inspection of the routed order set with Gerber net check, 13 Dec 2026, 04:37 (N1, S1, E4, N2; E1–E5 closed) |
-| P4SC-REV-005 | Independent re-check of the rc1 order set, 13 Dec 2026, 05:49 (PASS) |
-| P4SC-REV-006 | Independent review of the revision 1.0 documents, 13 Dec 2026 (REVIEW_r1.0.md); applied in revision 1.1 with decisions P1–P6 |
-| P4SC-REV-007 | Review of the revision 1.1 documents by two AI models (Gemini 4 Neon and Gemini 4 Carbon), 14 Dec 2026, with the boards inspector's recheck against the netlist and BOM (REVIEW_r1.1.md); applied in revision 1.2 with the technical-lead decisions of 14 Dec 2026 (N4, N5 and the rows of @tab-decisions); revision 1.3 records v1.0.0-rc.1 as ordered (N4 not applied before assembly) |
-| P4SC-TP-001 | Card bench test plan, 11 Dec 2026, updated 13 Dec 2026 |
-| P4SC-NR-001 | Next-revision list, 13 Dec 2026 |
-| Datasheets | Waveshare ESP32-P4-Core-32MB; Espressif ESP32-P4; TI TPS62825, TPS3839, TPS3700, LM66100, TLV757P, TPS2553, TPD4E05U06, SN74LVC1G125, SN74LVC1G32; WCH CH334; Microchip AT24CS02; INPAQ WIP252012P; HRO TYPE-C-31-M-12; JUSHUO AFC24-S22FIA-00; YXC X322512MMB4SI; Samsung CL-series capacitors |
+| `RC2_CHANGE_LIST_DRAFT2_2026-12-21.md` | Builds, INT_N, card monitors, panel eFuse, musts and section-4 items, reflow check, supervisor rulings |
+| `RC2_AUX_DISPLAY_PROPOSAL_2026-12-21.md` | J605, U604–U606, pin choice, current limit, supervisor conditions |
+| `RC2_ID_RECORD_CHANGE_DRAFT_2026-12-21.md` | ID record additions and values |
+| `RC2_LAYOUT_PLAN_2026-12-22.md`, `FLOOR_PLAN_v1.md` | Placement, ring exceptions, rules, Extended part count, silk |
+| `RC2_ROUTING_PLAN_2026-12-22.md` | Routing rules and steps R0–R3, R3 checklist |
+| `P4_rc2_EXPORT_20261224-0628.md`, `P4_rc2_EXPORT3_20261224-1351.md` | Second check of the order files of 24 Dec 2026: nets, gaps, holes, pairs, copper resistance |
+| `NEXT_REV.md` | Items carried into rc.2 and those on hold |
+| `NAMING_NOTICE_2026-12-15.md` | Official name and document codes |
+| rc.2 netlist and BOM, frozen export of 22 Dec 2026 | 236 parts, 164 nets, 762 pins; 61 lines, 228 parts, 54 codes |
+| rc.2 order files, export of 24 Dec 2026 | 236 parts, 164 nets, 762 pins; 59 lines, 228 parts, 52 codes; Gerber, drill and position files |
+| `data/INC-P4-AR_r2_calc.py` and `data/INC-P4-AR_r2_calc_results.csv` | Counts, pin maps and every recomputed value of @sec-analysis |
+| `data/INC-P4-AR_r2_annexB.py` and `data/INC-P4-AR_annexB_capacitor_voltage.csv` | Annex B |
+| `data/INC-P4-AR_r2_wordcheck.py` | Wording check of the documents |
+| INC-P4-AR r1.7 | rc.1 analyses C1–C11, S1–S4, N1–N5 and decisions P1–P6, used where rc.2 keeps the circuit |
+| Datasheets (as quoted in the sources) | TI TPS2116, TPS259470A, TPS2553, INA3221, TMP112, SN74LVC244A, SN74LVC1G125, TPD4E05U06; Vishay WSLP; HCTL HC-GH-10PWT; Microchip AT24CS02; Waveshare ESP32-P4-Core schematic |
 
 ## Annex B: Capacitor voltage check {-}
 
-The full table, one row per capacitor group with its net, part and source, is `data/INC-P4-AR_annexB_capacitor_voltage.csv`. Nets come from the order netlist; ratings from the BOM part numbers. The worst case of each 3.3 V net includes a fault bound: a regulator whose pass switch fails short puts its 5 V input on the rail.
+The full table, one row per capacitor group with its net, part, normal and worst voltage, is `data/INC-P4-AR_annexB_capacitor_voltage.csv`, made and checked against the rc.2 netlist and BOM by `data/INC-P4-AR_r2_annexB.py`. The worst case of each 3.3 V net includes a fault bound: a regulator whose pass switch fails short puts its 5 V input on the rail.
 
-Table: Capacitor voltage summary (55 fitted capacitors; 2 not fitted) {#tab-capv}
+Table: Capacitor voltage summary (62 fitted capacitors; 3 not fitted) {#tab-capv}
 
 | Capacitors | Rating | Net | Worst voltage | Ratio | Result |
 |---|---|---|---|---|---|
-| C101 (1 µF X5R) | 25 V | SLOT5V | 5.96 V, slot fault [D] | 4.2 | PASS |
-| C102 (1 µF X5R); C103 (47 µF X5R) | 25 V; 10 V | VBUS_F | 5.69 V, hot plug with the S3 change [C] | 4.4; 1.76 | PASS |
-| C104, C105, C401 (1 µF); C112, C142 (10 µF); C113, C119, C143, C149 (100 nF X7R) | 25 V; 25 V; 16 V | 5V_OR | 5.96 V [D] | 4.2; 4.2; 2.7 | PASS |
-| C111, C141 (270 pF C0G, feed-forward) | 50 V | VMOD to feedback | 2.90 V normal; 5.96 V fault bound [C] | 8.4 | PASS |
-| C114, C115, C144, C145 (10 µF); 20 of the 29 × 100 nF: C201–C203, C301–C303, C521–C527, C541–C547 | 25 V; 16 V | VMOD1, VMOD2 | 3.489 V normal; 5.96 V fault bound [C] | 4.2; 2.7 | PASS |
-| C117, C147; C118, C148 (10 nF X7R) | 50 V | supervisor supply; CHIP_PU | 3.489 V normal; 5.96 V fault bound [C] | 8.4 | PASS |
-| C150 (10 µF) | 25 V | VMOD2_EN | 5.96 V [C] | 4.2 | PASS |
-| C402, C403 (1 µF); C404 (100 nF); C405 (10 µF) | 25 V; 16 V; 25 V | HUB_3V3 | 3.333 V normal; 5.96 V fault bound [C] | 4.2; 2.7; 4.2 | PASS |
-| C501 (100 nF) | 16 V | 3V3_SLOT | 5.96 V generic bound [E] | 2.7 | PASS |
-| C601, C602 (47 µF X5R); C603 (100 nF) | 10 V; 16 V | P7_IN | 5.86 V, P7 OVLO maximum [D] | 1.71; 2.7 | PASS |
-| C604 (1 µF) | 25 V | PANEL_5V | 5.86 V [D] | 4.3 | PASS |
-| C605 (1 µF); C606 (100 nF) | 25 V; 16 V | PANEL_3V3 | 3.333 V normal; 5.86 V fault bound [C] | 4.3; 2.7 | PASS |
-| C607 (100 nF) | 16 V | IR_VS (VMOD1 through 100 Ω) | 5.96 V fault bound [C] | 2.7 | PASS |
-| C116, C146 (10 µF) | not fitted | VMOD1, VMOD2 | not applicable | not applicable | n/a |
+| C101 (1 µF X5R) | 25 V | SLOT5V | 5.96 V, slot fault [D] | 4.19 | PASS |
+| C102 (1 µF X5R); C103 (47 µF X5R) | 25 V; 10 V | VBUS_F | 5.69 V, hot plug (rc.1 S3) [C] | 4.39; 1.76 | PASS |
+| C104, C105, C401 (1 µF); C119, C149 (100 nF X7R) | 25 V; 16 V | 5V_OR | 5.96 V [D] | 4.19; 2.68 | PASS |
+| C112, C142 (10 µF); C113, C143 (100 nF), net changed in rc.2 | 25 V; 16 V | 5V_M1, 5V_M2 | 5.96 V [D] | 4.19; 2.68 | PASS |
+| C111, C141 (270 pF C0G, feed-forward) | 50 V | feedback top (behind the 10 Ω) | 2.90 V normal; 5.96 V fault bound [C] | 8.39 | PASS |
+| C114, C115, C144, C145 (10 µF); C201–C203, C301–C303, C521–C527, C541–C547 (100 nF) | 25 V; 16 V | VMOD1, VMOD2 | 3.489 V normal; 5.96 V fault bound [C] | 4.19; 2.68 | PASS |
+| C505, C506 (100 nF), new | 16 V | VMOD2 (U507, U508) | 5.96 V fault bound [C] | 2.68 | PASS |
+| C117, C147; C118, C148 (10 nF X7R) | 50 V | supervisor supply; CHIP_PU | 5.96 V fault bound [C] | 8.39 | PASS |
+| C150 (10 µF) | 25 V | VMOD2_EN | 5.96 V [C] | 4.19 | PASS |
+| C402, C403 (1 µF); C405 (10 µF); C404 (100 nF) | 25 V; 25 V; 16 V | HUB_3V3 | 3.333 V normal; 5.96 V fault bound [C] | 4.19; 4.19; 2.68 | PASS |
+| C501, C502, C503 (100 nF), C502/C503 new | 16 V | 3V3_SLOT | 5.96 V generic bound [E] | 2.68 | PASS |
+| C601, C602 (47 µF X5R); C603 (100 nF) | 10 V; 16 V | P7_IN | 5.86 V, P7 OVLO maximum [D] | 1.71; 2.73 | PASS |
+| C604 (1 µF); C609 (100 nF), new | 25 V; 16 V | PANEL_5V | 5.86 V [D] (P7 port cut-off; card backup cut-off 6.63 V or less) | 4.27; 2.73 | PASS |
+| C610 (10 µF X5R), new | 25 V | AUX_5V | 5.86 V [D] | 4.27 | PASS |
+| C608 (10 nF X7R), new | 50 V | PNL_DVDT (eFuse soft start) | 5.86 V used as a bound [E] | 8.53 | PASS |
+| C605 (1 µF); C606 (100 nF) | 25 V; 16 V | PANEL_3V3 | 3.333 V normal; 5.86 V fault bound [C] | 4.27; 2.73 | PASS |
+| C607 (100 nF) | 16 V | IR_VS (VMOD1 through 100 Ω) | 5.96 V fault bound [C] | 2.68 | PASS |
+| C106 (47 µF pad); C116, C146 (10 µF) | not fitted | VBUS_F; VMOD1, VMOD2 | not applicable | not applicable | n/a |
 
-The three 47 µF, 10 V parts have the lowest ratio: within their rating at the worst transient, and 2.0 × the 5 V working voltage, which meets the parts check rule [D]. They also lose most of their capacitance under DC bias; that affects S3 and S4, not the voltage stress, and is covered by bench T2.7.
+The three 47 µF, 10 V parts have the lowest ratio: within their rating at the worst transient and 2.0 × the 5 V working voltage, which meets the parts check rule [D]. They lose most of their capacitance under DC bias; that affects the damping (S3, S4), not the voltage stress, and is a bench item.
 
 ## Colophon {-}
 
-- **Document**: INC-P4-AR revision 1.7, Preliminary, 2026-12-18.
-- **Source**: `docs_oshwlab/src/INC-P4-AR.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1.
-- **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
+- **Document**: INC-P4-AR revision 2.1, Preliminary, 2026-12-27. Approved 2026-12-27.
+- **Source**: `src/INC-P4-AR.md`, made into this PDF with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC. Calculations by the scripts in the design team's `data/` folder (Annex A).
+- **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.1 - Design Analysis and Verification Report* (INC-P4-AR, revision 1.7). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. The independent design review was a separate AI-assisted reviewer that only read the design files. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published; this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated, from datasheets or targets, as marked.
-- **Disclaimer**: Provided without warranty. The board is a prototype for use inside the Inclusia Hub. EMC and safety conformity are not established.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.2 - Design Analysis and Verification Report* (INC-P4-AR, revision 2.1). EcoFrames non-profit organisation, Greece.
+- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos, who decides every design choice and approves each release before it is published. This revision was approved on 27 Dec 2026. No measurements exist yet; values are calculated, estimated, from datasheets or targets, as marked.
+- **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub. EMC and safety conformity are not established.

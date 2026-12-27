@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="760" height="640" font-family="Noto Sans, Arial, sans-serif" font-size="10">
+  <title>P4 Card v1.0.0-rc.2 block diagram</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="640" fill="#ffffff"/>
+  <text x="12" y="20" font-weight="bold" font-size="11">Slot interface, modules, screen and extra display connections</text>
+  <line x1="12" y1="374" x2="748" y2="374" stroke="#999" stroke-dasharray="1,3"/>
+  <text x="12" y="392" font-weight="bold" font-size="11">Power, reset and USB</text>
+
+  <!-- J501 slot header -->
+  <rect x="12" y="30" width="150" height="334" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#000">
+    <text x="20" y="48" font-weight="bold">J501 slot header</text>
+    <text x="20" y="62">2 × 20, to the Motherboard</text>
+    <text x="20" y="84">5 V: pins 2, 4</text>
+    <text x="20" y="99">slot 3.3 V: pins 1, 17</text>
+    <text x="20" y="114">ID bus: pins 27, 28</text>
+    <text x="20" y="129">UART: in 8, out 10</text>
+    <text x="20" y="144">RESET_N 11, BOOT_N 13</text>
+    <text x="20" y="159">AUX1 37: module select</text>
+    <text x="20" y="174">TDM A: pins 12, 35, 40</text>
+    <text x="20" y="189">TDM B: pins 18, 22, 29</text>
+    <text x="20" y="204">SPI: SCLK 23, MOSI 19,</text>
+    <text x="20" y="217">MISO 21</text>
+    <text x="20" y="232">CE0 24 to M1, CE1 26 to M2</text>
+    <text x="20" y="247">INT_N 16: ready line,</text>
+    <text x="20" y="260">driven by Q502 or Q503</text>
+    <text x="20" y="275">PRES_N 39: grounded</text>
+    <text x="20" y="290">7 more ground pins</text>
+    <text x="20" y="312">No other pin is used</text>
+  </g>
+
+  <!-- slot logic column -->
+  <g stroke="#5b2c83" fill="#efe6f6">
+    <rect x="186" y="30" width="200" height="64" rx="4"/>
+    <rect x="186" y="100" width="200" height="56" rx="4"/>
+    <rect x="186" y="162" width="200" height="56" rx="4"/>
+    <rect x="186" y="224" width="200" height="82" rx="4"/>
+    <rect x="186" y="312" width="200" height="52" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="194" y="45" font-weight="bold">Slot ID bus, slot 3.3 V only</text>
+    <text font-size="9" x="194" y="58">U501 AT24CS02 ID memory 0x50 (JP501)</text>
+    <text font-size="9" x="194" y="71">U504 INA3221 0x43: M1, M2 5 V current,</text>
+    <text font-size="9" x="194" y="84">P7 voltage. U505 TMP112 0x4B</text>
+    <text x="194" y="115" font-weight="bold">Header resistors</text>
+    <text font-size="9" x="194" y="128">TDM, SCLK, MOSI: 100 Ω + 100 kΩ down</text>
+    <text font-size="9" x="194" y="140">UART in, CE0, CE1: 100 Ω + 100 kΩ up</text>
+    <text font-size="9" x="194" y="152">RESET_N, BOOT_N, AUX1: 10 kΩ up</text>
+    <text x="194" y="177" font-weight="bold">M2 input gate, on VMOD2 (Ioff)</text>
+    <text font-size="9" x="194" y="190">U507 SN74LVC244A: TDM A, B, SCLK, MOSI</text>
+    <text font-size="9" x="194" y="202">U508 SN74LVC1G125: CE1</text>
+    <text font-size="9" x="194" y="214">M1 takes the same lines directly</text>
+    <text x="194" y="239" font-weight="bold">Module select and recovery mux</text>
+    <text font-size="9" x="194" y="252">AUX1 high or open: M1; low: M2 (Q501)</text>
+    <text font-size="9" x="194" y="264">per module SN74LVC1G125 × 5, 1G32 × 2:</text>
+    <text font-size="9" x="194" y="276">UART gates, CHIP_PU and GPIO35 pull-</text>
+    <text font-size="9" x="194" y="288">downs, MISO gate opened by the</text>
+    <text font-size="9" x="194" y="300">module's own chip select</text>
+    <text x="194" y="327" font-weight="bold">INT_N ready line</text>
+    <text font-size="9" x="194" y="340">Q502 (gate M1 GPIO33) and Q503</text>
+    <text font-size="9" x="194" y="352">(gate M2 GPIO33), open drain, wired-OR</text>
+  </g>
+
+  <!-- module group -->
+  <rect x="410" y="30" width="338" height="186" rx="4" fill="#f4f8fc" stroke="#1f4e79"/>
+  <text x="418" y="44" font-weight="bold" fill="#1f4e79">Two module sites (modules hand-fitted)</text>
+  <g stroke="#1f4e79" fill="#dbe9f7">
+    <rect x="420" y="50" width="155" height="158" rx="4"/>
+    <rect x="585" y="50" width="155" height="158" rx="4"/>
+  </g>
+  <g fill="#000">
+    <text x="428" y="66" font-weight="bold">U201: module M1</text>
+    <text x="428" y="80">every build; on VMOD1</text>
+    <text x="428" y="93">ESP32-P4-Core-32MB</text>
+    <text x="428" y="108">TDM A and B in (slave)</text>
+    <text x="428" y="121">SPI slave on CE0</text>
+    <text x="428" y="134">UART0 via the recovery mux</text>
+    <text x="428" y="147">USB: hub port 1</text>
+    <text x="428" y="162">Screen lines: DSI, panel I²C,</text>
+    <text x="428" y="175">panel switch, IR</text>
+    <text x="428" y="188">Extra display: UART, SPI,</text>
+    <text x="428" y="201">DC, RST, IO, aux power</text>
+    <text x="593" y="66" font-weight="bold">U301: module M2</text>
+    <text x="593" y="80">encoder and combined builds</text>
+    <text x="593" y="93">same module, on VMOD2</text>
+    <text x="593" y="108">TDM A and B in through</text>
+    <text x="593" y="121">the gate; SPI slave on CE1</text>
+    <text x="593" y="134">UART0 via the recovery mux</text>
+    <text x="593" y="147">USB: hub port 2</text>
+    <text x="593" y="162">GPIO29 to M1 through</text>
+    <text x="593" y="175">R206 1 kΩ (“M2 up”)</text>
+    <text x="593" y="188">GPIO30, 31: 0 Ω links,</text>
+    <text x="593" y="201">not fitted</text>
+  </g>
+  <rect x="436" y="222" width="304" height="76" rx="4" fill="#e6f2e6" stroke="#2e6b2e"/>
+  <g fill="#000">
+    <text x="444" y="237" font-weight="bold">Screen connections (fitted on every card)</text>
+    <text font-size="9" x="444" y="250">J603 22-pin 0.5 mm FPC: 2-lane DSI, touch I²C, panel 3.3 V (U602)</text>
+    <text font-size="9" x="444" y="262">J601 P7 in → U601 TPS259470A eFuse (1.31–1.69 A, over-voltage</text>
+    <text font-size="9" x="444" y="274">cut-off 6.07–6.63 V, soft start) → J602 panel 5 V out</text>
+    <text font-size="9" x="444" y="286">J604 IR receiver lead; U603 ESD. P7 never joins the slot 5 V</text>
+  </g>
+  <rect x="436" y="304" width="304" height="60" rx="4" fill="#fff6d6" stroke="#8a6d00"/>
+  <g fill="#000">
+    <text x="444" y="319" font-weight="bold">J605 extra display, 10-pin 1.25 mm, latching</text>
+    <text font-size="9" x="444" y="332">M1 UART + SPI + DC, RST, IO; 33 Ω / 1 kΩ; U604, U605 ESD</text>
+    <text font-size="9" x="444" y="344">pin 1: 5 V from the panel 5 V through U606 TPS2553</text>
+    <text font-size="9" x="444" y="356">(at most 0.23 A; limit 0.23–0.30 A; off until M1 enables it)</text>
+  </g>
+
+  <!-- slot to logic to modules arrows -->
+  <g stroke="#1a1a1a" fill="none">
+    <line x1="162" y1="62" x2="184" y2="62" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <line x1="162" y1="128" x2="184" y2="128" marker-end="url(#ah)"/>
+    <line x1="162" y1="252" x2="184" y2="252" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <line x1="184" y1="338" x2="162" y2="338" marker-end="url(#ah)"/>
+    <line x1="386" y1="128" x2="418" y2="128" marker-end="url(#ah)"/>
+    <polyline points="386,250 402,250 402,200 418,200" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <polyline points="426,208 426,334 434,334" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <line x1="426" y1="260" x2="434" y2="260" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- power row -->
+  <rect x="12" y="404" width="150" height="44" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#000">
+    <text x="20" y="421" font-weight="bold">Slot 5 V</text>
+    <text x="20" y="435">J501 pins 2, 4</text>
+  </g>
+  <rect x="12" y="462" width="150" height="62" rx="4" fill="#fdf0d5" stroke="#8a5a00"/>
+  <g fill="#000">
+    <text x="20" y="479" font-weight="bold">J401 USB-C</text>
+    <text x="20" y="493">bench use, lid off</text>
+    <text x="20" y="506">U401 ESD; sink (Rd 5.1 kΩ)</text>
+  </g>
+  <rect x="186" y="404" width="200" height="88" rx="4" fill="#fbe3e3" stroke="#9b1c1c"/>
+  <g fill="#000">
+    <text x="194" y="421" font-weight="bold">U101 TPS2116 priority mux</text>
+    <text x="194" y="435">→ card 5 V (5V_OR)</text>
+    <text x="194" y="448">slot 5 V first; USB-C VBUS only</text>
+    <text x="194" y="461">when the slot 5 V is absent or low</text>
+    <text x="194" y="474">2 × 0.1 Ω + 47 µF damp the</text>
+    <text x="194" y="487">USB-C plug-in ring</text>
+  </g>
+  <rect x="420" y="404" width="155" height="76" rx="4" fill="#fbe3e3" stroke="#9b1c1c"/>
+  <rect x="585" y="404" width="155" height="76" rx="4" fill="#fbe3e3" stroke="#9b1c1c"/>
+  <g fill="#000">
+    <text x="428" y="421" font-weight="bold">U111 TPS62825 → VMOD1</text>
+    <text x="428" y="435">3.334–3.489 V</text>
+    <text x="428" y="448">starts with the card 5 V</text>
+    <text x="428" y="461">input through R561 50 mΩ</text>
+    <text x="428" y="474">(INA3221 channel 1)</text>
+    <text x="593" y="421" font-weight="bold">U141 TPS62825 → VMOD2</text>
+    <text x="593" y="435">same rail design</text>
+    <text x="593" y="448">enable delayed (R143, C150)</text>
+    <text x="593" y="461">input through R562 50 mΩ</text>
+    <text x="593" y="474">(INA3221 channel 2)</text>
+  </g>
+  <rect x="420" y="490" width="320" height="48" rx="4" fill="#efe6f6" stroke="#5b2c83"/>
+  <g fill="#000">
+    <text x="428" y="507" font-weight="bold">Reset, per module</text>
+    <text x="428" y="521">TPS3839G33 drives CHIP_PU through 47 kΩ; TPS3700 watches</text>
+    <text x="428" y="534">the card 5 V (falling 3.85–4.20 V) and forces a full reset</text>
+  </g>
+  <rect x="186" y="504" width="200" height="74" rx="4" fill="#dbe9f7" stroke="#1f4e79"/>
+  <g fill="#000">
+    <text x="194" y="521" font-weight="bold">Service hub</text>
+    <text x="194" y="535">U403 TLV75733P → hub 3.3 V</text>
+    <text x="194" y="548">U402 CH334F, Y401 12 MHz</text>
+    <text x="194" y="561">port 1 → M1, port 2 → M2</text>
+    <text x="194" y="574">(USB-Serial-JTAG)</text>
+  </g>
+  <g stroke="#1a1a1a" fill="none">
+    <line x1="162" y1="426" x2="184" y2="426" marker-end="url(#ah)"/>
+    <line x1="162" y1="478" x2="184" y2="478" marker-end="url(#ah)"/>
+    <line x1="162" y1="514" x2="184" y2="538" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <line x1="386" y1="428" x2="418" y2="428" marker-end="url(#ah)"/>
+    <polyline points="400,428 400,398 662,398 662,402" marker-end="url(#ah)"/>
+  </g>
+  <text x="148" y="550" font-size="9">data</text>
+  <text x="12" y="604" font-size="9">The ID bus parts run from the slot 3.3 V; the panel and extra-display feeds from P7; all else from the card 5 V, VMOD1 or VMOD2. LEDs: D101 power, D201, D301 modules.</text>
+  <text x="12" y="618" font-size="9">Encoder build (S4): both modules. Screen build (S3): M1 only, plus the screen leads. Combined build (S4): M1 runs the screen, M2 encodes up to 16 streams (designed for this).</text>
+  <text x="12" y="632" font-size="9">Same bare board and same factory-fitted parts for every build.</text>
+</svg>

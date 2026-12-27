@@ -14,7 +14,7 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 
 > ## WARNING: project under development. Release candidates
 > This project is **under development**. Files, documents and numbers can still change.
-> All six boards are **release candidates** (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2); the Motherboard is a release candidate
+> All six boards are **release candidates** (v1.0.0-rc.1; the HALL Board and the P4 Card v1.0.0-rc.2); the Motherboard is a release candidate
 > v1.0.0-rc.3; its schematic and manufacturing files are in [`motherboard/`](motherboard/). **None is CE-marked or
 > certified.** The numbers given for the custom boards are calculated or come from datasheets and design files; there are no measured values of them yet. The Hub runs on 12–24 V DC from an external, certified power adapter (24 V recommended); no board takes mains voltage. Never connect mains voltage to any board or relay.
 > We make no claim of Bluetooth or Auracast certification. You use these files at your own risk (see the licence).
@@ -24,7 +24,7 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 - **What it is:** one open-source box in the projection booth. The film plays once; every person chooses their own audio or subtitle version on their own smartphone, Auracast™-ready earbuds or hearing aids, at their own volume and in sync with the picture.
 - **Who it serves:** blind and low-vision, Deaf and hard-of-hearing, Deafblind, neurodivergent, multilingual and older audience members, all in the same screening.
 - **Measured on the prototype:** 4 sound versions at once from one ESP32-S31 radio, in 2 Bluetooth® LE Audio broadcasts; audio within about 20 ms of the hall sound (bench test).
-- **Designed for Spark 2026:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, release candidates (the HALL Board at v1.0.0-rc.2, the Motherboard at v1.0.0-rc.3, the others at v1.0.0-rc.1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
+- **Designed for Spark 2026:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, release candidates (the HALL Board and the P4 Card at v1.0.0-rc.2, the Motherboard at v1.0.0-rc.3, the others at v1.0.0-rc.1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
 - **Open source:** hardware under CERN-OHL-S-2.0. Each board folder in this repository holds the schematic PDF and the order files; all but the Motherboard folder also hold the product brief and the 3D model.
 - **Follow the project:** [YouTube @inclusiahub](https://www.youtube.com/@inclusiahub)
 
@@ -212,31 +212,34 @@ The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to
 
 *S31 Card v1.0.0-rc.1 with Espressif ESP32-S31-WROOM-3U modules, a computer image made from its order files, not a photograph.*
 
-### P4 Card v1.0.0-rc.1
+### P4 Card v1.0.0-rc.2
 
 **Key Specifications**
 
-- Encoder variant (two ESP32-P4): up to 16 Opus streams (48 kHz) plus subtitle timing for smartphones
-- Screen variant: drives the 8" front touch screen
+- Encoder build (two ESP32-P4 modules, slot S4): compresses up to 16 audio streams to Opus for listening on smartphones
+- Screen build (one module, slot S3): drives the 8-inch DSI touch screen and reads the infrared receiver
+- Combined build (slot S4): the screen on module 1 and up to 16 streams on module 2 (designed for this; offered only after the bench heat runs)
 
-The P4 Card is one plug-in card design with two jobs in the Inclusia Hub. As the encoder, it prepares the film's sound, every language and audio description track, for the audience's smartphones. As the screen variant, it runs the Hub's 8-inch touch screen and reads the infrared remote receiver.
+The P4 Card is one plug-in card design with three uses in the Inclusia Hub. As the encoder, it prepares the film's sound, every language and audio description track, for the audience's smartphones. As the screen build, it runs the Hub's 8-inch touch screen and reads the infrared remote receiver. The combined build does both on one card.
 
-- Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, **ENIG**, **controlled impedance** (DSI and USB pairs), **via-in-pad (POFV)**, 188 parts fitted by **JLCPCB PCBA** plus 1 or 2 hand-fitted modules; plugs into a Hub slot
-- One bare board and one parts list for both variants; the modules the builder adds decide the variant
-- Encoder variant (slot S4): 2 Waveshare ESP32-P4-Core-32MB modules; passes the Opus streams to the Hub's main processor over SPI (about 2.05 Mbit/s, calculated)
-- Screen variant (slot S3): 1 module, a 2-lane MIPI DSI flat cable to the screen, touch over I²C, an infrared receiver lead and a switched 5 V feed for the panel
-- Audio from the Hub over two TDM buses; 8 channels × 16 bit, 6.144 MHz bit clock
-- Power from the slot's 5 V: encoder about 0.53 A busy and 0.7 A peak; screen variant about 0.3–0.4 A plus the panel's own feed (estimated)
-- An ID memory tells the Hub which variant sits in the slot and how much power it needs
+- Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, **ENIG**, **controlled impedance** (DSI and USB pairs), **via-in-pad (POFV)**, 228 parts fitted by **JLCPCB PCBA**, all on the top side (59 BOM lines, 27 JLCPCB Extended part codes); plugs into a Hub slot
+- One bare board and one parts list for all three builds. One or two Waveshare ESP32-P4-Core-32MB modules (U201, U301; ESP32-P4 chip revision v3.1 or later) are fitted by hand, with solder paste on every pad of the bare gold lands
+- New in rc.2: extra display connector J605; card monitors on the slot ID bus (current per module, panel feed voltage, temperature); panel eFuse with a backup over-voltage cut-off; slot 5 V priority over the bench USB-C; a gate that keeps the slot lines away from an unpowered module 2; a ready line (INT_N) from both modules. What changed since v1.0.0-rc.1 is in the [changelog](p4-card/CHANGELOG.md)
+- Power from the slot's 5 V: encoder build about 0.53 A busy and 0.7 A peak (estimated); lasting current at most 0.56 A by a firmware heat rule, with the card pressed by its spring strip and the faster fan (calculated). Combined build: peak about 0.7 to 0.75 A or more (estimated) against the slot's 0.85 to 1.17 A current limit; card heat about 3.5 to 3.8 W (estimated)
+- Panel feed from the P7 lead (J601): at most 0.8 A in total in normal use, a firmware budget rule; eFuse limit 1.31 to 1.69 A (calculated)
+- Fit or remove the card only with the box off and the power plug out. Bench supply on J601: 5.0 V with a 5.5 V limit; the card's own cut-off (6.07 to 6.63 V, calculated) is only a backup above the panel regulator's 6.0 V rating
+- J605 pin 1 carries 5 V: connect only a display that takes 5 V and 3.3 V signals, at most 0.23 A (calculated)
+- No PC on the bench USB-C port J401 while the card is in a powered Hub until bench step T12.3 has passed. Check + and − of the P7 lead and the screen lead with a meter
+- Pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3; fits every card slot S1 to S7. On these Motherboards the P7 port also feeds the HALL Board and the front board: a screen overload (about 2.09 A against the port's 1.91 A minimum, calculated and estimated) can switch the port off
 - No radio on this card
 
-**Documents:** [product brief](p4-card/docs/INC-P4-PB_r1.7_EN.pdf), [datasheet](p4-card/docs/INC-P4-DS_r1.7_EN.pdf), [design report](p4-card/docs/INC-P4-AR_r1.7_EN.pdf), [test plan](p4-card/docs/INC-P4-TP_r1.7_EN.pdf), [build guide](p4-card/docs/INC-P4-BG_r1.7_EN.pdf), [schematic](p4-card/schematic/Inclusia_P4_Card_v1.0.0-rc.1_SCH.pdf) and [3D model](p4-card/3d/) (STEP in a zip). Order files (Gerber, BOM, placement) are in [`p4-card/manufacturing/`](p4-card/manufacturing/).
+**Documents:** [product brief](p4-card/docs/INC-P4-PB_r2.1_EN.pdf), [datasheet](p4-card/docs/INC-P4-DS_r2.1_EN.pdf), [design report](p4-card/docs/INC-P4-AR_r2.1_EN.pdf), [test plan](p4-card/docs/INC-P4-TP_r2.1_EN.pdf), [build guide](p4-card/docs/INC-P4-BG_r2.1_EN.pdf), [schematic](p4-card/schematic/Inclusia_P4_Card_v1.0.0-rc.2_SCH.pdf) and [3D model](p4-card/3d/) (STEP in a zip, without the two modules). Order files (Gerber, BOM, placement) are in [`p4-card/manufacturing/`](p4-card/manufacturing/).
 
-**Clickable parts list:** [Inclusia_P4_Card_v1.0.0-rc.1_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/v1.0.0-rc.1/Inclusia_P4_Card_v1.0.0-rc.1_iBOM.html.zip) (21.3 MB, attached to release v1.0.0-rc.1): unzip it and open the page in a desktop browser to find each part on the board.
+**Version v1.0.0-rc.1:** its files stay in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1), with its clickable parts list [Inclusia_P4_Card_v1.0.0-rc.1_iBOM.html.zip](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/download/v1.0.0-rc.1/Inclusia_P4_Card_v1.0.0-rc.1_iBOM.html.zip) (21.3 MB), which shows the v1.0.0-rc.1 board only: unzip it and open the page in a desktop browser.
 
-![Four labelled views of the P4 Card, a green circuit board 65 by 100 millimetres, in a row on white, each with a title and a short caption. 1. Angled view of the whole card. The label "Two ESP32-P4 modules, hand-fitted: to encode up to 16 audio streams for smartphones" points to two square silver modules on blue carrier boards; "Slot connector to the Hub motherboard" points to the double row of 40 gold pins (2 × 20) along the front edge. 2. Close-up of the far corner: a black flat-cable connector labelled "Screen connector, 8-inch touch screen", a USB-C socket labelled "USB-C service port: program and test both modules", and two white 2-pin connectors. 3. Top view, straight down: the two modules one above the other, the 40-pin connector at the bottom edge, the USB-C socket, flat-cable connector and small white connectors at the top, and four push buttons. 4. Close-up of the two modules: silver shields on blue carrier boards with rows of small gold pads along their edges.](images/p4-card.jpg)
+![The P4 Card v1.0.0-rc.2, a green circuit board 65 by 100 millimetres, seen at an angle on white. Two ESP32-P4 modules with square silver covers, on blue carrier boards, sit in the middle. Along one edge runs the double row of gold pins that plugs into a Hub slot. Near the far edges are a USB-C socket, a flat-cable socket for the screen, white plug connectors and four small push buttons; many small parts fill the rest of the board.](images/p4-card.jpg)
 
-*P4 Card v1.0.0-rc.1, encoder variant, a computer image made from its order files, not a photograph.*
+*P4 Card v1.0.0-rc.2, encoder build, a computer image made from its design files, not a photograph.*
 
 ### Audio IN Card v1.0.0-rc.1
 
@@ -368,11 +371,14 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 
 ### How to Order
 
-> **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board v1.0.0-rc.2, the Motherboard v1.0.0-rc.3),
+> **Before you order:** every board and the case are release candidates (v1.0.0-rc.1; the HALL Board and the P4 Card v1.0.0-rc.2, the Motherboard v1.0.0-rc.3),
 > under development. For the Motherboard, first read
 > [what to know before you order or fit parts](motherboard/README.md#before-you-order-or-fit-parts). The HALL Board v1.0.0-rc.2
 > pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit); the v1.0.0-rc.1 HALL files stay in
-> [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/hall-board). You order at your own risk (see the [licence](LICENSE)).
+> [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/hall-board). The P4 Card v1.0.0-rc.2 pairs with Motherboard
+> v1.0.0-rc.2 and v1.0.0-rc.3; its two modules are fitted by hand, with solder paste on every pad (see its
+> [build guide](p4-card/docs/INC-P4-BG_r2.1_EN.pdf)); the v1.0.0-rc.1 P4 files stay in
+> [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/p4-card). You order at your own risk (see the [licence](LICENSE)).
 
 **Boards, at JLCPCB (PCB and assembly):**
 
@@ -386,7 +392,7 @@ The layers, finish and parts of each board are under [Design Details](#design-de
 | Power Board | [Gerber](power-board/manufacturing/Inclusia_Power_Board_v1.0.0-rc.1_GERBER.zip) | [BOM](power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](power-board/manufacturing/jlcpcb/Inclusia_Power_Board_v1.0.0-rc.1_JLCPCB-CPL.csv) |
 | HALL Board v1.0.0-rc.2 | [Gerber](hall-board/manufacturing/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_GERBER.zip) | [BOM](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_JLCPCB-BOM.csv) | [CPL](hall-board/manufacturing/jlcpcb/Inclusia_HALL_Board_v1.0.0-rc.2_20261224_JLCPCB-CPL.csv) |
 | S31 Card | [Gerber](s31-card/manufacturing/Inclusia_S31_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](s31-card/manufacturing/jlcpcb/Inclusia_S31_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
-| P4 Card | [Gerber](p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
+| P4 Card v1.0.0-rc.2 | [Gerber](p4-card/manufacturing/Inclusia_P4_Card_v1.0.0-rc.2_GERBER.zip) | [BOM](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.2_JLCPCB-BOM.csv) | [CPL](p4-card/manufacturing/jlcpcb/Inclusia_P4_Card_v1.0.0-rc.2_JLCPCB-CPL.csv) |
 | Audio IN Card | [Gerber](audio-in-card/manufacturing/Inclusia_Audio_IN_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](audio-in-card/manufacturing/jlcpcb/Inclusia_Audio_IN_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
 | Audio OUT Card | [Gerber](audio-out-card/manufacturing/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_GERBER.zip) | [BOM](audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-BOM.csv) | [CPL](audio-out-card/manufacturing/jlcpcb/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_JLCPCB-CPL.csv) |
 | Motherboard v1.0.0-rc.3 | [Gerber](motherboard/manufacturing/Inclusia_Motherboard_v1.0.0-rc.3_GERBER.zip) | [BOM](motherboard/manufacturing/jlcpcb/Inclusia_Motherboard_v1.0.0-rc.3_JLCPCB-BOM.csv) | [CPL](motherboard/manufacturing/jlcpcb/Inclusia_Motherboard_v1.0.0-rc.3_JLCPCB-CPL.csv) |
@@ -428,7 +434,7 @@ Every board folder except `motherboard/` holds the order files (Gerber, BOM, pla
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md): what changed in this repository, and in which release.
 - **Test report:** [INC-HUB-TR-001](docs/INC-HUB-TR-001_r1.0_EN.pdf) (PDF, 7.2 MB, 192 pages): every test, simulation and measurement record with its method and result; section 3.5 (page 12) explains how the results are checked.
 - **Motherboard:** [`motherboard/`](motherboard/): the schematic (PDF), the order files (Gerber, BOM, placement) and what to know before you order. Release candidate v1.0.0-rc.3. The documents and the 3D model of the earlier version are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard).
-- **Clickable parts lists:** one per board, attached to [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1) (for the HALL Board v1.0.0-rc.2, to [release hall-board-v1.0.0-rc.2](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/hall-board-v1.0.0-rc.2)) and linked under each board above. Each zip holds one HTML page made by EasyEDA's soldering-assistant viewer. Open it in a browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop browser.
+- **Clickable parts lists:** one per board, attached to [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1) (for the HALL Board v1.0.0-rc.2, to [release hall-board-v1.0.0-rc.2](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/hall-board-v1.0.0-rc.2); the one for the P4 Card shows v1.0.0-rc.1) and linked under each board above. Each zip holds one HTML page made by EasyEDA's soldering-assistant viewer. Open it in a browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop browser.
 
 **Schematics, PCB layouts and parts lists** of the competition entry are also in the EasyEDA Spark project on OSHWLab. The editable EasyEDA project follows in a later update.
 
