@@ -35,6 +35,9 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
   Board v1.0.0-rc.2 and v1.0.0-rc.1. Details in the [case changelog](enclosure/CHANGELOG.md).
 
 ### Changed
+- README and P4 Card README: the Hub has two screen options, 7-inch and 8-inch; the screen build is designed
+  to drive the 8-inch touch screen; the firmware has settings for two 7-inch panels today, and the 8-inch panel needs its
+  own setting. The website's firmware page shows the hub's screen.
 - The texts that say what the project is made for name EasyEDA Spark 2027 instead of 2026; revision tables keep
   their history.
 - Case set v1.0.0-rc.3 (8-inch screen) in `enclosure/`: the front panel CASE-FP-8IN v1.0.0-rc.5 is changed so that a

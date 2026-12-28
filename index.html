@@ -8,7 +8,7 @@
 <!-- Built by tools/make_site.py from the README files: edit those, not this page. -->
 <title>Inclusia Hub: one screening for everyone, open hardware and firmware</title>
 <meta name="description" content="An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences.">
-<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=26b8ee86ef2f523eb81c835e029e78ecd5ecdf853ca75646689efea41fbc4158">
+<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=0fd5d8153ef1488142f0cd887624caebf94b91f1902ff08806c54f9fcae698d0">
 <link rel="canonical" href="https://inclusia.ecoframes.gr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inclusia Hub">
@@ -179,7 +179,7 @@ We make no claim of Bluetooth or Auracast certification. You use these files at 
 <li>
 <strong>Show Player Windows software (laptop; <a href="https://github.com/ecoframes-inclusia/ecoframes-show-player">ecoframes-show-player</a>, alpha 0.57.8):</strong> our open-source professional screening solution: playlists with timed starts and end actions; pre-show checks of every film and track (e.g. a programme that promises audio description but a file without it); crash-safe resume; 16-channel, 24-bit USB audio to the hub; picture-to-sound sync with projector-lag compensation; captions and spoken subtitles to smartphones; programme import; conversion of unencrypted DCPs before the show day; and lighting control via OSC, sACN, Art-Net, USB-DMX (ENTTEC DMX USB Pro), Shelly, Home Assistant or a Hue bridge.</li>
 <li>
-<strong>Hub Screen &amp; Web UI:</strong> live 16-channel level meters, stream health, QR codes, and booth control on the 8" screen or remotely from any browser.</li>
+<strong>Hub Screen &amp; Web UI:</strong> live 16-channel level meters, stream health, QR codes, and booth control on the hub's touch screen or remotely from any browser. The Hub has two screen options, 7-inch and 8-inch. The firmware has settings for two 7-inch panels today; the 8-inch panel needs its own setting.</li>
 <li>
 <strong>EcoFrames Listen Android app (smartphones; <a href="https://github.com/ecoframes-inclusia/ecoframes-listen">ecoframes-listen</a>, alpha 1.0.0):</strong> our open-source listener app; joins the venue's 5 GHz Wi-Fi via QR code; works with wired headphones (lowest delay), and screen readers (TalkBack), which can also drive a braille display; keeps audio playing with the screen locked; and provides fine sync adjustment, a dark "Cinema" theme and a high-contrast theme (text at least 7:1).</li>
 </ul>
@@ -283,7 +283,7 @@ We make no claim of Bluetooth or Auracast certification. You use these files at 
 <p><strong>Key Specifications</strong></p>
 <ul>
 <li>Encoder build (two ESP32-P4 modules, slot S4): compresses up to 16 audio streams to Opus for listening on smartphones</li>
-<li>Screen build (one module, slot S3): drives the 8-inch DSI touch screen and reads the infrared receiver</li>
+<li>Screen build (one module, slot S3): designed to drive the 8-inch DSI touch screen and to read the infrared receiver</li>
 <li>Combined build (slot S4): the screen on module 1 and up to 16 streams on module 2 (designed for this; offered only after the bench heat runs)</li>
 </ul>
 <p>The P4 Card is one plug-in card design with three uses in the Inclusia Hub. As the encoder, it prepares the film's sound, every language and audio description track, for the audience's smartphones. As the screen build, it runs the Hub's 8-inch touch screen and reads the infrared remote receiver. The combined build does both on one card.</p>

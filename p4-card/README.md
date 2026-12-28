@@ -6,8 +6,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 The P4 Card is one board design with three uses in the Inclusia Hub. With two Waveshare ESP32-P4-Core-32MB modules (fitted
 by hand) it is the **encoder build** (slot S4): it compresses up to 16 of the Hub's audio streams to Opus for listening on
-smartphones. With one module and the screen leads it is the **screen build** (slot S3): it drives the Hub's 8-inch DSI touch
-screen. The **combined build** (slot S4) does both on one card: Module 1 runs the screen and Module 2 encodes up to 16 streams
+smartphones. With one module and the screen leads it is the **screen build** (slot S3): it is designed to drive the Hub's 8-inch
+DSI touch screen. The **combined build** (slot S4) does both on one card: Module 1 runs the screen and Module 2 encodes up to 16 streams
 (designed for this; offered only after the bench heat runs). All builds use the same bare board and the same parts
 fitted at assembly. The silkscreen “INCLUSIA HUB / P4 CARD v1.0.0-rc.2” marks P4 Card v1.0.0-rc.2.
 

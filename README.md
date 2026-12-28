@@ -99,7 +99,7 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 ![Software: the Show Player Windows software on a laptop (Inclusia on air with live USB levels, holding slide and sound check), the hub's 8-inch screen with live levels for 16 channels, and the EcoFrames Listen Android app on three smartphones (start, choosing the film sound, captions)](images/software.jpg)
 
 - **Show Player Windows software (laptop; [ecoframes-show-player](https://github.com/ecoframes-inclusia/ecoframes-show-player), alpha 0.57.8):** our open-source professional screening solution: playlists with timed starts and end actions; pre-show checks of every film and track (e.g. a programme that promises audio description but a file without it); crash-safe resume; 16-channel, 24-bit USB audio to the hub; picture-to-sound sync with projector-lag compensation; captions and spoken subtitles to smartphones; programme import; conversion of unencrypted DCPs before the show day; and lighting control via OSC, sACN, Art-Net, USB-DMX (ENTTEC DMX USB Pro), Shelly, Home Assistant or a Hue bridge.
-- **Hub Screen & Web UI:** live 16-channel level meters, stream health, QR codes, and booth control on the 8" screen or remotely from any browser.
+- **Hub Screen & Web UI:** live 16-channel level meters, stream health, QR codes, and booth control on the hub's touch screen or remotely from any browser. The Hub has two screen options, 7-inch and 8-inch. The firmware has settings for two 7-inch panels today; the 8-inch panel needs its own setting.
 - **EcoFrames Listen Android app (smartphones; [ecoframes-listen](https://github.com/ecoframes-inclusia/ecoframes-listen), alpha 1.0.0):** our open-source listener app; joins the venue's 5 GHz Wi-Fi via QR code; works with wired headphones (lowest delay), and screen readers (TalkBack), which can also drive a braille display; keeps audio playing with the screen locked; and provides fine sync adjustment, a dark "Cinema" theme and a high-contrast theme (text at least 7:1).
 
 ---
@@ -217,7 +217,7 @@ The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to
 **Key Specifications**
 
 - Encoder build (two ESP32-P4 modules, slot S4): compresses up to 16 audio streams to Opus for listening on smartphones
-- Screen build (one module, slot S3): drives the 8-inch DSI touch screen and reads the infrared receiver
+- Screen build (one module, slot S3): designed to drive the 8-inch DSI touch screen and to read the infrared receiver
 - Combined build (slot S4): the screen on module 1 and up to 16 streams on module 2 (designed for this; offered only after the bench heat runs)
 
 The P4 Card is one plug-in card design with three uses in the Inclusia Hub. As the encoder, it prepares the film's sound, every language and audio description track, for the audience's smartphones. As the screen build, it runs the Hub's 8-inch touch screen and reads the infrared remote receiver. The combined build does both on one card.
