@@ -351,7 +351,7 @@ remain the property of their owners; our licence does not cover them. About 90â€
 browser.</p>
 {"".join(secs)}
 <h2 id="the-case">The case</h2>
-<section class="board" aria-labelledby="enclosure"><h3 id="enclosure">Case set <span class="rc">v1.0.0-rc.2</span></h3>
+<section class="board" aria-labelledby="enclosure"><h3 id="enclosure">Case set <span class="rc">v1.0.0-rc.3</span></h3>
 <p>The case for the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3, with the 8-inch touch screen: 18 parts, most of them CNC-machined aluminium, some 3D-printed nylon, each with its own version, STEP file, drawing and description. There are two back panels, one for each HALL Board version. Every fit and heat statement comes from the 3D model or from calculation; there are no measured values yet.</p>
 <ul class="docs"><li><a href="{HW}/blob/main/enclosure/README.md">Overview and list of parts</a></li><li><a href="{HW}/blob/main/enclosure/PURCHASED_PARTS.md">Parts to buy</a></li><li><a href="{HW}/blob/main/enclosure/ASSEMBLY_NOTES.md">Assembly notes</a></li><li><a href="{HW}/blob/main/enclosure/SAFETY_AND_MOUNTING.md">Safety and mounting</a></li><li><a href="{HW}/tree/main/enclosure/parts">The parts (STEP, STL, drawings)</a></li></ul>
 <p>The earlier case (Rev O) for the Motherboard v1.0.0-rc.1, with its assembly guide, stays in <a href="{HW}/tree/v1.0.0-rc.1/enclosure">release v1.0.0-rc.1</a>.</p>
