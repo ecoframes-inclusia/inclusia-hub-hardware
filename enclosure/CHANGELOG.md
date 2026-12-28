@@ -3,6 +3,15 @@
 
 # Changelog
 
+## Set v1.0.0-rc.3 (release candidate)
+
+Only the front panel and one bonding lead differ from set v1.0.0-rc.2. All other parts are the same files.
+
+- Front panel CASE-FP-8IN v1.0.0-rc.5: changed so that a milling tool can reach every cut, and drawn with real dimensions.
+- The bonding thread of the front panel (point 9) moved from the lower inside edge to above the screen.
+- The bonding lead between points 8 and 9 is now 180 long (was 80), in a sleeve (length estimated).
+- Lead lengths: check the new lead 8 to 9 when you assemble a set.
+
 ## Set v1.0.0-rc.2 (release candidate)
 
 The case for the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 with the 8-inch screen.

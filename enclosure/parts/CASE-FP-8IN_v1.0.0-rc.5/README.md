@@ -1,9 +1,9 @@
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors -->
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
-# CASE-FP-8IN v1.0.0-rc.3: Front panel for the 8-inch screen
+# CASE-FP-8IN v1.0.0-rc.5: Front panel for the 8-inch screen
 
-**Status: release candidate v1.0.0-rc.3.**
+**Status: release candidate v1.0.0-rc.5.**
 
 The front of the case. It holds the touch screen and the infrared receiver.
 
@@ -13,7 +13,7 @@ The front of the case. It holds the touch screen and the infrared receiver.
 | Material | Aluminium 6061-T6, CNC machined, bead blasted, black matte anodised |
 | Boards | Motherboard v1.0.0-rc.2 or v1.0.0-rc.3; HALL Board v1.0.0-rc.1 or v1.0.0-rc.2 |
 | Goes with | CASE-SWL-JACK, CASE-SWR, CASE-TP-BTNR, CASE-BT-P200, the four screen clamps |
-| Files | `CASE-FP-8IN_v1.0.0-rc.3.step`, `CASE-FP-8IN_v1.0.0-rc.3.pdf`, `CASE-FP-8IN_v1.0.0-rc.3_engraving.dxf`, `CASE-FP-8IN_v1.0.0-rc.3_engraving.svg` |
+| Files | `CASE-FP-8IN_v1.0.0-rc.5.step`, `CASE-FP-8IN_v1.0.0-rc.5.pdf`, `CASE-FP-8IN_v1.0.0-rc.5_engraving.dxf`, `CASE-FP-8IN_v1.0.0-rc.5_engraving.svg`, `CASE-FP-8IN_v1.0.0-rc.5_marking_position.dxf` |
 
 ## Safety and limits
 
@@ -34,7 +34,7 @@ ISO 2768 medium.
   are measured in the plane of that face.
 - The front face is cosmetic: no clamp marks, tool marks or rack marks. Front edge chamfer 0.8 x 45 degrees.
 - Screen window: 174.8 x 110.2, corner radius 1.5, chamfer 1.2 x 45 degrees at the front.
-- Glass pocket, from the back: 194.4 x 119.4 +0.1/0, with round reliefs at the 4 corners. It leaves a lip of 2.5 at the front.
+- Glass pocket, from the back: 194.4 x 119.4 +0.1/0, with a round relief at each of the 2 upper corners (the 2 lower corners: see below). It leaves a lip of 2.5 at the front.
   The screen glass lies on this lip.
 - IR window (new in rc.3): a round hole of diameter 5.0 +0.1/0 through the front skin, chamfer 0.8 at the front face.
   It sits on the centre line (X115), 6.7 below the top edge, measured in the plane of the face.
@@ -49,11 +49,14 @@ ISO 2768 medium.
   - Pins: 10 x diameter 5 -0.02/-0.05, 3 high, position ±0.05, at X7 and X223, Z44, 60, 76, 92 and 108.
 - Threads, blind, from the back face: 4 x M4x0.7, thread depth 7, drill 3.3 x 12, at X9.5 and X220.5, Z28 and Z116
   (measured from the top of the key). They hold the 4 tie rods. **Cut after anodising.**
-- One more thread for the electrical connection: M3x0.5 blind, upright, in the lower inside edge at X47, 7 in front of
-  the back face. Spot face diameter 8.5 at Z4.9, drill 2.5 x 3.9 (1.0 of metal left under it, no break-through), thread
-  depth 3. **Cut after anodising.**
-- Laser marking after anodising, below the screen: "EcoFrames Inclusia Hub", filled letters, in the box X86.08-144.12,
-  Z3.67-7.76. Result: bright aluminium letters on the black face.
+- One more thread for the electrical connection: M3x0.5 blind in the floor of the back cavity, above the screen, at X47,
+  6.4 below the top edge (in the plane of the face), square to the sloped face. Drill 2.5 x 7.5, thread depth 6. A round
+  room of diameter 8.5 round it, from the floor to the back, for the ring of the lead. **Cut after anodising.**
+- The two lower inside corners of the back cavity have radius 3 and run down to the lip. They also free the lower corners
+  of the screen glass (the glass has corners of radius 2).
+- Laser marking after anodising, below the screen: "EcoFrames Inclusia Hub", filled letters. In the plane of the sloped
+  face: from 86.08 to 144.12 from the left edge, and from 4.85 to 8.93 from the bottom edge of that face. Result: bright
+  aluminium letters on the black face. The marking position file shows it: engrave only its layer ENGRAVE.
 
 ### Fitting the screen and the receiver
 

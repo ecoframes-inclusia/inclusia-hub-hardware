@@ -130,7 +130,8 @@ The socket and its two screw posts come with the HALL Board.
 
 | Item | Quantity | Maker and part number | Use | Status |
 |---|---|---|---|---|
-| Flat braid 6 mm wide or more, in a sleeve, M3 rings (8.0 wide or less), 80 mm | 3 + 1 spare | any | points 1-3, 2-4, 8-9 | chosen |
+| Flat braid 6 mm wide or more, in a sleeve, M3 rings (8.0 wide or less), 80 mm | 2 + 1 spare | any | points 1-3, 2-4 | chosen |
+| Flat braid 6 mm wide or more, in a sleeve, M3 rings (8.0 wide or less), 180 mm | 1 + 1 spare | any | points 8-9 (front panel, above the screen) | length estimated |
 | Wire 1.5 mm², M3 rings (8.0 wide or less), 80 mm | 2 + 1 spare | any | points 1-5, 2-6 | chosen |
 | Wire 1.5 mm², M3 rings (8.0 wide or less), 250 mm | 1 + 1 spare | any | points 5-7 | chosen |
 | Toothed washer M3, DIN 6797 A, stainless | 18 + 7 spare | any | bonding screws | chosen |

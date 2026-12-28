@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors -->
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
-# Inclusia Hub case, 8-inch screen: set v1.0.0-rc.2
+# Inclusia Hub case, 8-inch screen: set v1.0.0-rc.3
 
 **Status: release candidate.** Every fit and heat statement comes from the 3D model or from calculation. There are no measured values yet.
 
@@ -22,7 +22,7 @@ The parts were drawn for Motherboard v1.0.0-rc.2. In v1.0.0-rc.3 only small part
 
 | Part | Version | Qty | What | Material |
 |---|---|---|---|---|
-| [CASE-FP-8IN](parts/CASE-FP-8IN_v1.0.0-rc.3/README.md) | v1.0.0-rc.3 | 1 | Front panel for the 8-inch screen | Aluminium 6061-T6, CNC machined, bead blasted, black matte anodised |
+| [CASE-FP-8IN](parts/CASE-FP-8IN_v1.0.0-rc.5/README.md) | v1.0.0-rc.5 | 1 | Front panel for the 8-inch screen | Aluminium 6061-T6, CNC machined, bead blasted, black matte anodised |
 | [CASE-SCLL-8IN](parts/CASE-SCLL-8IN_v1.0.0-rc.2/README.md) | v1.0.0-rc.2 | 1 | Screen clamp, left, bottom (seen from the front) | Nylon PA12, 3D printed (MJF), black |
 | [CASE-SCLU-8IN](parts/CASE-SCLU-8IN_v1.0.0-rc.1/README.md) | v1.0.0-rc.1 | 1 | Screen clamp, left, top (seen from the front) | Nylon PA12, 3D printed (MJF), black |
 | [CASE-SCRL-8IN](parts/CASE-SCRL-8IN_v1.0.0-rc.2/README.md) | v1.0.0-rc.2 | 1 | Screen clamp, right, bottom (seen from the front) | Nylon PA12, 3D printed (MJF), black |

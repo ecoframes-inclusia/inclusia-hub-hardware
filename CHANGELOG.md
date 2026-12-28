@@ -18,7 +18,7 @@ Details: [HALL Board changelog](hall-board/CHANGELOG.md), [P4 Card changelog](p4
 | P4 Card | v1.0.0-rc.2 | main branch, [Unreleased] |
 | Power Board, S31 Card, Audio IN Card, Audio OUT Card | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 | Motherboard | v1.0.0-rc.3 | main branch, [Unreleased] |
-| Case set (8-inch screen; Motherboard v1.0.0-rc.2 and v1.0.0-rc.3) | v1.0.0-rc.2 | main branch, [Unreleased] |
+| Case set (8-inch screen; Motherboard v1.0.0-rc.2 and v1.0.0-rc.3) | v1.0.0-rc.3 | main branch, [Unreleased] |
 | Enclosure Rev O (Motherboard v1.0.0-rc.1) | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 
 The HALL Board v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit). The P4 Card
@@ -35,6 +35,10 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
   Board v1.0.0-rc.2 and v1.0.0-rc.1. Details in the [case changelog](enclosure/CHANGELOG.md).
 
 ### Changed
+- Case set v1.0.0-rc.3 (8-inch screen) in `enclosure/`: the front panel CASE-FP-8IN v1.0.0-rc.5 is changed so that a
+  milling tool can reach every cut, and its bonding thread (point 9) moved above the screen; the bonding lead between
+  points 8 and 9 is now 180 long (estimated). Use the front panel v1.0.0-rc.5, not v1.0.0-rc.3. All other parts are
+  the same files as in set v1.0.0-rc.2. Details in the [case changelog](enclosure/CHANGELOG.md).
 - Power Board v1.0.0-rc.1: schematic issued again, with notes for reviewers; the circuit is unchanged.
 - S31 Card, Audio IN Card and Audio OUT Card v1.0.0-rc.1: schematics issued again: sheet texts corrected, safety notes added, front-page diagram corrected; the circuit is unchanged.
 - Status texts shortened; no change to files, values or safety notes.

@@ -13,7 +13,7 @@ Directions: **front** = screen side. **Left** and **right** = seen from the fron
 
 - Cooling block CASE-PED: 2 countersunk screws M3 x 6 from below, not longer.
 - 15 spacers, 6 high, round (5.0 at most) or hex 4.5. **Not hex 5.** 4 nylon pillars.
-- The bonding points and their leads are as in the guide.
+- The bonding points and their leads are as in the guide, except points 8 and 9 (see step 4).
 
 ## Step 2. Motherboard, left wall and card guides
 
@@ -38,7 +38,10 @@ Directions: **front** = screen side. **Left** and **right** = seen from the fron
 
 - Fit the infrared receiver as in the README of CASE-FP-8IN.
 - The 4 printed clamps: M2.5 x 6 to the screen, M3 x 10 to the side walls, not longer.
-- Bonding lead between points 8 and 9, 80 long.
+- **Point 9 is not where the guide shows it.** It is now on the inside of the front panel **above the screen**, 47 from the left edge seen from the front, in the floor of the back cavity. There is no thread at the lower inside edge.
+- Bonding lead between points 8 and 9: flat braid **in a sleeve**, **180 long** (estimated; the guide says 80). It runs from the floor up behind the screen. Screw at point 9: M3 x 5, not longer, with a toothed washer.
+- The lead of the infrared receiver runs past point 9: keep it out from under the ring and the screw.
+- OPEN: the run of the bonding lead next to the screen's cables, to be checked on a real unit. The sleeve must be whole: a bare braid can short the screen or a board.
 
 ## Step 5. Cards and leads
 

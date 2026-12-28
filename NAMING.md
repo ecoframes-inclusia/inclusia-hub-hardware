@@ -22,8 +22,8 @@ The case set and each of its parts have their own version.
 
 | Official name | Code | Folder |
 |---|---|---|
-| Case set v1.0.0-rc.2 (8-inch screen; Motherboard v1.0.0-rc.2 and v1.0.0-rc.3) | CASE | `enclosure/` |
-| Case part, for example CASE-FP-8IN v1.0.0-rc.3 (front panel) | CASE-<PART> | `enclosure/parts/CASE-<PART>_v<version>/` |
+| Case set v1.0.0-rc.3 (8-inch screen; Motherboard v1.0.0-rc.2 and v1.0.0-rc.3) | CASE | `enclosure/` |
+| Case part, for example CASE-FP-8IN v1.0.0-rc.5 (front panel) | CASE-<PART> | `enclosure/parts/CASE-<PART>_v<version>/` |
 
 The list of the parts and their versions is in [`enclosure/README.md`](enclosure/README.md).
 
