@@ -8,7 +8,7 @@ The main changes in this repository, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each board has its own version, so a release can cover one
 board only. Everything here is a release candidate, under development.
 
-Details: [HALL Board changelog](hall-board/CHANGELOG.md), [P4 Card changelog](p4-card/CHANGELOG.md), [Motherboard changelog](motherboard/CHANGELOG.md), [case changelog](enclosure/CHANGELOG.md).
+Details: [HALL Board changelog](hall-board/CHANGELOG.md), [P4 Card changelog](p4-card/CHANGELOG.md), [Motherboard changelog](motherboard/CHANGELOG.md), [case changelog](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure/blob/main/CHANGELOG.md).
 
 ## Current versions
 
@@ -18,7 +18,7 @@ Details: [HALL Board changelog](hall-board/CHANGELOG.md), [P4 Card changelog](p4
 | P4 Card | v1.0.0-rc.2 | main branch, [Unreleased] |
 | Power Board, S31 Card, Audio IN Card, Audio OUT Card | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 | Motherboard | v1.0.0-rc.3 | main branch, [Unreleased] |
-| Case set (8-inch screen; Motherboard v1.0.0-rc.2 and v1.0.0-rc.3) | v1.0.0-rc.3 | main branch, [Unreleased] |
+| Case set (8-inch screen; Motherboard v1.0.0-rc.2 and v1.0.0-rc.3) | v1.0.0-rc.3 | moved to [inclusia-hub-enclosure](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure) |
 | Enclosure Rev O (Motherboard v1.0.0-rc.1) | v1.0.0-rc.1 | [v1.0.0-rc.1] |
 
 The HALL Board v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit). The P4 Card
@@ -32,7 +32,7 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
   [P4 Card changelog](p4-card/CHANGELOG.md).
 - Case set v1.0.0-rc.2 (8-inch screen) for the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 in `enclosure/`: 18 parts,
   each with its CASE code and version in its own folder under `enclosure/parts/`; two back panels, for the HALL
-  Board v1.0.0-rc.2 and v1.0.0-rc.1. Details in the [case changelog](enclosure/CHANGELOG.md).
+  Board v1.0.0-rc.2 and v1.0.0-rc.1. Details in the [case changelog](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure/blob/main/CHANGELOG.md).
 
 ### Changed
 - README: the software picture shows the Show Player, the hub's screen and EcoFrames Listen as their own test
@@ -45,7 +45,7 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
 - Case set v1.0.0-rc.3 (8-inch screen) in `enclosure/`: the front panel CASE-FP-8IN v1.0.0-rc.5 is changed so that a
   milling tool can reach every cut, and its bonding thread (point 9) moved above the screen; the bonding lead between
   points 8 and 9 is now 180 long (estimated). Use the front panel v1.0.0-rc.5, not v1.0.0-rc.3. All other parts are
-  the same files as in set v1.0.0-rc.2. Details in the [case changelog](enclosure/CHANGELOG.md).
+  the same files as in set v1.0.0-rc.2. Details in the [case changelog](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure/blob/main/CHANGELOG.md).
 - Power Board v1.0.0-rc.1: schematic issued again, with notes for reviewers; the circuit is unchanged.
 - S31 Card, Audio IN Card and Audio OUT Card v1.0.0-rc.1: schematics issued again: sheet texts corrected, safety notes added, front-page diagram corrected; the circuit is unchanged.
 - Status texts shortened; no change to files, values or safety notes.
@@ -60,6 +60,8 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
 - Test report INC-HUB-TR-001 issued again as revision 1.1, with the same records and results.
 
 ### Removed
+- The case: it moved to its own repository, [inclusia-hub-enclosure](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure), with its releases (the case
+  sets v1.0.0-rc.2 and v1.0.0-rc.3 and the case of v1.0.0-rc.1). `enclosure/README.md` points there.
 - The Motherboard v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.
 - The P4 Card v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.
 - The enclosure Rev O files (v1.0.0-rc.1) from the main branch. They stay in release v1.0.0-rc.1.

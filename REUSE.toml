@@ -12,9 +12,7 @@ SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 # Hardware design files: CERN-OHL-S-2.0 (each folder's NOTICE gives the Source Location)
 [[annotations]]
-path = ["*/manufacturing/**", "*/schematic/**", "*/3d/*.zip", "*/data/*CPL*", "*/NOTICE",
-        "enclosure/NOTICE*", "enclosure/parts/**/*.step", "enclosure/parts/**/*.stl", "enclosure/parts/**/*.pdf",
-        "enclosure/parts/**/*.dxf", "enclosure/parts/**/*.svg"]
+path = ["*/manufacturing/**", "*/schematic/**", "*/3d/*.zip", "*/data/*CPL*", "*/NOTICE"]
 SPDX-FileCopyrightText = "2026 EcoFrames non-profit organisation and contributors"
 SPDX-License-Identifier = "CERN-OHL-S-2.0"
 

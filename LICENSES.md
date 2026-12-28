@@ -4,7 +4,7 @@ How each part of this repository is licensed.
 
 | Path | Licence | Licence text |
 |---|---|---|
-| `*/manufacturing`, `*/schematic`, `*/3d`, `enclosure/parts/` (design files we made: Gerber, BOM, CPL, schematics, STEP of our boards; STEP, STL, drawings, DXF and SVG of the case parts) | CERN-OHL-S-2.0 | `LICENSE` in each board folder (official text) |
+| `*/manufacturing`, `*/schematic`, `*/3d` (design files we made: Gerber, BOM, CPL, schematics, STEP of our boards; the case is in [inclusia-hub-enclosure](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure), under the same licence) | CERN-OHL-S-2.0 | `LICENSE` in each board folder (official text) |
 | `*.md`, PDFs and images | CC BY-SA 4.0 | `LICENSES/CC-BY-SA-4.0.txt` (official text from creativecommons.org) |
 | scripts in `*/src` | MIT | `LICENSES/MIT.txt` |
 

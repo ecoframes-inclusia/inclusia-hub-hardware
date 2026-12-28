@@ -22,10 +22,10 @@ The case set and each of its parts have their own version.
 
 | Official name | Code | Folder |
 |---|---|---|
-| Case set v1.0.0-rc.3 (8-inch screen; Motherboard v1.0.0-rc.2 and v1.0.0-rc.3) | CASE | `enclosure/` |
-| Case part, for example CASE-FP-8IN v1.0.0-rc.5 (front panel) | CASE-<PART> | `enclosure/parts/CASE-<PART>_v<version>/` |
+| Case set v1.0.0-rc.3 (8-inch screen; Motherboard v1.0.0-rc.2 and v1.0.0-rc.3) | CASE | [inclusia-hub-enclosure](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure) |
+| Case part, for example CASE-FP-8IN v1.0.0-rc.5 (front panel) | CASE-<PART> | `parts/<group>/CASE-<PART>_v<version>/` in inclusia-hub-enclosure; the groups are front, sides, top-and-bottom, inside and back |
 
-The list of the parts and their versions is in [`enclosure/README.md`](enclosure/README.md).
+The list of the parts and their versions is in the README of [inclusia-hub-enclosure](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure).
 
 ## Rules
 - The first mention in a text uses the full name with the version; after that the short form, for example "S31 Card".
