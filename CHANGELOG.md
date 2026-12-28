@@ -35,6 +35,8 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
   Board v1.0.0-rc.2 and v1.0.0-rc.1. Details in the [case changelog](enclosure/CHANGELOG.md).
 
 ### Changed
+- README: the software picture shows the Show Player, the hub's screen and EcoFrames Listen as their own test
+  programs draw them, with no screen size; the firmware page shows the hub's screen with all 16 USB channels in use.
 - README and P4 Card README: the Hub has two screen options, 7-inch and 8-inch; the screen build is designed
   to drive the 8-inch touch screen; the firmware has settings for two 7-inch panels today, and the 8-inch panel needs its
   own setting. The website's firmware page shows the hub's screen.

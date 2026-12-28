@@ -96,7 +96,10 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 
 ### Software Ecosystem
 
-![Software: the Show Player Windows software on a laptop (Inclusia on air with live USB levels, holding slide and sound check), the hub's 8-inch screen with live levels for 16 channels, and the EcoFrames Listen Android app on three smartphones (start, choosing the film sound, captions)](images/software.jpg)
+![Software, drawn by the apps' own test programs and the firmware's PC preview with invented films, not photographs: the Show Player Windows software on a laptop (the Show layout with a film playing, the playlist and live levels of the film's versions), the hub's screen (the Overview page with live levels for all 16 USB channels), and the EcoFrames Listen Android app on three smartphones (start, the Greek audio description playing, subtitles)](images/software.jpg)
+
+*Drawn by the programs' own test tools with invented films, not photographs. The three screens are separate examples
+with example numbers.*
 
 - **Show Player Windows software (laptop; [ecoframes-show-player](https://github.com/ecoframes-inclusia/ecoframes-show-player), alpha 0.57.8):** our open-source professional screening solution: playlists with timed starts and end actions; pre-show checks of every film and track (e.g. a programme that promises audio description but a file without it); crash-safe resume; 16-channel, 24-bit USB audio to the hub; picture-to-sound sync with projector-lag compensation; captions and spoken subtitles to smartphones; programme import; conversion of unencrypted DCPs before the show day; and lighting control via OSC, sACN, Art-Net, USB-DMX (ENTTEC DMX USB Pro), Shelly, Home Assistant or a Hue bridge.
 - **Hub Screen & Web UI:** live 16-channel level meters, stream health, QR codes, and booth control on the hub's touch screen or remotely from any browser. The Hub has two screen options, 7-inch and 8-inch. The firmware has settings for two 7-inch panels today; the 8-inch panel needs its own setting.

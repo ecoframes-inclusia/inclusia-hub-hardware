@@ -8,7 +8,7 @@
 <!-- Built by tools/make_site.py from the README files: edit those, not this page. -->
 <title>Firmware | Inclusia Hub</title>
 <meta name="description" content="The open-source firmware of the Inclusia Hub, a modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual and older audiences.">
-<meta name="inclusia-sources" content="inclusia-hub-firmware/README.md sha256=8eec04c01b4e7033e69eaea9a82b61735be95d07fabaf05bf3f1708cddaea0e2">
+<meta name="inclusia-sources" content="inclusia-hub-firmware/README.md sha256=cb2759090526e0e35ab1b834644cd1930932ffc3881d6d9c0d363da0d02fb630">
 <link rel="canonical" href="https://inclusia.ecoframes.gr/firmware.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inclusia Hub">
@@ -254,7 +254,9 @@ every person and the hall. Green: audio in. Blue: audio and data out. Amber: hal
 </tbody>
 </table>
 <h3 id="the-software-around-it">The Software Around It</h3>
-<p><img src="images/software.jpg" alt="Software: the Show Player Windows software on a laptop (Inclusia on air with live USB levels, holding slide and sound check), the hub's screen with live levels for 16 channels, and the EcoFrames Listen Android app on three smartphones (start, choosing the film sound, captions)" loading="lazy"></p>
+<p><img src="images/software.jpg" alt="Software, drawn by the apps' own test programs and the firmware's PC preview with invented films, not photographs: the Show Player Windows software on a laptop (the Show layout with a film playing, the playlist and live levels of the film's versions), the hub's screen (the Overview page with live levels for all 16 USB channels), and the EcoFrames Listen Android app on three smartphones (start, the Greek audio description playing, subtitles)" loading="lazy"></p>
+<p><em>Drawn by the programs' own test tools with invented films, not photographs. The three screens are separate examples
+with example numbers.</em></p>
 <ul>
 <li>
 <strong>Show Player Windows software (laptop):</strong> plays the film, sends its 16 sound versions over USB and shows the picture in step with the
@@ -268,10 +270,12 @@ web page is a placeholder in this repository; every function is reachable throug
 displays, and lets each person fine-tune the sound timing. A separate project: <a href="https://github.com/ecoframes-inclusia/ecoframes-listen">ecoframes-listen</a> (MIT, alpha 1.0.0).</li>
 </ul>
 <h3 id="the-hubs-screen">The Hub's Screen</h3>
-<p><img src="images/hub-screen-overview.png" alt="The hub's screen, Overview page, drawn by the firmware's PC preview with example content: the status line All good: 4 languages playing, 1 phone listening; boxes for the broadcasts, 4 of 4 on air, the smartphones, the sound output and the film playing, A Boat Called Tuesday; level meters for the 16 USB channels, five of them in use for four versions: the English original in stereo, the Greek audio description and the Spanish and French dubs; the tabs Overview, Auracast, Phones, Film, System and Setup; and the Start broadcasts and Stop broadcasts buttons." loading="lazy"></p>
-<p><img src="images/hub-screen-pages.png" alt="Four more pages of the hub's screen, each with a title and a short caption, drawn by the firmware's PC preview with example content. 1. The Auracast page: Board A and Board B, both ready, each sending two broadcasts with a level meter and its USB source. 2. Phones: one smartphone listening, Wi-Fi airtime 46 % and the encoder card running, above a table of the four streams sent to smartphones. 3. Setup: the channel router, which USB channel feeds each of the four broadcasts. 4. In Greek: the Overview page in Greek." loading="lazy"></p>
+<p><img src="images/hub-screen-overview.png" alt="The hub's screen, Overview page, drawn by the firmware's PC preview with example content: the status line All good: 16 languages playing, 46 phones listening; boxes for the broadcasts, 4 of 4 on air, the smartphones, the sound output and the film playing, A Boat Called Tuesday; level meters for all 16 USB channels, one version on each: the English original and fifteen dubbed versions, in Greek, Spanish, French, German, Italian, Portuguese, Dutch, Bulgarian, Romanian, Turkish, Ukrainian, Arabic, Polish, Albanian and Swedish, the first four also on the Auracast broadcasts; the tabs Overview, Auracast, Phones, Film, System and Setup; and the Start broadcasts and Stop broadcasts buttons." loading="lazy"></p>
+<p><img src="images/hub-screen-pages.png" alt="Four more pages of the hub's screen, each with a title and a short caption, drawn by the firmware's PC preview with example content. 1. The Auracast page: Board A and Board B, both ready, each sending two broadcasts with a level meter and its USB source. 2. Phones: one smartphone listening, Wi-Fi airtime 46 % and the encoder card running, above a table of the four streams sent to smartphones. 3. Setup: the channel router, which USB channel feeds each of the four broadcasts. 4. In Greek: the same Overview page in Greek." loading="lazy"></p>
 <p><em>The hub's screen, drawn on a PC by the firmware's preview (<code>tools/ui_sim</code>) from the same screen code, at 1280 × 720,
-with example content: an invented film in four versions and four languages, and example numbers. The pictures are not
+with example content and example numbers. The Overview page shows an invented film in 16 versions and 16 languages, one
+on each USB channel; in this example four of them go to the Auracast broadcasts and to smartphones, and twelve to
+smartphones only. The Auracast, Phones and Setup pages show an invented film in four versions. The pictures are not
 photographs of a hub.</em></p>
 <p>On the development prototype the screen runs on its own ESP32-P4 board (<code>fw-p4-panel</code>), which gets live data from the
 hub over a UART link; the hub board itself runs without a screen during a show. The screens are drawn at 1280 × 720.</p>
