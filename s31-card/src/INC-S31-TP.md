@@ -5,15 +5,15 @@ subtitle: "Bench stages from unpowered checks to radio, pass limits traced to th
 doc_type: Test plan
 board: "S31 Card (two-radio plug-in card for the Inclusia Hub)"
 board_version: "v1.0.0-rc.1"
-applies_to: "S31 Card v1.0.0-rc.1 (order files of 12 Dec 2026, layout route b19), with the Inclusia S31 module or the Espressif ESP32-S31-WROOM-3U fitted by hand"
-revision: "1.6"
+applies_to: "S31 Card v1.0.0-rc.1 (order files, layout route b19), with the Inclusia S31 module or the Espressif ESP32-S31-WROOM-3U fitted by hand"
+revision: "1.7"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent design review (AI-assisted bench bring-up guide of 11 Dec 2026, quoted here)", "Google Gemini 4 Neon and Gemini 4 Carbon: two independent reviews of revision 1.1, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the netlist, BOM and design log"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
@@ -26,16 +26,17 @@ summary: >-
 keywords: [test plan, bring-up, bench test, ESP32-S31, USB hub, hand soldering, radio, S31 Card, Inclusia]
 revisions:
   - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review r1.0 fixed: rail limits at light load and under load, joints proven by function, bench I²C adapter for module 2, load points, step 1.6b back-feed method (design team decision 2026-12-13), order status, abbreviations", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.2", date: 2026-12-13, status: Preliminary, change: "Gemini reviews (REVIEW_r1.2.md) applied: step 1.6b back-feed pass check moved to the slot and USB 5 V pins (design team decision 2026-12-13), steps 1.6 and 1.7 per module with AUX1, step 1.6c probe point, step 2.1 removed, step 2.4a light-load corner, first power-up of an amplifier module with IO61 low, abbreviations, blank log cells", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent AI-assisted review r1.0 fixed: rail limits at light load and under load, joints proven by function, bench I²C adapter for module 2, load points, step 1.6b back-feed method (design team decision), abbreviations", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.2", date: 2026-12-13, status: Preliminary, change: "Two AI-assisted reviews (REVIEW_r1.2.md) applied: step 1.6b back-feed pass check moved to the slot and USB 5 V pins (design team decision), steps 1.6 and 1.7 per module with AUX1, step 1.6c probe point, step 2.1 removed, step 2.4a light-load corner, first power-up of an amplifier module with IO61 low, abbreviations, blank log cells", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.3", date: 2026-12-15, status: Preliminary, change: "r1.3: names aligned to the Inclusia naming standard 2026-12-14 (former names: S31 card Rev A, rev A2, INC-S31C). No technical change; schematic PDF re-exported with the new names", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: naming corrections after r1.3 (former names: see 1.3): company name EcoFrames non-profit organisation; Power Board written as its official name; “next board version” as in the other boards; official titles in the related documents. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.6", date: 2026-12-18, status: Preliminary, change: "Related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance renewed; order, review and approval dates and order status removed; safety notes added; one rule for fitting and removing the card. No change to the circuit or to any value", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-S31-DS, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet", rev: "1.6"}
-  - {id: INC-S31-AR, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.6"}
-  - {id: INC-S31-BG, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.6"}
+  - {id: INC-S31-DS, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet", rev: "1.7"}
+  - {id: INC-S31-AR, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.7"}
+  - {id: INC-S31-BG, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.7"}
   - {id: INC-S31M-RQ, title: "Inclusia S31 module requirements", rev: "0.3"}
 ---
 
@@ -44,7 +45,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Introduction {#sec-tp-intro}
 
-> [!IMPORTANT] **Status: Preliminary. Manufacturing order submitted 2026-12-13; under development; no measured values.** Every “expected” value in this plan is a prediction: [C] calculated, [E] estimated, [D] datasheet or design document, or [T] target. Results go into a separate test report (INC-S31-TR-001), never into this plan.
+> [!IMPORTANT] **Status: Preliminary. Release candidate v1.0.0-rc.1; under development; no measured values.** Every “expected” value in this plan is a prediction: [C] calculated, [E] estimated, [D] datasheet or design document, or [T] target. Results go into a separate test report (INC-S31-TR-001), never into this plan.
 
 ### Scope and objectives
 
@@ -55,7 +56,7 @@ This plan covers the first assembled S31 Cards v1.0.0-rc.1 (JLCPCB Economic asse
 3. Do the USB hub, flashing and the slot buses work (stages 2 and 3)?
 4. Does each module type transmit as planned, with the amplifier rules kept (stage 4)?
 
-It collects the card's bench test plan (revision 0.2, 9 Dec 2026), the S31 part of the independent bench bring-up guide (11 Dec 2026), the bench notes in the order notes and the module requirements. @sec-tp-diffs lists where it differs from them.
+It collects the card's bench test plan (revision 0.2, 9 Dec 2026), the S31 part of the independent bench bring-up guide (11 Dec 2026, written by a separate AI-assisted reviewer), the bench notes in the order notes and the module requirements. @sec-tp-diffs lists where it differs from them.
 
 ### Test items and sample size
 
@@ -117,15 +118,23 @@ Table: Instruments and set-ups {#tab-equip}
 | Temperature | Heat gun or chamber (at least 70 °C), cold chamber or freezer (0 °C or below), thermocouple or infrared camera |
 | Bench I²C adapter | USB-to-I²C adapter with 3.3 V logic and 4.7 kΩ pull-ups to 3.3 V (the card has no pull-ups on the slot side; the motherboard uses 4.7 kΩ [D, slot standard]); a 3.3 V supply for SLOT3V3. Needed to release module 2 without a motherboard (@sec-tp-stage2-bench) |
 | Module fitting | Land-pattern stencil 0.10–0.12 mm, solder paste, hot-air station or hot plate, magnifier or stereo microscope [D, layout handover] |
-| Radio | Antenna kit (1.9 dBi antenna, RG1.13 pigtail, SMA) or a 50 Ω load on every u.FL; RF power meter or spectrum analyser with a 20–30 dB attenuator; two or more phones with a broadcast audio receiver app |
+| Radio | Antenna kit (1.9 dBi antenna, RG1.13 pigtail, SMA) or a 50 Ω load on every u.FL; RF power meter or spectrum analyser with a 20–30 dB attenuator; two or more smartphones with a broadcast audio receiver app |
 | Safety | ESD wrist strap and grounded mat; heat-resistant mat |
 
 Test points (plain pads, not fitted parts): TP101 ID write protect, TP110 SLOT5V, TP111 SLOT3V3, TP112 3V3_A, TP113 3V3_B, TP114/TP115 ID SDA/SCL, TP117 TDM B bit clock, TP118 UART_OUT, TP119 UART_IN; module 1: TP301 3V3_A, TP302 EN, TP303 IO61 (boot), TP304 TX, TP305 RX, TP306/TP307 USB D+/D−; module 2: TP401–TP407 in the same order. Ground: J101 pins 6, 9 and 14 (table on the back silk) [D, netlist].
 
 ## Safety during tests {#sec-tp-safety}
 
+> [!WARNING] **Safety notes for the S31 Card v1.0.0-rc.1.**
+>
+> - Fit or remove the card only with the box off and the power plug out.
+> - At the first power-up on the bench, use a current-limited 5 V supply: 100 mA without modules, 0.35 A with modules. The card has no fuse.
+> - Never write module eFuses on this card (its rail is 3.35 V; the limit for eFuse writing is 3.3 V), and never burn EFUSE_JTAG_SEL_ENABLE.
+> - Never transmit without an antenna or a 50 Ω load on each module, and not with an Inclusia S31 module before the firmware has its transmit-power ceiling: either can damage the module.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
+
 - **Low voltage only.** Every voltage on the card is 5 V or less. The hazards are a short, hot parts and hot tools.
-- **Never plug or unplug the card with the slot powered.** Switch the slot off in the motherboard firmware first [D, bench guide].
+- **Fit or remove the card only with the box off and the power plug out.** [D, schematic]
 - **Antenna or load first.** Never let a module transmit without an antenna or a 50 Ω load on its u.FL socket [D, bench guide].
 - **Amplifier module: firmware first.** The SKY66112 amplifier input must stay at or below +5 dBm (absolute maximum), so the chip's transmit setting must stay at or below +3 dBm on the Inclusia S31 module. The module-type check and this ceiling must be in the firmware before the first power-up with an amplifier module [D, module risk analysis row 1; S31M-RQ-024]. Whether a power-up with the ROM loader only (no transmission) may come earlier is an open question of the module review (OPEN); until it is answered, do not power an amplifier module without that firmware ready to flash first. At the first power-up of an Inclusia S31 module (H.6, H.7), hold its IO61 pad (TP303 or TP403) low before the 5 V is applied, so the chip goes straight into the ROM loader and runs no code from its flash [E].
 - **No eFuse writes.** Never burn the eFuse that selects JTAG, and write no eFuse while the rail is at 3.35 V [D, review F6/F7].
@@ -168,22 +177,22 @@ Table: Stage 1 {#tab-s1}
 | 1.4 | USB-C only (slot supply off) | both rails up; J101 pins 2/4 at most 0.1 V; reverse current into pins 2/4 below 1 µA | [C, C5; scenario 2] |
 | 1.5 | Slot 5 V switched on while USB is in, then off, with the 10 Ω load on 3V3_A and the 22 Ω load on 3V3_B (about 0.48 A from the rails in total [C]) | no rail dip below 3.23 V; PWR_USB_N follows (high on the slot) | [C, scenario 3] |
 | 1.6 | Hold RESET_N (J101 pin 11) low. (a) AUX1 open: meter TP302 (module 1); TP402 is low anyway, because Q401 holds module 2 while AUX1 is open. (b) AUX1 (pin 37) linked to GND (pin 39) through 1 kΩ: meter TP402 (module 2); TP302 now stays low (Q302) | EN at most 0.10 V on the module under test. The buffer sink peak (at most 15 mA per module) is calculated, not metered | [C, C7 with 220 Ω; netlist Q103, Q302, Q401, Q403] |
-| 1.6b | Back-feed check from the module 2 rail, then EN hold when hot (method below) | With 3.35 V on TP113: SLOT5V (TP110, J101 pin 2) and VBUS each below 0.5 V; CARD5V, 3V3_A and the current recorded; hot: EN at most 0.3 V | [E, design team decision 2026-12-13, revised after review r1.2]; [D, datasheet check] |
+| 1.6b | Back-feed check from the module 2 rail, then EN hold when hot (method below) | With 3.35 V on TP113: SLOT5V (TP110, J101 pin 2) and VBUS each below 0.5 V; CARD5V, 3V3_A and the current recorded; hot: EN at most 0.3 V | [E, design team decision, revised after review r1.2]; [D, datasheet check] |
 | 1.6c | Scope the Q301 gate (net M1_RST_G) during the 5 V ramp. Probe R303 pad 2 or R302 pad 1, not the small transistor pin. Q401 is not checked: its gate is meant to be high at power-up, to hold module 2 | at most 0.6 V at all times | [D, R302/R303 change; C, netlist] |
 | 1.7 | Scope EN against the rail after the 5 V ramp: TP302 with AUX1 open, then TP402 with AUX1 linked to GND through 1 kΩ | EN rises 131–367 ms after the rail | [C, C6] |
 | 1.8 | Card 5 V inrush with the motherboard slot switch (stage 3 set-up) | no trip of the slot soft start | [C, C12] |
 | 1.9 | USB hot-plug: 1–2 m cable from a live 5 V source, scope U202 pin 6 (VBUS), 10 plugs | peak at most 5.8 V; otherwise fit R211 + C208 and repeat | [D, TPS2116 6 V absolute maximum] |
 | 1.10 | Repeat 1.1 and 1.3b hot (60 °C or more) and cold (0 °C or below) | limits of 1.1 and 1.3b | [C, C1–C3; feedback tolerance given only at 25 °C] |
 
-**Step 1.6b method** [E, design team decision 2026-12-13, revised after review r1.2]. It feeds the module 2 rail 3V3_B at TP113 and checks that nothing reaches the card's 5 V inputs. Some voltage on CARD5V is expected: TP113 feeds the output of buck U204 through L202, and the body diode of U204's high-side switch passes it on to CARD5V, about one diode drop lower (about 2.5–2.8 V [E]). The barrier to the slot and to USB is the power multiplexer U202 [C, netlist]. CARD5V can then start buck U203, so 3V3_A, the power LED D202 and the hub draw current too.
+**Step 1.6b method** [E, design team decision, revised after review r1.2]. It feeds the module 2 rail 3V3_B at TP113 and checks that nothing reaches the card's 5 V inputs. Some voltage on CARD5V is expected: TP113 feeds the output of buck U204 through L202, and the body diode of U204's high-side switch passes it on to CARD5V, about one diode drop lower (about 2.5–2.8 V [E]). The barrier to the slot and to USB is the power multiplexer U202 [C, netlist]. CARD5V can then start buck U203, so 3V3_A, the power LED D202 and the hub draw current too.
 
 1. Card unplugged: nothing on J101 or J201, so the 5 V inputs (J101 pins 2 and 4, USB-C VBUS) are open. Modules not fitted.
 2. Lab supply set to 3.35 V (the rail nominal), current limit 10 mA, fed through a 100 Ω series resistor into TP113 (3V3_B); supply ground to J101 pin 6.
 3. Ramp from 0 V to 3.35 V in steps of about 0.5 V. At each step record the supply current and, with the meter to GND, SLOT5V (TP110 or J101 pin 2), VBUS (U202 pin 6), CARD5V (positive pad of C203) and 3V3_A (TP112).
-4. Pass at 3.35 V: SLOT5V and VBUS each below 0.5 V. CARD5V, 3V3_A and the current are recorded for the next revision.
+4. Pass at 3.35 V: SLOT5V and VBUS each below 0.5 V. CARD5V, 3V3_A and the current are recorded.
 5. **Stop at once** if the supply reaches its 10 mA limit or any part warms; switch off and record the numbers. A hiccup or oscillation of U203 at the current limit is expected and harmless at 10 mA.
 6. Hot EN hold: card at 70 °C or more; link AUX1 (J101 pin 37) to GND (pin 39) through 1 kΩ, so that Q401 no longer holds module 2 and only the supervisor U402 does; supply set so that TP113 reads 2.9 V (below the 3.003–3.126 V reset threshold of U402 [D]). TP402 (M2_EN) must read at most 0.3 V.
-7. Repeat steps 2–5 with the feed on 3V3_A at TP112 instead of TP113. The power LED D202 (R210, 220 Ω) then draws about 5 mA by itself [E], and buck U203 back-feeds CARD5V through its body diode in the same way. Same pass: SLOT5V and VBUS each below 0.5 V; record CARD5V and the current [E, design team decision 2026-12-13].
+7. Repeat steps 2–5 with the feed on 3V3_A at TP112 instead of TP113. The power LED D202 (R210, 220 Ω) then draws about 5 mA by itself [E], and buck U203 back-feeds CARD5V through its body diode in the same way. Same pass: SLOT5V and VBUS each below 0.5 V; record CARD5V and the current [E, design team decision].
 
 **Stop rule.** If 1.1, 1.1b, 1.3b or 1.6 fails, no module may be fitted on that card.
 
@@ -235,7 +244,7 @@ Table: Stage 2 {#tab-s2}
 
 ### Stage 3: in a motherboard slot
 
-Card in slot S5 or S7, slot switched off while plugging. Motherboard test firmware.
+Card in slot S5 or S7. Fit or remove the card only with the box off and the power plug out. Motherboard test firmware.
 
 Table: Stage 3 {#tab-s3}
 
@@ -244,7 +253,7 @@ Table: Stage 3 {#tab-s3}
 | 3.1 | Read the ID EEPROM at 0x50, at 100 kHz, at least 100 µs after SLOT3V3 is stable; try a write with TP101 open | record read; the write is refused (write protection) | [D, slot standard v0.8; AT24CS02] |
 | 3.1b | Card I²C branch (TCA9517 to the TCA9555 at 0x24) at 100 kHz | 0 errors in 10^5 transfers | [D, datasheet check: 400 kHz not guaranteed] |
 | 3.1c | INT_N low level with the motherboard's 10 kΩ pull-up | at most 0.3 V | [D, 2N7002 on-resistance not given at 3.3 V] |
-| 3.2 | TDM A and B reception at 6.144 MHz (8 × 16) for hours; probe TDM A bit clock at R101 pin 2 and TDM B bit clock at TP117 | bit-exact; clean edges, ringing at most 10 % | [D, project-lead TDM decision; design decision 12 Dec 2026] |
+| 3.2 | TDM A and B reception at 6.144 MHz (8 × 16) for hours; probe TDM A bit clock at R101 pin 2 and TDM B bit clock at TP117 | bit-exact; clean edges, ringing at most 10 % | [D, project-lead TDM decision; design decision] |
 | 3.3 | TDM 8 × 24 at 9.216 MHz and 8 × 32 at 12.288 MHz | bit-exact for hours, or the format is not offered in the ID record | [D, card calculations, TDM formats] |
 | 3.4 | 5 V current busy and peak at the transmit cap, both modules transmitting | record; predicted 0.425 A busy and 0.634 A peak; values go into the ID record (proposal 450 / 650 mA) | [C, C8 re-run] |
 | 3.5 | Two cards in S5 and S7 at peak | total on the Power Board 5 V port shared by slots S5 to S7 (port P6) at most 1.59 A; predicted 1.267 A | [C, C9 re-run] |
@@ -265,7 +274,7 @@ Table: Stage 4 {#tab-s4}
 | 4.4 | Highest allowed setting, conducted, 1 minute | about +19 dBm; chip setting never above +3 dBm | record | [E, S31M-RQ-024] |
 | 4.5 | 3.3 V current of the module at the highest setting (meter on the rail feed or 5 V current) | peak at most 0.35 A at 3.3 V (304 mA worst case predicted) | record | [T, S31M-RQ-050] |
 | 4.6 | Harmonic pre-scan at the u.FL at the highest output | at most −32 dBm at 4.8–5.0 GHz and 7.2–7.5 GHz | record (OPEN: no target in the card sources) | [T, S31M-RQ-041] |
-| 4.7 | Broadcast through the antenna kit in the hall; walk with phones | record the range at the planning value (study: about 50–130 m line of sight, 9–15 m for a phone in a pocket behind people) | record | [E, RF study] |
+| 4.7 | Broadcast through the antenna kit in the hall; walk with smartphones | record the range at the planning value (study: about 50–130 m line of sight, 9–15 m for a smartphone in a pocket behind people) | record | [E, RF study] |
 | 4.8 | Transmit-only use | no Wi-Fi, scanning or connection through the amplifier | not applicable | [T, S31M-RQ-027] |
 
 > [!WARNING] **Radio conformity is OPEN.** The Inclusia S31 module is our own radio design with no module certificate (S31M-RQ-081). The Espressif ESP32-S31-WROOM-3U had no S31 certificate in Espressif's list when the module study was written, and a certificate covers only antennas of the tested type and gain. The conformity of the Hub under the EU Radio Equipment Directive relies on a test lab, which must also confirm the classification of the broadcast. Stage 4 is a pre-scan, not a conformity test; no box leaves the team before the lab result [D, module study §8; RF study §1].
@@ -284,7 +293,7 @@ Table: Bench gates {#tab-gates}
 | G-EN | 1.6, 1.6b, 1.7 | EN at most 0.10 V (0.3 V hot); release 131–367 ms | design team decision (none defined yet) |
 | G-SWITCH | 1.4, 1.5, 2.10 | no reverse current into the slot; no dip below 3.23 V; change-over at 3.65–4.42 V | design team decision (none defined yet) |
 | G-FIT | H.3–H.7 | flat, no bridges, no short on any test pad; each module boots, answers EN and BOOT, and enumerates | rework the module joints |
-| G-HUB | 2.4, 2.4a, 2.4c, 2.4e, 2.4f | 2 ports; 3.15–3.50 V (3.50–3.554 V recorded as the accepted corner); 20 of 20 cold starts; 0 transfer errors; U501 fillets good | rework U501; paste windows of the next board version (E6); force the upstream link to full speed for now (a full-speed cable or port); next board version: ground on layer 3 under the pairs or a stitching capacitor [D, design team review 2026-12-13] |
+| G-HUB | 2.4, 2.4a, 2.4c, 2.4e, 2.4f | 2 ports; 3.15–3.50 V (3.50–3.554 V recorded as the accepted corner); 20 of 20 cold starts; 0 transfer errors; U501 fillets good | rework U501; paste windows of the next board version (E6); force the upstream link to full speed for now (a full-speed cable or port); next board version: ground on layer 3 under the pairs or a stitching capacitor [D, design team review] |
 | G-BACKFEED | 2.4d | current recorded | fit R503–R505, Q501, Q502 |
 | G-UART | 2.4b | at most 60 ns | lower R119 within the slot rules (design team decision) |
 | G-I2C | 3.1b, 3.1c | 0 errors in 10^5; INT_N at most 0.3 V | stay at 100 kHz; design team decision for INT_N |
@@ -328,15 +337,16 @@ Table: Corrections against the card's bench test plan revision 0.2 and the bench
 | Item in the earlier text | Value used here | Why |
 |---|---|---|
 | 1.2: 5 V current without modules at most 20 mA; the guide says “20 mA or about 85 mA” | record only, stop at 100 mA | The hub moved to 3V3_A after the test plan was written; its current depends on the USB host (sleep at most 0.4 mA, 85 mA in its highest row [D, WCH]) |
-| 1.6: R310/R410 150 Ω, sink at most 25 mA | 220 Ω, sink at most 15 mA, EN at most 0.10 V | The resistors were changed to 220 Ω (Basic part swap, 9 Dec 2026); C7 gives at most 0.09 V |
+| Bench guide: slot switched off in the firmware before the card is plugged or unplugged | Box off and power plug out | One rule for the whole set, as in the safety notes of the schematic; stricter |
+| 1.6: R310/R410 150 Ω, sink at most 25 mA | 220 Ω, sink at most 15 mA, EN at most 0.10 V | The resistors were changed to 220 Ω (Basic part swap); C7 gives at most 0.09 V |
 | 2.2: expect about 0.08 A | predicted 0.156 A, limit 0.35 A | Power script re-run with the hub at 85 mA on 3V3_A |
-| 3.2: probe point TP116 | R101 pin 2 | TP116 was removed on 12 Dec 2026 |
+| 3.2: probe point TP116 | R101 pin 2 | TP116 was removed |
 | 3.4: at most 0.6 A peak, 0.4 A busy | record; predicted 0.634 A and 0.425 A | The re-run raised the prediction; the ID record takes the measured values |
 | Stage 4: range check and harmonic pre-scan only | 8 steps for both module types | Module requirements and the two module types |
 | 1.1: 3.23–3.47 V static with no module | no load 3.23–3.554 V (1.1); under load 3.23–3.47 V (1.1b) | The light-load offset (C2) applies when no module is fitted |
 | 2.3, 2.4, 2.7 on the bench without a motherboard | bench I²C adapter (method A) or one module at a time (method B) | Module 2 is held by the expander until the slot I²C releases it |
 | No hand-fit stage | stage H | Modules are fitted by hand; no X-ray (review S31-P1, S31-P2, E3) |
-| No upstream-speed check | 2.4e, 2.4f | Layer-3 gaps under the USB pairs found for the analysis report (accepted for v1.0.0-rc.1 by the design team, 2026-12-13); review E6 |
+| No upstream-speed check | 2.4e, 2.4f | Layer-3 gaps under the USB pairs found for the analysis report (accepted for v1.0.0-rc.1 by the design team); review E6 |
 
 ## Annex A: Blank measurement log {-}
 
@@ -405,15 +415,16 @@ Table: Measurement log template {#tab-log}
 | 4.4 | Conducted power, highest setting | about +19 dBm (amplifier) | chip setting at most +3 dBm | – | – | – |
 | 4.5 | Module peak current at 3.3 V | 304 mA (amplifier) | at most 0.35 A | – | – | – |
 | 4.6 | Harmonics at 4.8–5.0 / 7.2–7.5 GHz | below −32 dBm | at most −32 dBm (amplifier module) | – | – | – |
-| 4.7 | Range with phones | 50–130 m line of sight | record | – | – | – |
+| 4.7 | Range with smartphones | 50–130 m line of sight | record | – | – | – |
 | 4.8 | Transmit-only use (amplifier module) | yes | yes | – | – | – |
 
 ## Colophon {-}
 
-- **Document**: INC-S31-TP revision 1.6, Preliminary, 2026-12-18.
+- **Document**: INC-S31-TP revision 1.7, Preliminary, 2026-12-28.
 - **Source**: `docs_oshwlab/src/INC-S31-TP.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub S31 Card v1.0.0-rc.1 - Bring-up and Test Plan* (INC-S31-TP, revision 1.6). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. The independent bench bring-up guide quoted here was written by a separate AI-assisted reviewer. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated, from datasheets or targets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub S31 Card v1.0.0-rc.1 - Bring-up and Test Plan* (INC-S31-TP, revision 1.7). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+- **Values**: No measurements of this card exist yet; values are calculated, estimated, from datasheets or targets, as marked.
 - **Disclaimer**: Provided without warranty. The board is a prototype for use inside the Inclusia Hub. Radio conformity is not established.

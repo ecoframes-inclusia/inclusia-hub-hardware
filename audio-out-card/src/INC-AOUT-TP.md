@@ -6,36 +6,39 @@ doc_type: Test plan
 board: "Audio OUT Card (eight balanced XLR line outputs, operator headphone output, TDM input)"
 board_version: "v1.0.0-rc.1"
 applies_to: "Inclusia Hub Audio OUT Card v1.0.0-rc.1"
-revision: "1.4"
+revision: "1.5"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent AI-assisted reviews of the first draft: two read-only reviews and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, with the BOM and the netlist), 14 Dec 2026; every point checked against the design files (REVIEW_r1.0.md)"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB; a copy of the design as ordered), https://oshwlab.com/info765/project_vvfmarmk"
+source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB), https://oshwlab.com/info765/project_vvfmarmk"
 summary: >-
   How to power and test the first Audio OUT Cards one step at a time: unpowered checks, 5 V alone, the ID memory
   and the I²C bus, 12 V and the analogue rails, the TDM clocks and the converter set-up, the mute and unmute
   sequence, audio performance on each of the eight outputs, phantom power fed back into an output, the headphone
   output, fault cases and heat at a 35 °C room. Every limit has its source.
-  Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.
+  Preliminary. Under development; no measured values.
 keywords: [test plan, bring-up, bench test, line output, XLR, PCM1690, TDM, photorelay mute, phantom power, headphone, Audio OUT Card, Inclusia]
 revisions:
-  - {rev: "1.0", date: 2026-12-14, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, built from the card's bench test plan revision 0.1 and the design files of the order of 14 Dec 2026", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.0", date: 2026-12-14, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, built from the card's bench test plan revision 0.1 and the design files", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.1", date: 2026-12-14, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio OUT card Rev A, AOUT card, OUT_card, PCB1); PhotoMOS changed to photorelay (Toshiba's term for the TLP172AM); the schematic, 3D model, placement list and assembly drawing files renamed to match; the schematic re-exported from the renamed project with the standard title block and a name line on every sheet, and two outdated sheet notes corrected (headphone gain −0.513; CS2100 note); the printed mark quoted with single spaces. No design, value or order change.", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.2", date: 2026-12-15, status: Preliminary, change: "r1.2: naming corrections after r1.1 (former names: see 1.1): company name EcoFrames non-profit organisation; the printed mark quoted in full; official titles in the citation and the related documents. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.3", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-18, status: Preliminary, change: "Related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance in the form used for all Inclusia Hub documents; order, review and approval dates and statements removed; safety notes of the README added as a box; related documents at revision 1.5. No change to the board", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Technical change: the firmware cap of the headphone level is −12 dB, not −3 dB, until the temperature of the headphone amplifier U1201 is measured (INC-AOUT-TP step 10.4), because U1201 is close to its 300 mW package rating at full scale (calculated 277 mW); the values that depend on the cap follow", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Technical text change: new step 10.8 measures the body temperature of the X5R capacitors C205 and C208, with the pad and spring strip fitted", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-AOUT-PB, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief", rev: "1.4"}
-  - {id: INC-AOUT-DS, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet", rev: "1.4"}
-  - {id: INC-AOUT-AR, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report (Annex A defines the evidence IDs cited here)", rev: "1.4"}
-  - {id: INC-AOUT-BG, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.4"}
+  - {id: INC-AOUT-PB, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief", rev: "1.5"}
+  - {id: INC-AOUT-DS, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet", rev: "1.5"}
+  - {id: INC-AOUT-AR, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report (Annex A defines the evidence IDs cited here)", rev: "1.5"}
+  - {id: INC-AOUT-BG, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.5"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -43,9 +46,19 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Introduction {#sec-tp-intro}
 
-> [!IMPORTANT] **Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.** No measurement of this card exists yet. Every expected value and every limit in this plan is a prediction or a target with its source: [D] datasheet or design document, [C] calculated, [E] estimated, [T] target; OPEN where no source settles it. Results go into a separate test report (INC-AOUT-TR-001), never into this plan.
+> [!IMPORTANT] **Status: Preliminary. Under development; no measured values.** No measurement of this card exists yet. Every expected value and every limit in this plan is a prediction or a target with its source: [D] datasheet or design document, [C] calculated, [E] estimated, [T] target; OPEN where no source settles it. Results go into a separate test report (INC-AOUT-TR-001), never into this plan.
 
 The Audio OUT Card v1.0.0-rc.1 (INC-AOUT) takes eight channels of digital audio from the Inclusia Hub motherboard over TDM and turns them into eight balanced line outputs on XLR sockets on the back panel, for amplifiers, hearing-loop drivers, assistive-listening transmitters or a mixing desk. It also has an operator headphone output. The outputs are muted by hardware until the Hub unmutes them, and they mute again when the 12 V supply is missing. Before a card is used at a screening, this plan checks that it is safe, that the mute works, and that the audio is clean on every channel.
+
+> [!WARNING] **Safety notes for the Audio OUT Card v1.0.0-rc.1.**
+>
+> - Fit or remove the card only with the box off and the power plug out.
+> - Take the headset off before the box is switched on or off: at power-off a step of up to about 5.4 V (calculated) can reach the headphones even when they are muted (to be measured).
+> - XLR outputs 7 and 8 and the headphones share one digital level: raising one raises the other, and muting XLR 7 and 8 does not mute the headset.
+> - Never feed phantom power into the outputs: that the card survives it, powered or not, is not proven yet.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
+
+The phantom-power tests of stage 7 are the only exception to the fourth note; they follow the rules of @sec-tp-safety.
 
 ### Scope and objectives
 
@@ -59,7 +72,7 @@ This plan covers the first assembled Audio OUT Cards v1.0.0-rc.1: JLCPCB Economi
 6. Do level, frequency response, distortion, noise, crosstalk and DC offset meet their limits on all eight channels, and does the headphone output work (stages 6 and 8)?
 7. Does the card survive phantom power fed back into an output, the fault cases and heat at a 35 °C room (stages 7, 9 and 10)?
 
-It collects the card's bench test plan (revision 0.1, 10 Dec 2026, with the changes of 14 Dec 2026) [AOUT-TST], the calculations and design-rule tests [AOUT-CALC], the firmware brief [AOUT-FW], the reviews [AOUT-REV], the design decisions [AOUT-DEC], the datasheet facts [AOUT-DSR], the netlist [AOUT-NET] and the order set [AOUT-ORD]. @tab-evid lists the evidence IDs; INC-AOUT-AR, Annex A, describes each of them. @sec-tp-diffs lists where this plan differs from the sources.
+It collects the card's bench test plan (revision 0.1, with its later changes) [AOUT-TST], the calculations and design-rule tests [AOUT-CALC], the firmware brief [AOUT-FW], the reviews [AOUT-REV], the design decisions [AOUT-DEC], the datasheet facts [AOUT-DSR], the netlist [AOUT-NET] and the order set [AOUT-ORD]. @tab-evid lists the evidence IDs; INC-AOUT-AR, Annex A, describes each of them. @sec-tp-diffs lists where this plan differs from the sources.
 
 Table: Evidence IDs cited in this plan {#tab-evid}
 
@@ -68,10 +81,10 @@ Table: Evidence IDs cited in this plan {#tab-evid}
 | AOUT-TST | The card's bench test plan, revision 0.1, with its test-point map. Its row numbers are given as “row n” |
 | AOUT-FW | Firmware brief revision 0.2: I²C addresses, ID record, start and mute sequence, timers |
 | AOUT-CALC | Design calculations and the design-rule tests DR1–DR14 on the drawn values |
-| AOUT-REV | The independent schematic review (findings A, B, C), the second-model design review of 14 Dec 2026 (items A1–A15) and the list of items for the next board version |
-| AOUT-DEC | Design team decisions, dated (including the rulings P1–P9 of 14 Dec 2026) |
-| AOUT-NET | The netlist as ordered |
-| AOUT-ORD | Parts list (BOM), placement file (CPL) and assembly notes as ordered |
+| AOUT-REV | The independent schematic review (AI-assisted; findings A, B, C), the second-model design review (AI-assisted; items A1–A15) and the list of items for the next board version |
+| AOUT-DEC | Design team decisions, dated (including the rulings P1–P9) |
+| AOUT-NET | The netlist of the order set |
+| AOUT-ORD | Parts list (BOM), placement file (CPL) and assembly notes of the order set |
 | AOUT-DSR | Datasheet facts collected for the design |
 | AOUT-INS | Reports of the hardware inspector (order gate) |
 | AOUT-LAY | Layout notes and the accepted layout exceptions |
@@ -118,7 +131,7 @@ Table: Bring-up order for the first card {#tab-order}
 - **Before any change at an output** (a lead, load, probe or the phantom tester at J1401–J1404 or J1201): mute that output (CHn_ON = 0, or HP_ON = 0) and switch phantom off.
 - Rows that say “record” are kept for the test report and the ID record; they do not decide a pass.
 - Record the card label, the ID serial (step 2.2), date, room temperature, operator, instrument and settings for every reading.
-- Rework is done by a rework technician, never as part of a routine bring-up. The project side does no hand soldering for this order [D, AOUT-DEC].
+- Rework is done by a rework technician, never as part of a routine bring-up. The project side does no hand soldering for this board version [D, AOUT-DEC].
 
 ### Signal names used in this plan
 
@@ -244,7 +257,7 @@ In words: the slot header J101 runs along the bottom edge. Above it, from left t
 - **No supply protection on the card.** 12V_SLOT reaches the op amps through the ferrite FB201 only, and 5V_SLOT goes straight to U201; there is no reverse-polarity or over-voltage protection on the card [D, AOUT-NET]. Use a keyed slot breakout, check the polarity of every bench lead before switching on, and never exceed 12.6 V on the bench (the motherboard's over-voltage lock-out, 15.7 V, is the design limit [D, AOUT-CALC]).
 - **12 V and the 220 µF and 10 µF capacitors.** The card stores little energy, but a short across 12V_A at a bench supply with no current limit can burn a trace. Switch off before moving a probe on the 12 V side.
 - **Phantom power.** 48 V phantom power is fed into the outputs only through 6.81 kΩ per leg, from a phantom supply or IEC 61938 resistors, never from a raw 48 V bench supply [D, AOUT-TST row 20]. Before applying it, disconnect the headphones, the audio analyser AA1 and the loads LD1 (a load referred to pin 1 or centre-tapped would take the phantom current; only a floating differential load may stay) [D, AOUT-TST row 20; this plan]. AA1's own phantom switch stays OFF throughout this plan; check it before every session. Node Y sits at about 37–40 V while phantom is on [C, AOUT-CALC]; treat the XLR pins and nodes Y as live. **Before AA1 is connected again:** switch phantom off, unplug PH1 (its own supply capacitance keeps the lead charged while it is connected), wait 5 s, and check with DMM1 that XLR pins 2 and 3 read below 1 V to pin 1. Node Y itself decays through its 22 kΩ bleeder with a time constant of about 0.2 s [C, 22 kΩ × 9.4 µF].
-- **Hearing.** Never wear headphones during a test. At 0 dBFS the headphone output gives about 0.46 Vrms, about 6.6 mW, into 32 Ω [C, AOUT-DEC; INC-AOUT-AR]; the Hub caps it at −3 dB, but the bench host can set 0 dB. Use the 32 Ω load. Line outputs at +15 dBu are far too loud for headphones or small speakers.
+- **Hearing.** Never wear headphones during a test. At 0 dBFS the headphone output gives about 0.46 Vrms, about 6.6 mW, into 32 Ω [C, AOUT-DEC; INC-AOUT-AR]; the Hub caps it at −12 dB, but the bench host can set 0 dB. Use the 32 Ω load. Line outputs at +15 dBu are far too loud for headphones or small speakers.
 - **Probe grounds.** A scope probe's ground clip is earthed through the scope and the mains. Clip it only to card GND: TP1514, C307 pin 2 (beside the clock pads), XLR pin 1 of the harness XL1, or a GND pin named in the row. Never to VMID, 12V_A, 12V_LED, a node X or Y, or an XLR pin 2 or 3. Scope rows are written “SC1: CH1 on A, CH2 on B, grounds to GND”; a two-point reading is taken as CH1 − CH2 on the scope, never by clipping a ground to the second point. A row that reads “A against B” means a floating meter: “(DMM1, floating; never a scope ground clip)”. The audio interface and the PC behind the USB-to-I²C adapter also earth the card GND; the rule holds either way.
 - **Clocks into the DAC and 5 V.** On the slot breakout the TDM source keeps driving BCK, LRCK and DIN into the DAC through only 100 Ω when the card's 3V3 is gone; that can push about 27 mA into an unpowered DAC, against its ±10 mA input rating [D, TI SBAS448B §6.1; AOUT-REV finding B7]. The rule covers every clock into U301, including the external SCKI clock of 6.11: **stop (or disconnect) every clock before 5 V is removed or ramped down, and start it only after 3V3 is up** [D, AOUT-DEC ruling P8]. Any clock into U301 stays between −0.3 V and 3V3 + 0.3 V (3.3 V CMOS level) [D, TI SBAS448B §6.1]. Follow the power-down order of the rules above: 12 V off before 5 V is cycled.
 - **ESD.** Wear a wrist strap on a grounded mat. The DAC, the expander and the photorelays are sensitive parts.
@@ -326,7 +339,7 @@ Table: Stage 3, 12 V and analogue rails {#tab-s3}
 
 ### Stage 4: TDM clocks and the converter {#sec-tp-tdm}
 
-The Hub (or TDM1) starts bus C: BCLK 12.288 MHz, WS 48 kHz, 8 slots of 32 bits with 24-bit data. On v1.0.0-rc.1 the bit clock is also the DAC's system clock (SCKI = BCK through R304), which works only in software control, single rate [D, AOUT-DSR; AOUT-FW]. The set-up follows the firmware brief step 3 as corrected by the design team's ruling of 14 Dec 2026: register 0x40 = 0xED (MRST = 1, SRST = 1, AMUTE[3:0] = 1011, SRDA = 01 single rate), register 0x41 = 0x80 + FMTDA (PSMDA = 1, with FMTDA the 24-bit TDM format that matches the Hub: left-justified TDM or I²S TDM), DAC soft mute on, then a resync, and a wait of at least 3846 SCKI cycles (313 µs) [D, AOUT-DEC PCM1690 ruling; AOUT-FW; TI SBAS448B §7.5]. AMUTE = 1011 leaves the zero detect off, so digital silence does not mute the outputs. PSMDA = 1 makes the output power-down control (OPEDA, register 0x42 bits 7:4) go to VCOM instead of AGND, so it does not thump through the DC block; the firmware uses OPEDA = 1111 as a fast mute on a slot power warning when soft mute (about 21 ms) has too little time [D, AOUT-DEC]. The motherboard's TDM C source is the ESP32-P4 I²S controller; the firmware takes BCLK from an even divider of MCLK, so the duty cycle should be 50 % nominal and about 47.5–52.5 % with buffer and track asymmetry [E, AOUT-DEC ruling P6]. The motherboard guarantees 40–60 % by firmware rule; 4.3 verifies it at the card.
+The Hub (or TDM1) starts bus C: BCLK 12.288 MHz, WS 48 kHz, 8 slots of 32 bits with 24-bit data. On v1.0.0-rc.1 the bit clock is also the DAC's system clock (SCKI = BCK through R304), which works only in software control, single rate [D, AOUT-DSR; AOUT-FW]. The set-up follows the firmware brief step 3 as corrected by the design team's ruling: register 0x40 = 0xED (MRST = 1, SRST = 1, AMUTE[3:0] = 1011, SRDA = 01 single rate), register 0x41 = 0x80 + FMTDA (PSMDA = 1, with FMTDA the 24-bit TDM format that matches the Hub: left-justified TDM or I²S TDM), DAC soft mute on, then a resync, and a wait of at least 3846 SCKI cycles (313 µs) [D, AOUT-DEC PCM1690 ruling; AOUT-FW; TI SBAS448B §7.5]. AMUTE = 1011 leaves the zero detect off, so digital silence does not mute the outputs. PSMDA = 1 makes the output power-down control (OPEDA, register 0x42 bits 7:4) go to VCOM instead of AGND, so it does not thump through the DC block; the firmware uses OPEDA = 1111 as a fast mute on a slot power warning when soft mute (about 21 ms) has too little time [D, AOUT-DEC]. The motherboard's TDM C source is the ESP32-P4 I²S controller; the firmware takes BCLK from an even divider of MCLK, so the duty cycle should be 50 % nominal and about 47.5–52.5 % with buffer and track asymmetry [E, AOUT-DEC ruling P6]. The motherboard guarantees 40–60 % by firmware rule; 4.3 verifies it at the card.
 
 Table: Stage 4, TDM clocks and converter set-up {#tab-s4}
 
@@ -388,7 +401,7 @@ Table: Stage 6, audio performance {#tab-audio}
 | 6.7 (new) | Noise: digital silence, unmuted, A-weighted and 20 Hz–20 kHz unweighted | ≤ −88 dBu A-weighted [T]; predicted about −93.9 dBu typical [E] and −89.6 dBu in the worst case (the converter's 106 dB minimum dynamic range plus the output stages' own noise) [E]; unweighted record | AA1 | target [T, this plan]; predictions [E, INC-AOUT-AR]; [D, TI SBAS448B §6.6] |
 | 6.8 (new) | Crosstalk: one channel at 0 dBFS, 1 kHz and 10 kHz; read the other seven (digital silence, unmuted). Check every pair on a common header (1–2, 3–4, 5–6, 7–8) and the neighbours on the board | ≤ −80 dB at 1 kHz and 10 kHz [T]; the converter alone gives ≥ 103 dB [D] | AA1 | target [T, from the layout rule −80 dB at 10 kHz, AOUT-LAY]; [D, TI SBAS448B §6.6] |
 | 6.9 (new) | DC offset: digital silence, unmuted, 60 s after unmute | each XLR pin to pin 1: within ±20 mV [T] (only capacitor leakage flows through the 22 kΩ to GND [C]); op-amp outputs CHn_HOT and CHn_COLD against VMID: record (the DAC's bipolar zero error, ±1 % of full scale typical, gives about ±64 mV [C]) | XLR pins 2, 3 to XLR pin 1 (DMM1); Rb09 pin 1, Rb10 pin 1 against TP1506 (DMM1, floating; never a scope ground clip) | [T, this plan]; [D, TI SBAS448B §6.6] |
-| 6.10 | 12 V worst-case current: all eight channels at 0 dBFS, 1 kHz, into 600 Ω (PS2 limit 0.45 A), headphones at 0 dBFS into 32 Ω (bench only: the Hub caps the headphones at −3 dB) | ≤ 0.38 A as an average (DC) reading; predicted about 0.34 A [C] | DMM1 in the 12 V lead, DC current (average, not peak mode) | limit [D, AOUT-FW ID record 380 mA]; predicted [C, INC-AOUT-AR]; [AOUT-TST rows 6, 22; AOUT-REV finding B6] |
+| 6.10 | 12 V worst-case current: all eight channels at 0 dBFS, 1 kHz, into 600 Ω (PS2 limit 0.45 A), headphones at 0 dBFS into 32 Ω (bench only: the Hub caps the headphones at −12 dB) | ≤ 0.38 A as an average (DC) reading; predicted about 0.34 A [C] | DMM1 in the 12 V lead, DC current (average, not peak mode) | limit [D, AOUT-FW ID record 380 mA]; predicted [C, INC-AOUT-AR]; [AOUT-TST rows 6, 22; AOUT-REV finding B6] |
 | 6.11 | Clock check, engineering card, last: THD+N at 1 kHz, −1 dBFS on channels 1 and 8 with SCKI = BCK (as designed), then with R304 lifted by a rework technician and a clean 12.288 MHz clock into SCKI that is frequency-locked to the same BCK and WS source. Before connecting it, check the clean clock on SC1 (ground to GND): 3.3 V CMOS, high ≥ 2.0 V, overshoot ≤ 3V3 + 0.3 V, undershoot ≥ −0.3 V, duty cycle 40–60 %; it follows the clock rule of @sec-tp-safety (off before 5 V goes, on only after 3V3 is up) | clean clock inside its level and duty limits; THD+N difference ≤ 3 dB, and both within the 6.5 target; if worse, the next board version restores the clock cleaner (CS2100) | AA1; U301 pin 14; SC1 | [D, AOUT-TST row 23]; locking [D, TI SBAS448B §7.3.5, §7.4.3]; levels [D, TI SBAS448B §6.1, §6.5, §6.8] |
 
 > [!NOTE] **Test 6.1.** The pass window +14.33 to +16.26 dBu is the design window into 10 kΩ including the converter's gain error (±6 % of full scale at most, about ±0.5 dB) [C, INC-AOUT-AR; D, TI SBAS448B §6.6]. The bench test plan's older window, +14.9 to +15.7 dBu with channels within 0.3 dB [AOUT-TST row 10], left the gain error out, so a good card could fail it. A card inside +14.87 to +15.75 dBu is as the design expects without the converter's error; a card outside that but inside the pass window is not a build fault: record it for the test report.
@@ -411,7 +424,7 @@ Table: Stage 7, phantom power fed back {#tab-s7}
 
 ## Headphone output {#sec-tp-hp}
 
-Stage 8. The headphone amplifier U1201 (NJM4556A) has a gain of −0.513 (20 kΩ / 39 kΩ, R1202 / R1201 and R1206 / R1205) from the single-ended hot legs of channels 7 and 8, and a 47 Ω build-out per side; 0 dBFS gives about 1.16 Vrms open circuit and about 0.46 Vrms, 6.6 mW, into 32 Ω [C, AOUT-DEC; INC-AOUT-AR]. Each coupling capacitor (C1204 left, C1205 right, 220 µF) is pre-charged to VMID through 10 kΩ + 10 kΩ in series: R1211 (amplifier side to VMID) and R1204 (jack side to GND) on the left, R1212 and R1208 on the right; time constant 20 kΩ × 220 µF = 4.4 s [C, AOUT-DEC; AOUT-NET]. **Firmware cap.** The Hub limits the headphone output to −3 dB digital at most (converter attenuation 0xF9 on channels 7 and 8), on top of the user maximum [D, AOUT-DEC ruling P2]. The 0 dBFS rows of this stage and of stage 10 are bench rows: HOST sets the attenuation to 0 dB, and the thermal result of 10.4 (bench row 22) decides whether 0 dB can be allowed later. 32 Ω load on each side, never a person's ears.
+Stage 8. The headphone amplifier U1201 (NJM4556A) has a gain of −0.513 (20 kΩ / 39 kΩ, R1202 / R1201 and R1206 / R1205) from the single-ended hot legs of channels 7 and 8, and a 47 Ω build-out per side; 0 dBFS gives about 1.16 Vrms open circuit and about 0.46 Vrms, 6.6 mW, into 32 Ω [C, AOUT-DEC; INC-AOUT-AR]. Each coupling capacitor (C1204 left, C1205 right, 220 µF) is pre-charged to VMID through 10 kΩ + 10 kΩ in series: R1211 (amplifier side to VMID) and R1204 (jack side to GND) on the left, R1212 and R1208 on the right; time constant 20 kΩ × 220 µF = 4.4 s [C, AOUT-DEC; AOUT-NET]. **Firmware cap.** The Hub limits the headphone output to −12 dB digital at most (converter attenuation 0xE7 on channels 7 and 8), on top of the user maximum, until the temperature of U1201 is measured: U1201 is close to its 300 mW package rating at full scale (calculated 277 mW) [D, AOUT-DEC ruling P2]. The 0 dBFS rows of this stage and of stage 10 are bench rows: HOST sets the attenuation to 0 dB, and the thermal result of 10.4 (bench row 22) is the basis for the ruling whether the cap can be raised. 32 Ω load on each side, never a person's ears.
 
 Table: Stage 8, headphone output {#tab-hp}
 
@@ -423,7 +436,7 @@ Table: Stage 8, headphone output {#tab-hp}
 | 8.4 (new) | Frequency response 20 Hz–20 kHz into 32 Ω | record; LF −3 dB about 9 Hz (220 µF into 79 Ω) [C] | AA1 at J1201 | [C, this plan] |
 | 8.5 (new) | Noise and low-frequency crosstalk: headphones at digital silence while the line channels play 0 dBFS at 20–100 Hz, one channel then all | record; predicted about −47 dB for one channel at 20–100 Hz [E] (VMID shared, review item A3; next-version fix) | AA1 at J1201 | [E, AOUT-REV item A3] |
 | 8.6 | Power-off transient: 12 V switched off while the headphones are unmuted and silent | ≤ 0.3 V peak across 32 Ω; record the waveform (clamp path to 12V_A, review item A2) | SC1 as in 8.3 | [D, AOUT-TST rows 21, 24; AOUT-REV item A2] |
-| 8.7 (new) | Firmware default volume | the Hub's default is −12 dB (digital): about 0.12 Vrms into 32 Ω at a 0 dBFS source [C]; the user maximum is settable and never above the −3 dB cap: about 0.33 Vrms into 32 Ω [C] | J1201 (AA1) | [D, AOUT-FW; AOUT-DEC ruling P2] |
+| 8.7 (new) | Firmware default volume | the Hub's default is −12 dB (digital): about 0.12 Vrms into 32 Ω at a 0 dBFS source [C]; the user maximum is settable and never above the −12 dB cap, which is the same level: the user can only turn the volume down from the start level | J1201 (AA1) | [D, AOUT-FW; AOUT-DEC ruling P2] |
 
 ## Fault cases {#sec-tp-faults}
 
@@ -457,10 +470,11 @@ Table: Stage 10, thermal {#tab-heat}
 | 10.1 | U202 TPS7A4901; U201 AMS1117-3.3 | Tj ≤ 115 °C (125 °C − 10 °C): U202 Tcase + 0.41 W × 63.4 K/W, U201 Tcase + 0.18 W × 90 K/W. Predicted 96 °C and 86 °C at 70 °C local air [C] | case of each | [C, INC-AOUT-AR]; [D, TI SBVS121E; AMS1117 data sheet] |
 | 10.2 | U401–U1101, U204 OPA1612 (×9) | Tj ≤ 115 °C (operating range to 125 °C, − 10 °C): Tcase + 0.176 W × 150 K/W, the full-scale 600 Ω dissipation used as an upper bound. Predicted Tj 90–96 °C at 70 °C local air [C/E] | case of each | [C/E, INC-AOUT-AR]; [D, TI SBOS450C §6.4, operating range] |
 | 10.3 | U301 PCM1690 | local air ≤ 75 °C (ambient rating −40 to +85 °C, limit kind 1, from 10.0); Tj = Tcase + ψJT × P with ψJT 0.3 K/W (the junction-to-top parameter, used for a top-case reading) recorded, ≤ 140 °C (150 °C − 10 °C). Predicted Tj 95 °C [C] | U301 case; 10.0 | [D, TI SBAS448B §6.1, §6.4]; [C, INC-AOUT-AR] |
-| 10.4 | U1201 NJM4556A, including the 10 min at 0 dBFS (bench row 22) | record the case temperature and its rise during the 10 min; no pass limit, because the maker publishes neither a thermal resistance nor a junction limit (OPEN, review finding B5). Estimated Tj 103–114 °C at 0 dBFS and 100–109 °C at the −3 dB firmware cap, at 70 °C local air [E]. The result decides whether the Hub may later allow 0 dB | U1201 case | [E, INC-AOUT-AR]; [D, AOUT-DSR; AOUT-TST row 22; AOUT-REV finding B5; AOUT-DEC ruling P2] |
+| 10.4 | U1201 NJM4556A, including the 10 min at 0 dBFS (bench row 22) | record the case temperature and its rise during the 10 min; no pass limit, because the maker publishes neither a thermal resistance nor a junction limit (OPEN, review finding B5). Estimated Tj 103–114 °C at 0 dBFS and 92–100 °C at the −12 dB firmware cap, at 70 °C local air [E]. The pass limit is OPEN. The −12 dB cap may only be raised after a ruling of the design team on this result | U1201 case | [E, INC-AOUT-AR]; [D, AOUT-DSR; AOUT-TST row 22; AOUT-REV finding B5; AOUT-DEC ruling P2] |
 | 10.5 | U1301 TCA9535 and the other logic ICs (U101, U102, U103, U203) | local air ≤ 75 °C beside them (ambient rating 85 °C, limit kind 1); case recorded | 10.0; case of each | [D, TI TCA9535 data sheet; AOUT-TST row 16] |
 | 10.6 (new) | C1204, C1205 (rated 105 °C); photorelay (rated −40 to 110 °C); JST XH headers (85 °C); X5R capacitors near U202 (85 °C) | body or case ≤ 95 °C; ≤ 100 °C; ≤ 75 °C; ≤ 75 °C. Predicted C1204/C1205 body about 70 °C [E] | case of each | [D, AOUT-DSR; Toshiba TLP172AM §6]; X5R [D, AOUT-REV item A13]; prediction [E, INC-AOUT-AR] |
 | 10.7 (new) | Every other part, by infrared scan; R203–R205 (1206, 134 mW each) | at least 10 °C below its datasheet rating; record | whole card | [D, AOUT-REQ]; [C, AOUT-CALC] |
+| 10.8 (new) | X5R capacitors C205 and C208 (rated 85 °C), after the 1 hour at −10 dBFS and before the 10 min at 0 dBFS. **Do this step with the pad and the spring strip fitted** at the front guide, never with the pad alone | body ≤ 75 °C (85 °C − 10 °C). Calculated 71 °C at the usual load [C]. A value over 75 °C means that the card is not pressed well or runs hotter than calculated: stop heavy use and tell the design team | body of C205 and of C208, thermocouple | limit [D, AOUT-REQ]; prediction [C, INC-AOUT-AR]; condition [D, AOUT-DEC] |
 
 > [!NOTE] **12 V near the upper limit.** With the slot 12 V near the 15.7 V over-voltage cut-off (U202 input 12.0–13.2 V after the pre-drop), U202 dissipates about 0.79 W and its junction is estimated at about 120 °C, over the 115 °C rule; at a normal 12.3 V it is 96 °C (10.1). This is a fault state only, accepted in review finding C3 [C, INC-AOUT-AR; AOUT-REV finding C3]. This plan has no step for it on v1.0.0-rc.1.
 
@@ -498,7 +512,7 @@ Table: Bench gates {#tab-gates}
 | G-POP | 4.8, 5.1, 5.3, 5.4, 8.3, 8.6, 9.1 | as the rows | longer firmware timers; next board version: VMID capacitor change (review item A7), series resistor before the headphone clamp (item A2) [D, AOUT-REV, next-version list] |
 | G-PHANTOM | 7.1, 7.2 | no damage, level unchanged | Next board version: TVS or pulse-rated resistors (review findings C8, item A9) |
 | G-POWER | 3.1, 6.10 | muted ≤ 0.25 A; worst case ≤ 0.38 A average at 12 V | the ID record and the motherboard's 12 V budget are revised by the design team [D, AOUT-FW] |
-| G-HEAT | stage 10, 9.6, 9.7 | as the rows | design team decision; review finding B5 stays OPEN until 10.4, which also decides whether the −3 dB headphone cap can be lifted [D, AOUT-DEC ruling P2] |
+| G-HEAT | stage 10, 9.6, 9.7 | as the rows | design team decision; review finding B5 stays OPEN until 10.4, whose result is also the basis for the ruling on the −12 dB headphone cap [D, AOUT-DEC ruling P2] |
 | G-AUDIO | 6.5, 6.7, 6.8, 6.9 | the targets of this plan | design team decision (the targets are not requirements yet) |
 
 ## Coverage {#sec-tp-coverage}
@@ -550,7 +564,7 @@ A reading that is repeated is reported as the mean with the lowest and highest v
 - **Sidecar.** Each capture has a short text file with the same name: card label, ID serial, step, instrument model and serial, calibration date, settings (range, probe, weighting, bandwidth), room temperature and the tester's initials.
 - **Raw data.** Keep the raw export (CSV or the instrument's own format) as well as any picture; the test report quotes the values from the raw data, not from a picture.
 - **Scripts.** Any script that records or analyses data is kept with the test report and named in its sidecar files, with its version.
-- **Headphone level after the bench.** The −3 dB headphone cap is a firmware setting only. After any bench row with the attenuation at 0 dB, set the converter attenuation of channels 7 and 8 back to the firmware default before the card leaves the bench, and say so in the test report.
+- **Headphone level after the bench.** The −12 dB headphone cap is a firmware setting only. After any bench row with the attenuation at 0 dB, set the converter attenuation of channels 7 and 8 back to the firmware default before the card leaves the bench, and say so in the test report.
 - **ID record.** After stage 11, the measured 5 V and 12 V currents may be written into the power fields of the ID record, if the design team agrees [D, AOUT-FW].
 
 ## Entry and exit criteria, deviations, responsibilities {#sec-tp-exit}
@@ -568,8 +582,8 @@ Table: Corrections against the bench test plan revision 0.1 and the other source
 
 | Item in the earlier text | Value used here | Why |
 |---|---|---|
-| Bench test plan: probe 3V3 at C307-1, “x 49.04, y 9.98” | C307 pin 1 at (19.79, 9.98) mm | The placement file as ordered puts C307 at x 20.79 mm, pad 1 at 19.79 mm [D, AOUT-ORD]; the bench plan's position was written before the last placement pass |
-| Bench test plan: probe 12V_A at C207-1, “x 4.25, y 19.77” | C207 pin 1 at (7.81, 20.69) mm; C401 pin 1 at (16.68, 27.53) mm as the alternative | Placement file as ordered [D, AOUT-ORD]; the C401 position of the bench plan agrees |
+| Bench test plan: probe 3V3 at C307-1, “x 49.04, y 9.98” | C307 pin 1 at (19.79, 9.98) mm | The placement file of this release puts C307 at x 20.79 mm, pad 1 at 19.79 mm [D, AOUT-ORD]; the bench plan's position was written before the last placement pass |
+| Bench test plan: probe 12V_A at C207-1, “x 4.25, y 19.77” | C207 pin 1 at (7.81, 20.69) mm; C401 pin 1 at (16.68, 27.53) mm as the alternative | Placement file of this release [D, AOUT-ORD]; the C401 position of the bench plan agrees |
 | Test-point map: TP1512 SDA for “expander, DAC, EEPROM” | TP1512 serves the expander and the DAC; the ID memory is read on the ID bus (U101 pins 3 and 1, J101 pins 27 and 28) | The netlist puts U101 on ID_SDA and ID_SCL, not on SDA [D, AOUT-NET] |
 | Row 5: muted output ≥ 80 dB below unmuted | 5.5: mute switch alone ≥ 60 dB at 1 kHz, 10 and 20 kHz recorded; 5.6: full firmware mute ≥ 80 dB | The photorelay off-capacitance gives about 66 dB at 1 kHz and 40 dB at 20 kHz into 10 kΩ [C, AOUT-REV finding C1] |
 | Row 23: clean MCLK from a lab generator into SCKI | a clean clock frequency-locked to the TDM source | The DAC needs a fixed ratio between SCKI and BCK/LRCK [D, TI SBAS448B §7.3.5, §7.4.3] |
@@ -578,7 +592,7 @@ Table: Corrections against the bench test plan revision 0.1 and the other source
 | Row 10: +14.9 to +15.7 dBu, channels within 0.3 dB | +14.33 to +16.26 dBu into 10 kΩ, channels within 0.7 dB; +14.87 to +15.75 dBu recorded as the window without the converter's error | The older window left out the converter's gain error and mismatch (±6 % at most), so a good card could fail [C, INC-AOUT-AR; D, TI SBAS448B §6.6] |
 | Row 13: node Y “≈ 40 V” | about 37 V at 48 V; 39.8 V at 52 V | 22 kΩ against 6.81 kΩ [C, AOUT-CALC] |
 | Design-rule test DR14: headphone gain 0.20–0.30 | gain −0.513, 0.46 Vrms into 32 Ω | R1202 and R1206 changed to 20 kΩ before manufacture [D, AOUT-DEC; AOUT-ORD]; DR14 still names the old range |
-| Netlist values R1202/R1206 10 kΩ, R1211/R1212 100 kΩ | 20 kΩ and 10 kΩ | The BOM as ordered wins; the connections did not change [D, AOUT-ORD] |
+| Netlist values R1202/R1206 10 kΩ, R1211/R1212 100 kΩ | 20 kΩ and 10 kΩ | The BOM of this release wins; the connections did not change [D, AOUT-ORD] |
 | Schematic review: expander configuration 0x07 = 0xF2 | 0x07 = 0xE2 | HP_ON (P1.4) became an output with the headphone mute [D, AOUT-FW revision 0.2] |
 | Slot standard: Audio OUT 12 V worst 0.45 A | limit 0.38 A; 0.45 A only as the bench current limit | The ID record declares 380 mA, and the Hub switches a slot off above its declared peak [D, AOUT-FW; slot standard v0.8.1 §5.5] |
 | Back silkscreen: “SUP_OK high = 12 V present” | high only with 12 V above the threshold and MUTE_ALL_N = 1 | MUTE_ALL_N drives the supervisor's MR input [D, AOUT-NET] |
@@ -588,7 +602,7 @@ Table: Corrections against the bench test plan revision 0.1 and the other source
 | Row 3: 3V3 3.23–3.37 V marked as a datasheet value | 3.23–3.37 V marked [T]; the AMS1117 window is 3.201–3.399 V [D] | The narrower window is the bench plan's target, not the datasheet's |
 | DR6: LED string 5.3–6.9 mA | 5.3–6.6 mA (7.9–9.9 V across 1.5 kΩ) | 6.9 mA needs about 12.6 V; at 11.4–12.3 V the string carries 5.3–6.6 mA [C, INC-AOUT-AR] |
 | Row 12: power-up drift ≤ 0.3 V; “no audible click” | 5.1 ≤ 0.45 V per leg; 5.3 and 5.4 ≤ 50 mV step [T], with an analyser capture | 0.28 V nominal rises to 0.32–0.41 V with the VMID capacitor tolerance [C, INC-AOUT-AR]; a pass must not rest on hearing |
-| Firmware brief: PCM1690 register 0x40 = 0xC1, 0x41 = format | 0x40 = 0xED, 0x41 = 0x80 + FMTDA; checks 4.7 and 4.8 added | Design team ruling of 14 Dec 2026: zero detect off, and PSMDA = 1 so that the output power-down goes to VCOM [D, AOUT-DEC] |
+| Firmware brief: PCM1690 register 0x40 = 0xC1, 0x41 = format | 0x40 = 0xED, 0x41 = 0x80 + FMTDA; checks 4.7 and 4.8 added | Design team ruling: zero detect off, and PSMDA = 1 so that the output power-down goes to VCOM [D, AOUT-DEC] |
 | Rows 14, 21: ≤ 0.3 V at each XLR pin on 12 V loss, at 0 dBFS | ≤ 0.3 V differential at −6 dBFS; common mode per leg and 0 dBFS recorded | The common-mode step (about −1.1 V per leg) and a clipped burst at full scale are expected by calculation [C, INC-AOUT-AR] |
 | Rows 16, 22: “≥ 10 K below its rating” on case temperatures | local-air limits for ambient-rated parts; junction estimates from the case for the others; NJM4556A recorded (OPEN) | The 85 °C figures are ambient ratings, not case limits [D, data sheets; INC-AOUT-AR] |
 | Bench plan: ID record written with WP held low | test payload, written and restored with a temporary short across the R102 pads; the final record waits for its OPEN fields | Design team ruling P7 [D, AOUT-DEC] |
@@ -698,7 +712,7 @@ Table: Log, stages 7 and 8: phantom fed back and headphones {#tab-log7}
 | 8.4 | Response; LF −3 dB | ≈ 9 Hz | record | pending | pending | pending |
 | 8.5 | LF crosstalk from line channels | ≈ −47 dB [E] | record | pending | pending | pending |
 | 8.6 | Power-off transient | – | ≤ 0.3 V peak | pending | pending | pending |
-| 8.7 | Default volume; cap | −12 dB, ≈ 0.12 Vrms; −3 dB, ≈ 0.33 Vrms | record | pending | pending | pending |
+| 8.7 | Default volume; cap | both −12 dB, ≈ 0.12 Vrms | record | pending | pending | pending |
 
 Table: Log, stages 9 and 10: fault cases and heat {#tab-log9}
 
@@ -721,6 +735,7 @@ Table: Log, stages 9 and 10: fault cases and heat {#tab-log9}
 | 10.5 | Logic ICs: local air; case | ≈ 70 °C [E] | ≤ 75 °C air; record | pending | pending | pending |
 | 10.6 | C1204/C1205; photorelay; XH; X5R | ≈ 70 °C body [E]; – | ≤ 95 / 100 / 75 / 75 °C | pending | pending | pending |
 | 10.7 | Other parts | – | 10 °C below rating | pending | pending | pending |
+| 10.8 | C205 body; C208 body; pad and strip fitted | 71 °C [C] | ≤ 75 °C | pending | pending | pending |
 
 Table: Log, stage 11 production test (one line per card) {#tab-log11}
 
@@ -731,10 +746,11 @@ Table: Log, stage 11 production test (one line per card) {#tab-log11}
 
 ## Colophon {-}
 
-- **Document**: INC-AOUT-TP revision 1.4, Preliminary, 2026-12-18.
+- **Document**: INC-AOUT-TP revision 1.5, Preliminary, 2026-12-28.
 - **Source**: `docs_oshwlab/src/INC-AOUT-TP.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1. Figure 1 is drawn from the equipment list; Figure 2 from the placement file of this release, `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv` (all 434 positions).
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan* (INC-AOUT-TP, revision 1.4). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos; a second-model review used two Gemini 4 models. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; the project lead approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated, from datasheets or design documents, or targets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan* (INC-AOUT-TP, revision 1.5). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+- **Values**: No measurements of this card exist yet; values are calculated, estimated, from datasheets or design documents, or targets, as marked.
 - **Disclaimer**: Provided without warranty. The board is a prototype for use inside the Inclusia Hub. Tests with phantom power fed back into an output need care (@sec-tp-safety).

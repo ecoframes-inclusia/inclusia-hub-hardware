@@ -5,15 +5,15 @@ subtitle: "Two-module Bluetooth LE Audio broadcast card for the Inclusia Hub"
 doc_type: Datasheet
 board: "S31 Card (two-module LE Audio broadcast card)"
 board_version: "v1.0.0-rc.1"
-applies_to: "Inclusia Hub S31 Card v1.0.0-rc.1 (silkscreen “INCLUSIA S31 CARD / REV A 2026-12”), order files of 12 Dec 2026 (Gerber zip SHA-256 f439533291e6e4d1…)"
-revision: "1.6"
+applies_to: "Inclusia Hub S31 Card v1.0.0-rc.1 (silkscreen “INCLUSIA S31 CARD / REV A 2026-12”), order files with Gerber zip SHA-256 f439533291e6e4d1…"
+revision: "1.7"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent AI-assisted review of revision 1.0, 13 Dec 2026 (REVIEW_r1.0.md); every point checked against the netlist, BOM and design files. The design itself was checked by independent AI-assisted design reviews, 8–13 Dec 2026", "Google Gemini 4 Neon and Gemini 4 Carbon: two independent reviews of revision 1.1, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the netlist, BOM and design log"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
@@ -21,21 +21,22 @@ source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — On
 summary: >-
   Datasheet of the S31 Card v1.0.0-rc.1: features, block diagram, the 2 × 20 slot header pinout with signal
   directions, module positions and the antenna path, ratings, power, RF, thermal and mechanical data, the
-  firmware interface and the known limitations. Preliminary: manufacturing order submitted 2026-12-13, under development, no measured values.
+  firmware interface and the known limitations. Preliminary: release candidate, under development, no measured values.
 keywords: [datasheet, S31 Card, ESP32-S31, ESP32-S31-WROOM-3U, LE Audio, broadcast audio, TDM, slot standard, open hardware, Inclusia]
 revisions:
   - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (REVIEW_r1.0.md) applied: USB upstream speed, reset-margin wording, firmware behaviour as intent, strapping rule, ESD rating per module type, markers, R502 option, order status, complete-source statement", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.2", date: 2026-12-13, status: Preliminary, change: "Gemini reviews (REVIEW_r1.2.md) applied: slot signal pins on USB-C power, slot 5 V normal and fault values, heat figure, Espressif module current, figure axes, limitations 20–22, abbreviations", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent AI-assisted review (REVIEW_r1.0.md) applied: USB upstream speed, reset-margin wording, firmware behaviour as intent, strapping rule, ESD rating per module type, markers, R502 option, complete-source statement", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.2", date: 2026-12-13, status: Preliminary, change: "Two AI-assisted reviews (REVIEW_r1.2.md) applied: slot signal pins on USB-C power, slot 5 V normal and fault values, heat figure, Espressif module current, figure axes, limitations 20–22, abbreviations", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.3", date: 2026-12-15, status: Preliminary, change: "r1.3: names aligned to the Inclusia naming standard 2026-12-14 (former names: S31 card Rev A, rev A2, INC-S31C). No technical change; schematic PDF re-exported with the new names", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: naming corrections after r1.3 (former names: see 1.3): company name EcoFrames non-profit organisation; Power Board written as its official name; “next board version” as in the other boards; official titles in the related documents. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.6", date: 2026-12-18, status: Preliminary, change: "Wording of the release changed to rc1; related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance renewed; order, review and approval dates and order status removed; safety notes added; limitations 19 and 20 and the 3D model entry corrected. No change to the circuit or to the values of the card", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-S31-PB, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Product Brief", rev: "1.6"}
-  - {id: INC-S31-AR, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.6"}
-  - {id: INC-S31-TP, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.6"}
-  - {id: INC-S31-BG, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.6"}
+  - {id: INC-S31-PB, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Product Brief", rev: "1.7"}
+  - {id: INC-S31-AR, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.7"}
+  - {id: INC-S31-TP, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.7"}
+  - {id: INC-S31-BG, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.7"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -43,11 +44,19 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Overview {#sec-overview}
 
-**Status: Preliminary. Manufacturing order submitted 2026-12-13; under development; no measured values.** Every number is marked: [D] from a part datasheet or a design document, [C] calculated, [E] estimated, [T] a target. OPEN marks a value or question the sources do not settle. Annex A lists the sources.
+**Status: Preliminary. Release candidate v1.0.0-rc.1; under development; no measured values.** Every number is marked: [D] from a part datasheet or a design document, [C] calculated, [E] estimated, [T] a target. OPEN marks a value or question the sources do not settle. Annex A lists the sources.
+
+> [!WARNING] **Safety notes for the S31 Card v1.0.0-rc.1.**
+>
+> - Fit or remove the card only with the box off and the power plug out.
+> - At the first power-up on the bench, use a current-limited 5 V supply: 100 mA without modules, 0.35 A with modules. The card has no fuse.
+> - Never write module eFuses on this card (its rail is 3.35 V; the limit for eFuse writing is 3.3 V), and never burn EFUSE_JTAG_SEL_ENABLE.
+> - Never transmit without an antenna or a 50 Ω load on each module, and not with an Inclusia S31 module before the firmware has its transmit-power ceiling: either can damage the module.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 ### Description
 
-The S31 Card v1.0.0-rc.1 is a plug-in card for the Inclusia Hub, an open-source box for accessible cinema screenings. It carries two 2.4 GHz radio modules based on the Espressif ESP32-S31 chip. The modules receive audio channels from the Hub over two TDM buses and send them as Bluetooth LE Audio broadcasts, which listeners receive on their own earbuds, hearing aids or phones.
+The S31 Card v1.0.0-rc.1 is a plug-in card for the Inclusia Hub, an open-source box for accessible cinema screenings. It carries two 2.4 GHz radio modules based on the Espressif ESP32-S31 chip. The modules receive audio channels from the Hub over two TDM buses and send them as Bluetooth LE Audio broadcasts, which listeners receive on their own earbuds, hearing aids or smartphones.
 
 The card itself has no radio part. It holds the module positions and everything around them: power, reset and boot control, the link to the Hub's slot, a USB hub for programming, and the slot ID memory. Each module has its own u.FL antenna socket; a pigtail cable takes the signal to an SMA socket on the Hub's rear panel.
 
@@ -114,14 +123,14 @@ Table: What this datasheet revision fits {#tab-compat}
 | Radio certificate | None (OPEN, see @sec-compliance) | No ESP32-S31 entry found in Espressif's certificate list (OPEN, see @sec-compliance) |
 | Firmware rule | Transmit-power ceiling and module-type check needed before the first transmission (@sec-firmware) | Full chip power allowed by the module, within the venue setting |
 
-The land pattern was re-checked against the WROOM-3U datasheet (Pre-release v0.7) on 12 Dec 2026. The 98 edge and corner pads match within 0.002 mm [C]. The centre ground pads follow the datasheet's figure 11-2: nine 1.8 mm squares turned 45°, with 40 ground vias in the gaps [D]. The only deviation is in the solder mask. The centre pads have no mask expansion, so the gap vias stay covered [D].
+The land pattern was re-checked against the WROOM-3U datasheet (Pre-release v0.7). The 98 edge and corner pads match within 0.002 mm [C]. The centre ground pads follow the datasheet's figure 11-2: nine 1.8 mm squares turned 45°, with 40 ground vias in the gaps [D]. The only deviation is in the solder mask. The centre pads have no mask expansion, so the gap vias stay covered [D].
 
 ### Identification
 
 - Top silkscreen: “INCLUSIA S31 CARD”, “REV A 2026-12”, “Designed in Dryopi 2026”, “CERN-OHL-S-2.0”, the EcoFrames mark and the open-hardware gear [D].
 - Bottom silkscreen: a QR code to the project's video channel, an identity block and a table of the test points [D].
 - Slot ID memory: AT24CS02 at 0x50 on the ID bus; the chip has a factory serial number [D]. The record content is in @sec-firmware.
-- The silkscreen “INCLUSIA S31 CARD / REV A 2026-12” on the ordered cards marks S31 Card v1.0.0-rc.1.
+- The silkscreen “INCLUSIA S31 CARD / REV A 2026-12” marks S31 Card v1.0.0-rc.1.
 
 ## Connectors and pinout {#sec-connectors}
 
@@ -185,7 +194,7 @@ Table: J101 pin map (netlist; direction from the circuit) {#tab-j101}
 | 39 | PRES_N | out | Tied to ground: tells the Hub a card is present |
 | 40 | TDM A DOUT | in | 220 Ω (R103) to IO40 (pad 51) of both modules |
 
-Rules the card keeps [D]: a switched-off card never feeds a slot power pin; on the motherboard of 10 Dec 2026, pins 8, 10, 11, 13 and 37 each land on a buffer of that slot only, so the card shares no signal line with another slot [D, motherboard netlist; inspector report 2026-12-13] (see @sec-limitations item 20); the slot 3.3 V reaches only the ID memory and the slot side of the buffer; no slot signal other than BOOT_N touches a module strapping pin (GPIO36, 37, 60, 61). BOOT_N drives IO61 on purpose, to enter the ROM loader.
+Rules the card keeps [D]: a switched-off card never feeds a slot power pin; on the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit), pins 8, 10, 11, 13 and 37 each go only to parts of that slot, so the card shares no signal line with another slot [D, motherboard netlist] (see @sec-limitations item 20); the slot 3.3 V reaches only the ID memory and the slot side of the buffer; no slot signal other than BOOT_N touches a module strapping pin (GPIO36, 37, 60, 61). BOOT_N drives IO61 on purpose, to enter the ROM loader.
 
 ### J201 USB-C port
 
@@ -429,7 +438,7 @@ Table: Mechanical data {#tab-mech}
 | Card bottom edge above the main board | OPEN: 8.5 mm in the design review's 3D check, about 9.4 mm in the early requirements; set by the main-board socket | [D] |
 | Parts | All on the top side; nothing on the bottom | [D] |
 | Mass | OPEN | – |
-| 3D model | Not published (OPEN) | – |
+| 3D model | STEP file (zipped) in the GitHub repository of the project, folder `3d`; the radio modules U301 and U401 are not shown | [D] |
 
 ## Firmware interface {#sec-firmware}
 
@@ -497,8 +506,8 @@ TDM bus B is wired to both modules for later use [D]. The plan is that the Hub a
 16. **USB pull-up into a PC that is off.** The hub-reset parts Q501, Q502 and R503–R505 are DNP; fit them only if the bench test shows a problem [D]. R502 is a separate DNP option on the hub's PSELF pin: left open, the hub reports itself as self-powered [D].
 17. **Pigtail route** through the enclosure is not fixed yet (OPEN).
 18. **Card height above the main board** differs between sources (@tab-mech, OPEN).
-19. **Schematic text errata** in `Inclusia_S31_Card_v1.0.0-rc.1_SCH.pdf` (text only; parts and nets are right): the module symbols read “ESP32-S31-WROOM-3U (DNP, owner fits)”, but each position takes either module type; several notes cite internal calculation and decision references (for example “PHASE2 C5”, “MB S-52”) that are not published. The LED footprint name LED0805-R-RD in the netlist is the library's generic 0805 LED land; the fitted LEDs are green KT-0805G [D, BOM].
-20. **USB-C power in a switched-off Hub.** On USB-C power the card pulls slot pins 8 (UART_IN_H, 100 kΩ), 10 (UART_OUT, 1 kΩ R119), 11 (RESET_N), 13 (BOOT_N) and 37 (AUX1) (10 kΩ each) up to 3V3_A [C, netlist]. On the motherboard of 10 Dec 2026 each of these pins lands on a buffer of that slot only, of a type that draws no current when unpowered; the only path is about 33 µA through R119 and a 100 kΩ pull-up into the switched-off slot supply [D, motherboard netlist; inspector report 2026-12-13]. That the final motherboard keeps these parts is OPEN until the motherboard team confirms it. As good practice, do not power the card from USB-C while it sits in a Hub that is switched off. BOOT_N reaches module 1's IO61 directly, without a buffer [C]. Optional for the next board version: R119 of 4.7–10 kΩ, if the UART rise time allows.
+19. **LED footprint name in the netlist.** The name LED0805-R-RD is the library's generic 0805 LED land; the fitted LEDs are green KT-0805G [D, BOM].
+20. **USB-C power in a switched-off Hub.** On USB-C power the card pulls slot pins 8 (UART_IN_H, 100 kΩ), 10 (UART_OUT, 1 kΩ R119), 11 (RESET_N), 13 (BOOT_N) and 37 (AUX1) (10 kΩ each) up to 3V3_A [C, netlist]. On the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit) these pins go only to parts of that slot [D, motherboard netlist]. Pins 8 and 10 end on logic chips specified for power-off [D]; pin 10 also has a 10 kΩ pull-up into the switched-off slot supply, about 0.30 mA through R119 [C]. Pins 11, 13 and 37 go through 100 Ω to the I/O expander of the slot; its input current without supply is not specified in the documents at hand, at most about 0.33 mA per pin [C] (OPEN, bench check). All five pins together: at most about 1.3 mA [C]. The expander runs from the 3.3 V supply of the Hub (V3V3), not from the switched slot supply [D, motherboard netlist]: with the Hub on and only the slot off, its pins are normal inputs. The open point matters only if the card is powered from USB-C while the whole Hub is off, which is not allowed. Do not power the card from USB-C while it sits in a Hub that is switched off. BOOT_N reaches module 1's IO61 directly, without a buffer [C]. Optional for the next board version: R119 of 4.7–10 kΩ, if the UART rise time allows.
 21. **Pass transistors at 3.3 V.** The 2N7002 transistors Q403 and Q404, which pass RESET_N and BOOT_N to module 2, have no on-resistance specified at a 3.2 V gate drive [D]; they carry only logic signals. Planned for the next board version: a logic-level transistor rated at that drive.
 22. **Expander interrupt unused.** Pin 1 of U103 (TCA9555) is its open-drain interrupt output; it is left unconnected on purpose. The TCA9555 has no reset pin [D, TI TCA9555 pin table].
 
@@ -570,33 +579,34 @@ Table: Abbreviations {#tab-abbr}
 
 ## Annex A: Value sources {-}
 
-The files below are the design repository's internal records; they are not part of the public release. The public release carries these documents, the schematic PDF and the order files (Gerber zip, BOM, CPL, netlist). The complete design source is the EasyEDA Pro project shared on the OSHWLab page.
+The files below are the design repository's internal records; they are not part of the public release. The public release carries these documents, the schematic PDF and the order files (Gerber zip, BOM, CPL, netlist). The complete design source is the EasyEDA Pro project; see the project page on OSHWLab.
 
 Table: Sources used in this datasheet (paths relative to the S31 Card folder of the design repository) {#tab-sources}
 
 | Source | What | File |
 |---|---|---|
-| Requirements | Card requirements, slot data, power and heat rules, rev E, approved 8 Dec 2026 | `PHASE1.md` |
+| Requirements | Card requirements, slot data, power and heat rules, rev E | `PHASE1.md` |
 | Calculations | Rails, reset, enable timing, slot priority, current, heat, scenarios, firmware rules | `phase2/PHASE2.md` |
-| Netlist | Schematic netlist export of the order set (93 nets) | ordered as `order/2026-12-12_2240_ep-mask0/S31_card_netlist_PADS.txt` |
+| Netlist | Schematic netlist export of the order set (93 nets) | original name `order/2026-12-12_2240_ep-mask0/S31_card_netlist_PADS.txt` |
 | BOM and CPL | rc1 order files: 30 lines, 116 parts; full placement export (156 parts) | `order/2026-12-12_2240_ep-mask0/` |
-| Gerber and drill | Outline, drill files, layer stack of the order zip | ordered as `order/2026-12-12_2240_ep-mask0/S31_card_Gerber.zip` |
+| Gerber and drill | Outline, drill files, layer stack of the order zip | original name `order/2026-12-12_2240_ep-mask0/S31_card_Gerber.zip` |
 | Order notes | Antenna kit, JLCPCB options, land-pattern re-check, accepted exceptions, next-version list | `ORDER_NOTES.md` |
 | Placement check | JLCPCB placement preview against the CPL, 30/30 polarised parts | `order/2026-12-12_2240_ep-mask0/jlc_evidence/S31_JLC_PLACEMENT_CHECK_2026-12-13.md` |
 | Test plan | Bench test stages and limits, rev 0.2 | `schematic/TEST_PLAN.md` |
-| Design reviews | Independent reviews of the schematic (8 and 10 Dec), parts and pins (11 Dec), placement (11 Dec) and order files (12 Dec 2026) | internal records |
+| Design reviews | Independent reviews (AI-assisted) of the schematic, parts and pins, placement and order files | internal records |
 | Module data | Inclusia S31 module carrier notes, firmware brief and RF study; Espressif WROOM-3U datasheet v0.7 | module design folder |
 
 ## Annex B: Typical characteristics {-}
 
-None yet. Curves will be added from the bench measurements of INC-S31-TP.
+No measured curves exist. INC-S31-TP gives the bench steps that measure them.
 
 ## Colophon {-}
 
-- **Document**: INC-S31-DS revision 1.6, Preliminary, 2026-12-18.
+- **Document**: INC-S31-DS revision 1.7, Preliminary, 2026-12-28.
 - **Source**: `docs_oshwlab/src/INC-S31-DS.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1. The outline figure is drawn by `src/make_outline_svg.py` from the order files.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
-- **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT. The complete hardware source is the EasyEDA Pro project shared on the OSHWLab page.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet* (INC-S31-DS, revision 1.6). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.
+- **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT. The complete hardware source is the EasyEDA Pro project; see the project page on OSHWLab.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet* (INC-S31-DS, revision 1.7). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+- **Values**: No measurements of this card exist yet; values are calculated, estimated or from datasheets, as marked.
 - **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.

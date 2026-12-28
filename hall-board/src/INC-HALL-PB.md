@@ -6,41 +6,42 @@ layout: brief
 doc_type: Product brief
 board: "HALL Board"
 board_version: "v1.0.0-rc.2"
-applies_to: "HALL Board v1.0.0-rc.2 (layout of 24 Dec 2026, Gerber sha256 d07187e4…; not yet ordered)"
-revision: "3.0"
+applies_to: "HALL Board v1.0.0-rc.2 (layout of 24 Dec 2026, Gerber sha256 d07187e4…)"
+revision: "3.1"
 status: Preliminary
-date: 2026-12-27
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["HALL Board documentation session (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["rc.1 text: independent review by a separate Claude session, 13 Dec 2026 (REVIEW_r1.1.md), and Google Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026 (REVIEW_r1.2.md)", "rc.2 text: independent review by a separate Claude session, 23 Dec 2026 (REVIEW_r2.0.md, 42 findings); fixes in revision 2.1"]
-approver: Kyriakos Liarakos (revision 3.0 approved 2026-12-27; revision 2.1 approved 2026-12-24; revision 2.0 approved 2026-12-21)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "GitHub release hall-board-v1.0.0-rc.2 of https://github.com/ecoframes-inclusia/inclusia-hub-hardware (folder hall-board). The OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk, holds the board “HALL Board v1.0.0-rc.2” and follows when its page is published (OPEN). rc.1: release v1.0.0-rc.1 of the same repository"
+source_location: "GitHub release hall-board-v1.0.0-rc.2 of https://github.com/ecoframes-inclusia/inclusia-hub-hardware (folder hall-board). The OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk, holds the board “HALL Board v1.0.0-rc.2”. rc.1: release v1.0.0-rc.1 of the same repository"
 summary: >-
   The HALL Board connects the Inclusia Hub to the cinema hall. It talks to the house lights, the projector and the
   fire alarm. Revision rc.2 takes all its power from the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3 and has the projector's serial port on the
   board itself. It is a prototype design: the layout is complete and checked against the netlist and the part
-  datasheets, and it is not ordered yet.
+  datasheets.
 keywords: [product brief, HALL Board, accessibility, cinema, DMX, RS-232, relay, open hardware, Inclusia]
 revisions:
   - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: HALL Board documentation session, ecn: "–"}
-  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (Claude, 49 findings), fixes applied: status wording, USB-C start caveat, isolation rating, fire-alarm timing as a target, block-diagram text, STEP file", by: HALL Board documentation session, ecn: "–"}
-  - {rev: "1.2", date: 2026-12-13, status: Preliminary, change: "Gemini 4 Neon + Gemini 4 Carbon review, fixes applied: readiness wording, [T] marker defined, source markers on the specification table, short glossary, plain screw instruction, block-diagram text as a list, STEP note (U605 missing), approval wording", by: HALL Board documentation session, ecn: "–"}
+  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (AI-assisted, 49 findings), fixes applied: status wording, USB-C start caveat, isolation rating, fire-alarm timing as a target, block-diagram text, STEP file", by: HALL Board documentation session, ecn: "–"}
+  - {rev: "1.2", date: 2026-12-13, status: Preliminary, change: "Further independent reviews (AI-assisted), fixes applied: readiness wording, [T] marker defined, source markers on the specification table, short glossary, plain screw instruction, block-diagram text as a list, STEP note (U605 missing), approval wording", by: HALL Board documentation session, ecn: "–"}
   - {rev: "1.3", date: 2026-12-14, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: HALL board, HALL Hall-control board, HALL mezzanine; EasyEDA documents HALL_mezzanine, HALL_PCB, sheets H1_HALL, H2_INPUTS; files as published in r1.2: SCH_HALL_mezzanine_2026-12-13.pdf, 3D_HALL_PCB_2026-12-13.step; the HALL design master inside the motherboard design project keeps these former names until its rename, so the published schematic comes from INC-HALL-SCH in the public project); source line names the board; pictures on the project page", by: HALL Board documentation session, ecn: "–"}
   - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: naming corrections after r1.3 (former names: see 1.3): this document states its own revision correctly; printed-mark sentence in INC-HALL-DS and INC-HALL-BG; Power Board and HALL Board written as official names; official titles in the citation and the related documents; company name EcoFrames non-profit organisation. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.6", date: 2026-12-17, status: Preliminary, change: "Related documents at their new revisions", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.7", date: 2026-12-18, status: Preliminary, change: "Wording of the note on pictures of the board; related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.8", date: 2026-12-21, status: Preliminary, change: "Wording of the 1.3 entry in this revision history", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "2.0", date: 2026-12-21, status: Preliminary, change: "Revision for HALL Board v1.0.0-rc.2 (CHANGELOG_HALL_v1.0.0-rc.2.md). Power input removed (barrel jack, USB-C Power Delivery, eFuse, Power Board leads, live backup): the board now takes its power from the Motherboard v1.0.0-rc.2 and works only with it. RS-232 on an on-board DE-9 male (DTE) at the rear edge. Through-hole relays Panasonic TX2-5V. Size 79.4 × 51.0 mm plus a DE-9 tab. JLC Economic assembly, top side only, 67 parts; J611 fitted by the owner. Summary, features, specifications, block-diagram text, status, source line, glossary and warnings updated. rc.1 revision 1.8 stays valid for the rc.1 boards on order", by: HALL Board documentation session, ecn: "–"}
-  - {rev: "2.1", date: 2026-12-24, status: Preliminary, change: "Fixes from the independent review of revision 2.0 (REVIEW_r2.0.md, 23 Dec 2026): source line names the GitHub release, OSHWLab page OPEN; schematic, 3D model and picture strip stated as published; fit result dated 21 Dec with the re-check after the Motherboard rc.2 changes OPEN; 260 °C rating marked [D; C]; wording 'designed only for' and 'everyone must be told'; related documents at revision 2.1. DMX output described as isolated against ground loops, not as a safety barrier. No change to the board", by: HALL Board documentation session, ecn: "–"}
-  - {rev: "3.0", date: 2026-12-27, status: Preliminary, change: "Layout of 24 Dec 2026 (owner decisions of 24 Dec 2026): J602 moved to x 103.00, centred between the terminal blocks, DE-9 tab x 85-119; shell and board locks on their own nets CHASSIS_DE9_A and CHASSIS_DE9_B, joined by the shell and the case (screw posts hold the rear plate); revision strap U601 P17 = 1; Motherboard v1.0.0-rc.2 socket positions; file names and hashes of the new export; 27 Dec 2026: also designed for the Motherboard v1.0.0-rc.3 (checked on the design files of both boards); 5 V supply named PORT7, as on the Motherboard; circuit unchanged; schematic PDF of 27 Dec 2026 (4 pages)", by: HALL Board documentation session, ecn: "–"}
+  - {rev: "2.0", date: 2026-12-21, status: Preliminary, change: "Revision for HALL Board v1.0.0-rc.2 (CHANGELOG.md). Power input removed (barrel jack, USB-C Power Delivery, eFuse, Power Board leads, live backup): the board now takes its power from the Motherboard v1.0.0-rc.2 and works only with it. RS-232 on an on-board DE-9 male (DTE) at the rear edge. Through-hole relays Panasonic TX2-5V. Size 79.4 × 51.0 mm plus a DE-9 tab. JLC Economic assembly, top side only, 67 parts; J611 fitted by the owner. Summary, features, specifications, block-diagram text, status, source line, glossary and warnings updated. rc.1 revision 1.8 stays valid for the rc.1 boards on order", by: HALL Board documentation session, ecn: "–"}
+  - {rev: "2.1", date: 2026-12-24, status: Preliminary, change: "Fixes from the independent review (AI-assisted) of revision 2.0 (REVIEW_r2.0.md): source line names the GitHub release, OSHWLab page OPEN; schematic, 3D model and picture strip stated as published; fit result dated, with the re-check after the Motherboard rc.2 changes OPEN; 260 °C rating marked [D; C]; wording 'designed only for' and 'everyone must be told'; related documents at revision 2.1. DMX output described as isolated against ground loops, not as a safety barrier. No change to the board", by: HALL Board documentation session, ecn: "–"}
+  - {rev: "3.0", date: 2026-12-27, status: Preliminary, change: "Layout of 24 Dec 2026 (design decisions): J602 moved to x 103.00, centred between the terminal blocks, DE-9 tab x 85-119; shell and board locks on their own nets CHASSIS_DE9_A and CHASSIS_DE9_B, joined by the shell and the case (screw posts hold the rear plate); revision strap U601 P17 = 1; Motherboard v1.0.0-rc.2 socket positions; file names and hashes of the new export; 27 Dec 2026: also designed for the Motherboard v1.0.0-rc.3 (checked on the design files of both boards); 5 V supply named PORT7, as on the Motherboard; circuit unchanged; schematic PDF of 27 Dec 2026 (4 pages)", by: HALL Board documentation session, ecn: "–"}
+  - {rev: "3.1", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance in the form used for all Inclusia Hub documents; order and approval statements and the dates of checks, reviews and decisions removed; reviews made with AI assistance are named as AI-assisted, without model names; related documents at revision 3.1. No change to the board, to any number or to any safety note", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-HALL-DS, title: "Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet (the source of every number on page 2)", rev: "3.0"}
-  - {id: INC-HALL-AR, title: "Inclusia Hub HALL Board v1.0.0-rc.2 - Design Analysis and Verification Report", rev: "3.0"}
+  - {id: INC-HALL-DS, title: "Inclusia Hub HALL Board v1.0.0-rc.2 - Datasheet (the source of every number on page 2)", rev: "3.1"}
+  - {id: INC-HALL-AR, title: "Inclusia Hub HALL Board v1.0.0-rc.2 - Design Analysis and Verification Report", rev: "3.1"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -52,7 +53,7 @@ Table: Which HALL Board goes with which Motherboard {#tab-pairing}
 
 | HALL Board | Pairs with | Power input |
 |---|---|---|
-| **v1.0.0-rc.2** (this document) | **Motherboard v1.0.0-rc.2 and v1.0.0-rc.3** (under development; rc.2 was ordered on 27 December 2026, rc.3 is for review and not ordered) | on the Motherboard; the HALL Board has none |
+| **v1.0.0-rc.2** (this document) | **Motherboard v1.0.0-rc.2 and v1.0.0-rc.3** (same circuit) | on the Motherboard; the HALL Board has none |
 | v1.0.0-rc.1 | Motherboard v1.0.0-rc.1 | on the HALL Board (DC barrel jack and USB-C PD, with leads to the Power Board inputs J1 and J2 (J201/J202)); its documents stay in release v1.0.0-rc.1 |
 
 - **Does not work:** HALL rc.2 on Motherboard v1.0.0-rc.1. That pair has no power input, because rc.1 of the Motherboard expects the power to come in through the HALL Board.
@@ -65,7 +66,7 @@ Table: Which HALL Board goes with which Motherboard {#tab-pairing}
 
 ### In short
 
-The HALL Board sits on top of the Hub's main board, at the back of the box. It talks to the house lights, the projector and the fire alarm. In this revision it has no power input of its own: it takes its power from the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3, so it is designed only for these main boards. The projector's serial socket is now on the board, at the rear edge. It is a prototype design: the layout is complete and checked against the netlist and the part datasheets, and it is not ordered yet. The earlier revision rc.1 keeps its own documents.
+The HALL Board sits on top of the Hub's main board, at the back of the box. It talks to the house lights, the projector and the fire alarm. In this revision it has no power input of its own: it takes its power from the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3, so it is designed only for these main boards. The projector's serial socket is now on the board, at the rear edge. It is a prototype design: the layout is complete and checked against the netlist and the part datasheets. The earlier revision rc.1 keeps its own documents.
 
 ### Picture
 
@@ -127,12 +128,12 @@ Table: Status, licences, contact and citation {#tab-pbfacts}
 
 | Item | Content |
 |---|---|
-| **Status** | v1.0.0-rc.2, release candidate, layout of 24 Dec 2026 (serial socket centred, its shell on its own net, a revision mark; the 21 Dec layout was never made). Checked on 21 Dec 2026: netlist compared with rc.1, Gerber net check with 0 opens and 0 shorts, pre-order inspection passed, fit on the Motherboard v1.0.0-rc.2 passed (check of 21 Dec; the Motherboard rc.2 has changed since, and the fit check is to be repeated: OPEN). Not yet ordered; no measured values. Not for sale. rc.1 boards keep the rc.1 documents. |
+| **Status** | v1.0.0-rc.2, release candidate, layout of 24 Dec 2026 (serial socket centred, its shell on its own net, a revision mark). Checked: netlist compared with rc.1, Gerber net check with 0 opens and 0 shorts, pre-order inspection passed, fit on the Motherboard v1.0.0-rc.2 passed (the Motherboard rc.2 has changed since that check, and the fit check is to be repeated: OPEN). No measured values. Not for sale. rc.1 boards keep the rc.1 documents. |
 | **Licences** | Hardware CERN-OHL-S-2.0; documents CC BY-SA 4.0; scripts MIT. |
-| **Source** | GitHub release hall-board-v1.0.0-rc.2, https://github.com/ecoframes-inclusia/inclusia-hub-hardware (folder `hall-board`). The OSHWLab project page https://oshwlab.com/info765/project_vvfmarmk (board “HALL Board v1.0.0-rc.2”) follows when it is published (OPEN). |
-| **Programme** | Part of the Inclusia Hub entry in EasyEDA Spark 2026 (rc.1 boards are ordered from the board maker; rc.2 is the current design). |
+| **Source** | GitHub release hall-board-v1.0.0-rc.2, https://github.com/ecoframes-inclusia/inclusia-hub-hardware (folder `hall-board`). The project page on OSHWLab: https://oshwlab.com/info765/project_vvfmarmk (board “HALL Board v1.0.0-rc.2”). |
+| **Programme** | Part of the Inclusia Hub entry in EasyEDA Spark 2026 (rc.2 is the current design). |
 | **Contact** | EcoFrames non-profit organisation, Greece, through the OSHWLab project page. |
-| **How to cite** | EcoFrames (2026). *Inclusia Hub HALL Board v1.0.0-rc.2 - Product Brief* (INC-HALL-PB, revision 3.0). EcoFrames non-profit organisation, Greece. |
+| **How to cite** | EcoFrames (2026). *Inclusia Hub HALL Board v1.0.0-rc.2 - Product Brief* (INC-HALL-PB, revision 3.1). EcoFrames non-profit organisation, Greece. |
 
 ### Words used
 
@@ -155,10 +156,11 @@ Table: Short glossary {#tab-pbwords}
 
 ## Colophon {-}
 
-- **Document**: INC-HALL-PB revision 3.0, Preliminary, 2026-12-27.
+- **Document**: INC-HALL-PB revision 3.1, Preliminary, 2026-12-28.
 - **Source**: `docs_rc2/src/INC-HALL-PB.md`, made into HTML and PDF with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub HALL Board v1.0.0-rc.2 - Product Brief* (INC-HALL-PB, revision 3.0). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon and Gemini 4 Carbon reviewed the rc.1 documents; each point was checked against the design files and no number was taken from them. Kyriakos Liarakos reviews and decides every design choice and takes responsibility for the content; he approves each release before it is published. Revision 3.0 was approved on 27 Dec 2026; revision 2.1 was approved on 24 Dec 2026 and revision 2.0 on 21 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub HALL Board v1.0.0-rc.2 - Product Brief* (INC-HALL-PB, revision 3.1). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+- **Values**: No measurements of this board exist yet; values are calculated, estimated or from datasheets, as marked.
 - **Disclaimer**: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.

@@ -1,41 +1,42 @@
 ---
 doc_id: INC-AOUT-BG
 title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note"
-subtitle: "Order files, JLCPCB options as ordered, parts left empty, reflow questions, checks on arrival and the pin-1 table"
+subtitle: "Order files, JLCPCB options, parts left empty, reflow questions, checks on arrival and the pin-1 table"
 doc_type: Build guide
 board: "Audio OUT Card (eight balanced XLR line outputs, operator headphone output, TDM input)"
 board_version: "v1.0.0-rc.1"
 applies_to: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 (silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12”)"
-revision: "1.4"
+revision: "1.5"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent AI-assisted reviews of the first draft: two read-only reviews and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, with the BOM and the netlist), 14 Dec 2026; every point checked against the design files (REVIEW_r1.0.md)"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB; a copy of the design as ordered), https://oshwlab.com/info765/project_vvfmarmk"
+source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB), https://oshwlab.com/info765/project_vvfmarmk"
 summary: >-
   How the Audio OUT Card v1.0.0-rc.1 is ordered and built: the three public order files with their SHA-256, every
-  JLCPCB board and assembly option as ordered on 2026-12-14 with its reason, the two order remarks, the 12 positions
-  left empty, the through-hole parts that JLCPCB solders by hand, the reflow questions sent to JLCPCB, the checks on
+  JLCPCB board and assembly option with its reason, the two order remarks, the 12 positions
+  left empty, the through-hole parts that JLCPCB solders by hand, the reflow questions to ask JLCPCB, the checks on
   arrival and the pin-1 and polarity table of all 79 polarised parts.
-  Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.
+  Preliminary. Under development; no measured values.
 keywords: [build guide, ordering, JLCPCB, PCBA, ENIG, POFV, Economic assembly, reflow, polarity, pin 1, Audio OUT Card, Inclusia]
 revisions:
-  - {rev: "1.0", date: 2026-12-14, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, written from the files submitted to JLCPCB on 2026-12-14. JLCPCB's review of the order is still running; the BOM and the checksums of section 2.2 may change after it", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.0", date: 2026-12-14, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, written from the order files", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.1", date: 2026-12-14, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio OUT card Rev A, AOUT card, OUT_card, PCB1); PhotoMOS changed to photorelay (Toshiba's term for the TLP172AM); the schematic, 3D model, placement list and assembly drawing files renamed to match; the schematic re-exported from the renamed project with the standard title block and a name line on every sheet, and two outdated sheet notes corrected (headphone gain −0.513; CS2100 note); the printed mark quoted with single spaces. No design, value or order change.", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.2", date: 2026-12-15, status: Preliminary, change: "r1.2: naming corrections after r1.1 (former names: see 1.1): company name EcoFrames non-profit organisation; the printed mark quoted in full; official titles in the citation and the related documents. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.3", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-18, status: Preliminary, change: "Related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance in the form used for all Inclusia Hub documents; order, review and approval dates and statements removed; safety notes of the README added as a box; related documents at revision 1.5. No change to the board. Technical text change: the card fits every slot S1 to S7 of the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3; the pad and spring strip at the front guide are a condition for use", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-AOUT-PB, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief", rev: "1.4"}
-  - {id: INC-AOUT-DS, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet", rev: "1.4"}
-  - {id: INC-AOUT-AR, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report (Annex A defines the evidence IDs cited here)", rev: "1.4"}
-  - {id: INC-AOUT-TP, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.4"}
+  - {id: INC-AOUT-PB, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief", rev: "1.5"}
+  - {id: INC-AOUT-DS, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet", rev: "1.5"}
+  - {id: INC-AOUT-AR, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report (Annex A defines the evidence IDs cited here)", rev: "1.5"}
+  - {id: INC-AOUT-TP, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.5"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -43,16 +44,24 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Before you start {#sec-before}
 
-**Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.** The order was submitted to JLCPCB on 2026-12-14 for 5 boards [D], 2 of them with factory assembly [D, AOUT-JLC]. JLCPCB's review of the order, its answers to the questions in the assembly remark and its placement check after payment are still to come (OPEN). The fitted WSON version of the TPS3808 (U203) is rated 260 °C, MSL 1 (@sec-reflow). Nothing in this note has been tried on a real card yet.
+**Status: Preliminary. Under development; no measured values.** The reflow points of the assembly remark are OPEN (@sec-reflow). The fitted WSON version of the TPS3808 (U203) is rated 260 °C, MSL 1 (@sec-reflow). Nothing in this note has been tried on a real card yet.
 
-> [!IMPORTANT] **The BOM may change after JLCPCB's review (OPEN).** After the order was submitted, the order page showed no supplier for one BOM line: U201, the AMS1117-3.3 regulator (LCSC C6186). The same line was matched and in stock when the files were checked before the order [D, AOUT-JLC]. If JLCPCB or the project replaces this part, the BOM file changes, and with it its SHA-256. All checksums are kept in one place, @sec-sha, so that they can be updated in the next revision.
+> [!IMPORTANT] **If a part changes, the BOM changes.** Check on the day that every BOM line is matched and in stock, U201 (the AMS1117-3.3 regulator, LCSC C6186) among them. If a part changes, the BOM file changes, and with it its SHA-256. All checksums are kept in one place, @sec-sha, so that they can be updated in the next revision.
+
+> [!WARNING] **Safety notes for the Audio OUT Card v1.0.0-rc.1.**
+>
+> - Fit or remove the card only with the box off and the power plug out.
+> - Take the headset off before the box is switched on or off: at power-off a step of up to about 5.4 V (calculated) can reach the headphones even when they are muted (to be measured).
+> - XLR outputs 7 and 8 and the headphones share one digital level: raising one raises the other, and muting XLR 7 and 8 does not mute the headset.
+> - Never feed phantom power into the outputs: that the card survives it, powered or not, is not proven yet.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 The Inclusia Hub is an open-source box for accessible screenings: film sound, audio description and interpretation. The motherboard sends eight channels of digital audio to the Audio OUT Card v1.0.0-rc.1 over TDM. The card turns them into eight balanced analogue line outputs on XLR sockets on the back panel, for amplifiers, hearing-loop drivers, assistive-listening transmitters or a mixing desk, plus an operator headphone output so that the operator can listen in. The outputs are muted by hardware until the Hub unmutes them, and they mute again if the 12 V supply is missing. This note tells a builder how the card is ordered, what the factory does and what to check when the boards arrive.
 
 Numbers are marked [D] datasheet or design document, [C] calculated, [E] estimated, [T] target; OPEN marks what the sources do not settle. Evidence IDs such as AOUT-JLC point to the design records listed in Annex A of INC-AOUT-AR. What the factory does and what you do:
 
-- **JLCPCB** is ordered to make the 6-layer board and to place all 422 parts of the bill of materials on the top side [D, AOUT-JLC]. That includes the six through-hole connectors J101, J1201 and J1401–J1404, which JLCPCB solders by hand, as the assembly remark asks (@sec-tht) [D, AOUT-JLC].
-- **You** check the boards on arrival (@sec-inspect), run the bring-up of INC-AOUT-TP and fit the card into an audio slot of the Hub. No part is soldered by hand on the project's side: the project lead decided this for the first order [D, AOUT-DEC].
+- **JLCPCB** is specified to make the 6-layer board and to place all 422 parts of the bill of materials on the top side [D, AOUT-JLC]. That includes the six through-hole connectors J101, J1201 and J1401–J1404, which JLCPCB solders by hand, as the assembly remark asks (@sec-tht) [D, AOUT-JLC].
+- **You** check the boards on arrival (@sec-inspect), run the bring-up of INC-AOUT-TP and fit the card into an audio slot of the Hub. No part is soldered by hand on the project's side: the project lead decided this [D, AOUT-DEC].
 
 Skill: ordering is easy; the incoming inspection needs a magnifier or a microscope camera (10 times or more) and a multimeter; the bring-up needs a bench supply with a current limit and audio test equipment (INC-AOUT-TP). Cost: not stated in this note. Prices, fees and coupons change from day to day; read them on the order page on the day.
 
@@ -88,7 +97,7 @@ Table: Abbreviations used in this note {#tab-bgabbr}
 
 The public order files of v1.0.0-rc.1 are in the folder `order_files/` beside these documents. Upload all three exactly as published. @tab-files says what each file is; their SHA-256 checksums are in @sec-sha. The file names carry the design team's names for the layout states (“apO9c”, “apO9e”, @sec-made).
 
-Table: Public order files (as submitted on 14 Dec 2026) {#tab-files}
+Table: Public order files {#tab-files}
 
 | File | Size (bytes) | Content |
 |---|---|---|
@@ -103,15 +112,15 @@ Two more files in `data/` help to find parts on the board; they are not uploaded
 
 ### Order-file checksums (update point) {#sec-sha}
 
-> [!IMPORTANT] **Update point.** This is the only place in this note where the SHA-256 checksums of the order files are given. JLCPCB's review is still running (OPEN). If the review changes a file, for example the BOM line of U201 (@sec-before), this table and @tab-files are updated together in a new revision of this note, and the change is listed in its revision history.
+> [!IMPORTANT] **Update point.** This is the only place in this note where the SHA-256 checksums of the order files are given. If a file changes, for example a BOM line (@sec-before), this table and @tab-files are updated together in a new revision of this note, and the change is listed in its revision history.
 
-Table: SHA-256 of the public files, computed 14 Dec 2026 {#tab-sha}
+Table: SHA-256 of the public files {#tab-sha}
 
 | File | SHA-256 | State |
 |---|---|---|
-| `order_files/apO9e_gerber__Gerber_PCB1_2026-12-14.zip` | e23468e6fc848c3b074dbeec8c5c5db99f122e33a65fba550458324e5b34b116 | As submitted [C] |
-| `order_files/apO9c_bom__Export_BOM.xlsx` | 31906bd62643c5804448372600c63bf68c82a1fb3d13d20bf42167bfd9694355 | As submitted; may change after JLCPCB's review (OPEN) [C] |
-| `order_files/apO9e_CPL.xlsx` | 206a7b0f8a71317abe629cb62c864a9d0b9aff75e1411298c74d169c1337e85f | As submitted [C] |
+| `order_files/apO9e_gerber__Gerber_PCB1_2026-12-14.zip` | e23468e6fc848c3b074dbeec8c5c5db99f122e33a65fba550458324e5b34b116 | File of this release [C] |
+| `order_files/apO9c_bom__Export_BOM.xlsx` | 31906bd62643c5804448372600c63bf68c82a1fb3d13d20bf42167bfd9694355 | File of this release [C] |
+| `order_files/apO9e_CPL.xlsx` | 206a7b0f8a71317abe629cb62c864a9d0b9aff75e1411298c74d169c1337e85f | File of this release [C] |
 | `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv` | 2dd7eb4dbc2186b8144a9596f059badf9be7e5ea8ee93f11cb8c2bfe2b409f10 | Reference only, not uploaded [C] |
 | `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_assembly_drawing.pdf` | dd362ba639c6933a6a6cd769e2977130efc888fdd981cd2736dcec31c6b54565 | Reference only, not uploaded [C] |
 
@@ -139,7 +148,7 @@ The top side carries three fiducial marks of its own [D, AOUT-INS].
 ### How the order files were made {#sec-made}
 
 1. **Design state.** The routed board was imported into EasyEDA Pro v4.1, checked there (design rule check after a reload: 0 connection errors [D, AOUT-DEC]) and passed the hardware inspector's order gate (@sec-precheck). The design team calls this state “apO9b”.
-2. **Value changes (“apO9c”).** Before manufacture, after a second-model design review, four resistor values were changed (design team decision, 14 Dec 2026) [D, AOUT-DEC; AOUT-REV]:
+2. **Value changes (“apO9c”).** Before manufacture, after a second-model design review (AI-assisted), four resistor values were changed (design team decision) [D, AOUT-DEC; AOUT-REV]:
    - **R1211 and R1212: 10 kΩ** (were 100 kΩ). They pre-charge the headphone coupling capacitors C1204 and C1205; the time constant drops from about 24 s to about 4.4 s [C, AOUT-CALC].
    - **R1202 and R1206: 20 kΩ** (were 10 kΩ). They set the headphone gain, which rises from −0.256 to −0.513 [C, AOUT-CALC].
    - Same 0402 footprint, same nets and positions. The Gerber and drill files did not change [C, AOUT-GBR].
@@ -150,7 +159,7 @@ How to rebuild the files from the design source is in @sec-annex-b.
 
 ### Parts of the BOM {#sec-bomparts}
 
-The 59 BOM lines are 42 JLCPCB Basic parts and 17 Extended parts [C, AOUT-NET]. The project rule is “JLCPCB Basic parts first”; the 17 Extended lines are the ICs other than the AMS1117 regulator (the ID memory among them), the photorelays, the connectors, the 220 µF capacitors, the 4.7 µF 1210 and the 1 nF and 1.5 nF 0603 capacitors and the 47 Ω 1206 resistors, for which the design uses a part that is not in JLCPCB's Basic range [C, AOUT-NET]. When the order was quoted, JLCPCB matched all 59 lines to the same LCSC part numbers, with no stock warning [D, AOUT-JLC]. After submission, U201 (AMS1117-3.3, C6186, a Basic part) showed no supplier (OPEN, @sec-before).
+The 59 BOM lines are 42 JLCPCB Basic parts and 17 Extended parts [C, AOUT-NET]. The project rule is “JLCPCB Basic parts first”; the 17 Extended lines are the ICs other than the AMS1117 regulator (the ID memory among them), the photorelays, the connectors, the 220 µF capacitors, the 4.7 µF 1210 and the 1 nF and 1.5 nF 0603 capacitors and the 47 Ω 1206 resistors, for which the design uses a part that is not in JLCPCB's Basic range [C, AOUT-NET]. JLCPCB matched all 59 lines to the same LCSC part numbers, with no stock warning [D, AOUT-JLC].
 
 > [!NOTE] The placement file names the parts in its “Device” column too. For R1202, R1206, R1211 and R1212 that column still names the parts of the old values (0402WGF1002TCE and 0402WGF1003TCE), while its “Comment” and “Value” columns give the new values, 20 kΩ and 10 kΩ [C, AOUT-ORD]. JLCPCB takes the parts from the BOM and only the position, side and rotation from the placement file. The BOM is right: 20 kΩ (C25765) and 10 kΩ (C25744) [D, AOUT-DEC].
 
@@ -175,27 +184,27 @@ Not applicable: the card has no processor. The Hub firmware sets up the card ove
 
 ## Ordering the PCB and assembly {#sec-order}
 
-This chapter records the order form as it was filled in and submitted on 2026-12-14 [D, AOUT-JLC]. The order page of JLCPCB changes. Read it again on the day you order, and note any field that has changed.
+This chapter records the order form as it was filled in [D, AOUT-JLC]. The order page of JLCPCB changes. Read it again on the day you order, and note any field that has changed.
 
-### PCB options as ordered {#sec-pcbopt}
+### PCB options {#sec-pcbopt}
 
 @tab-pcbopt lists the board options with the reason for each.
 
-Table: JLCPCB PCB options as ordered on 2026-12-14, with the reason for each {#tab-pcbopt}
+Table: JLCPCB PCB options, with the reason for each {#tab-pcbopt}
 
-| Option | As ordered | Why |
+| Option | Setting | Why |
 |---|---|---|
-| Base material, layers | FR-4, 6 layers | The project lead chose 6 layers (decision of 2026-12-11): solid ground layers L2 and L4 next to the signal layers, and L5 for the 12V_A strips, so that eight channel strips and the converter fit on 65 × 100 mm [D, AOUT-DEC; AOUT-LAY] |
+| Base material, layers | FR-4, 6 layers | The project lead chose 6 layers (design decision): solid ground layers L2 and L4 next to the signal layers, and L5 for the 12V_A strips, so that eight channel strips and the converter fit on 65 × 100 mm [D, AOUT-DEC; AOUT-LAY] |
 | Size | 65 × 100 mm, read by JLCPCB from the outline Gerber | Card outline of the slot standard [D, AOUT-DEC] |
-| Quantity | 5 boards, 1 design | Prototype run: 2 of the 5 are assembled (@tab-pcbaopt), 3 stay bare [D, AOUT-JLC] |
+| Quantity | 5 boards, 1 design | Suggested for a prototype run: 2 of the 5 assembled (@tab-pcbaopt), 3 bare [D, AOUT-JLC] |
 | Thickness | 1.6 mm | Slot guides and the slot header J101 [D, AOUT-DEC]. JLCPCB's form gives 1.538 mm as the nominal thickness of this stack-up (JLC06161H-3313); the note was accepted [D, AOUT-JLC] |
 | Material type | FR-4 TG155 | Set by JLCPCB's form: the 0.2 mm via option forces TG155 [D, AOUT-JLC]. TG155 is also what the slot standard asks for [D, AOUT-DEC] |
-| Specify stack-up | Yes: JLC06161H-3313 | The 6-layer 1.6 mm stack-up chosen for the card (design team decision, 2026-12-11) [D, AOUT-DEC] |
+| Specify stack-up | Yes: JLC06161H-3313 | The 6-layer 1.6 mm stack-up chosen for the card (design team decision) [D, AOUT-DEC] |
 | Impedance control | No requirement | The card has no impedance-controlled nets: audio, slow control and a 12.288 MHz TDM clock over short runs on L1 above the L2 ground [D, AOUT-LAY] |
 | Copper weight | 1 oz outer, 0.5 oz inner | The copper of stack-up JLC06161H-3313 [D, AOUT-JLC] |
-| Surface finish | ENIG, 1 µ″ gold | Project decision of 2026-12-12: ENIG on all boards. The 0.5 mm pitch converter U301 and the 0.65 mm pitch TSSOP and VSSOP parts need a flat finish [D, AOUT-DEC] |
+| Surface finish | ENIG, 1 µ″ gold | Project decision: ENIG on all boards. The 0.5 mm pitch converter U301 and the 0.65 mm pitch TSSOP and VSSOP parts need a flat finish [D, AOUT-DEC] |
 | Solder mask, silkscreen | Green mask, white silkscreen | The same on every project board [D, AOUT-ORD] |
-| Via covering | Epoxy filled & capped (POFV) | The board has vias inside pads (@sec-viaep); a via in a pad must be filled and capped, so that solder does not drain into it (project decision of 2026-12-12) [D, AOUT-DEC] |
+| Via covering | Epoxy filled & capped (POFV) | The board has vias inside pads (@sec-viaep); a via in a pad must be filled and capped, so that solder does not drain into it (project decision) [D, AOUT-DEC] |
 | Minimum via hole / diameter | 0.2 mm / (0.3 / 0.35 mm) | The board's vias have a 0.2032 mm hole and a 0.457 mm pad [C, drill files; D, AOUT-DEC]; the 0.2 mm option is the one that covers them. JLCPCB's form then forces TG155 and the 4-wire Kelvin test [D, AOUT-JLC] |
 | Board outline tolerance | ±0.2 mm (regular) | JLCPCB's regular option [D, AOUT-JLC] |
 | Confirm production file | No | The files were checked layer by layer before upload (@sec-precheck); JLCPCB's edited production files are not reviewed for this order [D, AOUT-JLC] |
@@ -205,7 +214,7 @@ Table: JLCPCB PCB options as ordered on 2026-12-14, with the reason for each {#t
 | Other paid options (gold fingers, castellated holes, edge plating and similar) | None | Not used on the card [D, AOUT-JLC] |
 | PCB remark | The text below | States the via treatment in words [D, AOUT-JLC] |
 
-**PCB remark as sent** (one line, 105 characters [C]):
+**PCB remark to enter** (one line, 105 characters [C]):
 
 ```text
 Epoxy filled & capped (POFV) for all 0.20 mm drill vias, including via-in-pad; no component holes filled.
@@ -223,17 +232,17 @@ By design, many vias sit inside pads or touch them, to free room for routing and
 
 If a via were not filled and capped, solder could drain from the joint into it. The order relies on JLCPCB's POFV process for all of them; the PCB remark repeats this.
 
-### Assembly options as ordered {#sec-pcbaopt}
+### Assembly options {#sec-pcbaopt}
 
 @tab-pcbaopt lists the assembly options with the reason for each.
 
-Table: JLCPCB assembly options as ordered on 2026-12-14, with the reason for each {#tab-pcbaopt}
+Table: JLCPCB assembly options, with the reason for each {#tab-pcbaopt}
 
-| Option | As ordered | Why |
+| Option | Setting | Why |
 |---|---|---|
 | Assembly type | Economic | Card build standard: one-sided assembly in small numbers, fixed reflow at 255 ± 5 °C [D, AOUT-DEC]. JLCPCB's form offered it for this 6-layer board [D, AOUT-JLC] |
 | Assembly side | Top side only | All parts are on the top side; the bottom side has no parts and carries the brand block, the connector pin labels and the test-point table in silkscreen [D, AOUT-ORD; AOUT-GBR] |
-| Assembly quantity | 2 of the 5 boards | Prototype quantity, set by the project lead [D, AOUT-JLC] |
+| Assembly quantity | 2 of the 5 boards | Suggested prototype quantity [D, AOUT-JLC] |
 | Tooling holes | Added by JLCPCB | The design has no holes of its own for this [C, drill files] |
 | Confirm parts placement | Yes | After payment JLCPCB shows its placement for approval, with 72 hours to answer before it goes ahead on its own [D, AOUT-JLC]. It is the last chance to catch a turned part (@sec-annex-a) |
 | Parts selection | By customer | The parts are the LCSC part numbers of the BOM, chosen by the design team [D, AOUT-JLC] |
@@ -250,7 +259,7 @@ Table: JLCPCB assembly options as ordered on 2026-12-14, with the reason for eac
 
 JLCPCB reviews the assembly remark before it confirms the assembly; any extra work it asks for is agreed then [D, AOUT-JLC].
 
-**Assembly remark as sent** (475 characters [C]):
+**Assembly remark to enter** (475 characters [C]):
 
 ```text
 1) U301 HTSSOP-48, 0.5 mm pitch: solder-mask gang relief (no dam between pins) is acceptable.
@@ -261,7 +270,7 @@ JLCPCB reviews the assembly remark before it confirms the assembly; any extra wo
    C181276. If not possible, please contact us before production.
 ```
 
-(The remark was typed as three lines; item 3 is wrapped here to fit the page.) In plain words, the remark asks JLCPCB for three things [D, AOUT-JLC]:
+(The remark is three lines; item 3 is wrapped here to fit the page.) In plain words, the remark asks JLCPCB for three things [D, AOUT-JLC]:
 
 1. **U301 mask.** JLCPCB may open the solder mask of each pin row of U301 as one window, with no mask dam between the pins (@sec-u301).
 2. **Through-hole connectors.** Solder J101, J1201 and J1401–J1404 by hand, not in the reflow oven (@sec-tht).
@@ -315,15 +324,15 @@ Some tracks pass the through-hole pads of J101 and of the XH connectors at 0.15�
 
 - **Profile.** JLCPCB's Economic assembly reflows at a fixed 255 ± 5 °C, which cannot be changed [D, AOUT-DSR].
 - **Rule.** So every reflowed part should have a published reflow rating of 260 °C or more (card build standard). A part without one goes on the question list for JLCPCB [D, AOUT-DEC].
-- **The question list.** For the 19 part types of @tab-reflowlist (150 parts [C]) the design team did not find a published rating of 260 °C or more in the makers' documents on file, or found one with no margin [D, AOUT-DSR]. JLCPCB was asked to confirm each (assembly remark item 3). **OPEN until JLCPCB answers.** The list is a precaution: none of these parts is known to be unsuitable.
-- **TLP172AM (K401–K1202).** Toshiba publishes a 260 °C peak for at most 30 s within 5 °C of the peak, one or two reflows; it publishes no moisture level [D, Toshiba TLP172AM data sheet §15.1; AOUT-DSR]. JLCPCB was asked how it stores and handles a part without a moisture level.
+- **The question list.** For the 19 part types of @tab-reflowlist (150 parts [C]) the design team did not find a published rating of 260 °C or more in the makers' documents on file, or found one with no margin [D, AOUT-DSR]. **OPEN: the documents on file do not fully cover this profile for these parts.** In the assembly remark, ask JLCPCB to confirm each of them (item 3). The list is a precaution: none of these parts is known to be unsuitable.
+- **TLP172AM (K401–K1202).** Toshiba publishes a 260 °C peak for at most 30 s within 5 °C of the peak, one or two reflows; it publishes no moisture level [D, Toshiba TLP172AM data sheet §15.1; AOUT-DSR]. Ask JLCPCB how it stores and handles a part without a moisture level (OPEN).
 - **RVT1C221M0607 220 µF (C1204, C1205).** Rated for 260 °C for at most 5 s at the peak, at most 90 s above 217 °C, one reflow only [D, DMBJ RVT series specification §10; AOUT-DSR]. That is exactly the top of the Economic profile, with no margin. The card has one assembled side, so there is only one reflow pass [D].
 - **If JLCPCB says no** for a part, a third party fits it after reflow with the same footprint, or it is replaced by a part with a published rating of 260 °C or more and the checks are run again; the project lead does not hand-solder [D, AOUT-DEC].
 - **U203 (TPS3808G01DRVR, WSON-6, LCSC C477447)** is not on the question list: the fitted WSON version is rated Level-1-260C-UNLIM (260 °C peak, moisture level 1) in TI's Package Option Addendum [D, AOUT-DSR].
 - **All other reflowed parts**, U203 included, have a published rating of 260 °C or more [D, AOUT-DSR].
 - **Through-hole connectors** do not go through the reflow oven (@sec-tht).
 
-Table: Parts sent to JLCPCB for a reflow confirmation (assembly remark item 3) {#tab-reflowlist}
+Table: Parts for which to ask JLCPCB for a reflow confirmation (assembly remark item 3) {#tab-reflowlist}
 
 | LCSC | Part | Designators | Qty |
 |---|---|---|---|
@@ -366,16 +375,16 @@ Only 92 of the 434 designators fit on the top silkscreen [D, AOUT-GBR]. The othe
 - page 1: the whole top side with every designator;
 - pages 2–4: enlarged bands, from the top down: the headphone stage and channels 6–8 (y 66–101 mm), channels 1–5 (y 33–68 mm), and the converter, power and slot header J101 (y −1 to 35 mm) [D, assembly drawing].
 
-The drawing is a top view made from the placement file. A red dot marks pad 1 of each part, grey dashed outlines with an asterisk mark the positions that are not fitted, and yellow marks the pads [D, assembly drawing]. Its legend calls pad 1 “pin 1 / + / cathode”; for the two LEDs pad 1 is the **anode** (@sec-annex-a). The drawing was made from layout state “apO9d”; the top side did not change in the ordered state “apO9e” [D, AOUT-ORD].
+The drawing is a top view made from the placement file. A red dot marks pad 1 of each part, grey dashed outlines with an asterisk mark the positions that are not fitted, and yellow marks the pads [D, assembly drawing]. Its legend calls pad 1 “pin 1 / + / cathode”; for the two LEDs pad 1 is the **anode** (@sec-annex-a). The drawing was made from layout state “apO9d”; the top side did not change in the released state “apO9e” [D, AOUT-ORD].
 
-### Checks made before the order {#sec-precheck}
+### Checks made on the order files {#sec-precheck}
 
 - **Gerber** [C, AOUT-GBR]:
   - outline 65.0 × 100.0 mm;
-  - the copper, drill, mask and paste files of the ordered zip are identical to those the hardware inspector checked at the order gate; apO9d changed only the top silkscreen and apO9e only the bottom silkscreen, with no ink lost and at least 2.0 mm from any mask opening;
+  - the copper, drill, mask and paste files of the release zip are identical to those the hardware inspector checked at the order gate; apO9d changed only the top silkscreen and apO9e only the bottom silkscreen, with no ink lost and at least 2.0 mm from any mask opening;
   - net check of the Gerber against the netlist: 0 opens [D, AOUT-INS].
 - **Design rule check** in EasyEDA after the board was reloaded: 0 connection errors; every remaining item triaged and accepted by the design team [D, AOUT-DEC].
-- **Hardware inspector (AI-assisted)**, 14 Dec 2026 [D, AOUT-INS]:
+- **Hardware inspector (AI-assisted)** [D, AOUT-INS]:
   - order gate: PASS, no severity-1 finding; its points G1–G7 were ruled on by the design team (among them the U301 gang relief, @sec-u301);
   - BOM rows after the value changes: PASS;
   - top silkscreen after apO9d: PASS; back silkscreen after apO9e: PASS;
@@ -385,7 +394,7 @@ The drawing is a top view made from the placement file. A red dot marks pad 1 of
 - **JLCPCB placement preview**: pad 1 or polarity of all 79 polarised parts checked by eye against the expected direction from the placement file: 79 as expected, 0 wrong (@sec-annex-a) [C, AOUT-JLC]. No part was moved or rotated in the viewer [D, AOUT-JLC].
 - **Back silkscreen** in JLCPCB's preview: the new test-point table and labels are present. JLCPCB's bottom view shows the back as seen through the board from the top, so its text looks mirrored there; that is normal [D, AOUT-JLC].
 
-JLCPCB's preview is for reference only. Its own placement result comes after payment (“Confirm parts placement”, @tab-pcbaopt) and is still to be checked (OPEN).
+JLCPCB's preview is for reference only. Its own placement result comes after payment (“Confirm parts placement”, @tab-pcbaopt) and has to be checked then.
 
 ## Incoming inspection {#sec-inspect}
 
@@ -395,7 +404,7 @@ Positions are in millimetres from the lower-left corner, top view: front edge (x
 
 > [!NOTE] Most designators are not printed on the board: only 92 of the 434 [D, AOUT-GBR]. Find a part by its centre in `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv`, or in the assembly drawing (@sec-asmdrawing). The Name/Rev/Date text near the top edge (y 99–100.6 mm) is small and may be clipped at the edge; this was accepted [D, AOUT-DEC].
 
-1. **Count and identity.** 2 assembled boards and 3 bare boards [D, AOUT-JLC]. The back silkscreen reads “INCLUSIA AUDIO OUT CARD”, “REV A 2026-12”, “Designed in Dryopi 2026” and “CERN-OHL-S-2.0”, with the EcoFrames mark, the open-hardware gear and a QR code that opens the project's YouTube channel (https://www.youtube.com/@inclusiahub). The silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12” on the ordered cards marks Audio OUT Card v1.0.0-rc.1. It also carries the pin labels of J1401–J1404 and J1201, the test-point table and a label at each test pad except TP1507 [D, AOUT-GBR].
+1. **Count and identity.** Count the assembled and the bare boards against your order. The back silkscreen reads “INCLUSIA AUDIO OUT CARD”, “REV A 2026-12”, “Designed in Dryopi 2026” and “CERN-OHL-S-2.0”, with the EcoFrames mark, the open-hardware gear and a QR code that opens the project's YouTube channel (https://www.youtube.com/@inclusiahub). The silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12” on the cards marks Audio OUT Card v1.0.0-rc.1. It also carries the pin labels of J1401–J1404 and J1201, the test-point table and a label at each test pad except TP1507 [D, AOUT-GBR].
 2. **No order number.** There is no JLCPCB order number anywhere on the board (“Remove mark”).
 3. **Empty positions are empty.** R102 and the 11 test pads carry no part (@tab-dnp). A thin layer of solder on them is normal; a solder bridge to a neighbouring pad is not.
 4. **Polarity and pin 1.** Check every polarised part against @tab-polarity (@sec-annex-a). The quickest groups to check: the 16 channel BAV99 at x 37.5–41.4 mm (D1201 and D1202 at x ≈ 29 mm) and the 16 photorelays in two columns at x ≈ 20.2 and 24.7 mm all sit the same way [C]; C1204 and C1205 have their black (negative) band on the right; C203 and C220 have their tantalum band (positive) on the right [D, AOUT-DSR; C].
@@ -424,7 +433,7 @@ The unpowered checks of INC-AOUT-TP repeat these readings and add the pin map of
 
 Not applicable: JLCPCB fits all 422 parts, including the six through-hole connectors; no part is soldered by hand on the project's side [D, AOUT-JLC; AOUT-DEC].
 
-If JLCPCB answers that it cannot fit a part of @tab-reflowlist, it contacts the project before production (assembly remark). The fall-back is a third party that fits the part [D, AOUT-DEC].
+The assembly remark asks JLCPCB to contact you before production if it cannot fit a part of @tab-reflowlist. The fall-back is a third party that fits the part [D, AOUT-DEC].
 
 ## Programming and identification {#sec-program}
 
@@ -455,7 +464,7 @@ Store the results with the card serial (@sec-program) [D, AOUT-TST].
 
 A user and integration guide for the card is not written yet (OPEN). Before a card goes in, it has passed @sec-test and its unit record is complete. The points that belong to the build:
 
-- **Slot.** Audio cards go into slots S1–S4 only; the default for the Audio OUT Card is S2 [D, AOUT-DEC; AOUT-FW].
+- **Slot.** The card fits every slot S1 to S7 of the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3, once that slot's 12 V jumper is fitted; usual place S2 [D, AOUT-DEC; AOUT-FW]. Condition for use: the card is pressed to the front guide with the pad and the spring strip, never with the pad alone [D, AOUT-DEC]. **Never run the card at heavy load without the pad and the spring strip.**
 - **12 V.** Fit the 12 V jumper of that slot on the motherboard. Without it the expander's 12 V input reads 0, the firmware reports “12 V missing” and the outputs stay muted [D, AOUT-FW].
 - **Leads.** Dress the XH leads downward. The headphone lead on J1201 reaches above the level where the IN1 light fibre crosses behind the card; bend its wires down, away from the fibre, and do not press the fibre [D, AOUT-ORD].
 - **Order of unmuting.** The firmware waits at least 16 s after the card's 12 V comes up before it unmutes a line output, and at least 20 s before it unmutes the headphones [D, AOUT-FW]. A card that stays muted for the first seconds is working as designed.
@@ -475,7 +484,7 @@ Table: Unit record (one copy per card) {#tab-unitrec}
 | Incoming inspection (@sec-inspect, steps 1–11) | (pass or fail per step, date, by whom) |
 | JLCPCB answers on the parts of @tab-reflowlist | (to fill in) |
 | U203 (WSON-6) joints and function of the 12 V supervisor | (to fill in) |
-| JLCPCB placement result, approved (date) | (to fill in) |
+| JLCPCB placement result checked (date) | (to fill in) |
 | BOM line of U201 as fitted (AMS1117-3.3 or a replacement) | (to fill in) |
 | ID record written (date; R102 pads shorted during `id write`, CRC and read-back passed) | (to fill in) |
 | Production test results (INC-AOUT-TP) | (to fill in) |
@@ -503,9 +512,9 @@ Table: Build faults and first checks {#tab-trouble}
 
 @tab-polarity lists every polarised part that JLCPCB places. Positions are seen from the top, front edge on the left, rear edge (output connectors) on the right, slot header J101 at the bottom. “Rot.” is the rotation in `apO9e_CPL.xlsx`. The pad-1 direction and its offset from the part centre (Δx, Δy in mm) come from the pad-1 position in the same file [C, AOUT-ORD]; the net at pad 1 comes from the netlist [D, AOUT-NET]. For the two Schottky diodes pad 1 is the cathode; for the LEDs pad 1 is the **anode**; for the four polarised capacitors pad 1 is “+”.
 
-The preview check compares JLCPCB's mark in its 2D placement viewer (the pad-1 dot, or the “+” or “−” mark of two-pin parts) with the expected corner. It was done by eye on 14 Dec 2026, part group by part group [C, AOUT-JLC]. The groups marked “apO9c quote” were checked in the quote of the earlier state; the placement file did not change after it [C, AOUT-ORD]. JLCPCB draws no pin-1 dot for the through-hole connectors; they were checked by their outline: a turned connector would put its housing on the wrong side, which is obvious on inspection.
+The preview check compares JLCPCB's mark in its 2D placement viewer (the pad-1 dot, or the “+” or “−” mark of two-pin parts) with the expected corner. It was done by eye, part group by part group [C, AOUT-JLC]. The groups marked “apO9c quote” were checked in the quote of the earlier state; the placement file did not change after it [C, AOUT-ORD]. JLCPCB draws no pin-1 dot for the through-hole connectors; they were checked by their outline: a turned connector would put its housing on the wrong side, which is obvious on inspection.
 
-Result: 79 polarised parts checked, 79 as expected, 0 wrong [C, AOUT-JLC]. JLCPCB's own placement result after payment is still to be approved (OPEN).
+Result: 79 polarised parts checked, 79 as expected, 0 wrong [C, AOUT-JLC]. JLCPCB's own placement result after payment has to be checked for each order.
 
 Table: Polarised parts, pad 1 and the placement preview check (79 parts) {#tab-polarity}
 
@@ -550,20 +559,20 @@ The source is the EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — On
 
 ## Annex C: Differences and known points {#sec-annex-c} {-}
 
-@tab-diff lists where the order set differs from earlier design notes or from other files. In each case the order set is what was ordered.
+@tab-diff lists where the order set differs from earlier design notes or from other files. In each case the order set is right.
 
 Table: Differences between the order set and earlier notes {#tab-diff}
 
 | Item | Earlier notes or other files | Order set | Effect |
 |---|---|---|---|
-| R1211, R1212, R1202, R1206 | Schematic prints made before 14 Dec 2026 show 100 kΩ and 10 kΩ [D] | 10 kΩ and 20 kΩ in the BOM (@sec-made) [D, AOUT-DEC] | The order files win; the reasons are in INC-AOUT-AR |
+| R1211, R1212, R1202, R1206 | Older schematic prints show 100 kΩ and 10 kΩ [D] | 10 kΩ and 20 kΩ in the BOM (@sec-made) [D, AOUT-DEC] | The order files win; the reasons are in INC-AOUT-AR |
 | “Device” column of the placement file for the same four resistors | Names the parts of the old values [C, AOUT-ORD] | The BOM names the new parts | None: JLCPCB takes parts from the BOM (@sec-bomparts) |
 | Through-hole connectors | Early order notes planned to fit J101 and the XH connectors by hand on the project's side [D, AOUT-ORD] | Soldered by hand by JLCPCB (assembly remark item 2) [D, AOUT-DEC] | The project lead does no hand soldering |
 | Assembly type | Early order notes expected that a 6-layer board with through-hole parts would need JLCPCB's Standard assembly [D, AOUT-ORD] | Economic assembly, which JLCPCB's form offered for this board [D, AOUT-JLC] | The 255 ± 5 °C rule and its question list apply (@sec-reflow) |
 | Test-pad land patterns | The bench test plan describes all test pads as 1.10 mm pads [D, AOUT-TST] | TP1509–TP1511 are 1.10 mm round pads; the other eight use the Keystone 5017 land pattern [D, placement file] | None for the build; the probe tip finds either |
 | Probe positions for 12V_A and 3V3 | The bench test plan gives older positions for C207 pad 1 and C307 pad 1 [D, AOUT-TST] | C207 pad 1 at (7.81, 20.69) mm, C307 pad 1 at (19.79, 9.98) mm [D, placement file] | Use the positions of @tab-rails |
 
-Known points that are in the design and the order set alike, and were ordered as they are; all are on the next-version list [D, AOUT-DEC]:
+Known points that are in the design and the order set alike, and were accepted as they are; all are on the next-version list [D, AOUT-DEC]:
 
 - **U301 mask.** Gang relief instead of mask dams (@sec-u301). Next board version: mask expansion for a dam of about 0.13 mm [C].
 - **Silkscreen.** Only 92 of 434 designators fit on the top [D, AOUT-GBR]. The next board version leaves room for designators at placement time, or keeps the assembly drawing as the reference.
@@ -573,10 +582,11 @@ Known points that are in the design and the order set alike, and were ordered as
 
 ## Colophon {-}
 
-- **Document**: INC-AOUT-BG revision 1.4, 2026-12-18. Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.
+- **Document**: INC-AOUT-BG revision 1.5, 2026-12-28. Status: Preliminary. Under development; no measured values.
 - **Source**: `docs_oshwlab/src/INC-AOUT-BG.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1. The order files are in `docs_oshwlab/order_files/`, the full placement list and the assembly drawing in `docs_oshwlab/data/`.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note* (INC-AOUT-BG, revision 1.4). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos; a second-model review used two Gemini 4 models. The independent schematic review and the hardware inspector were separate AI-assisted checkers that only read the design files. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; the project lead approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated, from datasheets or targets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note* (INC-AOUT-BG, revision 1.5). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+- **Values**: No measurements of this card exist yet; values are calculated, estimated, from datasheets or targets, as marked.
 - **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.

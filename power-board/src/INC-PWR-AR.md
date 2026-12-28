@@ -6,14 +6,14 @@ doc_type: Design analysis report
 board: "Power Board"
 board_version: "v1.0.0-rc.1"
 applies_to: "Inclusia Hub Power Board v1.0.0-rc.1 (order files final7, 7 Dec 2026)"
-revision: "1.4"
+revision: "1.5"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Power Board documentation session (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Gemini 4 Neon (AI review of the drafts; no number taken from it)", "Independent adversarial design review of 6 Dec 2026 (sub-agent)"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
@@ -30,11 +30,12 @@ revisions:
   - {rev: "1.2", date: 2026-12-09, status: Preliminary, change: "Thermal cross-check and heat-sink figures updated to the thermal report rev 1.1 (box CFD vents corrected for entry loss; enclosure Rev N as drawn): U1 design case 75.3 °C (71.0–94.7), five-sink set 75.3 → 73.7 °C; verdicts unchanged", by: Power Board design session, ecn: "–"}
   - {rev: "1.3", date: 2026-12-15, status: Preliminary, change: "r1.3: names aligned to the Inclusia naming standard 2026-12-14 (former names: Power board, PWR Power Board; files Power_Board_v1.0.0-rc.1_schematic_A3.pdf, power_board_v1.0.0-rc.1_20261206_final6.step, Power_board_v1.0.0-rc.1_STEP.zip); official titles; company name EcoFrames non-profit organisation; related documents at their current revisions. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-18, status: Preliminary, change: "Source line with the full project name and web address; wording of the release changed to rc1; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance; order events, promises and the dates of orders, checks, reviews and approvals removed; related documents at their new revisions. Technical text change: the over-voltage trip during the power-on reset (finding A1); a note on the USB load cases of P8; gate G-P8 (1.10 A test load) instead of G-HDD", by: Inclusia Hub design team, ecn: "–"}
 related:
   - {id: INC-STD-DOC, title: "Inclusia board documentation standard", rev: "0.1"}
-  - {id: INC-PWR-DS, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet", rev: "1.6"}
-  - {id: INC-PWR-TP, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.8"}
-  - {id: INC-PWR-BG, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Build and Ordering Note", rev: "1.5"}
+  - {id: INC-PWR-DS, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet", rev: "1.7"}
+  - {id: INC-PWR-TP, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.9"}
+  - {id: INC-PWR-BG, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Build and Ordering Note", rev: "1.6"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -42,7 +43,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Summary {#sec-summary}
 
-**Result.** The board as ordered (files final7; final6 with the same copper) matches its schematic copper for copper, and every simulation and rule check passes. An independent adversarial review found no defect that would stop the board working. It found one wrong part code, one weak via spot and nine robustness items; all were decided and, where changed, re-checked (@sec-decisions).
+**Result.** The board as specified (files final7; final6 with the same copper) matches its schematic copper for copper, and every simulation and rule check passes. An independent adversarial review found no defect that would stop the board working. It found one wrong part code, one weak via spot and nine robustness items; all were decided and, where changed, re-checked (@sec-decisions).
 
 **What kind of evidence this is.** This is a design freeze before fabrication, not a test report. The board is under development, with no measured values yet. The evidence has three kinds:
 
@@ -83,7 +84,7 @@ Table: Key results {#tab-key}
 
 - Each check script was itself tested. The mutation test planted 8 wrong values or connections in a copy of the design; the rule checks caught all 8 (`verification_20261206/mutation_test.txt`).
 - The Gerber netlist tool was given two broken inputs on purpose: without plated holes it found 93 opens; with the top copper grown by 0.1 mm it found shorts. So a MATCH result is meaningful.
-- Simulations were re-run on 6 Dec 2026 after the last part changes: 13 scripts, exit code 0, no FAIL lines (`validation/rerun_20261206`, `rerun_20261206b`, `rerun_20261206c`).
+- Simulations were re-run after the last part changes: 13 scripts, exit code 0, no FAIL lines (`validation/rerun_20261206`, `rerun_20261206b`, `rerun_20261206c`).
 
 ## Design-file checks {#sec-filechecks}
 
@@ -103,11 +104,11 @@ Table: Checks of the schematic, BOM, PCB and Gerber files {#tab-filechecks}
 | PWR-CHK-009 | Gerber review: missing tracks or pads, tenting, silk on copper | 0 missing; 992 vias in final5, all tented (final6: 993 vias, mask unchanged); silk on exposed copper 6.9 mm², all library outlines (JLC clips it) |
 | PWR-CHK-010 | Part bodies vs pads and other bodies | 0 overlaps |
 | PWR-CHK-011 | Datasheet audit of the new parts; independent adversarial review | Every IC, transistor and polarised part matches its datasheet pin table. No blocking item; 9 robustness items (@sec-decisions) |
-| PWR-CALC-006 | JLCPCB stock on 6 Dec 2026, need = quantity × 5 boards | Every line in stock and ≥ 4× the need. Thinnest: TLC555IDR 269, EMZS 470 µF 386, LM61460 441 pieces. Re-check on order day |
+| PWR-CALC-006 | JLCPCB stock at the design stage | Every line in stock and ≥ 4× the need. Thinnest: TLC555IDR 269, EMZS 470 µF 386, LM61460 441 pieces. Re-check on order day |
 
-> [!NOTE] **final6 (6 Dec 2026, after this documentation's review).** The review found 151 vias with a 0.2 mm hole, against the 0.3 mm via class chosen on 20 Oct 2026 to avoid a JLC surcharge, and port P8 changing layer through a single via. The owner decided both by card. In final6 all 151 vias have a 0.3 mm hole (pads unchanged, 0.457 mm) and P8 has a second via at (16.49, 24.01): 993 vias, none below 0.2997 mm. Re-checks: DRC 0 after reopen; Gerber-derived netlist MATCH; only the intended copper and drill changes against final5 (mask, silk and paste identical); BOM and CPL identical; schematic netlist unchanged (207 nets) (`VERIFICATION_REPORT_2026-12-06.md`, section “final6”).
+> [!NOTE] **final6 (6 Dec 2026).** The review found 151 vias with a 0.2 mm hole, against the 0.3 mm via class chosen to avoid a JLC surcharge, and port P8 changing layer through a single via. The owner decided both by card. In final6 all 151 vias have a 0.3 mm hole (pads unchanged, 0.457 mm) and P8 has a second via at (16.49, 24.01): 993 vias, none below 0.2997 mm. Re-checks: DRC 0 after reopen; Gerber-derived netlist MATCH; only the intended copper and drill changes against final5 (mask, silk and paste identical); BOM and CPL identical; schematic netlist unchanged (207 nets) (`VERIFICATION_REPORT_2026-12-06.md`, section “final6”).
 
-> [!NOTE] **final7 (7 Dec 2026).** JLC's placement data for the clamp diode C82544 (1N5819HW) put it the wrong way round, which would have shorted every 5 V port to ground. The owner chose to change D28–D35 to C8598 (B5819W SL, 40 V, 1 A, VF ≤ 0.6 V at 1 A, 0.9 V at 3 A, IFSM 9 A [D]; the same part as D25, which JLC places correctly; same SOD-123 footprint). The 424 visible silkscreen labels were also re-laid out (0 labels on pads, outlines or other parts). Copper, drill and outline are unchanged. Re-checks: design-rule tests 323/323 pass; DRC 0 after reopen; Gerber-derived netlist MATCH; every polarised part checked against JLC's 2D placement view of the order.
+> [!NOTE] **final7 (7 Dec 2026).** JLC's placement data for the clamp diode C82544 (1N5819HW) put it the wrong way round, which would have shorted every 5 V port to ground. The owner chose to change D28–D35 to C8598 (B5819W SL, 40 V, 1 A, VF ≤ 0.6 V at 1 A, 0.9 V at 3 A, IFSM 9 A [D]; the same part as D25, which JLC places correctly; same SOD-123 footprint). The 424 visible silkscreen labels were also re-laid out (0 labels on pads, outlines or other parts). Copper, drill and outline are unchanged. Re-checks: design-rule tests 323/323 pass; DRC 0 after reopen; Gerber-derived netlist MATCH; every polarised part checked against JLC's 2D placement view.
 
 ## Analysis by topic {#sec-analysis}
 
@@ -129,7 +130,7 @@ Table: Loop results {#tab-loops}
 
 The 12 V converter's right-half-plane zero is at least 14.2 times its crossover frequency (common rule: at least 3 times) [E, `v2_engineer_review.py`].
 
-**Judgement.** The worst 5 V case is below the common 45° phase guide by about 3°. The owner accepted it because the gain margin is ≥ 10 dB and the case needs a USB drive and low card capacitance at once. The bench Bode test is a gate (TP gate G-LOOP5), with a feed-forward capacitor change as the fallback.
+**Judgement.** The worst 5 V case is below the common 45° phase guide by about 3°. The owner accepted it because the gain margin is ≥ 10 dB and the case needs a USB drive and low card capacitance at once. The cases with a USB drive or stick on P8 were calculated when P8 supplied a USB port. P8 now supplies slot S6; the slot S6 card is not simulated separately. The bench Bode test is a gate (TP gate G-LOOP5), with a feed-forward capacitor change as the fallback.
 
 ### Start-up, in-rush and FET safe operating area {#sec-soa}
 
@@ -140,7 +141,7 @@ Table: Start-up SOA margin of Q3/Q5 (TI marks below 1.1 red, 1.1–1.3 yellow) {
 | C16/C17 | 24 V typical, 55 / 85 °C | 24 V worst corner | 30.2 V worst (outside the 12–24 V range) | Ramp |
 |---|---|---|---|---|
 | 10 nF (before 6 Dec) | 2.79 / 1.91 | 1.33 / 1.03 | 0.72 | 4.6 ms |
-| **22 nF (as ordered)** | **3.98 / 2.73** | **1.62 / 1.49** | 0.85 | 10.1 ms (6.7–15.6 ms) |
+| **22 nF (as specified)** | **3.98 / 2.73** | **1.62 / 1.49** | 0.85 | 10.1 ms (6.7–15.6 ms) |
 
 At 12 V the margin is 6.4×. Without any dV/dt control, a plug-in would reach 33.5 V and 51.3 A at the input [E, `validate_power_board.py`]; that is why the ramp exists. With the drawn stagger, the bus never drops below 5.0 V during start-up and the converter never reaches its current limit [C, PWR-CALC-001 #74–#77].
 
@@ -166,7 +167,9 @@ Table: Budget scenarios (margins from PWR-CALC-001 #145–#216) {#tab-budget}
 | Wi-Fi card, capped radio power, USB drive | 0.55 A | 0.20 A | 0.05 A (P6 short, #209) |
 | Wi-Fi card, full radio power, USB drive | not allowed | not allowed | fails by 0.14 A (P7 short) |
 
-The last case is excluded by an operating rule set by the owner on 23 Oct 2026. A mutation of the rule checks that allows it fails, as it should.
+The cases with a USB drive or stick on P8 were calculated when P8 supplied a USB port. P8 now supplies slot S6; the slot S6 card is not simulated separately.
+
+The last case is excluded by an operating rule set by the owner. A mutation of the rule checks that allows it fails, as it should.
 
 Copper voltage drop at the limits [C, `ir_drop.py`, `ir_drop_result.json`]: converter to all eFuses 20.2 mV at 6.5 A; input FET to L1 21.5 mV at 3.47 A; L1 to the 12 V converter 161 mV at 1.5 A (225 mV hot).
 
@@ -176,8 +179,8 @@ Table: Simulated or calculated faults and what the board does {#tab-faults}
 
 | Fault | What happens | Evidence |
 |---|---|---|
-| 5 V converter high-side short or open feedback | Bus trip at 5.61 V latches both inputs off in about 30–105 µs; the bus peaks at 10.44 V for about 15 µs above 10 V (24 V input, worst tolerance); boards behind the eFuses see ≤ 5.84 V (OVLO) | [C] PWR-CALC-004, PWR-CALC-005 |
-| Same fault: bus capacitors | C32–C35 and C36 were changed to 16 V parts so the 10.44 V peak stays within their rating (the 10 V parts would have been at 104 %) | [D] part datasheets; owner decision 6 Dec |
+| 5 V converter high-side short or open feedback | Bus trip at 5.61 V latches both inputs off in about 30–105 µs; the bus peaks at 10.44 V for about 15 µs above 10 V (24 V input, worst tolerance); boards behind the eFuses see ≤ 5.84 V (OVLO). This holds after the power-on reset has ended. During the first 0.17–0.39 s after plug-in the trip does not act: above 16 V for up to about 1.5 s at 24 V [E], finding A1 | [C] PWR-CALC-004, PWR-CALC-005 |
+| Same fault: bus capacitors | C32–C35 and C36 were changed to 16 V parts so the 10.44 V peak stays within their rating (not in the case of finding A1; the 10 V parts would have been at 104 %) | [D] part datasheets; owner decision |
 | Dead short at a port, others busy | eFuse fast-trips, then limits; the bus stays up in every allowed scenario (@tab-budget) | [C] PWR-CALC-001 |
 | Hard short at the far end of a 5 V port | Without clamps the eFuse output could swing to −1.6…−7.6 V (TI limit −0.8 V); with the 1N5819HW clamps about −1.0…−1.2 V (diode drop at about 10 A plus link inductance; the final7 B5819W SL drops about 0.1 V more at multi-ampere current, so about −1.1…−1.3 V), still slightly beyond TI's limit for under 1 µs, energy-limited | [E] review B6 follow-up; bench gate G-CLAMP |
 | Slow, deep adapter brown-out | Without the supervisor, 64 of 180 runs ended off (safe, no fault). With the TLV803, all 180 end running and none shows a false fault or an unwanted on state | [E] PWR-SIM-008 |
@@ -235,7 +238,7 @@ The October models are superseded: a network model that bracketed U1 at 56–125
 
 Cross-check: a box CFD of the enclosure as drawn (Rev N, 35 °C room, fan on; vents modelled with their entry loss, which the first issue of this check left out and which had about doubled the airflow) gives air at the board 51.2 °C and wall 49.5 °C. The board model on them gives U1 75.3 °C (71.0–94.7 °C) in the design case against 77.8 °C, and 97.7 °C in the worst operating case at the pessimistic corner; every part stays at least 31 K below its rating, so every verdict is unchanged. The figures above are kept as the conservative side [E, thermal report rev 1.1, section 12; `0-esp32/thermal/board_rc1/results/cases_rc1_cfd_v5revN.json`].
 
-Heat sinks: on 7 Dec 2026 the owner chose a five-sink hand-fit set (LCSC C4660 on U1, L4 and U7; C4658 on U24 and two on L2; no Gerber change). The figures above were simulated with the earlier single heat sink on U1 (8.8 × 8.8 × 5 mm, LCSC C5250879). With the five-sink set the board model gives 1.6–2.2 K lower temperatures: in the design case with the box CFD of the enclosure as drawn (Rev N, vents with entry loss), U1 75.3 → 73.7 °C (range 69.7–92.2 °C), and in the worst operating corner 109.6 → 107.9 °C [E, thermal report rev 1.1; `board_rc1/results/heatsinks_rc1_r2.json`]. LCSC gives no thermal resistance for these sinks, so the gain is a model estimate. Every part passes without the extra sinks: they add margin, they are not a fix, and the published figures are kept as the conservative side.
+Heat sinks: the owner chose a five-sink hand-fit set (LCSC C4660 on U1, L4 and U7; C4658 on U24 and two on L2; no Gerber change). The figures above were simulated with the earlier single heat sink on U1 (8.8 × 8.8 × 5 mm, LCSC C5250879). With the five-sink set the board model gives 1.6–2.2 K lower temperatures: in the design case with the box CFD of the enclosure as drawn (Rev N, vents with entry loss), U1 75.3 → 73.7 °C (range 69.7–92.2 °C), and in the worst operating corner 109.6 → 107.9 °C [E, thermal report rev 1.1; `board_rc1/results/heatsinks_rc1_r2.json`]. LCSC gives no thermal resistance for these sinks, so the gain is a model estimate. Every part passes without the extra sinks: they add margin, they are not a fix, and the published figures are kept as the conservative side.
 
 These are models. The closed-box runs at 5 A and 6 A are must-pass bench tests (TP gate G-THERM).
 
@@ -247,13 +250,13 @@ A new tool computes the narrowest copper cross-section on every power path (a ma
 - Port P8's path to the socket changed layer through a single via at (17.1, 23.4), a waived item until final5. final6 adds a second via at (16.49, 24.01).
 - Narrow spots at the converter pins are as wide as the pins (0.25–0.4 mm, under 1.5 mm long, about 3 mΩ); accepted.
 - The L1 input joined VIN_PROT through one 0.3 mm via. A second via was added (and 3 vias at the L1 output); the path now carries 3.4 A at a 20 °C rise against a 3.47 A design maximum by the conservative IPC-2221 rule. The Thermal session's board model, with the vias tied to the planes, gives 9 mW and 4 mW per via barrel at 3.47 A and a local rise of under 1 K on a board at about 62 °C [E/C, PWR-SIM-011, `board_rc1/results/check_l1_mount.json`], so no layout change. Bench gate G-VIA (infrared camera) stays for the neck trace, which the model does not cover.
-- Mounting: with a nylon washer at MH6, or even with no heat path through the screws, the board temperatures change by under 0.05 K; the gap pad carries the heat into the wall. The MH6 washer is therefore only an electrical bonding decision [E, PWR-SIM-011]; the owner chose brass on 6 Dec 2026, so all six plated holes bond GND to the chassis.
+- Mounting: with a nylon washer at MH6, or even with no heat path through the screws, the board temperatures change by under 0.05 K; the gap pad carries the heat into the wall. The MH6 washer is therefore only an electrical bonding decision [E, PWR-SIM-011]; the owner chose brass, so all six plated holes bond GND to the chassis.
 
 ### Logic and timing {#sec-logic}
 
-- Hold-to-off: 1.36–3.36 s (typical 1.93 s); power-on reset 42–120 ms [C, #87–#91].
-- Logic Monte Carlo (`v2_logic_sim.py`, comparator offset ±15 mV): cold plug on after 34.5 ms; touch, off request and over-voltage trip behave as specified; no 10 µs spike trips [E].
-- A simulation on 13 Oct 2026 found a real fault in the first logic: after a 2 s hold, a quick release switched the box back on (87 % of simulated boards). The logic was changed so RUN is clocked at the press [E, `SIM_RESULTS_2026-10-13.md`].
+- Hold-to-off: 1.36–3.36 s (typical 1.93 s); power-on reset 0.17–0.39 s in all: 130–270 ms in the TLV803 supervisor [D], then 42–120 ms in the RC part [C, #87–#91].
+- Logic Monte Carlo (`v2_logic_sim.py`, comparator offset ±15 mV): cold plug on after 34.5 ms; touch, off request and over-voltage trip behave as specified after the power-on reset; no 10 µs spike trips [E].
+- A simulation found a real fault in the first logic: after a 2 s hold, a quick release switched the box back on (87 % of simulated boards). The logic was changed so RUN is clocked at the press [E, `SIM_RESULTS_2026-10-13.md`].
 
 ### Clock synchronisation {#sec-sync}
 
@@ -265,7 +268,7 @@ A TLC555 one-shot, triggered by the 5 V converter's switch node, makes the sync 
 
 ## Review findings and owner decisions {#sec-decisions}
 
-Table: Decisions of 6 Dec 2026 (owner, via decision cards) {#tab-decisions}
+Table: Decisions (owner, via decision cards) {#tab-decisions}
 
 | # | Finding | Decision | Re-check |
 |---|---|---|---|
@@ -295,7 +298,7 @@ Table: What only hardware can settle (details and pass limits in INC-PWR-TP) {#t
 | G-VIA | L1 via temperature at 4.5 A | Via heating depends on plating and the planes around |
 | G-OVLO | Port lock-out window and simultaneous re-close | Comparator and divider tolerances combined |
 | G-SYNC400 | Audio board boost locks; current into pin 6 | Audio board input not yet defined (question open) |
-| G-HDD | P8 spins up a 2.5-inch drive 10/10 times | Drive in-rush varies by model |
+| G-P8 | Load on P8 (slot S6): step from 0 to 1.10 A with an electronic load; the port starts and holds 10 of 10; then where the port limits (expected not below 1.30 A [C]) | 1.10 A is a test value, 15 % under the lowest limit of 1.30 A [C #144]; it is not a measured need of a card [E] |
 | G-HOTSTART | Input FETs at 85 °C, 25.2 V, 10 plug-ins | SOA curve derating is a datasheet extrapolation |
 | G-CLAMP | Negative swing with the clamps | Link inductance of the motherboard copper is a bracket |
 | G-BROWN | Slow brown-out with the supervisor | Adapter behaviour during a sag |
@@ -311,7 +314,7 @@ Also open, outside this board: keying of the J4 connection, if wanted, on the mo
 - The thermal and loop models use estimated parameters (thermal resistances, capacitor ESR and DC bias).
 - No EMC, ESD or safety measurement exists. The input pi filter was designed to 7.2 dB under a strict conducted-emission yardstick, by calculation only [C, schematic page 3 note].
 - The 5 V output ripple is a hand calculation, about 5–8 mV peak to peak (L2 ripple current 2.09 A p-p at 24 V in, 1.54 A p-p at 12 V; 4 × 47 µF with 105–158 µF effective at 5 V; switching spikes not modelled) [C]; the whole-board loss at busy load is 2.43 W at 12 V and 2.82 W at 24 V [E, PWR-SIM-011]. Both are measured in stage 2 of INC-PWR-TP.
-- An AI model (Gemini 4 Neon) reviewed the drafts of this documentation for gaps and wording. It did not supply any number.
+- An AI model reviewed the drafts of this documentation for gaps and wording. It did not supply any number.
 
 ## Annex A: Evidence register {-}
 
@@ -359,10 +362,15 @@ Table: Groups of the rule checks {#tab-groups}
 
 ## Colophon {-}
 
-- **Document**: INC-PWR-AR revision 1.4, Preliminary, 2026-12-18.
+- **Document**: INC-PWR-AR revision 1.5, Preliminary.
 - **Source**: `docs_oshwlab/src/INC-PWR-AR.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report* (INC-PWR-AR, revision 1.4). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon reviewed drafts of this documentation for gaps and clarity; every number was checked against the design files, and none was taken from the AI review. Kyriakos Liarakos reviewed and decided every design choice and approves every release, and takes responsibility for the content. No measurements exist yet; values are calculated, simulated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report* (INC-PWR-AR, revision 1.5). EcoFrames non-profit organisation, Greece.
 - **Disclaimer**: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.
+
+### Statement on AI assistance {-}
+
+The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+
+**Values:** No measurements exist yet; values are calculated, simulated or from datasheets, as marked.

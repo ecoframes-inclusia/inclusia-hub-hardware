@@ -7,38 +7,39 @@ doc_type: Product brief
 board: "P4 Card (encoder build, slot S4; screen build, slot S3; combined build, slot S4)"
 board_version: "v1.0.0-rc.2"
 applies_to: "Inclusia Hub P4 Card v1.0.0-rc.2, all builds: encoder (slot S4), screen (slot S3) and combined (slot S4); schematic and board of 24 Dec 2026"
-revision: "2.1"
+revision: "2.2"
 status: Preliminary
-date: 2026-12-27
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Schematic sheets against the documents, 27 Dec 2026"]
-approver: "Kyriakos Liarakos (revision 2.1 approved 2026-12-27)"
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: "Kyriakos Liarakos (project owner)"
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk (the complete design source)"
+source_location: "Design files: the schematic PDF and the manufacturing files in this folder (GitHub, p4-card/). EasyEDA Pro project: “EcoFrames Inclusia Hub — One Screening for Everyone” on OSHWLab, https://oshwlab.com/info765/project_vvfmarmk."
 summary: >-
   One plug-in card design, three uses in the Inclusia Hub: with two ESP32-P4 modules it compresses up to 16 audio
   streams for smartphones (encoder); with one it drives the Hub's 8-inch touch screen (screen build); the combined build
-  does both in one slot. Release candidate v1.0.0-rc.2; revision 2.1 of 27 Dec 2026 (Preliminary, approved on 27 Dec 2026).
+  does both in one slot. Release candidate v1.0.0-rc.2; revision 2.2 (Preliminary).
 keywords: [product brief, P4 Card, ESP32-P4, Opus encoder, MIPI DSI, touch screen, accessibility, cinema, open hardware, Inclusia]
 revisions:
-  - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (REVIEW_r1.0.md) applied: header resistors and the 5 V OR described as ordered, order status wording, panel current", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.2", date: 2026-12-14, status: Preliminary, change: "Gemini review of revision 1.1 and the boards inspector's recheck applied (REVIEW_r1.1.md): USB-C bench use, related revisions", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.3", date: 2026-12-14, status: Preliminary, change: "Correction to the ordered state in the related documents (v1.0.0-rc.1 kept as ordered); related revisions", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: names aligned to the Inclusia naming standard 2026-12-14", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.6", date: 2026-12-17, status: Preliminary, change: "Related documents at their new revisions", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.7", date: 2026-12-18, status: Preliminary, change: "Related documents at their new revisions; wording of the status and of open checks (last revision for v1.0.0-rc.1)", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "2.0", date: 2026-12-24, status: Draft, change: "Draft for v1.0.0-rc.2: combined build, aux display connector J605, card monitors, panel eFuse with over-voltage cut-off, slot-priority power mux, module 2 input gate, INT_N from both modules; counts from the rc.2 netlist. Not approved", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "2.1", date: 2026-12-27, status: Preliminary, change: "Review of the schematic sheets against the documents (27 Dec 2026, 34 rows, 11 safety points) applied as far as it concerns rc.2: P7 current not measured (0.8 A is a firmware budget rule), J605 pin 1 is 5 V and at most 0.23 A, bench supply on J601 5.0 V with a 5.5 V limit (T12.7a stops at 5.5 V), shared P7 port on Motherboard v1.0.0-rc.2 and rc.3, box off before fitting, module lands bare gold (paste on every pad), TPS2116 values settled; block diagram links two-way. Approved 2026-12-27", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (AI-assisted, REVIEW_r1.0.md) applied: header resistors and the 5 V OR, status wording, panel current", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.2", date: 2026-12-14, status: Preliminary, change: "Review of revision 1.1 (AI-assisted) and the boards inspector's recheck applied (REVIEW_r1.1.md): USB-C bench use, related revisions", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.3", date: 2026-12-14, status: Preliminary, change: "Correction to the specified state in the related documents (v1.0.0-rc.1 kept as specified); related revisions", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: names aligned to the Inclusia naming standard 2026-12-14", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.6", date: 2026-12-17, status: Preliminary, change: "Related documents at their new revisions", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-18, status: Preliminary, change: "Related documents at their new revisions; wording of the status and of open checks (last revision for v1.0.0-rc.1)", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.0", date: 2026-12-24, status: Draft, change: "Draft for v1.0.0-rc.2: combined build, aux display connector J605, card monitors, panel eFuse with over-voltage cut-off, slot-priority power mux, module 2 input gate, INT_N from both modules; counts from the rc.2 netlist", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.1", date: 2026-12-27, status: Preliminary, change: "Review (AI-assisted) of the schematic sheets against the documents (34 rows, 11 safety points) applied as far as it concerns rc.2: P7 current not measured (0.8 A is a firmware budget rule), J605 pin 1 is 5 V and at most 0.23 A, bench supply on J601 5.0 V with a 5.5 V limit (T12.7a stops at 5.5 V), shared P7 port on Motherboard v1.0.0-rc.2 and rc.3, box off before fitting, module lands bare gold (paste on every pad), TPS2116 values settled; block diagram links two-way", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.2", date: 2026-12-28, status: Preliminary, change: "Author block, statement on AI assistance and dates in line with the project's documentation rule; no technical change", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-P4-DS, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Datasheet", rev: "2.1"}
-  - {id: INC-P4-TP, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Bring-up and Test Plan", rev: "2.1"}
-  - {id: INC-P4-BG, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note", rev: "2.1"}
+  - {id: INC-P4-DS, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Datasheet", rev: "2.2"}
+  - {id: INC-P4-TP, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Bring-up and Test Plan", rev: "2.2"}
+  - {id: INC-P4-BG, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note", rev: "2.2"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -48,7 +49,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 **Inclusia Hub P4 Card v1.0.0-rc.2 (encoder build, slot S4; screen build, slot S3; combined build, slot S4)**: one plug-in card design that, depending on what is fitted and loaded, prepares the film's sound for the audience's smartphones, runs the Hub's touch screen, or does both. The Hub is an open-source box for accessible cinema screenings.
 
-**Status: release candidate v1.0.0-rc.2. Revision 2.1 of 27 Dec 2026, Preliminary, approved on 27 Dec 2026. Calculated or from datasheets; no measured values yet.** Release v1.0.0-rc.1 (documents revision 1.7) does not change.
+**Status: release candidate v1.0.0-rc.2. Revision 2.2, Preliminary. Calculated or from datasheets; no measured values yet.** Release v1.0.0-rc.1 (documents revision 1.7) does not change.
 
 ### Key features
 
@@ -112,11 +113,11 @@ Table: Status, licences, contact and citation {#tab-pbfacts}
 
 | Item | Content |
 |---|---|
-| **Status** | Release candidate v1.0.0-rc.2. Revision 2.1 of 27 Dec 2026, Preliminary, approved on 27 Dec 2026. Board data: 6 layers, 1185 vias, 164 nets with 0 open and 0 shorts, smallest gap between nets 0.148 mm [C]; the manufacturer's impedance value for the pairs is OPEN: it needs the production file. Not for sale. |
+| **Status** | Release candidate v1.0.0-rc.2. Revision 2.2, Preliminary. Board data: 6 layers, 1185 vias, 164 nets with 0 open and 0 shorts, smallest gap between nets 0.148 mm [C]; the manufacturer's impedance value for the pairs is OPEN: it needs the production file. Not for sale. |
 | **Compliance** | No radio. EMC and safety testing: OPEN. No unit leaves the project before this is settled. |
 | **Licences and source** | Hardware CERN-OHL-S-2.0; documents CC BY-SA 4.0; scripts MIT. The complete source is the EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk. |
 | **Contact** | EcoFrames non-profit organisation, Greece, through the OSHWLab project page. |
-| **How to cite** | EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief* (INC-P4-PB, revision 2.1). EcoFrames non-profit organisation, Greece. |
+| **How to cite** | EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief* (INC-P4-PB, revision 2.2). EcoFrames non-profit organisation, Greece. |
 
 **Words used.** *Module*: a small ready-made processor board soldered onto the card. *Opus*: an open audio compression format. *TDM*: one wire set that carries several audio channels in turn. *DSI*: the display link of the screen. *SPI*: a fast serial bus between the card and the Hub's main processor. *eFuse*: an electronic switch that limits current and cuts off over-voltage.
 
@@ -124,10 +125,12 @@ Table: Status, licences, contact and citation {#tab-pbfacts}
 
 ## Colophon {-}
 
-- **Document**: INC-P4-PB revision 2.1, Preliminary, 2026-12-27 (approved 2026-12-27). Release candidate v1.0.0-rc.2.
+- **Document**: INC-P4-PB revision 2.2, Preliminary. Release candidate v1.0.0-rc.2.
 - **Source**: `src/INC-P4-PB.md`, made with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1. Counts by `data/INC-P4-PB-TP-BG_r2_counts.py` from the frozen rc.2 netlist and BOM export of 22 Dec 2026 and the placed model of the same day.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief* (INC-P4-PB, revision 2.1). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. Kyriakos Liarakos reviews and decides every design choice and approves each release before it is published; this revision was approved on 27 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief* (INC-P4-PB, revision 2.2). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
 - **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.
+
+**Values:** No measurements of this card exist yet; values are calculated, estimated or from datasheets, as marked.

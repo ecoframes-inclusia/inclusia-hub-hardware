@@ -6,37 +6,38 @@ doc_type: Datasheet
 board: "Audio IN Card v1.0.0-rc.1 (three XLR inputs with 48 V phantom, one headset mic input, TDM output)"
 board_version: "v1.0.0-rc.1"
 applies_to: "Inclusia Hub Audio IN Card v1.0.0-rc.1 (back silkscreen “INCLUSIA AUDIO IN CARD / REV A 2026-12”)"
-revision: "1.6"
+revision: "1.7"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent AI-assisted review of the first draft, 13 Dec 2026 (REVIEW_r1.0.md), and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026); every point checked against the design files; a second round with the BOM and the netlist, 14 Dec 2026 (REVIEW_r1.1.md)"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio IN Card v1.0.0-rc.1” (schematic INC-AIN-SCH, PCB INC-AIN-PCB; a copy of the as-ordered design), https://oshwlab.com/info765/project_vvfmarmk"
+source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio IN Card v1.0.0-rc.1” (schematic INC-AIN-SCH, PCB INC-AIN-PCB; a copy of the released design), https://oshwlab.com/info765/project_vvfmarmk"
 summary: >-
   Datasheet of the Audio IN Card v1.0.0-rc.1: features, block diagram, the 2 × 20 slot header pinout, the input
   connectors, the analogue input chain, the 48 V phantom supply, power, the TDM output, the I²C and expander
   maps, the ID record, ratings, power budget, thermal and mechanical data, test pads and the known limitations.
-  Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.
+  Preliminary. Under development; no measured values.
 keywords: [datasheet, Audio IN Card, microphone input, phantom power, P48, XLR, TLV320ADC5140, TDM, slot standard, audio description, assistive listening, open hardware, Inclusia]
 revisions:
-  - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, with the independent review (REVIEW_r1.0.md) and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026) applied", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.1", date: 2026-12-14, status: Preliminary, change: "Second round of the second-model review (Gemini 4 Neon and Gemini 4 Carbon, with the BOM and the netlist; REVIEW_r1.1.md): microphone load corrected to about 2.2 kΩ, the ID write-protect path documented, test limits for 4.1 and the production test, CMRR, fault and headset-detect steps, phantom wording after resets, registers and terms. No change to the ordered board.", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.2", date: 2026-12-14, status: Preliminary, change: "Parts change before manufacture (decision IN-22, from the hardware inspector's finding F6 on revision 1.1): R206 is 10 kΩ instead of 100 kΩ and D402/D432/D462 are BAT46W (LCSC C7420332) instead of B5819W, so that diode leakage cannot hold the converter in shutdown. The order of 13 Dec 2026 was cancelled before payment and placed again on 14 Dec 2026 with BOM_v3 and CPL_v3 (D402/D432/D462 at 180° for JLCPCB's part model); the Gerber is unchanged. Design source named: the board in the Inclusia Hub EasyEDA project", by: Inclusia Hub design team, ecn: "IN-22"}
-  - {rev: "1.3", date: 2026-12-15, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio IN card Rev A, Audio IN card, Rev A, IN_card, PCB1_1, Board1, PCB1, EasyEDA project “Inclusia Audio IN card”, Audio_IN_card_RevA_y11_STEP.zip, SCH_Audio_IN_card_2026-12-14.pdf). The schematic PDF is a new export from the renamed design: title block and one note line per sheet only, no change to parts or connections. No change to the ordered board.", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, with two review rounds (AI-assisted; REVIEW_r1.0.md) applied", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.1", date: 2026-12-14, status: Preliminary, change: "Second round of the second-model review (AI-assisted, with the BOM and the netlist; REVIEW_r1.1.md): microphone load corrected to about 2.2 kΩ, the ID write-protect path documented, test limits for 4.1 and the production test, CMRR, fault and headset-detect steps, phantom wording after resets, registers and terms. No change to the board.", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.2", date: 2026-12-14, status: Preliminary, change: "Parts change (decision IN-22, from the hardware inspector's finding F6 on revision 1.1): R206 is 10 kΩ instead of 100 kΩ and D402/D432/D462 are BAT46W (LCSC C7420332) instead of B5819W, so that diode leakage cannot hold the converter in shutdown. The order files are BOM_v3 and CPL_v3 (D402/D432/D462 at 180° for JLCPCB's part model); the Gerber is unchanged. Design source named: the board in the Inclusia Hub EasyEDA project", by: Inclusia Hub design team, ecn: "IN-22"}
+  - {rev: "1.3", date: 2026-12-15, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio IN card Rev A, Audio IN card, Rev A, IN_card, PCB1_1, Board1, PCB1, EasyEDA project “Inclusia Audio IN card”, Audio_IN_card_RevA_y11_STEP.zip, SCH_Audio_IN_card_2026-12-14.pdf). The schematic PDF is a new export from the renamed design: title block and one note line per sheet only, no change to parts or connections. No change to the board.", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: naming corrections after r1.3 (former names: see 1.3): company name EcoFrames non-profit organisation; Audio OUT Card and Power Board written as their official names. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.6", date: 2026-12-18, status: Preliminary, change: "Wording of the release changed to rc1; related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance; order, review and approval dates removed; related documents at their new revisions; technical text changes: box with the safety notes of the README and the schematic; the test-pad warning gives TP1007 as up to about 80 V. No change to the board", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-AIN-PB, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Product Brief", rev: "1.6"}
-  - {id: INC-AIN-AR, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.6"}
-  - {id: INC-AIN-TP, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.6"}
-  - {id: INC-AIN-BG, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.6"}
+  - {id: INC-AIN-PB, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Product Brief", rev: "1.7"}
+  - {id: INC-AIN-AR, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.7"}
+  - {id: INC-AIN-TP, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.7"}
+  - {id: INC-AIN-BG, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.7"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -44,7 +45,16 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Overview {#sec-overview}
 
-**Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.** Every number carries a marker: [D] from a part datasheet or a design document, [C] calculated, [E] estimated, [T] a target or a plan. OPEN marks a value or a question the sources do not settle. Source names such as AIN-CALC are evidence IDs; Annex A lists them. Datasheets are cited by maker and part number.
+**Status: Preliminary. Under development; no measured values.** Every number carries a marker: [D] from a part datasheet or a design document, [C] calculated, [E] estimated, [T] a target or a plan. OPEN marks a value or a question the sources do not settle. Source names such as AIN-CALC are evidence IDs; Annex A lists them. Datasheets are cited by maker and part number.
+
+> [!WARNING] **Safety notes for the Audio IN Card v1.0.0-rc.1.**
+>
+> - Fit or remove the card only with the box off and the power plug out.
+> - Phantom power (about 47 V) can harm unbalanced line equipment and some ribbon microphones. Switch it on only for a microphone that needs it.
+> - The phantom lights show the command, not the voltage. After phantom is switched off, the XLR pins need about 11 to 13 s to fall below 5 V (calculated): wait 15 s and measure before you touch them or plug in other equipment.
+> - Before the first power-up, measure TP1005 (V51) to GND without power: about 509 kΩ. Above 550 kΩ, do not apply 12 V (feedback resistor R319 open).
+> - TP1007, the boost switch node, peaks at up to about 80 V: use a scope probe rated 100 V or more, never a meter lead. P48 can stay up for several seconds after power-off.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 ### Description
 
@@ -66,7 +76,7 @@ The card sits in slot S1 of the default box [D, slot standard v0.8.1 §10]. It i
 - Phantom supply on the card: 12 V eFuse TPS259470A (U301), boost converter LM51551 (U302) to 50.9 V, low-noise regulator TPS7A4001 (U303), three P-channel MOSFET switches [D AIN-NET].
 - Card logic: I²C buffer TCA9517A (U102), I/O expander TCA9535 at 0x24 (U901), 5 V supervisor TPS3808 (U202), 3.3 V regulator TPS7A2033 (U201), ID EEPROM AT24CS02 (U101) [D AIN-NET].
 - Two side-view LEDs (LED901, LED902) for light pipes to the back panel, and a lead connector (J902) for the IN3 panel LED: they show which inputs have phantom power switched on [D AIN-NET].
-- 65.0 × 100.0 × 1.6 mm, 4 layers, ENIG; 295 parts to be placed by the factory on the top side (order submitted), 21 positions not fitted (DNP) [D AIN-ORD].
+- 65.0 × 100.0 × 1.6 mm, 4 layers, ENIG; 295 parts to be placed by the factory on the top side, 21 positions not fitted (DNP) [D AIN-ORD].
 
 ### Roles in a screening
 
@@ -78,7 +88,7 @@ Table: What each function does for an accessible screening {#tab-roles}
 | Pad relay | Takes the line sound of a mixing desk on the same socket, so the cinema's own programme sound can reach every listener's headphones, hearing aid or earbuds |
 | Headset input IN4 | Takes a presenter's or an operator's headset microphone |
 | Phantom off at every start-up | Designed so that a start-up or a re-plug never puts 48 V on equipment that the operator did not choose; after a short dip the firmware restores only the channels the operator chose (limitation 31) [D AIN-FW, AIN-DEC IN-20] |
-| Hot-plug protection | Designed so that a cable plugged in or pulled out during a show does not damage the card [T]; to be tested on the built cards |
+| Hot-plug protection | Designed so that a cable plugged in or pulled out during a show does not damage the card [T]; no bench check yet |
 | Light pipes and panel LED | Show at the back panel which inputs have phantom power on; the Hub's touchscreen shows the same state [D AIN-REQ] |
 | ID memory | Tells the Hub what card it is and how much power it needs, so the Hub can budget its power ports [D] |
 | Open hardware | A cinema, a school or a community group can build, repair and adapt the card |
@@ -103,15 +113,15 @@ Table: What this datasheet revision applies to {#tab-compat}
 
 | Item | Value |
 |---|---|
-| Board | Inclusia Hub Audio IN Card v1.0.0-rc.1. The silkscreen “INCLUSIA AUDIO IN CARD / REV A 2026-12” on the ordered cards marks Audio IN Card v1.0.0-rc.1 (back side) [D] |
-| This document | INC-AIN-DS revision 1.6 (Preliminary), 2026-12-18 |
-| Order files | as ordered: Gerber_PCB1_IN_card.zip of 13 Dec 2026, BOM_v3.csv and CPL_v3.csv of 14 Dec 2026; SHA-256 in @tab-orderfiles [D AIN-ORD] |
+| Board | Inclusia Hub Audio IN Card v1.0.0-rc.1. The silkscreen “INCLUSIA AUDIO IN CARD / REV A 2026-12” on the cards marks Audio IN Card v1.0.0-rc.1 (back side) [D] |
+| This document | INC-AIN-DS revision 1.7 (Preliminary) |
+| Order files | Gerber_PCB1_IN_card.zip, BOM_v3.csv and CPL_v3.csv; SHA-256 in @tab-orderfiles [D AIN-ORD] |
 | Slot standard | Inclusia slot standard v0.8 / v0.8.1: pinout, supplies, ID record v1, mechanics [D] |
 | Motherboard | Inclusia Hub motherboard with slots to v0.8.x; slot S1 in the default box plan, 12 V jumper fitted, SYNC on [D slot standard v0.8.1 §10] |
-| Hub firmware | Not written (OPEN). The card driver is planned to follow the firmware brief AIN-FW and @sec-firmware [T] |
+| Hub firmware | Not written (OPEN). The firmware brief AIN-FW and @sec-firmware describe the card driver [T] |
 | Back panel and harness | XLR wiring, light pipes and the IN3 panel LED from the Enclosure design [D AIN-LAY]; the headset socket wiring (IN4) is OPEN (@sec-limitations) |
 
-Table: SHA-256 of the order files (as ordered) {#tab-orderfiles}
+Table: SHA-256 of the order files {#tab-orderfiles}
 
 | File | SHA-256 |
 |---|---|
@@ -119,7 +129,7 @@ Table: SHA-256 of the order files (as ordered) {#tab-orderfiles}
 | BOM_v3.csv | `abe306892fc54eca3c291936d0ac7b10b4bb798301d3ae1ae3be0748355970fc` |
 | CPL_v3.csv | `c3ae5090ad9237928d0ebb74e87ed581d7d600236ba6998d44d8c750e2501168` |
 
-BOM_v3 and CPL_v3 are the first BOM and CPL plus the three relays K501, K601 and K701, added on 13 Dec 2026 so that JLCPCB fits them, with R206 changed to 10 kΩ and D402/D432/D462 to BAT46W on 14 Dec 2026 (decision IN-22, @sec-power) [D AIN-ORD, AIN-DEC]. CPL_v3 gives D402, D432 and D462 a rotation of 180°, because JLCPCB's model of the BAT46W (C7420332) is drawn the other way round; on the board the cathode stays on pad 1, at ADC_SHDNZ [D AIN-ORD].
+BOM_v3 and CPL_v3 are the first BOM and CPL plus the three relays K501, K601 and K701, added so that JLCPCB fits them, with R206 changed to 10 kΩ and D402/D432/D462 to BAT46W (decision IN-22, @sec-power) [D AIN-ORD, AIN-DEC]. CPL_v3 gives D402, D432 and D462 a rotation of 180°, because JLCPCB's model of the BAT46W (C7420332) is drawn the other way round; on the board the cathode stays on pad 1, at ADC_SHDNZ [D AIN-ORD].
 
 ### Identification
 
@@ -259,7 +269,7 @@ Table: Test pads (order-set placement file; nets from the netlist) [D] {#tab-tp}
 
 TP1008 was removed; probe ADC_SHDNZ at R206 pin 1 or U202 pin 6 [D AIN-DEC]. Some nets have no pad: the supervisor sense node (probe at C205), INT_N (U103 pin 4) and the card-side I²C lines (probe at the pull-ups R103 and R104) [D AIN-TST].
 
-> [!WARNING] TP1005, TP1006 and TP1007 carry about 47–51 V. Keep the probe ground short and do not bridge them to nearby pads.
+> [!WARNING] TP1005 and TP1006 carry about 47–51 V. TP1007, the boost switch node, peaks at up to about 80 V: use a scope probe rated 100 V or more, never a meter lead. Keep the probe ground short and do not bridge them to nearby pads.
 
 ## Specifications {#sec-specs}
 
@@ -547,10 +557,10 @@ The XH bodies start at about card y 50.2 [D part export], so a mated plug ends a
 
 ### Board build
 
-- 4 layers, JLCPCB stack-up JLC041611-7628, 1.6 mm, 1 oz outer and 1 oz inner copper; FR-4 TG135 as ordered (the requirements asked TG155) [D AIN-JLC].
+- 4 layers, JLCPCB stack-up JLC041611-7628, 1.6 mm, 1 oz outer and 1 oz inner copper; FR-4 TG135 (the requirements asked TG155) [D AIN-JLC].
 - ENIG finish, green solder mask, white silkscreen [D AIN-JLC]. ENIG because the 0.5 mm WQFN-24 (TLV320ADC5140, U801) and the 0.45 mm VQFN-10 (TPS259470, U301) need a flat finish [D AIN-ORD].
-- Vias plugged (JLCPCB's option for this build; tented was not offered) [D AIN-JLC]. The board has 540 vias: 493 with a 0.30 mm hole and 0.60 mm pad, and 47 small ones with a 0.20 mm hole and 0.45 mm pad [C AIN-INS, drill files]. The order form's minimum-via field is 0.3 mm hole / (0.4 / 0.45 mm) diameter, JLCPCB's option without a surcharge [D AIN-JLC]. No impedance control ordered [D AIN-JLC].
-- Assembly: JLCPCB Economic PCBA, top side only. JLCPCB fits all 295 BOM parts (80 lines), including the through-hole J101, J501, J601, J701 and J801 and the relays [D AIN-JLC]. How the relays are fitted (by hand after reflow, or by reflow) waits for JLCPCB's review (@sec-limitations, item 3). Not fitted (DNP): the 15 test pads, C308, C313, R317, R501, R601, R701 [D AIN-ORD].
+- Vias plugged (JLCPCB's option for this build; tented was not offered) [D AIN-JLC]. The board has 540 vias: 493 with a 0.30 mm hole and 0.60 mm pad, and 47 small ones with a 0.20 mm hole and 0.45 mm pad [C AIN-INS, drill files]. The order form's minimum-via field is 0.3 mm hole / (0.4 / 0.45 mm) diameter, JLCPCB's option without a surcharge [D AIN-JLC]. No impedance control [D AIN-JLC].
+- Assembly: JLCPCB Economic PCBA, top side only. JLCPCB fits all 295 BOM parts (80 lines), including the through-hole J101, J501, J601, J701 and J801 and the relays [D AIN-JLC]. How the relays are fitted (by hand after reflow, or by reflow) is decided with the board maker. OPEN: no maker rating covers this profile (relays rated 250 °C at the terminals, 11 part types without a rating, profile 255 ± 5 °C); ask before production, or fit these parts by hand (@sec-limitations, item 3). Not fitted (DNP): the 15 test pads, C308, C313, R317, R501, R601, R701 [D AIN-ORD].
 
 ## Firmware interface {#sec-firmware}
 
@@ -564,7 +574,7 @@ Table: TDM A on the Audio IN Card {#tab-tdm}
 |---|---|---|
 | Role | Converter in target mode; the Hub drives bit clock (pin 12) and frame sync (pin 35) | [D AIN-REQ] |
 | First release | 8 slots × 16 bit, 48 kHz, bit clock 6.144 MHz (ID format mask bit 0) | [T AIN-REQ, slot standard v0.8.1] |
-| Hardware ready for | 8 slots × 32 bit (24-bit data) at 12.288 MHz (mask bit 2): a hardware design target for a later release, after the motherboard bench test | [D AIN-REQ, AIN-FW] |
+| Hardware ready for | 8 slots × 32 bit (24-bit data) at 12.288 MHz (mask bit 2): a hardware design target; no bench check on the Motherboard | [D AIN-REQ, AIN-FW] |
 | Card channels | 4: IN1–IN4 in DIN slots 0–3 by default; the Hub writes the slot offset | [D AIN-FW] |
 | Outside its own slots | DIN high impedance (TX_FILL = Hi-Z); no card pull-down | [D AIN-FW, AIN-REV B6] |
 | Output timing at 12.288 MHz | 33 ns at the slot pin with 20 pF on DIN, 52 ns with 60 pF, against the 49 ns budget; the budget holds up to about 50 pF; the motherboard DIN load is about 10 pF [E AIN-DEC], so 12.288 MHz is expected to work (bench test 5.5b of INC-AIN-TP checks it) | [C INC-AIN-AR; E AIN-DEC] |
@@ -666,9 +676,9 @@ Table: ID record v1 fields for the Audio IN Card {#tab-idrecord}
 
 1. **No measured values yet.** Every value is calculated, estimated or taken from datasheets and design documents.
 2. **No firmware.** The card driver, the phantom rules and the ID record content are planned only (@sec-firmware).
-3. **Relay reflow.** The relays K501/K601/K701 are rated 250 °C at the terminals, below JLCPCB's Economic profile of 255 ± 5 °C. JLCPCB was asked to hand-solder them after reflow or to confirm reflow; OPEN until JLCPCB answers. No relay with a ≥ 260 °C rating and the same footprint was found [D AIN-RFL]. If JLCPCB declines them, a third party fits them; the project lead does not hand-solder [D AIN-DEC].
+3. **Relay reflow.** The relays K501/K601/K701 are rated 250 °C at the terminals, below JLCPCB's Economic profile of 255 ± 5 °C. Ask the board maker to hand-solder them after reflow or to confirm reflow before production, or fit them by hand. OPEN: no maker rating covers this profile; 11 more part types have no published rating (INC-AIN-BG). No relay with a ≥ 260 °C rating and the same footprint was found [D AIN-RFL]. If the board maker declines them, a third party fits them; the project lead does not hand-solder [D AIN-DEC].
 4. **Parts with no published reflow rating** (JLCPCB asked to confirm; OPEN): U101, C511/C541/C611/C641/C711/C741, D302, D303, D501/D601/D701, the 12 BAT54S, Q301, Q402/Q432/Q462, Q501/Q601/Q701, the 6 ferrites and J902 [D AIN-RFL, AIN-ORD].
-5. **JLCPCB DFM check after the order: OPEN.** The placement preview showed 77 polarised parts: 63 pass, 14 bidirectional (no polarity), 0 fail; JLCPCB states the preview is for reference only [D AIN-JLC].
+5. **Board maker's placement check: OPEN.** The placement preview showed 77 polarised parts: 63 pass, 14 bidirectional (no polarity), 0 fail; JLCPCB states the preview is for reference only [D AIN-JLC].
 6. **G6K land pattern:** the library footprint's pad centres are 7.02 mm apart, wider than Omron's recommended land (about 5.2 mm). The relay feet reach ±3.9 mm and land on the pads, and JLCPCB's model sits on them in the preview; OPEN, low risk [C AIN-RFL].
 7. **Questions to TI (OPEN):** converter injection current and input-impedance tolerance; LM5155 slope compensation with sync, guaranteed maximum duty at 400 kHz and light-load behaviour; TPS7A4001 reverse-diode forward voltage [D AIN-CALC §8.6]. The TPS7A4001 current limit is settled: 309 mA typical, largely independent of the output voltage [D TI SBVS162B §7.3.1, AIN-DEC].
 8. **100 V MLCC DC-bias data not obtained** (OPEN). Boost output (C314–C316, 3 × 2.2 µF): the design works down to 1 µF effective [C AIN-CALC]. Regulator output (C317–C320, Murata GRM32ER72A225KA35L, 4 × 2.2 µF 100 V X7R, 8.8 µF nominal): TI asks for more than 4.7 µF; there is no part-specific DC-bias curve on file, so the effective value at 47 V is not known and may be near or below that minimum [D TI TPS7A4001; C INC-AIN-AR]. Bench test 2.17 of INC-AIN-TP decides [D AIN-DEC]. The project lead does not add parts by hand: a fix goes into the next version or is fitted by a third party [D AIN-DEC].
@@ -678,16 +688,16 @@ Table: ID record v1 fields for the Audio IN Card {#tab-idrecord}
 12. **eFuse limit up to 0.562 A** is above the motherboard's 0.30 A allowance; a card-side 12 V fault could brown out the shared 12 V port P9 (Audio OUT Card and fan). Accepted [D AIN-REV B9].
 13. **The phantom LEDs show the command, not the voltage.** A failed switch or a missing P48 can show the wrong state [D AIN-REV D4].
 14. **R902 pin 1 has a via in its pad** (accepted exception): the PH2 pull-down may open after reflow. Bench check: PH2 must read low with nothing driving it [D AIN-ORD].
-15. **Dead 3.3 V copper stub** of about 6.3 mm from R804, on the top and bottom layers (L1 and L4); left for the next revision [D AIN-ORD].
-16. **Silkscreen:** 124 of 316 designators are printed; R441 and D701 overlap; about 15 % of the D742 label's ink lies on R719's pads; the TVS labels sit inside the part bodies; the U102 and U103 labels sit inside their IC outlines. Text height 0.71–0.76 mm, below JLCPCB's 1.0 mm “clearly legible” height. Ordered as is (legibility only) [D AIN-GBR].
+15. **Dead 3.3 V copper stub** of about 6.3 mm from R804, on the top and bottom layers (L1 and L4); harmless [D AIN-ORD].
+16. **Silkscreen:** 124 of 316 designators are printed; R441 and D701 overlap; about 15 % of the D742 label's ink lies on R719's pads; the TVS labels sit inside the part bodies; the U102 and U103 labels sit inside their IC outlines. Text height 0.71–0.76 mm, below JLCPCB's 1.0 mm “clearly legible” height. Accepted as is (legibility only) [D AIN-GBR].
 17. **High-voltage gaps accepted:** 0.287 mm between U303 OUT and FB inside TI's own MSOP-8 land pattern; seven 0.212–0.325 mm gaps between high-voltage tracks and other bare pads, all under solder mask on the track side [D AIN-ORD].
 18. **Headset wiring (IN4) is OPEN:** the socket board, its mic-ground wiring and the meaning of HS_DET are not fixed yet. The detect line has an ESD diode, but no series resistor [D AIN-REQ, AIN-REV B10].
 19. **P48 regulator accuracy:** TI specifies ±2.5 % only up to 24 V input, because of package dissipation at full load; the card's regulator dissipates about 0.27 W at most [C INC-AIN-AR]. OPEN, low risk [D AIN-DSR].
 20. **Electrolytic reverse voltage:** with phantom off, a +24 dBu line at 20 Hz can put about 0.7 V reverse on the JIERR RV63V47M6X8, and the maker states no reverse rating (OPEN) [C AIN-DSR, calculated for the phase-2b circuit and not re-checked for the rc1 pad circuit; D AIN-TST]. The maker's datasheet confirms the 105 °C, 2000 h rating [D JIERR RV series].
-21. **Slot I²C (SDA/SCL) on the bottom layer** runs about 22 mm without inner-layer copper above it; a slow bus, accepted for this order [D AIN-ORD].
+21. **Slot I²C (SDA/SCL) on the bottom layer** runs about 22 mm without inner-layer copper above it; a slow bus, accepted for v1.0.0-rc.1 [D AIN-ORD].
 22. **Small-via and high-voltage DRC items** were reviewed and accepted (via-hole gaps 0.274–0.297 mm under the 0.30 mm rule; HV clearance class items) [D AIN-ORD].
-23. **Board material TG135 as ordered**, against the TG155 in the requirements and the slot standard [D AIN-JLC].
-24. **No impedance control** was ordered; the TDM lines are short and slow, and the card has no RF or high-speed lines [D AIN-JLC, slot standard v0.8.1].
+23. **Board material TG135**, against the TG155 in the requirements and the slot standard [D AIN-JLC].
+24. **No impedance control** is specified; the TDM lines are short and slow, and the card has no RF or high-speed lines [D AIN-JLC, slot standard v0.8.1].
 25. **XLR shield DC link not fitted:** the shield is grounded at the XLR end and through 4.7 nF at the card; R501/R601/R701 can be fitted, by a third party or in the next version, if the bench shows a need [D AIN-NET, AIN-DEC].
 26. **Electrolytic life** is about 14.6 years at 55 °C, 12 hours a day; it falls quickly at higher temperatures [C AIN-PRE].
 27. **Shared card 3.3 V:** the converter's AVDD shares U201 with the LEDs, relay drivers and logic; the converter's internal regulator gives some rejection [D AIN-REV D6].
@@ -749,12 +759,12 @@ Table: Abbreviations {#tab-abbr}
 
 ## Related documents and resources {#sec-related}
 
-- INC-AIN-PB, Inclusia Hub Audio IN Card v1.0.0-rc.1 - Product Brief, rev 1.3.
-- INC-AIN-AR, Inclusia Hub Audio IN Card v1.0.0-rc.1 - Design Analysis and Verification Report, rev 1.3: the evidence behind the [C] values.
-- INC-AIN-TP, Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan, rev 1.3.
-- INC-AIN-BG, Inclusia Hub Audio IN Card v1.0.0-rc.1 - Build and Ordering Note, rev 1.3.
+- INC-AIN-PB, Inclusia Hub Audio IN Card v1.0.0-rc.1 - Product Brief, rev 1.7.
+- INC-AIN-AR, Inclusia Hub Audio IN Card v1.0.0-rc.1 - Design Analysis and Verification Report, rev 1.7: the evidence behind the [C] values.
+- INC-AIN-TP, Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan, rev 1.7.
+- INC-AIN-BG, Inclusia Hub Audio IN Card v1.0.0-rc.1 - Build and Ordering Note, rev 1.7.
 - Inclusia slot standard v0.8.1: pinout, supplies, ID record v1, mechanics, heat rule.
-- Order files, as ordered: Gerber_PCB1_IN_card.zip, BOM_v3.csv, CPL_v3.csv (@tab-orderfiles), published beside these documents.
+- Order files: Gerber_PCB1_IN_card.zip, BOM_v3.csv, CPL_v3.csv (@tab-orderfiles), published beside these documents.
 - Part datasheets (not attached): TI TLV320ADC5140 (SBAS892A), TI TPS25947xx (SLVSFC9C), TI LM5155x / LM51551, TI TPS7A4001, TI TPS7A20 (SBVS338H), TI TPS3808, TI TCA9535 (SCPS201F), TI TCA9517A (SCPS245E), TI SN74LVC2G34, TI SN74LVC1G07, Microchip AT24CS02 (DS20006330A), Omron G6K, JST XH and GH catalogues, Lite-On LTST-S270KRKT, Diodes ZXMP10A13F.
 
 ## Annex A: Value sources {-}
@@ -765,34 +775,39 @@ Table: Evidence used in this datasheet {#tab-sources}
 
 | ID | Title and date |
 |---|---|
-| AIN-REQ | Audio IN Card requirements, rev 0.1, 8 Dec 2026, with the project lead's decisions of 8–10 Dec 2026 |
-| AIN-DEC | Audio IN Card decision log, entries IN-01 to IN-21, 10–14 Dec 2026 |
-| AIN-CALC | Audio IN Card calculations (phases 2, 2b and 3, 9–10 Dec 2026) and the calculation scripts (static set, boost design, stress and thermal list) |
-| AIN-PRE | Pre-layout verification report, schematic rev 0.1, 10 Dec 2026 |
-| AIN-REV | Phase-4 independent schematic review findings, 10 Dec 2026 |
-| AIN-DSR | Datasheet reviews and part picks (converter, phantom supply, support parts, signal parts), 9–10 Dec 2026 |
-| AIN-RFL | Reflow-temperature check rev 2, 10 Dec 2026, and the relay alternatives search, 13 Dec 2026 |
-| AIN-NET | Netlist (PADS export) and part export of the order set, 13 Dec 2026 |
-| AIN-LAY | Layout handover notes rev 0.1, 10 Dec 2026, and the part export of the order set |
-| AIN-GBR | Gerber check and top-silk audit of the order set, 13 Dec 2026 |
-| AIN-INS | Hardware inspector (AI-assisted) reports, 12 and 13 Dec 2026 |
-| AIN-ORD | Order notes and the order-set change v2 (relays added to BOM and CPL), 13 Dec 2026 |
-| AIN-JLC | JLCPCB form record, BOM match (79 of 79 lines, 13 Dec 2026; 80 of 80 with BOM_v3, 14 Dec 2026) and placement preview check |
-| AIN-TST | Bench test plan rev 0.2, 13 Dec 2026 |
-| AIN-FW | Firmware brief (draft), 9 Dec 2026 |
+| AIN-REQ | Audio IN Card requirements, rev 0.1, with the project lead's decisions |
+| AIN-DEC | Audio IN Card decision log, entries IN-01 to IN-21 |
+| AIN-CALC | Audio IN Card calculations (phases 2, 2b and 3) and the calculation scripts (static set, boost design, stress and thermal list) |
+| AIN-PRE | Pre-layout verification report, schematic rev 0.1 |
+| AIN-REV | Phase-4 independent schematic review (AI-assisted) findings |
+| AIN-DSR | Datasheet reviews and part picks (converter, phantom supply, support parts, signal parts) |
+| AIN-RFL | Reflow-temperature check rev 2, and the relay alternatives search |
+| AIN-NET | Netlist (PADS export) and part export of the order set |
+| AIN-LAY | Layout handover notes rev 0.1, and the part export of the order set |
+| AIN-GBR | Gerber check and top-silk audit of the order set |
+| AIN-INS | Hardware inspector (AI-assisted) reports |
+| AIN-ORD | Order notes and the order-set change v2 (relays added to BOM and CPL) |
+| AIN-JLC | JLCPCB form record, BOM match (79 of 79 lines; 80 of 80 with BOM_v3) and placement preview check |
+| AIN-TST | Bench test plan rev 0.2 |
+| AIN-FW | Firmware brief (draft) |
 
 Where two sources disagree, the newer order-set record is used. Superseded notes: the firmware brief's “expander strap TBD” (it is 0x24) and “5 V busy 130 mA” (the ID value is 120 mA); the firmware brief's note that SYNC stuck high stops the boost (fixed by the AC coupling, AIN-REV B8); older order notes that say the relays are hand-fitted and that impedance control is on.
 
 ## Annex B: Typical characteristics {-}
 
-None yet. Curves will be added from the bench measurements of INC-AIN-TP.
+No measured curves exist. INC-AIN-TP gives the bench steps that measure them.
 
 ## Colophon {-}
 
-- **Document**: INC-AIN-DS revision 1.6, 2026-12-18. Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.
-- **Source**: `docs_oshwlab/src/INC-AIN-DS.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1. The outline figure is drawn by `src/make_outline_svg.py` from the order files (outline Gerber, drill file, CPL and part export).
+- **Document**: INC-AIN-DS revision 1.7. Status: Preliminary. Under development; no measured values.
+- **Source**: `src/INC-AIN-DS.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.2. The outline figure is drawn by `src/make_outline_svg.py` from the order files (outline Gerber, drill file, CPL and part export).
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio IN Card v1.0.0-rc.1 - Datasheet* (INC-AIN-DS, revision 1.6). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos; a second-model review used Gemini 4 Neon and Gemini 4 Carbon. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; the project lead approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio IN Card v1.0.0-rc.1 - Datasheet* (INC-AIN-DS, revision 1.7). EcoFrames non-profit organisation, Greece.
 - **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.
+
+### Statement on AI assistance {-}
+
+The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+
+**Values:** No measurements of this card exist yet; values are calculated, estimated or from datasheets, as marked.

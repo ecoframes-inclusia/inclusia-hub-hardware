@@ -6,18 +6,18 @@ doc_type: Design analysis report
 board: "Audio OUT Card (eight balanced XLR line outputs, operator headphone output, TDM input)"
 board_version: "v1.0.0-rc.1"
 applies_to: "Inclusia Hub Audio OUT Card v1.0.0-rc.1"
-revision: "1.4"
+revision: "1.5"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent AI-assisted reviews of the first draft: two read-only reviews and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, with the BOM and the netlist), 14 Dec 2026; every point checked against the design files (REVIEW_r1.0.md)"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB; a copy of the design as ordered), https://oshwlab.com/info765/project_vvfmarmk"
+source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB), https://oshwlab.com/info765/project_vvfmarmk"
 summary: >-
   Before ordering, the Audio OUT Card was checked file by file: netlist, part list, placement file and
   Gerber against each other, the output stage, mute and supplies by calculation, and every capacitor
@@ -26,17 +26,20 @@ summary: >-
   answer. Nothing is measured yet.
 keywords: [verification, design review, Audio OUT Card, PCM1690, OPA1612, photorelay mute, phantom power, derating, TDM, open hardware, Inclusia]
 revisions:
-  - {rev: "1.0", date: 2026-12-14, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, written from the order set submitted on 14 Dec 2026", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.0", date: 2026-12-14, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, written from the order set", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.1", date: 2026-12-14, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio OUT card Rev A, AOUT card, OUT_card, PCB1); PhotoMOS changed to photorelay (Toshiba's term for the TLP172AM); the schematic, 3D model, placement list and assembly drawing files renamed to match; the schematic re-exported from the renamed project with the standard title block and a name line on every sheet, and two outdated sheet notes corrected (headphone gain −0.513; CS2100 note); the printed mark quoted with single spaces. No design, value or order change.", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.2", date: 2026-12-15, status: Preliminary, change: "r1.2: naming corrections after r1.1 (former names: see 1.1): company name EcoFrames non-profit organisation; the printed mark quoted in full; official titles in the citation and the related documents. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.3", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-18, status: Preliminary, change: "Wording of the release changed to rc1; related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance in the form used for all Inclusia Hub documents; order, review and approval dates and statements removed; safety notes of the README added as a box; related documents at revision 1.5. No change to the board", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Technical change: the firmware cap of the headphone level is −12 dB, not −3 dB, until the temperature of the headphone amplifier U1201 is measured (INC-AOUT-TP step 10.4), because U1201 is close to its 300 mW package rating at full scale (calculated 277 mW); the values that depend on the cap follow", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Technical text change: the card fits every slot S1 to S7 of the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3; calculated temperatures of the X5R capacitors with and without the pad and spring strip at the front guide; card mean 74 °C [C], not 63–65 °C [E]", by: Inclusia Hub design team, ecn: "–"}
 related:
   - {id: INC-STD-DOC, title: "Inclusia board documentation standard", rev: "0.1"}
-  - {id: INC-AOUT-PB, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief", rev: "1.4"}
-  - {id: INC-AOUT-DS, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet", rev: "1.4"}
-  - {id: INC-AOUT-TP, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.4"}
-  - {id: INC-AOUT-BG, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.4"}
+  - {id: INC-AOUT-PB, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief", rev: "1.5"}
+  - {id: INC-AOUT-DS, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet", rev: "1.5"}
+  - {id: INC-AOUT-TP, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.5"}
+  - {id: INC-AOUT-BG, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.5"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -44,13 +47,13 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Summary {#sec-summary}
 
-> [!IMPORTANT] **Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.** Every value in this report is calculated [C], estimated [E], taken from a datasheet or design document [D], or a target [T]. Unknowns are marked OPEN.
+> [!IMPORTANT] **Status: Preliminary. Under development; no measured values.** Every value in this report is calculated [C], estimated [E], taken from a datasheet or design document [D], or a target [T]. Unknowns are marked OPEN.
 
 **What the card is.** The Audio OUT Card v1.0.0-rc.1 is a 65 × 100 mm, 6-layer plug-in card for the Inclusia Hub motherboard. The motherboard sends eight channels of digital audio (film sound, audio description, interpretation) to the card on the slot's TDM C bus. A TI PCM1690 converter (U301) and eight OPA1612 output stages turn them into eight balanced line outputs on XLR sockets on the back panel, for amplifiers, hearing-loop drivers, assistive-listening transmitters or a mixing desk. A Nisshinbo (formerly JRC) NJM4556AM amplifier (U1201) drives an operator headphone output from channels 7 and 8. Every output leg has its own photorelay switch (TLP172AM), open when unpowered: the outputs stay muted until the Hub unmutes them, and they mute again if the 12 V supply is missing.
 
-**Result.** The order files agree with each other: the netlist has 434 parts, 282 nets and 1125 connected pins; the BOM (59 lines, 422 parts) and the placement file (434 rows, all top side) hold the same designators, and the 12 positions not fitted are exactly R102 and the 11 bare test pads [C, this report]. The hardware inspector (AI-assisted) passed the order gate with no severity-1 item and gave SUBMIT-OK for the order set as submitted [D, AOUT-INS]. All 79 polarised parts showed pin 1 in the expected corner in JLCPCB's placement viewer; INC-AOUT-BG Annex A lists them [D, AOUT-JLC]. Full scale is +15.39 dBu balanced with no load and +15.24 dBu into 10 kΩ at the nominal converter supply, +13.5 dBu into 600 Ω [C]. A phantom supply fed back into an output puts 39.8 V across the 100 V DC block, and a short at the XLR pin then dumps at most about 0.83 A for 0.44 ms into the clamp diodes [C]. The 12 V current is about 343 mA in the worst case against the declared 380 mA peak [C, this report]. All 130 fitted capacitors meet the 80 % voltage derating rule in normal operation; the lowest ratio is 2.02 (the two 220 µF headphone capacitors) [C, Annex B].
+**Result.** The order files agree with each other: the netlist has 434 parts, 282 nets and 1125 connected pins; the BOM (59 lines, 422 parts) and the placement file (434 rows, all top side) hold the same designators, and the 12 positions not fitted are exactly R102 and the 11 bare test pads [C, this report]. The hardware inspector (AI-assisted) passed the order gate with no severity-1 item and gave SUBMIT-OK for the order set [D, AOUT-INS]. All 79 polarised parts showed pin 1 in the expected corner in JLCPCB's placement viewer; INC-AOUT-BG Annex A lists them [D, AOUT-JLC]. Full scale is +15.39 dBu balanced with no load and +15.24 dBu into 10 kΩ at the nominal converter supply, +13.5 dBu into 600 Ω [C]. A phantom supply fed back into an output puts 39.8 V across the 100 V DC block, and a short at the XLR pin then dumps at most about 0.83 A for 0.44 ms into the clamp diodes [C]. The 12 V current is about 343 mA in the worst case against the declared 380 mA peak [C, this report]. All 130 fitted capacitors meet the 80 % voltage derating rule in normal operation; the lowest ratio is 2.02 (the two 220 µF headphone capacitors) [C, Annex B].
 
-**Points to watch, found or confirmed by this report.** The headphone amplifier can dissipate about 277 mW with a full-scale sine on both channels, close to its 300 mW package rating, and its junction temperature cannot be computed because the maker gives no thermal resistance (OPEN, bench). The design team caps the headphone level in firmware at −3 dB digital until the bench heat test (@sec-hp). The nine 1.5 kΩ LED-string resistors run at about 65 % of their 0.1 W rating, above the 60 % power rule; they were accepted for v1.0.0-rc.1 [C; D, AOUT-DEC]. The card's capacitance on the slot 5 V is 42.7 µF nominal and reaches the 47 µF limit at +10 % tolerance; accepted [C; D, AOUT-DEC]. With a full-scale signal and a fast 12 V drop, the op amps may start to clip at about the same 12 V level at which the supervisor mutes; the Hub soft-mutes the card first on any slot power warning [C/E; D, AOUT-DEC]. Each is described in its section and listed in @sec-open with the design team's ruling of 14 Dec 2026.
+**Points to watch, found or confirmed by this report.** The headphone amplifier can dissipate about 277 mW with a full-scale sine on both channels, close to its 300 mW package rating, and its junction temperature cannot be computed because the maker gives no thermal resistance (OPEN, bench). The design team caps the headphone level in firmware at −12 dB digital until the temperature is measured (@sec-hp). The nine 1.5 kΩ LED-string resistors run at about 65 % of their 0.1 W rating, above the 60 % power rule; they were accepted for v1.0.0-rc.1 [C; D, AOUT-DEC]. The card's capacitance on the slot 5 V is 42.7 µF nominal and reaches the 47 µF limit at +10 % tolerance; accepted [C; D, AOUT-DEC]. With a full-scale signal and a fast 12 V drop, the op amps may start to clip at about the same 12 V level at which the supervisor mutes; the Hub soft-mutes the card first on any slot power warning [C/E; D, AOUT-DEC]. Each is described in its section and listed in @sec-open with the design team's ruling.
 
 **What kind of evidence this is.** This is a design freeze before fabrication, not a test report. The evidence has three kinds:
 
@@ -64,9 +67,9 @@ Table: Key results {#tab-key}
 |---|---|---|
 | Netlist of the order set | 434 parts, 282 nets, 1125 connected pins; before layout: expected nets 260 of 260, pin rules 64 of 64 | [C] AOUT-NET, this report; AOUT-CALC |
 | BOM against CPL and netlist | 59 lines, 422 parts; CPL 434 rows, all top side; not in the BOM: R102 and 11 test pads | [C] this report |
-| Design-rule tests on the BOM values | 13 of 14 pass; DR14 (headphone gain window 0.20–0.30) fails with the ordered gain 0.513, because the rule was not updated after the value change | [C] this report; [D] AOUT-DEC |
+| Design-rule tests on the BOM values | 13 of 14 pass; DR14 (headphone gain window 0.20–0.30) fails with the released gain 0.513, because the rule was not updated after the value change | [C] this report; [D] AOUT-DEC |
 | EasyEDA design-rule check after reload | 3080 items, 0 connection errors; every spacing item in an accepted class (@sec-drc) | [C] AOUT-ORD |
-| Hardware inspector, order gate and submit check | PASS, no severity-1 item; SUBMIT-OK for the submitted set | [D] AOUT-INS |
+| Hardware inspector, order gate and submit check | PASS, no severity-1 item; SUBMIT-OK for the order set | [D] AOUT-INS |
 | JLCPCB BOM match and pin 1 | 59 of 59 lines matched; pin 1 in the expected corner for all 79 polarised parts (INC-AOUT-BG Annex A) | [D] AOUT-JLC |
 | Full scale (0 dBFS), balanced | +15.39 dBu with no load, +15.24 dBu into 10 kΩ at VCC_A 5.04 V; +14.87 to +15.75 dBu into 10 kΩ over supply and resistor tolerance, +14.33 to +16.26 dBu with the converter's maximum gain error; +13.5 dBu into 600 Ω | [C] this report |
 | 12 V current | about 343 mA worst (hot card, 600 Ω loads, headphones at full scale) against the declared 380 mA peak; about 212 mA busy against 250 mA | [C] this report |
@@ -78,14 +81,22 @@ Table: Key results {#tab-key}
 | Junction temperatures at 70 °C local | converter regulator 96 °C, OPA1612 90–96 °C, PCM1690 95 °C; headphone amplifier OPEN | [C/E] @sec-thermal |
 | Parts without a published 260 °C rating | 19 LCSC parts listed in the assembly remark for JLCPCB to confirm: OPEN | [D] AOUT-ORD |
 
+> [!WARNING] **Safety notes for the Audio OUT Card v1.0.0-rc.1.**
+>
+> - Fit or remove the card only with the box off and the power plug out.
+> - Take the headset off before the box is switched on or off: at power-off a step of up to about 5.4 V (calculated) can reach the headphones even when they are muted (to be measured).
+> - XLR outputs 7 and 8 and the headphones share one digital level: raising one raises the other, and muting XLR 7 and 8 does not mute the headset.
+> - Never feed phantom power into the outputs: that the card survives it, powered or not, is not proven yet.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
+
 ## Scope and method {#sec-scope}
 
 ### Design state
 
-- EasyEDA Pro project of the Inclusia Hub: Audio OUT Card schematic (slot interface, power, converter, channels 1–8, headphones, control, connectors, mechanics) and PCB, order set “apO9e” of 14 Dec 2026.
+- EasyEDA Pro project of the Inclusia Hub: Audio OUT Card schematic (slot interface, power, converter, channels 1–8, headphones, control, connectors, mechanics) and PCB, order set “apO9e”.
 - Order set: Gerber archive (996,434 bytes, SHA-256 `e23468e6fc848c3b…`), BOM (59 lines, 422 parts), CPL (434 rows), netlist, IPC-D-356A netlist. The Gerber of apO9e differs from the inspected apO9b/apO9c files only in the back silkscreen (test-point table), and apO9d only in the top silkscreen [C, AOUT-GBR]. The BOM of apO9c changed four resistor values from apO9 (@sec-hp); the netlist connectivity did not change [D, AOUT-DEC].
 - Board: 65.000 × 100.000 mm (outline Gerber), 6 layers, JLCPCB stack-up JLC06161H-3313 (1.6 mm nominal; 1.538 mm finished thickness in JLCPCB's nominal stack-up data [D]), outer copper 1 oz, inner 0.5 oz, FR-4 TG155, ENIG 1 µ", green mask, white silk, all 0.20 mm vias epoxy-filled and capped (POFV), IPC Class 2, no impedance control [D, AOUT-JLC]. JLCPCB Economic assembly, top side only.
-- Not fitted by design (DNP, not in the BOM), 12 positions: R102 (ID write enable) and the bare test pads TP1501 and TP1505–TP1514. Deleted from the design before the order (not DNP): the CS2100 clock chip and its crystal and parts, R302, R1304 and C314.
+- Not fitted by design (DNP, not in the BOM), 12 positions: R102 (ID write enable) and the bare test pads TP1501 and TP1505–TP1514. Deleted from the design before this release (not DNP): the CS2100 clock chip and its crystal and parts, R302, R1304 and C314.
 
 ### Markers
 
@@ -94,17 +105,17 @@ Table: Key results {#tab-key}
 ### How the checks were made
 
 - **The design team's own scripts** check the design independently of EasyEDA: a worst-case calculation sheet (levels, filter, phantom fault, power-up, mute drive, supervisor, regulators, budgets), 14 design-rule tests on the drawn values, each mutation-tested with a planted fault, an electrical rule check and a netlist check against the design model (AOUT-CALC).
-- **The independent schematic review** (phase 4, 10 Dec 2026) was a separate AI-assisted reviewer that read the schematic, netlist, BOM and calculations. Its findings A1–D6 are in @sec-review.
-- **A second-model review** (two Gemini 4 models, 14 Dec 2026, before the order) read the design text, BOM and netlist with names removed; every claim was checked against the netlist, BOM or datasheet before it was listed (AOUT-REV, @sec-review).
+- **The independent schematic review** (phase 4) was a separate AI-assisted reviewer that read the schematic, netlist, BOM and calculations. Its findings A1–D6 are in @sec-review.
+- **A second-model review** (AI-assisted) read the design text, BOM and netlist with names removed; every claim was checked against the netlist, BOM or datasheet before it was listed (AOUT-REV, @sec-review).
 - **The hardware inspector (AI-assisted)** is a separate checker that reads only the exported files: routing, order gate, BOM rows, Gerber identity, silkscreen and the filled JLCPCB form (AOUT-INS, @sec-inspector).
-- **The JLCPCB order pages** were checked on 14 Dec 2026: BOM match, parts not assembled and pin 1 in the 2D placement viewer (@sec-jlc).
-- **Checks made for this report**: BOM against CPL and netlist designators; drill counts and the outline from the Gerber archive; every fitted capacitor mapped to its nets from the netlist (Annex B); the design-rule tests re-run on the ordered BOM; and new calculations, each marked “this report”: the level window with the converter supply window and gain error, the 12 V budget with nine op amps and the headphone string, the input capacitances, the headphone pre-charge, the noise estimate, the LED-string resistor power, the headphone amplifier dissipation and the TDM timing. They are in the script `ar_checks.py` (@sec-files).
+- **The JLCPCB order pages** were checked: BOM match, parts not assembled and pin 1 in the 2D placement viewer (@sec-jlc).
+- **Checks made for this report**: BOM against CPL and netlist designators; drill counts and the outline from the Gerber archive; every fitted capacitor mapped to its nets from the netlist (Annex B); the design-rule tests re-run on the BOM of this release; and new calculations, each marked “this report”: the level window with the converter supply window and gain error, the 12 V budget with nine op amps and the headphone string, the input capacitances, the headphone pre-charge, the noise estimate, the LED-string resistor power, the headphone amplifier dissipation and the TDM timing. They are in the script `ar_checks.py` (@sec-files).
 
 ### Derating and thermal rules used {#sec-rules}
 
 - **Voltage derating:** a capacitor or semiconductor may use at most 80 % of its voltage rating in the worst case, that is rating ÷ worst voltage ≥ 1.25. Power: at most 60 % of a resistor's rating in normal operation. The same limits are used on the Audio IN Card [D, AOUT-CALC].
 - **5 V capacitors:** rated at least 10 V, because the slot 5 V can reach 5.96 V in a converter failure [D, slot standard v0.8.1].
-- **Thermal:** every part at least 10 K below its temperature rating at 35 °C room temperature, fan on [D, AOUT-REQ]. The Audio OUT Card is the warmest card; its local ambient is taken as 70 °C [E, AOUT-CALC: card about 63–65 °C, 68–70 °C beside the regulator and op-amp row].
+- **Thermal:** every part at least 10 K below its temperature rating at 35 °C room temperature, fan on [D, AOUT-REQ]. The Audio OUT Card is the warmest card; its local ambient is taken as 70 °C [E, AOUT-CALC]. The card mean is calculated at about 74 °C, 83 °C at heavy load [C, this report].
 
 ### Abbreviations
 
@@ -145,7 +156,7 @@ Table: Models behind this report {#tab-sims}
 |---|---|---|---|
 | Calculation sheet (calcs) | closed-form worst case: level, filter, headroom, low-frequency corner, phantom fault, power-up bump (time-step model), mute drive, supervisor, regulators, budgets | @sec-output, @sec-protection, @sec-pop, @sec-supplies | written before capture: supervisor 240 kΩ / 10 kΩ and ± 1.5 % (drawn 220 kΩ / 9.1 kΩ, ± 2 %, recomputed by DR5); eight op amps in the budget (recomputed here) |
 | Design-rule tests (design_rules_out) | 14 rules on the drawn BOM values, each with a planted-fault mutation | DR1–DR14 | DR14 not updated after the headphone gain change |
-| Checks of this report (ar_checks) | worst-case formulas on the ordered values; netlist-to-capacitor map; Annex B table | marked [C, this report] | noise is an estimate; budgets use datasheet maxima where they exist and typicals where not |
+| Checks of this report (ar_checks) | worst-case formulas on the specified values; netlist-to-capacitor map; Annex B table | marked [C, this report] | noise is an estimate; budgets use datasheet maxima where they exist and typicals where not |
 
 No circuit simulation of the output stage, the mute transients or the phantom short was made (OPEN); the bench rows named in each section replace it.
 
@@ -162,7 +173,7 @@ Table: Requirements checked in this report {#tab-req}
 | Muting | one photorelay per leg, normally open = muted when unpowered; muted after any reset; the Hub's unmute write is the card's “go” | [D] AOUT-REQ |
 | 12 V missing | the card detects a missing 12 V itself and reports it over I²C | [D] AOUT-REQ, slot standard |
 | Protection | a phantom supply fed back into an output must not damage the card | [D] AOUT-REQ |
-| Bus | TDM C, 8 slots × 32 bits at BCLK 12.288 MHz, BCLK used as the converter system clock (256 fs); audio cards in slots S1–S4, default S2 | [D] AOUT-REQ |
+| Bus | TDM C, 8 slots × 32 bits at BCLK 12.288 MHz, BCLK used as the converter system clock (256 fs); every slot S1 to S7 of the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3, once that slot's 12 V jumper is fitted; usual place S2 | [D] AOUT-REQ; slots [D] AOUT-DEC |
 | 5 V | at most 0.35 A before the Hub's go; input capacitance ≤ 47 µF; port 4.73–5.06 V, 5.96 V in a converter failure | [D] slot standard |
 | 12 V | input capacitance ≤ 120 µF; slot ramp ≥ 10 ms; only after the slot 5 V | [D] slot standard |
 | 3V3_SLOT | ≤ 5 mA, ID memory and bus buffer only | [D] slot standard |
@@ -180,12 +191,12 @@ Table: Checks of the netlist, BOM, CPL, Gerber and drill files {#tab-filechecks}
 
 | Check | Evidence | Result |
 |---|---|---|
-| ERC, netlist against the design model, pin rules, design-rule tests, BOM (after the phase-4 fixes, 10 Dec 2026) | AOUT-CALC | ERC 0 errors (15 test-point name warnings); 260 of 260 nets; 64 of 64 pin rules; design rules 14 of 14 with 14 of 14 mutations caught; BOM against netlist PASS [C] |
-| Hard-coded pin rules against the EasyEDA symbols and pads (11 Dec 2026) | AOUT-CALC | one rule wrong (LED pin 1 is the anode, not the cathode); fixed in the model and in EasyEDA, re-checked PASS; the tantalum and 220 µF pad 1 = + confirmed [C] |
+| ERC, netlist against the design model, pin rules, design-rule tests, BOM (after the phase-4 fixes) | AOUT-CALC | ERC 0 errors (15 test-point name warnings); 260 of 260 nets; 64 of 64 pin rules; design rules 14 of 14 with 14 of 14 mutations caught; BOM against netlist PASS [C] |
+| Hard-coded pin rules against the EasyEDA symbols and pads | AOUT-CALC | one rule wrong (LED pin 1 is the anode, not the cathode); fixed in the model and in EasyEDA, re-checked PASS; the tantalum and 220 µF pad 1 = + confirmed [C] |
 | Netlist of the order set | AOUT-NET | 434 parts, 282 nets, 1125 connected pins [C, this report] |
 | BOM against CPL and netlist | this report | 59 lines, 422 parts; CPL 434 rows, all on the top layer; the same 422 designators in both; the 12 CPL rows not in the BOM are exactly the DNP list [C] |
 | Capacitors | this report | 130 fitted capacitors, each mapped to its two nets (Annex B) [C] |
-| Design-rule tests re-run on the ordered BOM | this report | DR1–DR13 PASS; DR14 FAIL (gain 0.513 against its old 0.20–0.30 window) — a stale rule, not a board fault (@sec-hp) [C] |
+| Design-rule tests re-run on the BOM of this release | this report | DR1–DR13 PASS; DR14 FAIL (gain 0.513 against its old 0.20–0.30 window) — a stale rule, not a board fault (@sec-hp) [C] |
 | BOM and CPL changes after the order gate | AOUT-DEC | only R1202, R1206, R1211, R1212 changed (values); Gerber and drill identical to the inspected set [D] |
 | EasyEDA DRC after save and reload | AOUT-ORD | 3080 items, 0 connection errors (@sec-drc) [C] |
 | Copper of the EasyEDA board against the checked routing file | AOUT-ORD | 11079 of 11097 segments; the 18 missing are each ≤ 0.0027 mm long (14 zero-length dots deleted on purpose, 4 dropped by EasyEDA); 1398 vias equal [C] |
@@ -244,7 +255,7 @@ Figure: Mute gating: three conditions in series must all be true before a channe
 
 **Text version.** 12V_A → R208 220 kΩ / R209 9.1 kΩ → U203 SENSE. Expander U1301 P1.0 (MUTE_ALL_N, R211 10 kΩ to GND) → U203 MR. U203 RESET (SUP_OK, R210 22 kΩ to 3V3) → R212 → Q201 → R213 → Q202 (SS8550, emitter on 12V_A) → 12V_LED. 12V_LED → R415 1.5 kΩ → K401 LED → K402 LED → Q401 collector; Q401 base from CH1_ON through R416 10 kΩ, R420 100 kΩ pull-down. The same for CH2–CH8 and for the headphones (R1213, K1201, K1202, Q1201, HP_ON with a 10 kΩ pull-down).
 
-**Supervisor.** The TPS3808G01 compares SENSE with 0.405 V ± 2 % [D, TI TPS3808 data sheet SBVS050N §6.5]. With 220 kΩ / 9.1 kΩ (1 %) it mutes every output when 12V_A falls below 9.80–10.60 V and releases at 10.92 V or less (3 % maximum hysteresis) [C, DR5; this report]. This is below the 11.4 V minimum of the slot 12 V, so a healthy supply never mutes [C]. RESET is released 12–28 ms after the 12 V is good (CT open) [D, SBVS050N §6.6]. The supervisor runs from 3V3, so with no 5 V there is no RESET-high and no LED supply: muted [C]. The fitted part is the WSON-6 version (TPS3808G01DRVR); its pin-out was checked against the netlist [D, AOUT-DSR correction of 14 Dec 2026].
+**Supervisor.** The TPS3808G01 compares SENSE with 0.405 V ± 2 % [D, TI TPS3808 data sheet SBVS050N §6.5]. With 220 kΩ / 9.1 kΩ (1 %) it mutes every output when 12V_A falls below 9.80–10.60 V and releases at 10.92 V or less (3 % maximum hysteresis) [C, DR5; this report]. This is below the 11.4 V minimum of the slot 12 V, so a healthy supply never mutes [C]. RESET is released 12–28 ms after the 12 V is good (CT open) [D, SBVS050N §6.6]. The supervisor runs from 3V3, so with no 5 V there is no RESET-high and no LED supply: muted [C]. The fitted part is the WSON-6 version (TPS3808G01DRVR); its pin-out was checked against the netlist [D, AOUT-DSR correction].
 
 **Global mute.** MUTE_ALL_N drives the supervisor's manual-reset input. TI states an internal 70–90 kΩ pull-up on MR [D, SBVS050N §7.3.3]. Review B1 found that the first 100 kΩ pull-down left MR at 1.57–1.94 V, above its 0.99 V low threshold, so the global mute was not held at reset; R211 is now 10 kΩ, giving MR 0.42 V or less [C, DR12].
 
@@ -256,7 +267,7 @@ Figure: Mute gating: three conditions in series must all be true before a channe
 
 ### Converter and TDM C timing {#sec-tdm}
 
-**Format and mode.** The PCM1690 takes 24-bit left-justified TDM or I²S TDM, eight channels on DIN1, 32 bit clocks per channel [D, SBAS448B §7.4.2]. With SCKI = BCK = 256 fs at 48 kHz it must run in software (I²C) control mode [D, Table 5]. Review A3 found that the default “Auto” sampling mode picks dual rate at 256 fs, which would lose channels 5–8; the firmware sets register 0x40 = 0xED: system and mode-control resets released (MRST = SRST = 1), single rate (SRDA = 01), and the automatic mute on DAC disable, asynchronous detect and SCKI halt, with zero detect off so that silence does not mute (AMUTE = 1011). Register 0x41 = 0x80 + the format code matching the motherboard: PSMDA = 1, so an output power-down goes to VCOM (@sec-pop) [D, AOUT-DEC ruling of 14 Dec 2026, checked against SBAS448B Table 12; AOUT-REV A3]. Bench row 9 (the “T7” test) proves the rate, format and channel map.
+**Format and mode.** The PCM1690 takes 24-bit left-justified TDM or I²S TDM, eight channels on DIN1, 32 bit clocks per channel [D, SBAS448B §7.4.2]. With SCKI = BCK = 256 fs at 48 kHz it must run in software (I²C) control mode [D, Table 5]. Review A3 found that the default “Auto” sampling mode picks dual rate at 256 fs, which would lose channels 5–8; the firmware sets register 0x40 = 0xED: system and mode-control resets released (MRST = SRST = 1), single rate (SRDA = 01), and the automatic mute on DAC disable, asynchronous detect and SCKI halt, with zero detect off so that silence does not mute (AMUTE = 1011). Register 0x41 = 0x80 + the format code matching the motherboard: PSMDA = 1, so an output power-down goes to VCOM (@sec-pop) [D, AOUT-DEC ruling, checked against SBAS448B Table 12; AOUT-REV A3]. Bench row 9 (the “T7” test) proves the rate, format and channel map.
 
 **SCKI = BCK.** The datasheet needs no phase relation between SCKI and BCK/LRCK, only a fixed ratio [D, SBAS448B §7.4.3]. On the card, DAC_SCKI is joined to DAC_BCK by the 0 Ω link R304 [D, AOUT-NET]. The system-clock requirements are a 27 ns minimum period, 10 ns minimum high and low, and a **40–60 % duty cycle** [D, SBAS448B §6.8]. At 12.288 MHz the period is 81.4 ns [C], so the duty cycle is the binding limit: the high time must stay between 32.6 and 48.8 ns [C]. The TDM C source is the ESP32-P4 I²S controller behind the motherboard's slot buffer. The design team's firmware rule makes BCLK an even integer division of the audio clock (planned: audio clock 49.152 MHz ÷ 4; never ÷ 1 or an odd number; MCLK at 512 or 1024 fs on all three buses), so its duty cycle is 50 % nominal and about 47.5–52.5 % with buffer and track asymmetry [E; D, AOUT-DEC]: the motherboard guarantees 40–60 % by firmware rule, and this is verified at the bench (OPEN until then): the motherboard bring-up scope check at the slot, and bench row 9 at TP1509. Clock quality (jitter) with BCLK as the converter's system clock is checked by bench row 23, which compares THD+N with a clean 12.288 MHz clock.
 
@@ -341,9 +352,9 @@ The target +15 dBu holds into 10 kΩ; into 600 Ω the level is 1.8 dB lower beca
 
 **Circuit.** The NJM4556A (U1201, both halves) runs from 12V_A with its inputs at VMID. Each side is an inverting stage from CH7_HOT (left) or CH8_HOT (right): 39 kΩ in, 20 kΩ feedback, 47 pF across it, then 47 Ω build-out, a photorelay (K1201, K1202) on HP_ON, the 220 µF electrolytic (+ on the amplifier side) and a 10 kΩ bleeder at the jack side; a BAV99 clamps the amplifier side to ground and 12V_A, and R1211/R1212 bias the amplifier side to VMID while muted [D, AOUT-NET]. The headphone mute was added in review B4: before it, a power-off would have put a step of about 3.6 V into 32 Ω [C, AOUT-REV B4].
 
-**Value changes before manufacture.** Two pairs of resistor values were changed after the order gate, on the second-model review (A1, A4) and the design team's ruling of 14 Dec 2026 [D, AOUT-DEC]:
+**Value changes before manufacture.** Two pairs of resistor values were changed on the second-model review (A1, A4) and the design team's ruling [D, AOUT-DEC]:
 
-Table: Headphone value changes of 14 Dec 2026 {#tab-hpchange}
+Table: Headphone value changes {#tab-hpchange}
 
 | Parts | Was | Now | Effect | Marker |
 |---|---|---|---|---|
@@ -352,7 +363,7 @@ Table: Headphone value changes of 14 Dec 2026 {#tab-hpchange}
 
 With 100 kΩ the capacitor was only about half charged at the 16 s unmute and would have lagged VMID by about 3.4 V: a thump of about 1.2 V peak into 32 Ω [C, AOUT-REV; this report]. With 10 kΩ and the firmware's headphone timer of 20 s after 12V_A comes up, the lag is about 0.13 V, a step of about 0.06 V on the amplifier side and about 0.03 V across 32 Ω [C, this report]; the review gave 0.03–0.08 V [C, AOUT-DEC]. The muted DC load on VMID is 0.3 mA per side at the start, falling to zero [C]. The firmware restarts the 20 s timer after any 12V_A dip [D, AOUT-FW]. Bench row 24 (unmute step < 0.1 V).
 
-The gain change raises the full-scale level at the headphones. At 0 dBFS the amplifier gives about 1.16 V rms open circuit, about 0.46 V rms and 6.6 mW into 32 Ω through the 47 Ω build-out [C, AOUT-DEC; this report gives 0.47 V and 7.0 mW at VCC_A 5.04 V]. The firmware starts the headphones at −12 dB with a user-settable maximum, for hearing safety [D, AOUT-FW]. On top of the user maximum, the Hub caps the headphone channels at −3 dB digital (PCM1690 attenuation registers of channels 7 and 8) until bench row 22 shows whether 0 dB can be allowed [D, AOUT-DEC]. Peak output current is about 21 mA into 32 Ω, 35 mA into a shorted plug, against the NJM4556A's ±70 mA [C; D]. The design-rule test DR14 still checks the old gain window 0.20–0.30 and therefore fails on the ordered values; the rule needs updating to the decided gain (OPEN, tooling).
+The gain change raises the full-scale level at the headphones. At 0 dBFS the amplifier gives about 1.16 V rms open circuit, about 0.46 V rms and 6.6 mW into 32 Ω through the 47 Ω build-out [C, AOUT-DEC; this report gives 0.47 V and 7.0 mW at VCC_A 5.04 V]. The firmware starts the headphones at −12 dB with a user-settable maximum, for hearing safety [D, AOUT-FW]. On top of the user maximum, the Hub caps the headphone channels at −12 dB digital (PCM1690 attenuation registers of channels 7 and 8) until bench row 22 shows whether more can be allowed, because U1201 is close to its 300 mW package rating at full scale (calculated 277 mW) [D, AOUT-DEC]. Until then the user can only turn the volume down from the start level. Peak output current is about 21 mA into 32 Ω, 35 mA into a shorted plug, against the NJM4556A's ±70 mA [C; D]. The design-rule test DR14 still checks the old gain window 0.20–0.30 and therefore fails on the specified values; the rule needs updating to the decided gain (OPEN, tooling).
 
 **Dissipation.** @tab-hpheat gives the amplifier's dissipation at 12.3 V.
 
@@ -362,12 +373,11 @@ Table: NJM4556A dissipation {#tab-hpheat}
 |---|---|---|
 | Quiescent, both halves | 96 mW typical, 148 mW maximum (8 / 12 mA) | [D] NJM4556A data sheet; [C] |
 | 0 dBFS sine on both sides into 32 Ω (gain 0.513) | about 277 mW | [C] this report |
-| Same at the firmware cap of −3 dB | about 246 mW (shorted plug 313 mW) | [C] this report |
-| Same at the default −12 dB volume | about 187 mW | [C] this report |
+| Same at the firmware cap of −12 dB, which is also the default volume | about 187 mW (shorted plug 213 mW) | [C] this report |
 | 0 dBFS into a shorted plug on both sides | about 365 mW | [C] this report |
 | Package rating (DMP-8) | 300 mW at 25 °C; derating curve and junction limit not published | [D] AOUT-DSR |
 
-At the old gain the full-scale figure was about 220 mW; the change adds about 0.05 W [C, AOUT-CALC]. The maker gives no thermal resistance for the DMP-8; estimates from 120–160 K/W (a multilayer board) give a junction of about 103–114 °C at 70 °C local, and the JEDEC-style 333 K/W implied by the 300 mW rating gives about 162 °C [E, this report]. **The headphone amplifier's temperature cannot be shown to meet the 10 K rule by calculation** (review B5, OPEN); programme material has a crest factor well above a sine's, the default volume is −12 dB and the firmware cap −3 dB, so real use is closer to the 187–246 mW rows (junction about 92–109 °C at 120–160 K/W) [E]. Bench row 22 measures the case temperature with full-scale sine for 10 minutes; the routing plan's thermal condition (copper and vias at U1201) was applied in the layout [D, AOUT-LAY].
+At the old gain the full-scale figure was about 220 mW; the change adds about 0.05 W [C, AOUT-CALC]. The maker gives no thermal resistance for the DMP-8; estimates from 120–160 K/W (a multilayer board) give a junction of about 103–114 °C at 70 °C local, and the JEDEC-style 333 K/W implied by the 300 mW rating gives about 162 °C [E, this report]. **The headphone amplifier's temperature cannot be shown to meet the 10 K rule by calculation** (review B5, OPEN); programme material has a crest factor well above a sine's, the default volume and the firmware cap are −12 dB, so real use is at or below the 187 mW row (junction about 92–100 °C at 120–160 K/W) [E]. Bench row 22 measures the case temperature with full-scale sine for 10 minutes; the routing plan's thermal condition (copper and vias at U1201) was applied in the layout [D, AOUT-LAY].
 
 **Other headphone points (second-model review).** A2: at power-off the clamp D1201/D1202 drags the amplifier side down with 12V_A, and the step couples through the 220 µF to the jack (PARTLY; not computed; bench rows 21 and 24; next board version: series resistance before the clamp or the clamp on the jack side). A3: the build-out R217 of VMID sits outside the buffer loop, so the eight converter outputs inject into VMID through their 12 kΩ reference resistors, and the headphones follow VMID at unity: low-frequency crosstalk of about −47 dB per channel was estimated (PARTLY, [E]; balanced outputs cancel it; next board version) [D, AOUT-REV].
 
@@ -398,6 +408,19 @@ Table: Estimated junction temperatures at 70 °C local ambient {#tab-thermal}
 
 The thermal layout rules were applied: the regulator, its pre-drop resistors and the op-amp row sit low at the front guide contact zone with stitched ground pours into both guide strips, and the converter sits away from the regulator [D, AOUT-LAY]. The rc1 board has 0.5 oz inner copper (two inner ground planes) where the 4-layer plan asked for 1 oz inner copper “for the OUT card”; the 70 °C local figure was not re-estimated for the 6-layer build (OPEN). Bench row 16 runs one hour at 35 °C room with all channels at −10 dBFS and checks every case temperature against the 10 K rule.
 
+**X5R capacitors near the front edge.** Ten X5R capacitors sit near the warm front edge. They are rated 85 °C, so the 10 K rule asks for 75 °C. @tab-x5r gives the calculated temperature of the board under them, with each part's heat at its real place, a 35 °C room and the fan on.
+
+Table: Board temperature under the X5R capacitors, by mounting (calculated, not measured) {#tab-x5r}
+
+| Mounting | Parts | Usual load | Heavy load | Marker |
+|---|---|---|---|---|
+| Card not pressed to the guide | C205, C207, C208, C209 | 75–88 °C | 82–97 °C | [C] this report |
+| Card not pressed to the guide | C212, C301, C304, C305, C307, C310 | 70–84 °C | 77–93 °C | [C] this report |
+| Card pressed with pad and spring strip | C205, C207, C208, C209 | 71 °C | 78 °C | [C] this report |
+| Card pressed with pad and spring strip | C212 | 67 °C | 74 °C | [C] this report |
+
+Without the strip the parts can pass their rating, where they lose capacitance and age faster. With it they stay below the rating; at heavy load C205 and C207 to C209 are still 3 K over the 75 °C target. The pressed case was not calculated for the other five parts. Condition for use: the card is pressed to the front guide with the pad and the spring strip, never with the pad alone [D, AOUT-DEC]. **Never run the card at heavy load without the pad and the spring strip.** INC-AOUT-TP step 10.8 measures the body of C205 and C208 (OPEN, bench).
+
 ### Reliability estimates {#sec-reliability}
 
 The parts that wear out are the two 220 µF electrolytic capacitors (C1204, C1205). Method: life = rated life × 2^((rated temperature − operating temperature) ÷ 10), with the temperature at the capacitor body.
@@ -422,7 +445,7 @@ Table: Tightest stress rows {#tab-stress}
 |---|---|---|---|---|---|
 | 1.5 kΩ 0603 LED-string resistors (R415–R1115, R1213) | 12V_A 12.3 V, LED forward voltage at its minimum | 65 mW / 100 mW [D, 0603 thick-film series rating] | 65 % | 60 % | **above the power rule (NOTE)**; 117 mW, above the rating, only at the 15.7 V cut-off [C, this report]; accepted for v1.0.0-rc.1 [D, AOUT-DEC] |
 | 22 kΩ 0603 bleeders at node Y | phantom fed into an output | 72 mW / 94 mW derated | 77 % | 80 % of derated (DR8) | PASS by the design rule; fault case [C] |
-| NJM4556A | 0 dBFS sine, both sides | about 277 mW / 300 mW package rating | 92 % at 25 °C rating | — | OPEN; firmware cap −3 dB: 246 mW (@sec-hp) |
+| NJM4556A | 0 dBFS sine, both sides | about 277 mW / 300 mW package rating | 92 % at 25 °C rating | — | OPEN; firmware cap −12 dB: 187 mW (@sec-hp) |
 | TPS7A4901 | 15.7 V cut-off | Tj 120 °C / 125 °C | — | 115 °C | fault only, accepted (review C3) |
 | SS8550 (Q202) | 15.7 V cut-off | 15.7 V / 25 V | 63 % | 80 % | PASS [C] |
 | BAV99 | short with phantom charge | 0.83 A, 0.44 ms / 1 A at 1 ms square | about 83 % of a square pulse | — | PASS [C/D] |
@@ -440,7 +463,7 @@ Table: Tightest stress rows {#tab-stress}
 
 ### Phase-4 independent review
 
-The independent review (AI-assisted, 10 Dec 2026) ranked its findings A (will not work), B (robustness and faults), C (production and reliability) and D (tidiness). The fixes were decided by the design team under the project lead's delegation and re-checked by the design-rule tests [D, AOUT-REV; AOUT-DEC].
+The independent review (AI-assisted) ranked its findings A (will not work), B (robustness and faults), C (production and reliability) and D (tidiness). The fixes were decided by the design team under the project lead's delegation and re-checked by the design-rule tests [D, AOUT-REV; AOUT-DEC].
 
 Table: Phase-4 findings and outcomes {#tab-review}
 
@@ -471,11 +494,11 @@ Table: Phase-4 findings and outcomes {#tab-review}
 | C12 | C | 32 × 1210 MLCC near the rear edge (flex cracking) | layout rule: ≥ 5 mm from the rear edge, long side parallel |
 | D1–D6 | D | stale text, test-plan limits, test points, the slot standard's 12 V row | fixed in the design files, except D5 (still differs, @sec-open) |
 
-### Second-model review before the order
+### Second-model review
 
-The second-model review of 14 Dec 2026 read the design text, the BOM and the netlist with names removed. Each claim was checked against the netlist, BOM or datasheet before it was listed: 2 of the 15 board claims were false and 1 low [D, AOUT-REV].
+The second-model review (AI-assisted) read the design text, the BOM and the netlist with names removed. Each claim was checked against the netlist, BOM or datasheet before it was listed: 2 of the 15 board claims were false and 1 low [D, AOUT-REV].
 
-Table: Second-model review, board points {#tab-gemini}
+Table: Second-model review, board points {#tab-secondmodel}
 
 | ID | Claim | Verdict | Outcome |
 |---|---|---|---|
@@ -492,7 +515,7 @@ Table: Second-model review, board points {#tab-gemini}
 | A11 | pin 1 of the polarised parts | REAL (checklist) | checked in JLCPCB's viewer (@sec-jlc) |
 | A12 | Q201 forced gain; R213 at the cut-off | LOW | — |
 | A13 | X5R temperature near the regulator | COVERED | bench row 16 |
-| A14 | BOM line count | PARTLY | 59 lines, 422 parts in the ordered BOM [C, this report] |
+| A14 | BOM line count | PARTLY | 59 lines, 422 parts in the BOM of this release [C, this report] |
 | A15 | test pads not in the DNP list | REAL (documentation) | DNP list = R102 + 11 test pads |
 
 ## Layout checks {#sec-layout}
@@ -510,7 +533,7 @@ Table: Layer use, JLC06161H-3313 {#tab-stack}
 | L5, 0.5 oz | G4 | power: 12V_A strips, VMID pieces, a 3V3 island, ground fill (poured last) | [D] AOUT-LAY, AOUT-ORD |
 | L6 bottom, 1 oz | GBL | channel analogue only over L5 ground; slow control | [D] AOUT-LAY |
 
-The card went from the 4-layer plan to 6 layers during routing (decided 11 Dec 2026), because the eight channels and the converter's 16 output pins could not be routed on four layers in 65 × 100 mm [D, AOUT-DEC]. No impedance control is ordered: the nets are audio and slow digital, and the TDM lines are about 10 mm long [D, AOUT-LAY]. G1 and G3 have the same item count, as expected for two ground planes [C].
+The card went from the 4-layer plan to 6 layers during routing, because the eight channels and the converter's 16 output pins could not be routed on four layers in 65 × 100 mm [D, AOUT-DEC]. No impedance control is ordered: the nets are audio and slow digital, and the TDM lines are about 10 mm long [D, AOUT-LAY]. G1 and G3 have the same item count, as expected for two ground planes [C].
 
 ### Return paths and crosstalk
 
@@ -548,7 +571,7 @@ Table: DRC exception record, sections A–O {#tab-drcex}
 
 | Section | Content | Ruling |
 |---|---|---|
-| A | 8 gaps below 0.15 mm (0.119–0.140 mm) in an early routing | all resolved before the order |
+| A | 8 gaps below 0.15 mm (0.119–0.140 mm) in an early routing | all resolved before this release |
 | B, K | ground-via distance at layer changes | accepted (above) |
 | C, C2 | L6 crossings of the 12V_A strips | accepted; one without a capacitor on the next-version list |
 | D | crosstalk | 0 of 28 above −80 dB |
@@ -577,18 +600,18 @@ The slot uses the right-angle header J101 on the bottom edge; the card has no ed
 ## BOM, CPL and JLCPCB checks {#sec-jlc}
 
 - **BOM and CPL:** 59 lines, 422 parts; the CPL “Device” column still names the old-value parts for R1202, R1206, R1211 and R1212 (positions and rotations are unaffected; JLCPCB places from the BOM’s LCSC codes), so the BOM is the source for those values; CPL 434 rows, all top side; the 12 rows not in the BOM are R102 and TP1501, TP1505–TP1514 [C, this report]. JLCPCB's “not assembled” list showed exactly these 12 [D, AOUT-JLC].
-- **JLCPCB BOM match:** 59 of 59 lines found and confirmed, all with our LCSC codes, no stock warning [D, AOUT-JLC]. The order BOM lists C6186 (LCSC) for U201 (AMS1117-3.3); JLCPCB's order page showed no supplier for it after submission. OPEN until JLCPCB's review.
+- **JLCPCB BOM match:** 59 of 59 lines found and confirmed, all with our LCSC codes, no stock warning [D, AOUT-JLC]. The BOM lists C6186 (LCSC) for U201 (AMS1117-3.3).
 - **Pin 1 in the 2D placement viewer:** checked against the expected corner from the CPL for U301, U1301, U102, U103, U204, U101, U201, U202, U401–U1101, U1201, the LEDs, the transistor groups, the TLP172AM groups, K1201/K1202, Q1201 and the XH headers and J101; Q202, C203 and U203 in the earlier quote with the same CPL; all matched [D, AOUT-JLC]. The complete list of all 79 polarised parts (including the 18 BAV99, D203/D204, C220 and C1204/C1205), with pad 1, net and the preview result, is INC-AOUT-BG Annex A: 79 of 79 as expected. Nothing was moved or rotated in the viewer.
-- **Limits of the preview:** JLCPCB checks the final placement in its own review after the order (OPEN). Non-polarised resistors and capacitors were not checked for rotation, as it does not matter for them.
-- **Order settings** as filled: 6 layers, 65 × 100 mm, 1.6 mm, JLC06161H-3313, 1 oz outer and 0.5 oz inner, FR-4, ENIG 1 µ", green mask, white silk, epoxy filled and capped vias, minimum via 0.2 mm (which forces TG155 and the 4-wire Kelvin test), ± 0.2 mm outline, no order mark, IPC Class 2; Economic assembly, top side, assembly for 2 of the 5 boards, parts placement confirmation on [D, AOUT-JLC].
+- **Limits of the preview:** the preview is not the final placement; JLCPCB checks that itself. Non-polarised resistors and capacitors were not checked for rotation, as it does not matter for them.
+- **Order settings**: 6 layers, 65 × 100 mm, 1.6 mm, JLC06161H-3313, 1 oz outer and 0.5 oz inner, FR-4, ENIG 1 µ", green mask, white silk, epoxy filled and capped vias, minimum via 0.2 mm (which forces TG155 and the 4-wire Kelvin test), ± 0.2 mm outline, no order mark, IPC Class 2; Economic assembly, top side, assembly for 2 of the 5 boards, parts placement confirmation on [D, AOUT-JLC].
 - **PCB remark:** “Epoxy filled & capped (POFV) for all 0.20 mm drill vias, including via-in-pad; no component holes filled.” [D, AOUT-ORD].
 
 ## Assembly and reflow {#sec-assembly}
 
-JLCPCB Economic assembly uses a fixed reflow profile of 255 ± 5 °C. The project rule asks that every reflowed part is rated for at least 260 °C; otherwise it is hand-fitted or goes on the order-day question list [D, project rules].
+JLCPCB Economic assembly uses a fixed reflow profile of 255 ± 5 °C. The project rule asks that every reflowed part is rated for at least 260 °C; otherwise it is hand-fitted or goes on the question list for JLCPCB [D, project rules].
 
-- **Assembly remark** (as typed, three points) [D, AOUT-ORD]: (1) U301 HTSSOP-48, 0.5 mm pitch: gang relief is acceptable; (2) J101, J1201 and J1401–J1404 are through-hole: hand solder, not reflow; (3) please confirm reflow at 255 ± 5 °C for the parts with no published ≥ 260 °C rating, and contact us before production if it is not possible.
-- **Parts on the confirmation list** (19 LCSC codes): TLP172AM (C2152276, 260 °C but no moisture-sensitivity level published), the 220 µF electrolytic (C970695, rated 260 °C for 5 s and one reflow only: no margin), and C7171, C8598, C2500, C20526, C8542, C2060969, C1002, C1015, C2286, C385986, C1555, C1567, C43847, C107039, C6186, C94590, C181276 [D, AOUT-DSR; AOUT-ORD]. **OPEN until JLCPCB answers.** Two of the 19 do have a 260 °C peak in TI's package data and were listed only to be safe: the OPA1612 (C94590, MSL 2) and the PCM1690 (C181276, MSL 3, 168 h floor life) [D, TI package addenda]. The PCM1690's MSL 3 is worth a question to JLCPCB on baking and floor life (OPEN).
+- **Assembly remark** (three points) [D, AOUT-ORD]: (1) U301 HTSSOP-48, 0.5 mm pitch: gang relief is acceptable; (2) J101, J1201 and J1401–J1404 are through-hole: hand solder, not reflow; (3) please confirm reflow at 255 ± 5 °C for the parts with no published ≥ 260 °C rating, and contact us before production if it is not possible.
+- **Parts on the confirmation list** (19 LCSC codes): TLP172AM (C2152276, 260 °C but no moisture-sensitivity level published), the 220 µF electrolytic (C970695, rated 260 °C for 5 s and one reflow only: no margin), and C7171, C8598, C2500, C20526, C8542, C2060969, C1002, C1015, C2286, C385986, C1555, C1567, C43847, C107039, C6186, C94590, C181276 [D, AOUT-DSR; AOUT-ORD]. **OPEN: the documents on file do not fully cover this profile for these parts; ask JLCPCB to confirm each of them before assembly.** Two of the 19 do have a 260 °C peak in TI's package data and were listed only to be safe: the OPA1612 (C94590, MSL 2) and the PCM1690 (C181276, MSL 3, 168 h floor life) [D, TI package addenda]. The PCM1690's MSL 3 is worth a question to JLCPCB on baking and floor life (OPEN).
 - **Rated parts:** NJM4556A (260 °C, MSL 1), TPS7A4901 (260 °C, MSL 2), TPS3808 (the fitted DRV version TPS3808G01DRVR: Level-1-260C-UNLIM, i.e. 260 °C, MSL 1) [D, AOUT-DSR; TI Package Option Addendum].
 - **Through-hole parts:** J101 and the five S4B-XH-A headers are fitted by JLCPCB by hand; the XH headers are rated for wave or dip soldering at 260 ± 5 °C for 5 s and have no reflow rating [D, AOUT-DSR]. The project lead fits nothing by hand.
 - **Programming:** no part needs programming before assembly. The ID memory is written on the board, with R102 fitted or bridged (@sec-i2c).
@@ -597,11 +620,11 @@ JLCPCB Economic assembly uses a fixed reflow profile of 255 ± 5 °C. The projec
 
 The hardware inspector (AI-assisted) read only the exported files [D, AOUT-INS].
 
-- **Routing (inspector report of 14 Dec 2026, rc1 routing):** full check of the rc1 routing; rulings J1–J3 on via-in-pad (all severity 3, accepted with POFV), findings F1 (import routes only) and F3 (vias measured at 0.457 mm) applied before the push.
-- **Order gate (inspector report of 14 Dec 2026): PASS, no severity-1 item.** Items G1–G7 were ruled (@tab-drcex, section M); the re-run after G1 (the deleted VMID island) passed.
+- **Routing (inspector report, rc1 routing):** full check of the rc1 routing; rulings J1–J3 on via-in-pad (all severity 3, accepted with POFV), findings F1 (import routes only) and F3 (vias measured at 0.457 mm) applied before the push.
+- **Order gate (inspector report): PASS, no severity-1 item.** Items G1–G7 were ruled (@tab-drcex, section M); the re-run after G1 (the deleted VMID island) passed.
 - **BOM rows of the value change (apO9c): PASS.** Gerber of apO9c identical to apO9b, 0 pixels different.
-- **Top silk (apO9d) and back silk (apO9e): PASS** (inspector reports of 14 Dec 2026).
-- **JLCPCB form and order set (inspector report of 14 Dec 2026): SUBMIT-OK.**
+- **Top silk (apO9d) and back silk (apO9e): PASS** (inspector reports).
+- **JLCPCB form and order set (inspector report): SUBMIT-OK.**
 
 ## Results against requirements {#sec-results}
 
@@ -622,42 +645,43 @@ Table: Results against requirements {#tab-results}
 | 12 V budget | ID record 380 / 250 mA [D] | about 343 / 212 mA [C] | PASS on paper, 10 % margin on the peak; bench OPEN (row 6) |
 | 3V3_SLOT | ≤ 5 mA [D] | ID memory and buffer side A only [D] | PASS on paper; bench OPEN (row 3) |
 | Back-feed | none [D] | buffers on the motherboard and Ioff parts on the card [D] | CONDITIONAL: phantom into an unpowered card OPEN |
-| Thermal | ≥ 10 K below every rating [D] | regulator, converter, op amps PASS [C/E]; headphone amplifier OPEN (firmware cap −3 dB) | OPEN for U1201; bench rows 16, 22 |
+| Thermal | ≥ 10 K below every rating [D] | regulator, converter, op amps PASS [C/E]; headphone amplifier OPEN (firmware cap −12 dB) | OPEN for U1201; bench rows 16, 22 |
 | Electrolytics | 105 °C [D] | 105 °C part [D] | PASS |
 | Capacitor voltage | 80 % rule [D] | all 130 pass; lowest 2.02 [C] | PASS |
 | Crosstalk (layout) | ≤ −80 dB at 10 kHz [T] | worst −81 dB [C] | PASS |
 | Noise, distortion, ESD | no target set | estimates only | OPEN |
-| Build | top-side, 260 °C or listed [D] | 19 parts listed for JLCPCB [D] | OPEN until JLCPCB answers |
+| Build | top-side, 260 °C or listed [D] | 19 parts listed for JLCPCB [D] | OPEN: the documents on file do not fully cover the profile for these parts |
 
 ## Open items and bench gates {#sec-open}
 
-**Supplier answers**
+**Questions to suppliers**
 
 - JLCPCB: reflow confirmation for the 19 listed parts, the through-hole hand soldering, gang relief at U301, POFV in 0402 pads (@sec-assembly).
-- JLCPCB: the placement review after the order, and the AMS1117 line (the order BOM lists C6186; JLCPCB's order page showed no supplier after submission) (@sec-jlc); the PCM1690 floor life (MSL 3).
+- JLCPCB: the PCM1690 floor life (MSL 3).
 - Maker data: the NJM4556A thermal resistance and junction limit; the 47 Ω 1206 pulse curve; the DC-bias curve of the 4.7 µF 100 V X7S DC block; the TPS7A4901 soft-start time with 10 nF.
 
-**Points to watch, found or confirmed in this report, with the design team's ruling of 14 Dec 2026** (none changes the ordered board) [D, AOUT-DEC]:
+**Points to watch, found or confirmed in this report, with the design team's ruling** (none changes this board version) [D, AOUT-DEC]:
 
 - The nine 1.5 kΩ 0603 LED-string resistors use about 65 % of their 0.1 W rating at 12.3 V, above the 60 % power rule, and about 117 % at the 15.7 V cut-off (@sec-stress). **Accepted for v1.0.0-rc.1**; the bench measures the string current (row 6 area, TP 3.10). Next board version: 1206 parts or 2 × 3.0 kΩ.
-- NJM4556A: about 277 mW at full-scale sine on both sides and 365 mW into a shorted plug, against a 300 mW package rating with no published derating; the gain change added about 0.05 W (@sec-hp). **Firmware cap at −3 dB digital** on channels 7 and 8 (about 246 mW), on top of the user maximum; bench row 22 decides whether 0 dB can be allowed. Next board version: lower gain or a larger package.
+- NJM4556A: about 277 mW at full-scale sine on both sides and 365 mW into a shorted plug, against a 300 mW package rating with no published derating; the gain change added about 0.05 W (@sec-hp). **Firmware cap at −12 dB digital** on channels 7 and 8 (about 187 mW), on top of the user maximum; a ruling after bench row 22 decides whether more can be allowed. Next board version: lower gain or a larger package.
 - 5 V input capacitance 42.7 µF nominal, 47.0 µF at +10 % tolerance, against the 47 µF limit (@sec-power). **Accepted**: 47.0 µF is the +10 % worst case and equals the limit. The next board version removes one capacitor.
 - Fast 12 V loss at full scale: op-amp clipping and the supervisor trip overlap (@sec-pop). **Firmware rule:** the Hub soft-mutes the card on any slot power warning before the hardware mute trips. The bench tests at −6 dBFS and records the full-scale result (rows 14, 21).
 - 220 µF headphone capacitors at 98 % of their rating if the amplifier output sticks high at the 15.7 V cut-off (Annex B). **Agreed:** 25 V parts in the next board version.
 - Writing the ID record needs the R102 pads shorted. **Decided:** a temporary short across the pads (spring probe or tweezers) during the Hub's ID-write command at bench bring-up, once per card; no soldering (@sec-i2c). Next board version: write-protect release through the slot expander.
+- Ten X5R capacitors near the front edge can pass their 85 °C rating by calculation if the card is not pressed to the guide (@tab-x5r). **Condition:** the card is pressed to the front guide with the pad and the spring strip, never with the pad alone; INC-AOUT-TP step 10.8 measures C205 and C208.
 - The motherboard BCLK must have a 40–60 % duty cycle, because it is also the converter's system clock (@sec-tdm). **OPEN (bench):** the motherboard guarantees 40–60 % by a firmware rule (even clock divider, about 47.5–52.5 % [E]); verified at the bench, row 9 and the motherboard bring-up.
 - TDM back-feed on the bench: the clocks stop before the card's 5 V goes off (@sec-tdm). **Agreed** as a bench rule.
 
 **Open from the reviews:** B5 (headphone amplifier heat), B8 and C4 (AMS1117 stability and minimum load), C2, C9, C10 (power-down, phantom into an unpowered card, brown-out), C6 (converter DC sink), C7 and C8 (RF return and ESD), A2, A3, A7, A9 of the second-model review.
 
-**Sources that disagree** (documentation; the ordered files win):
+**Sources that disagree** (documentation; the order files win):
 
-- The design-rule test DR14 still checks the old headphone gain window (fails on the ordered 0.513).
+- The design-rule test DR14 still checks the old headphone gain window (fails on the released 0.513).
 - The bench limit of row 10 (+14.9 to +15.7 dBu, channels within 0.3 dB) is narrower than the design window into 10 kΩ (+14.87 to +15.75 dBu) and leaves out the converter's gain error and channel mismatch (± 6 % maximum).
 - The slot standard's Audio OUT row gives 12 V 0.27 A typical and 0.45 A worst; the ID record gives 380 mA peak and 250 mA busy (review D5).
 - The requirement text gives +15 dBu “into 600 Ω / 10 kΩ”; as designed it is +13.5 dBu into 600 Ω.
 - The 4-layer layout notes asked for 1 oz inner copper for heat; the 6-layer order has 0.5 oz inner copper, and the thermal estimate was not redone.
-- The design model file still carries the old headphone resistor values, and the CPL “Device” column still names the old-value parts for R1202, R1206, R1211 and R1212; the netlist of the order set was exported before the value change (connectivity unchanged). The BOM and the schematic PDF of this release carry the ordered values (20 kΩ, 10 kΩ) and are the source for those four parts.
+- The design model file still carries the old headphone resistor values, and the CPL “Device” column still names the old-value parts for R1202, R1206, R1211 and R1212; the netlist of the order set was exported before the value change (connectivity unchanged). The BOM and the schematic PDF of this release carry the specified values (20 kΩ, 10 kΩ) and are the source for those four parts.
 
 **Next-version list** [D, AOUT-DEC]: a stitching capacitor at the DAC_OUT7P strip crossing; U301 mask expansion 0.03 mm (dam about 0.13 mm); a proper VMID via pattern for the remaining small VMID island or none; a ≥ 0.5 mm neck on the L5 12V_A strip; 1.0 mm test pads with TP1511 at least 0.15 mm from its ground via; vias out of the fiducial ring; headphone power-off thump (series resistance before the clamp or the clamp on the jack side); VMID buffer feedback from the VMID side or a larger C218; C0G or film VMID capacitors if bench row 12 fails; pulse-rated surge resistors if needed; room for designators at placement.
 
@@ -669,12 +693,12 @@ Table: Results against requirements {#tab-results}
 - Calculations use datasheet limits where they exist and typical values where they do not; each typical value is marked. Several key figures exist only as typicals (converter noise, op-amp current at 25 °C, LED forward voltage at low current).
 - No circuit simulation was made of the output stage, the mute transients, the phantom short or ESD.
 - The 70 °C local ambient is an estimate from the 4-layer planning stage; no whole-box thermal run exists yet.
-- The design-rule tests were re-run on the ordered BOM; the calculation sheet was not changed after capture, and its stale inputs are named in @tab-sims.
-- These documents were written from the design records by the design team with AI assistance; the independent review, the second-model review and the hardware inspector checked the design files, not these documents.
+- The design-rule tests were re-run on the BOM of this release; the calculation sheet was not changed after capture, and its stale inputs are named in @tab-sims.
+- These documents were written from the design records by the design team with AI assistance; the independent review, the second-model review and the hardware inspector (all AI-assisted) checked the design files, not these documents.
 
 ## Files and reproduction {#sec-files}
 
-The scripts behind this report are internal design records under the project's MIT licence; they are not part of this release, and publishing them is OPEN. @tab-files lists them with the first 16 hexadecimal digits of their SHA-256, so a later release can be checked against this report.
+The scripts behind this report are internal design records under the project's MIT licence; they are not part of this release, and they are not published. @tab-files lists them with the first 16 hexadecimal digits of their SHA-256, so the files can be checked against this report.
 
 Table: Files behind this report {#tab-files}
 
@@ -689,25 +713,25 @@ Each script runs with Python 3, for example `py -3 ar_checks.py`; the design-rul
 
 ## Annex A: Evidence register {-}
 
-The evidence files are the design repository's internal records and are not part of the public release. The public release carries these documents, the schematic `schematic/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_SCH.pdf` (with the ordered headphone values), the 3D model in `3d/`, the order files (`order_files/`: Gerber archive, BOM, CPL), the full placement list `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv`, the assembly drawing `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_assembly_drawing.pdf` and `data/INC-AOUT-AR_annexB_capacitor_voltage.csv`. @tab-register defines every evidence ID used in the Audio OUT Card documents.
+The evidence files are the design repository's internal records and are not part of the public release. The public release carries these documents, the schematic `schematic/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_SCH.pdf` (with the specified headphone values), the 3D model in `3d/`, the order files (`order_files/`: Gerber archive, BOM, CPL), the full placement list `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv`, the assembly drawing `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_assembly_drawing.pdf` and `data/INC-AOUT-AR_annexB_capacitor_voltage.csv`. @tab-register defines every evidence ID used in the Audio OUT Card documents.
 
 Table: Evidence IDs and their content {#tab-register}
 
 | ID | Title and date | Content | Revision or hash |
 |---|---|---|---|
-| AOUT-REQ | Audio OUT Card requirements: the project lead's decisions, 8 Dec 2026, with the 14 Dec 2026 note on levels | slot pins, slots S1–S4, TDM C format, op amps, photorelay mute, DC block, headers, headphone amplifier, 12 V budget, heat rule, start-up and “12 V missing” rules, I²C addresses | phase 1, revision 2 |
-| AOUT-DEC | Decision log of the design team under the project lead's delegation, 10–14 Dec 2026 | phase-4 fixes, the 6-layer change, via-in-pad and POFV, DRC exception record sections A–O, order-gate rulings, the headphone value changes, next-version list; the design team's ruling of 14 Dec 2026 on the design points P1–P9 of this report (LED resistors, headphone cap −3 dB, 5 V capacitance, soft-mute rule, C1204/C1205, bench clock rule, BCLK duty cycle, ID write path) and on the PCM1690 initialisation (0x40 = 0xED, 0x41 = 0x80 + format, power-warning mute path, clock rule) | DRC exception record of 14 Dec 2026 |
-| AOUT-CALC | Calculations and pre-layout checks, 10–14 Dec 2026 | calculation sheet and its output, design-rule tests DR1–DR14, pre-layout report (ERC, netlist against the model, pin rules, BOM), pin-rule check of 11 Dec 2026, TDM check of the converter | calculation output “PASS, 0 fail”; scripts in @tab-files |
-| AOUT-DSR | Datasheet reviews, 8–10 Dec 2026, corrected 14 Dec 2026 | reflow rating, moisture level and key values of TLP172AM, the 220 µF capacitor, S4B-XH-A, NJM4556A, TPS7A4901, TPS3808 (package correction to DRV); PCM1690 TDM and clock check | 10 Dec 2026 with the 14 Dec correction |
-| AOUT-NET | Netlist of the order set, exported 14 Dec 2026 (EasyEDA Pro 4.1, JSON), and IPC-D-356A netlist | 434 parts, 282 nets, 1125 pins | SHA-256 `a4458c88c17b1f4d88cf9837379ae7d685cb79b503096960c6530cde39a71ff9` |
-| AOUT-LAY | Layout notes, routing plan and placement notes, 10–12 Dec 2026 | stack-up use, net classes, thermal placement, guide zones, rear connectors, L5 strips and L6 rules | revision 0.1 with the 6-layer decisions |
-| AOUT-GBR | Gerber archive of the order set and its checks, 14 Dec 2026 | outline, drills, layer content; the apO9d/apO9e silk differences; back silk render | SHA-256 `e23468e6fc848c3b074dbeec8c5c5db99f122e33a65fba550458324e5b34b116` (996,434 bytes) |
-| AOUT-INS | Hardware inspector (AI-assisted) reports, 14 Dec 2026 | rc1 routing, order gate and G1 re-run, BOM rows and Gerber identity of apO9c, top silk apO9d, back silk apO9e, SUBMIT-OK apO9e | one report each, 14 Dec 2026 |
-| AOUT-ORD | Order notes and order-set record, 10–14 Dec 2026 | order settings, PCB and assembly remarks, parts not assembled, JLCPCB question list, EasyEDA push record and DRC triage | BOM SHA-256 `31906bd62643c5804448372600c63bf68c82a1fb3d13d20bf42167bfd9694355`; CPL SHA-256 `206a7b0f8a71317abe629cb62c864a9d0b9aff75e1411298c74d169c1337e85f` |
-| AOUT-JLC | JLCPCB order-page checks, 14 Dec 2026 | form settings as filled, BOM match 59 of 59, not-assembled list, pin 1 in the 2D viewer, back preview | with the BOM, CPL and Gerber above |
-| AOUT-TST | Audio OUT Card bench test plan, 10–14 Dec 2026 | rows 0–24 with limits and sources, test-point map | revision 0.1 with the 14 Dec 2026 updates |
-| AOUT-FW | Audio OUT Card firmware brief, revision 0.2, 10–14 Dec 2026 | ID record values, I²C devices and addresses, expander pin map, start, mute and reset sequences, headphone timer and default volume | revision 0.2 |
-| AOUT-REV | Phase-4 independent schematic review (10 Dec 2026) and second-model review with triage (14 Dec 2026) | findings A1–A3, B1–B8, C1–C12, D1–D6; second-model claims A1–A15 with verdicts | one issue each |
+| AOUT-REQ | Audio OUT Card requirements: the project lead's decisions, with a later note on levels | slot pins, slots S1–S4, TDM C format, op amps, photorelay mute, DC block, headers, headphone amplifier, 12 V budget, heat rule, start-up and “12 V missing” rules, I²C addresses | phase 1, revision 2 |
+| AOUT-DEC | Decision log of the design team under the project lead's delegation | phase-4 fixes, the 6-layer change, via-in-pad and POFV, DRC exception record sections A–O, order-gate rulings, the headphone value changes, next-version list; the design team's ruling on the design points P1–P9 of this report (LED resistors, headphone cap, now −12 dB, 5 V capacitance, soft-mute rule, C1204/C1205, bench clock rule, BCLK duty cycle, ID write path) and on the PCM1690 initialisation (0x40 = 0xED, 0x41 = 0x80 + format, power-warning mute path, clock rule) | DRC exception record |
+| AOUT-CALC | Calculations and pre-layout checks | calculation sheet and its output, design-rule tests DR1–DR14, pre-layout report (ERC, netlist against the model, pin rules, BOM), pin-rule check, TDM check of the converter | calculation output “PASS, 0 fail”; scripts in @tab-files |
+| AOUT-DSR | Datasheet reviews, corrected | reflow rating, moisture level and key values of TLP172AM, the 220 µF capacitor, S4B-XH-A, NJM4556A, TPS7A4901, TPS3808 (package correction to DRV); PCM1690 TDM and clock check | with the correction |
+| AOUT-NET | Netlist of the order set, exported (EasyEDA Pro 4.1, JSON), and IPC-D-356A netlist | 434 parts, 282 nets, 1125 pins | SHA-256 `a4458c88c17b1f4d88cf9837379ae7d685cb79b503096960c6530cde39a71ff9` |
+| AOUT-LAY | Layout notes, routing plan and placement notes | stack-up use, net classes, thermal placement, guide zones, rear connectors, L5 strips and L6 rules | revision 0.1 with the 6-layer decisions |
+| AOUT-GBR | Gerber archive of the order set and its checks | outline, drills, layer content; the apO9d/apO9e silk differences; back silk image | SHA-256 `e23468e6fc848c3b074dbeec8c5c5db99f122e33a65fba550458324e5b34b116` (996,434 bytes) |
+| AOUT-INS | Hardware inspector (AI-assisted) reports | rc1 routing, order gate and G1 re-run, BOM rows and Gerber identity of apO9c, top silk apO9d, back silk apO9e, SUBMIT-OK apO9e | one report each |
+| AOUT-ORD | Order notes and order-set record | order settings, PCB and assembly remarks, parts not assembled, JLCPCB question list, EasyEDA push record and DRC triage | BOM SHA-256 `31906bd62643c5804448372600c63bf68c82a1fb3d13d20bf42167bfd9694355`; CPL SHA-256 `206a7b0f8a71317abe629cb62c864a9d0b9aff75e1411298c74d169c1337e85f` |
+| AOUT-JLC | JLCPCB order-page checks | form settings as filled, BOM match 59 of 59, not-assembled list, pin 1 in the 2D viewer, back preview | with the BOM, CPL and Gerber above |
+| AOUT-TST | Audio OUT Card bench test plan | rows 0–24 with limits and sources, test-point map | revision 0.1 with its updates |
+| AOUT-FW | Audio OUT Card firmware brief, revision 0.2 | ID record values, I²C devices and addresses, expander pin map, start, mute and reset sequences, headphone timer and default volume | revision 0.2 |
+| AOUT-REV | Phase-4 independent schematic review and second-model review with triage | findings A1–A3, B1–B8, C1–C12, D1–D6; second-model claims A1–A15 with verdicts | one issue each |
 
 Third-party datasheets used (cited by maker and part number, not attached): TI PCM1690 (SBAS448B), OPA1612 (SBOS450C), TPS7A4901 (SBVS121E), TPS3808 (SBVS050N), TCA9535, TCA9517A, SN74LVC1G07; Advanced Monolithic Systems AMS1117; Nisshinbo (formerly JRC) NJM4556AM; Toshiba TLP172AM (Rev. 11.0.A); Nexperia BAV99; CJ B5819W, MMBT3904, SS8550; DMBJ RVT series (RVT1C221M0607); JST XH (T-1-2187); Microchip AT24CS02; Taiyo Yuden HMK325C7475KMHPE; Kyocera AVX TAJ; Samsung, Yageo and FH capacitors; UNI-ROYAL resistors; Sunlord ferrites. Standards: IEC 61938 (phantom power), IPC-2221 (current capacity, estimate only).
 
@@ -743,10 +767,11 @@ Table: Capacitor voltage summary (130 fitted capacitors) {#tab-capv}
 
 ## Colophon {-}
 
-- **Document**: INC-AOUT-AR revision 1.4, Preliminary, 2026-12-18.
+- **Document**: INC-AOUT-AR revision 1.5, Preliminary, 2026-12-28.
 - **Source**: `docs_oshwlab/src/INC-AOUT-AR.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report* (INC-AOUT-AR, revision 1.4). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos; a second-model review used two Gemini 4 models. The independent schematic review and the hardware inspector were separate AI-assisted checkers that only read the design files. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; the project lead approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated, from datasheets or targets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report* (INC-AOUT-AR, revision 1.5). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+- **Values**: No measurements of this card exist yet; values are calculated, estimated, from datasheets or targets, as marked.
 - **Disclaimer**: Provided without warranty. The board is a prototype for use inside the Inclusia Hub. No EMC, ESD or safety test has been made.

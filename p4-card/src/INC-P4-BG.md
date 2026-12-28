@@ -6,41 +6,42 @@ doc_type: Build guide
 board: "P4 Card (encoder build, slot S4; screen build, slot S3; combined build, slot S4)"
 board_version: "v1.0.0-rc.2"
 applies_to: "Inclusia Hub P4 Card v1.0.0-rc.2, all builds; schematic and board of 24 Dec 2026"
-revision: "2.1"
+revision: "2.2"
 status: Preliminary
-date: 2026-12-27
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Schematic sheets against the documents, 27 Dec 2026"]
-approver: "Kyriakos Liarakos (revision 2.1 approved 2026-12-27)"
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: "Kyriakos Liarakos (project owner)"
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk (the complete design source)"
+source_location: "Design files: the schematic PDF and the manufacturing files in this folder (GitHub, p4-card/). EasyEDA Pro project: “EcoFrames Inclusia Hub — One Screening for Everyone” on OSHWLab, https://oshwlab.com/info765/project_vvfmarmk."
 summary: >-
-  How the P4 Card v1.0.0-rc.2 is ordered and assembled: the order files (exported and checked on 24 Dec 2026), the
+  How the P4 Card v1.0.0-rc.2 is ordered and assembled: the checked order files of 24 Dec 2026, the
   JLCPCB options with their reasons, the positions left empty, hand-fitting the ESP32-P4 modules, making the
   encoder, screen and combined builds, checks on arrival, the bring-up order of the rc.2 parts, writing the ID
-  memory and the polarity of the 52 polarised parts. Release candidate v1.0.0-rc.2; revision 2.1
-  of 27 Dec 2026 (Preliminary, approved on 27 Dec 2026).
+  memory and the polarity of the 52 polarised parts. Release candidate v1.0.0-rc.2; revision 2.2
+  (Preliminary).
 keywords: [build guide, ordering, JLCPCB, PCBA, ENIG, 6 layers, impedance control, hand assembly, castellated module, bring-up, P4 Card, Inclusia]
 revisions:
   - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (REVIEW_r1.0.md) applied; technical-lead decisions P1–P6", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.2", date: 2026-12-14, status: Preliminary, change: "Gemini review of revision 1.1 (two models) and the boards inspector's recheck applied (REVIEW_r1.1.md); technical-lead decisions of 14 Dec 2026", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.3", date: 2026-12-14, status: Preliminary, change: "Correction to the ordered state: R115/R145 stay 10 kΩ on v1.0.0-rc.1 (bench check and rework option), no-paste note for the module lands, Hub rule without a ready line", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (AI-assisted, REVIEW_r1.0.md) applied; technical-lead decisions P1–P6", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.2", date: 2026-12-14, status: Preliminary, change: "Review of revision 1.1 (AI-assisted) and the boards inspector's recheck applied (REVIEW_r1.1.md); technical-lead decisions of 14 Dec 2026", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.3", date: 2026-12-14, status: Preliminary, change: "Correction to the specified state: R115/R145 stay 10 kΩ on v1.0.0-rc.1 (bench check and rework option), no-paste note for the module lands, Hub rule without a ready line", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: names aligned to the Inclusia naming standard 2026-12-14", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.6", date: 2026-12-17, status: Preliminary, change: "Related documents at their new revisions", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.7", date: 2026-12-18, status: Preliminary, change: "Pair widths of DSI and USB as adjusted by the manufacturer, production file checked on 17 Dec 2026; wording of the status and of open checks (last revision for v1.0.0-rc.1)", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "2.0", date: 2026-12-24, status: Draft, change: "Draft for v1.0.0-rc.2: 236 positions (228 factory-fitted), new positions-left-empty list, paste-off in the footprints, J605 fitted by JLCPCB, combined build, bring-up order of the rc.2 parts, polarity annex from the placed model; copper and order-file facts from the export of 24 Dec 2026. Not approved", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "2.1", date: 2026-12-27, status: Preliminary, change: "Review of the schematic sheets against the documents (27 Dec 2026, 34 rows, 11 safety points) applied as far as it concerns rc.2: P7 current not measured (0.8 A is a firmware budget rule), J605 pin 1 is 5 V and at most 0.23 A, bench supply on J601 5.0 V with a 5.5 V limit (T12.7a stops at 5.5 V), shared P7 port on Motherboard v1.0.0-rc.2 and rc.3, box off before fitting, module lands bare gold (paste on every pad), TPS2116 values settled; block diagram links two-way. Approved 2026-12-27", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-18, status: Preliminary, change: "Pair widths of DSI and USB as adjusted by the manufacturer, production file checked; wording of the status and of open checks (last revision for v1.0.0-rc.1)", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.0", date: 2026-12-24, status: Draft, change: "Draft for v1.0.0-rc.2: 236 positions (228 factory-fitted), new positions-left-empty list, paste-off in the footprints, J605 fitted by JLCPCB, combined build, bring-up order of the rc.2 parts, polarity annex from the placed model; copper and order-file facts from the export of 24 Dec 2026", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.1", date: 2026-12-27, status: Preliminary, change: "Review (AI-assisted) of the schematic sheets against the documents (34 rows, 11 safety points) applied as far as it concerns rc.2: P7 current not measured (0.8 A is a firmware budget rule), J605 pin 1 is 5 V and at most 0.23 A, bench supply on J601 5.0 V with a 5.5 V limit (T12.7a stops at 5.5 V), shared P7 port on Motherboard v1.0.0-rc.2 and rc.3, box off before fitting, module lands bare gold (paste on every pad), TPS2116 values settled; block diagram links two-way", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.2", date: 2026-12-28, status: Preliminary, change: "Author block, statement on AI assistance and dates in line with the project's documentation rule; no technical change; the sentence on the file names in the release updated", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-P4-PB, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief", rev: "2.1"}
-  - {id: INC-P4-DS, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Datasheet", rev: "2.1"}
-  - {id: INC-P4-AR, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Design Analysis and Verification Report", rev: "2.1"}
-  - {id: INC-P4-TP, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Bring-up and Test Plan", rev: "2.1"}
+  - {id: INC-P4-PB, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief", rev: "2.2"}
+  - {id: INC-P4-DS, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Datasheet", rev: "2.2"}
+  - {id: INC-P4-AR, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Design Analysis and Verification Report", rev: "2.2"}
+  - {id: INC-P4-TP, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Bring-up and Test Plan", rev: "2.2"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -48,20 +49,20 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Before you start {#sec-before}
 
-**Status: release candidate v1.0.0-rc.2. Revision 2.1 of 27 Dec 2026, Preliminary, approved on 27 Dec 2026. Calculated or from datasheets; no measured values yet.** Schematic, placement and copper are fixed; the manufacturing files were exported and checked on 24 Dec 2026. Numbers are marked [D] datasheet or design document, [C] calculated, [E] estimated, [T] target; OPEN marks what the sources do not settle. Release v1.0.0-rc.1 (revision 1.7 of this note) does not change.
+**Status: release candidate v1.0.0-rc.2. Revision 2.2, Preliminary. Calculated or from datasheets; no measured values yet.** Schematic, placement and copper are fixed; the manufacturing files of 24 Dec 2026 were checked. Numbers are marked [D] datasheet or design document, [C] calculated, [E] estimated, [T] target; OPEN marks what the sources do not settle. Release v1.0.0-rc.1 (revision 1.7 of this note) does not change.
 
 The card is designed for **Motherboard v1.0.0-rc.2 and v1.0.0-rc.3** and fits every card slot (S1 to S7) of these Motherboards [D, net list: J1301 and J1401 carry the same signals on all 40 pins]. It also fits Motherboard v1.0.0-rc.1, where the P7 port feeds only the screen lead (@sec-install).
 
 What the factory does and what you do:
 
-- **JLCPCB** makes the 6-layer board with controlled impedance and places the 228 top-side parts of the BOM, including the extra display connector J605 (an SMD part) and the through-hole connectors J501, J601, J602 and J604 [C, rc.2 netlist and placed model; D, owner decision of 22 Dec 2026, “jlc fit”].
+- **JLCPCB** makes the 6-layer board with controlled impedance and places the 228 top-side parts of the BOM, including the extra display connector J605 (an SMD part) and the through-hole connectors J501, J601, J602 and J604 [C, rc.2 netlist and placed model; D, owner decision, “jlc fit”].
 - **You** fit the ESP32-P4 modules, with solder paste on every pad (two for the encoder and the combined build, one for the screen build; @sec-modules), check the card, write its ID memory, program the modules and fit the card into the Hub. For the screen and combined builds you also make or buy the leads.
 
 > [!CAUTION] The modules, the CH334F USB hub and the other semiconductors are sensitive to static. The ESD and moisture ratings of the Waveshare module are not stated in the sources used (OPEN). Work at an ESD-safe bench and keep the modules in their sealed bags until you fit them.
 
 > [!WARNING] Use only modules with ESP32-P4 chip revision v3.1 or later; check the chip marking before you solder (@sec-modules). **Fit or remove the card only with the box off and the power plug out.** Plug or unplug the screen cable and leads only with the box off. Live plugging of the P7 lead (T4.5 of INC-P4-TP) is a bench step only, never in the Hub.
 
-> [!CAUTION] The USB-C port J401 is a bench and service port. In rc.2 the power mux U101 (TPS2116) gives the slot 5 V priority over the USB 5 V [D, next-revision item 26]. Until the bench step T12.3 of INC-P4-TP has passed, keep the rc.1 rule: do not connect J401 to a PC while the card is in a powered Hub (decision of the technical lead, 13 Dec 2026); after that, still only for service. The slot-first rule holds only while the slot 5 V is above about 3.7–4.4 V (3.65–4.42 V with 1 % resistors) [C]; below that the PC feeds the card.
+> [!CAUTION] The USB-C port J401 is a bench and service port. In rc.2 the power mux U101 (TPS2116) gives the slot 5 V priority over the USB 5 V [D, next-revision item 26]. Until the bench step T12.3 of INC-P4-TP has passed, keep the rc.1 rule: do not connect J401 to a PC while the card is in a powered Hub (decision of the technical lead); after that, still only for service. The slot-first rule holds only while the slot 5 V is above about 3.7–4.4 V (3.65–4.42 V with 1 % resistors) [C]; below that the PC feeds the card.
 
 ### Abbreviations
 
@@ -119,7 +120,7 @@ Table: Abbreviations used in this note (the full list is in INC-P4-DS) {#tab-bga
 
 ### Order files
 
-The rc.2 order files were exported and checked on 24 Dec 2026. They passed two separate file checks: 164 nets, 0 open, 0 shorts, and the same 228 parts in the BOM and the position file [C]. The table gives the size and the SHA-256 (in two halves; join them) of each checked file. The files are not public yet: at the release they get the names below, and the sums are checked again.
+The rc.2 order files of 24 Dec 2026 were checked. They passed two separate file checks: 164 nets, 0 open, 0 shorts, and the same 228 parts in the BOM and the position file [C]. The table gives the size and the SHA-256 (in two halves; join them) of each checked file. In the release the files have the names below; check the sums before you use them.
 
 Table: Public order files of v1.0.0-rc.2 (planned names) {#tab-files}
 
@@ -129,9 +130,9 @@ Table: Public order files of v1.0.0-rc.2 (planned names) {#tab-files}
 | `Inclusia_P4_Card_v1.0.0-rc.2_BOM.csv` | 11 492 bytes | `6d2cdd8018ce242d3e7a38950017e6f2` `eb0726942244a0ec2c8fec75e0628af8` | 59 lines, 228 parts, 52 LCSC part numbers [C, see below] |
 | `Inclusia_P4_Card_v1.0.0-rc.2_CPL.csv` | 5 930 bytes | `9e34d3ce2cca84ccdf20bdd1dddd9236` `be3d5c4949a84431ba2be8f4e305e7a8` | Placement of the 228 factory-fitted parts, all top side [C, export of 24 Dec 2026] |
 
-**Positions and BOM [C, by script from the frozen rc.2 netlist and BOM export of 22 Dec 2026].** The schematic has **236 parts, 164 nets and 762 pins**. The frozen export has 61 lines, 228 parts and 54 LCSC part numbers, J605 (HCTL HC-GH-10PWT, LCSC C2845405) included. The over-voltage divider change of 22 Dec 2026 [D, design decision log, 22 Dec 2026] moves R608–R610 to 47 kΩ (C25792), 1 kΩ (C11702) and 10 kΩ (C25744), all already on the BOM, so the 12 kΩ and 15 kΩ lines go: **59 lines, 228 parts, 52 LCSC part numbers; 27 JLCPCB Extended and 25 Basic** [C, the frozen BOM against the JLC classes of the project's parts check of 21 Dec 2026; the two codes added after that check, C138719 and C2845405, are Extended]; recheck the classes on order day. The placed model marks the same 228 parts as fitted. Eight positions have no BOM line, on purpose: the six in @tab-dnp and the two module sites. The checked position file leaves out these eight as well [C, export of 24 Dec 2026]. If JLCPCB asks about them, answer “do not place” for exactly these eight, and for nothing else.
+**Positions and BOM [C, by script from the frozen rc.2 netlist and BOM export of 22 Dec 2026].** The schematic has **236 parts, 164 nets and 762 pins**. The frozen export has 61 lines, 228 parts and 54 LCSC part numbers, J605 (HCTL HC-GH-10PWT, LCSC C2845405) included. The over-voltage divider change [D, design decision log, 22 Dec 2026] moves R608–R610 to 47 kΩ (C25792), 1 kΩ (C11702) and 10 kΩ (C25744), all already on the BOM, so the 12 kΩ and 15 kΩ lines go: **59 lines, 228 parts, 52 LCSC part numbers; 27 JLCPCB Extended and 25 Basic** [C, the frozen BOM against the JLC classes of the project's parts check; the two codes added after that check, C138719 and C2845405, are Extended]; recheck the classes on order day. The placed model marks the same 228 parts as fitted. Eight positions have no BOM line, on purpose: the six in @tab-dnp and the two module sites. The checked position file leaves out these eight as well [C, export of 24 Dec 2026]. If JLCPCB asks about them, answer “do not place” for exactly these eight, and for nothing else.
 
-**R115 and R145 are 47 kΩ** in rc.2 (LCSC C25792, a Basic part, the same as R608) [D, next-revision item 29, ruling of 23 Dec 2026]; the v1.0.0-rc.1 rework is not needed.
+**R115 and R145 are 47 kΩ** in rc.2 (LCSC C25792, a Basic part, the same as R608) [D, next-revision item 29, ruling]; the v1.0.0-rc.1 rework is not needed.
 
 ### Parts of the BOM
 
@@ -166,7 +167,7 @@ Table: Parts not in the factory order {#tab-extra}
 
 ## Ordering the PCB and assembly {#sec-order}
 
-The settings below follow the v1.0.0-rc.1 order where rc.2 does not change them. Prices and options shown by the order page are checked on order day.
+The settings below are the same as for v1.0.0-rc.1 where rc.2 does not change them. Prices and options shown by the order page are checked on order day.
 
 ### PCB options
 
@@ -184,7 +185,7 @@ Table: JLCPCB PCB options for v1.0.0-rc.2, with the reason for each {#tab-pcbopt
 | Via sizes | 612 of 0.20 mm hole / 0.45 mm pad and 573 of 0.30 / 0.60 mm [C, drill files] | Fee-free rule: hole at least 0.30 mm with any pad, or 0.20/0.25 mm with a pad of at least 0.45 mm [D, rc.2 change list item 14]. rc.1 used a 0.198 mm hole, just under 0.20 mm [C]. Whether the small-via option is still charged is an order-day question |
 | Surface finish | ENIG | Flat pads for the 0.5 mm-pitch parts (QFN hub, SOT-583 mux, VQFN eFuse), the FPC connector and the hand-fitted modules [D] |
 | Colour | Green mask, white silkscreen | Same on all project boards [D] |
-| Silkscreen | Top: “INCLUSIA HUB / P4 CARD v1.0.0-rc.2 / Designed in Dryopi 2026 / CERN-OHL-S-2.0”; bottom: “INCLUSIA P4 CARD v1.0.0-rc.2 / CERN-OHL-S-2.0 Dryopi 2026”. Part labels: 128 at 45 mil (0.85 mm printed), 29 at 40 mil (0.75 mm), 79 hidden and shown in a PDF label map | [C, silk check of 24 Dec 2026]; the 1.0 mm text rule is waived until the rc.1 boards are judged [D, next-revision item 38] |
+| Silkscreen | Top: “INCLUSIA HUB / P4 CARD v1.0.0-rc.2 / Designed in Dryopi 2026 / CERN-OHL-S-2.0”; bottom: “INCLUSIA P4 CARD v1.0.0-rc.2 / CERN-OHL-S-2.0 Dryopi 2026”. Part labels: 128 at 45 mil (0.85 mm printed), 29 at 40 mil (0.75 mm), 79 hidden and shown in a PDF label map | [C, silk check of the board export of 24 Dec 2026]; the 1.0 mm text rule is waived until the rc.1 boards are judged [D, next-revision item 38] |
 | Confirm production file | Yes (forced by impedance control) | To check JLCPCB's impedance widths and the paste layer before manufacture [D] |
 | PCB remark | Stack-up name, the drawn widths and the controlled nets: DSI_*_P/N 100 Ω, L1 0.138 / 0.361 mm and L3 0.125 / 0.297 mm; *USB_DP/DN 90 Ω, L1 0.170 / 0.315 mm and L3 0.150 / 0.250 mm, including USB_DP/USB_DN on L3; if the widths are adjusted, tell us the finished width. Clip the silkscreen at the mask openings | JLCPCB may adjust widths under impedance control [D] |
 
@@ -197,7 +198,7 @@ Table: JLCPCB assembly options for v1.0.0-rc.2, with the reason for each {#tab-p
 | Assembly type | Economic | The project's rule for cards [D] |
 | Assembly side | Top side only | All parts are on the top side [D, placed model] |
 | Through-hole parts | J501, J601, J602, J604 placed and hand-soldered by JLCPCB (they are in the BOM) | As rc.1. If your order does not accept them on Economic, mark them “do not place” too and fit them yourself before the first power (INC-P4-TP, stage 0) [D] |
-| J605 | Placed by JLCPCB (HCTL HC-GH-10PWT, LCSC C2845405) | Owner decision of 22 Dec 2026; meets the 260 °C card rule [D, rc.2 aux proposal]. The pad-by-pad footprint check against the maker's land pattern is a condition of the design approval [D] |
+| J605 | Placed by JLCPCB (HCTL HC-GH-10PWT, LCSC C2845405) | Owner decision; meets the 260 °C card rule [D, rc.2 aux proposal]. The pad-by-pad footprint check against the maker's land pattern is required [D] |
 | Do not place | Exactly 8 positions: C106, C116, C146, R207, R208, JP501, U201, U301 | Listed in the assembly remark; they are in neither the BOM nor the position file (@tab-dnp) [C, export of 24 Dec 2026] |
 | Photo confirmation, bake | No | Project default [D] |
 | Assembly remark | Repeats the do-not-place list and says: no solder paste on U201, U301 and JP501 | The modules are fitted later by the builder, with solder paste on every pad (@sec-modules) [D] |
@@ -222,7 +223,7 @@ Q502, R517 and R206, empty on v1.0.0-rc.1, are fitted in rc.2 (INT_N driver of m
 
 ### Points to check on order day
 
-- Parts without a published peak-reflow rating of 260 °C, as for rc.1: the CH334F USB hub (LCSC C5187527), the 12 MHz crystal (C50430), the tact switch (C318884), the 1N4148W (C81598), the 2N7002 (C8545, now three parts: Q501–Q503) and the FPC connector (C49274837). This is a note, not a question to JLCPCB: the project does not hold the order for it [D, project rule of 17 Dec 2026]. Check these parts in the preview together with the part rotations, and look at them again on the first cards [D, rc.1 note; rc.2 change list §6].
+- Parts without a published peak-reflow rating of 260 °C, as for rc.1: the CH334F USB hub (LCSC C5187527), the 12 MHz crystal (C50430), the tact switch (C318884), the 1N4148W (C81598), the 2N7002 (C8545, now three parts: Q501–Q503) and the FPC connector (C49274837). This is a note, not a question to JLCPCB: the project does not hold the order for it [D, project rule]. Check these parts in the preview together with the part rotations, and look at them again on the first cards [D, rc.1 note; rc.2 change list §6].
 - Check that JLCPCB's production file shows the wanted widths of the PCB remark before you confirm it [D].
 - See on the order page whether the 0.20/0.45 mm vias still need the small-via option.
 
@@ -242,7 +243,7 @@ Check each card before you fit the modules. Steps 1–9 follow stages 0 and 1 of
    - J501 pin 39 (PRES_N) to ground: tied on the card [D].
 8. **Power without modules (stage 1 of INC-P4-TP)** [C]. Do this before fitting modules: a wrong rail then costs no module.
    - 5.00 V on J501 pins 2 and 4, current limit 100 mA: input 50 mA or less.
-   - TP1 (VMOD1) and TP6 (VMOD2): 3.334–3.489 V (decision of the technical lead, 13 Dec 2026, kept).
+   - TP1 (VMOD1) and TP6 (VMOD2): 3.334–3.489 V (decision of the technical lead, kept).
    - Hub 3.3 V at C402: 3.267–3.333 V.
    - VMOD2 rises once, cleanly, 0.6–3.4 s after power; TP7 (M2 CHIP_PU) goes high 0.70–3.71 s after power.
    - TP2 (M1 CHIP_PU) goes high 121.7–354.6 ms after power; neither TP2 nor TP7 falls again.
@@ -297,7 +298,7 @@ There is no X-ray check. The joints are proven by looking and by function.
 - **Look.** Each module sits flat; every castellation shows a fillet; no bridge and no solder ball under magnification.
 - **Short check.** Repeat @sec-inspect step 7.
 - **Function (stage 3 of INC-P4-TP).**
-  - Power from 5.00 V on J501 with a 0.6 A current limit (decision of the technical lead, 13 Dec 2026): steady 0.35 A or less after boot; start-up surges shorter than 1 ms, typical 0.18–0.27 A, at most about 0.48 A at the worst corner [C, simulation S1 of rc.1]; VMOD1 and VMOD2 3.334–3.489 V [C]. Combined build: the bench current limit is OPEN (its peak is about 0.7–0.75 A or more (estimated), against the 0.85 A limit of S4 [D, design decision log, 21 Dec 2026]).
+  - Power from 5.00 V on J501 with a 0.6 A current limit (decision of the technical lead): steady 0.35 A or less after boot; start-up surges shorter than 1 ms, typical 0.18–0.27 A, at most about 0.48 A at the worst corner [C, simulation S1 of rc.1]; VMOD1 and VMOD2 3.334–3.489 V [C]. Combined build: the bench current limit is OPEN (its peak is about 0.7–0.75 A or more (estimated), against the 0.85 A limit of S4 [D, design decision log, 21 Dec 2026]).
   - Boot log on TP4/TP5 (M1) and TP9/TP10 (M2), ground on TP14 or TP15, at 115200 baud [E]: chip revision v3.1 or later, 400 MHz; M2 starts 0.70–3.71 s after power and 0.34–3.6 s after M1 (343 ms by simulation, 355 ms by hand) [C].
   - A module that boots and answers on its UART is soldered on its power, reset and UART pins [D]. The USB, TDM, SPI, screen and J605 pads are proven by the later stages (3 to 5, 7 and 9).
   - The monitors give a second view: INA3221 channels 1 and 2 show each module's 5 V current (T12.9).
@@ -323,7 +324,7 @@ There is no X-ray check. The joints are proven by looking and by function.
 1. Fit U201 and U301 (above). Module 1 runs the screen; module 2 encodes up to 16 streams (designed for this) [D, rc.2 change list §1.1].
 2. Make the screen connections as for the screen build; the card goes into slot S4.
 3. The Hub reaches the screen module on SPI CE0 and the encoder module on CE1; the slot UART stays with module 1 (AUX1 high) [D].
-4. Write card type **0x0006** into the ID record (@sec-program) [D, owner decision of 21 Dec 2026].
+4. Write card type **0x0006** into the ID record (@sec-program) [D, owner decision].
 5. The combined build is offered as a product only after the bench numbers of T12.16 and T12.17 [D, design decision log, 21 Dec 2026].
 
 ## Programming and identification {#sec-program}
@@ -489,10 +490,12 @@ The capacitors on the card are ceramic and have no polarity; the tact switches, 
 
 ## Colophon {-}
 
-- **Document**: INC-P4-BG revision 2.1, Preliminary, 2026-12-27 (approved 2026-12-27). Release candidate v1.0.0-rc.2.
+- **Document**: INC-P4-BG revision 2.2, Preliminary. Release candidate v1.0.0-rc.2.
 - **Source**: `src/INC-P4-BG.md`, made with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1. Counts, positions and pin-1 offsets by `data/INC-P4-PB-TP-BG_r2_counts.py` and the placed model of 22 Dec 2026.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro.
-- **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT. The complete hardware source is the EasyEDA Pro project shared on the OSHWLab page.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note* (INC-P4-BG, revision 2.1). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. Kyriakos Liarakos reviews and decides every design choice and approves each release before it is published; this revision was approved on 27 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.
+- **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT. The complete hardware source is the EasyEDA Pro project on OSHWLab.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note* (INC-P4-BG, revision 2.2). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
 - **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.
+
+**Values:** No measurements of this card exist yet; values are calculated, estimated or from datasheets, as marked.

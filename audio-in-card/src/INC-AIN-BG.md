@@ -1,42 +1,43 @@
 ---
 doc_id: INC-AIN-BG
 title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Build and Ordering Note"
-subtitle: "Order files, JLCPCB options as ordered, parts left empty, reflow questions and checks on arrival"
+subtitle: "Order files, JLCPCB options, parts left empty, reflow questions and checks on arrival"
 doc_type: Build guide
 board: "Audio IN Card v1.0.0-rc.1 (three XLR inputs with 48 V phantom, one headset mic input, TDM output)"
 board_version: "v1.0.0-rc.1"
 applies_to: "Inclusia Hub Audio IN Card v1.0.0-rc.1 (back silkscreen “INCLUSIA AUDIO IN CARD / REV A 2026-12”)"
-revision: "1.6"
+revision: "1.7"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent AI-assisted review of the first draft, 13 Dec 2026 (REVIEW_r1.0.md), and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026); every point checked against the design files; a second round with the BOM and the netlist, 14 Dec 2026 (REVIEW_r1.1.md)"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio IN Card v1.0.0-rc.1” (schematic INC-AIN-SCH, PCB INC-AIN-PCB; a copy of the as-ordered design), https://oshwlab.com/info765/project_vvfmarmk"
+source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio IN Card v1.0.0-rc.1” (schematic INC-AIN-SCH, PCB INC-AIN-PCB; a copy of the released design), https://oshwlab.com/info765/project_vvfmarmk"
 summary: >-
   How the Audio IN Card v1.0.0-rc.1 is ordered and built: the three public order files with their SHA-256, how
-  they were made, every JLCPCB option as ordered on 2026-12-13 and 2026-12-14 with its reason, the positions left empty,
-  the reflow questions sent to JLCPCB, the checks on arrival and the polarity of the 77 polarised parts.
-  Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.
+  they were made, every JLCPCB option with its reason, the positions left empty,
+  the reflow questions to ask the board maker, the checks on arrival and the polarity of the 77 polarised parts.
+  Preliminary. Under development; no measured values.
 keywords: [build guide, ordering, JLCPCB, PCBA, ENIG, Economic assembly, reflow, polarity, Audio IN Card, Inclusia]
 revisions:
-  - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, with the independent review (REVIEW_r1.0.md) and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, 13 Dec 2026) applied", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.1", date: 2026-12-14, status: Preliminary, change: "Second round of the second-model review (Gemini 4 Neon and Gemini 4 Carbon, with the BOM and the netlist; REVIEW_r1.1.md): microphone load corrected to about 2.2 kΩ, the ID write-protect path documented, test limits for 4.1 and the production test, CMRR, fault and headset-detect steps, phantom wording after resets, registers and terms. No change to the ordered board.", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.2", date: 2026-12-14, status: Preliminary, change: "Parts change before manufacture (decision IN-22, from the hardware inspector's finding F6 on revision 1.1): R206 is 10 kΩ instead of 100 kΩ and D402/D432/D462 are BAT46W (LCSC C7420332) instead of B5819W, so that diode leakage cannot hold the converter in shutdown. The order of 13 Dec 2026 was cancelled before payment and placed again on 14 Dec 2026 with BOM_v3 and CPL_v3 (D402/D432/D462 at 180° for JLCPCB's part model); the Gerber is unchanged. Design source named: the board in the Inclusia Hub EasyEDA project", by: Inclusia Hub design team, ecn: "IN-22"}
-  - {rev: "1.3", date: 2026-12-15, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio IN card Rev A, Audio IN card, Rev A, IN_card, PCB1_1, Board1, PCB1, EasyEDA project “Inclusia Audio IN card”, Audio_IN_card_RevA_y11_STEP.zip, SCH_Audio_IN_card_2026-12-14.pdf). The schematic PDF is a new export from the renamed design: title block and one note line per sheet only, no change to parts or connections. No change to the ordered board.", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, with two review rounds (AI-assisted; REVIEW_r1.0.md) applied", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.1", date: 2026-12-14, status: Preliminary, change: "Second round of the second-model review (AI-assisted, with the BOM and the netlist; REVIEW_r1.1.md): microphone load corrected to about 2.2 kΩ, the ID write-protect path documented, test limits for 4.1 and the production test, CMRR, fault and headset-detect steps, phantom wording after resets, registers and terms. No change to the board.", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.2", date: 2026-12-14, status: Preliminary, change: "Parts change (decision IN-22, from the hardware inspector's finding F6 on revision 1.1): R206 is 10 kΩ instead of 100 kΩ and D402/D432/D462 are BAT46W (LCSC C7420332) instead of B5819W, so that diode leakage cannot hold the converter in shutdown. The order files are BOM_v3 and CPL_v3 (D402/D432/D462 at 180° for JLCPCB's part model); the Gerber is unchanged. Design source named: the board in the Inclusia Hub EasyEDA project", by: Inclusia Hub design team, ecn: "IN-22"}
+  - {rev: "1.3", date: 2026-12-15, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio IN card Rev A, Audio IN card, Rev A, IN_card, PCB1_1, Board1, PCB1, EasyEDA project “Inclusia Audio IN card”, Audio_IN_card_RevA_y11_STEP.zip, SCH_Audio_IN_card_2026-12-14.pdf). The schematic PDF is a new export from the renamed design: title block and one note line per sheet only, no change to parts or connections. No change to the board.", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: naming corrections after r1.3 (former names: see 1.3): company name EcoFrames non-profit organisation; Audio OUT Card and Power Board written as their official names. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.6", date: 2026-12-18, status: Preliminary, change: "Related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance; order, review and approval dates removed; related documents at their new revisions; technical text changes: box with the safety notes of the README and the schematic; one file name, the inspector result for the v3 files and the relay DNP remark corrected. No change to the board", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-AIN-PB, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Product Brief", rev: "1.6"}
-  - {id: INC-AIN-DS, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Datasheet", rev: "1.6"}
-  - {id: INC-AIN-AR, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Design Analysis and Verification Report (Annex A defines the evidence IDs cited here)", rev: "1.6"}
-  - {id: INC-AIN-TP, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.6"}
+  - {id: INC-AIN-PB, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Product Brief", rev: "1.7"}
+  - {id: INC-AIN-DS, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Datasheet", rev: "1.7"}
+  - {id: INC-AIN-AR, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Design Analysis and Verification Report (Annex A defines the evidence IDs cited here)", rev: "1.7"}
+  - {id: INC-AIN-TP, title: "Inclusia Hub Audio IN Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.7"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -44,14 +45,23 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Before you start {#sec-before}
 
-**Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.** The manufacturing order was first submitted to JLCPCB on 2026-12-13. It was cancelled before payment and submitted again on 2026-12-14 with the parts change IN-22 (BOM_v3 and CPL_v3, @sec-made), for 5 boards, 2 of them with factory assembly [D, AIN-JLC, AIN-DEC]. JLCPCB's file review, its answers to the questions in the assembly remark and its placement check after the order are still to come (OPEN). Nothing in this note has been tried on a real card yet.
+**Status: Preliminary. Under development; no measured values.** The order files carry the parts change IN-22 (BOM_v3 and CPL_v3, @sec-made) [D, AIN-JLC, AIN-DEC]. Check JLCPCB's file review and placement preview before production. Nothing in this note has been tried on a real card.
+
+> [!WARNING] **Safety notes for the Audio IN Card v1.0.0-rc.1.**
+>
+> - Fit or remove the card only with the box off and the power plug out.
+> - Phantom power (about 47 V) can harm unbalanced line equipment and some ribbon microphones. Switch it on only for a microphone that needs it.
+> - The phantom lights show the command, not the voltage. After phantom is switched off, the XLR pins need about 11 to 13 s to fall below 5 V (calculated): wait 15 s and measure before you touch them or plug in other equipment.
+> - Before the first power-up, measure TP1005 (V51) to GND without power: about 509 kΩ. Above 550 kΩ, do not apply 12 V (feedback resistor R319 open).
+> - TP1007, the boost switch node, peaks at up to about 80 V: use a scope probe rated 100 V or more, never a meter lead. P48 can stay up for several seconds after power-off.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 The Inclusia Hub Audio IN Card v1.0.0-rc.1 brings microphones and line sound into the Inclusia Hub, an open-source box for accessible screenings: audio description, assistive listening and multilingual sound. This note tells a builder how the card is ordered, what the factory does, and what to check when the boards arrive.
 
 Numbers are marked [D] datasheet or design document, [C] calculated, [E] estimated, [T] target; OPEN marks what the sources do not settle. Evidence IDs such as AIN-JLC point to the design records listed in Annex A of INC-AIN-AR. What the factory does and what you do:
 
-- **JLCPCB** is ordered to make the 4-layer board and to place all 295 parts of the bill of materials on the top side [D, AIN-JLC]. That includes the three pad relays K501, K601 and K701: JLCPCB was asked to solder them by hand after reflow, or to confirm that reflow is fine for them (@sec-reflow). It also includes the five through-hole connectors J101, J501, J601, J701 and J801, which JLCPCB solders by hand after reflow [D, AIN-JLC].
-- **You** check the boards on arrival (@sec-inspect), run the bring-up of INC-AIN-TP and fit the card into slot S1 of the Hub. No part is soldered by hand on the project's side: the project lead decided this for the first order [D, AIN-ORD].
+- **The board maker (JLCPCB)** makes the 4-layer board and places all 295 parts of the bill of materials on the top side [D, AIN-JLC]. That includes the three pad relays K501, K601 and K701: ask the board maker to solder them by hand after reflow, or to confirm that reflow is fine for them (@sec-reflow). OPEN: no maker rating covers this profile (relays rated 250 °C at the terminals, 11 part types without a rating, profile 255 ± 5 °C); ask before production, or fit these parts by hand. The assembly also includes the five through-hole connectors J101, J501, J601, J701 and J801, which JLCPCB solders by hand after reflow [D, AIN-JLC].
+- **You** check the boards on arrival (@sec-inspect), run the bring-up of INC-AIN-TP and fit the card into slot S1 of the Hub. No part is soldered by hand on the project's side: the project lead decided this for v1.0.0-rc.1 [D, AIN-ORD].
 
 Skill: ordering is easy; the incoming inspection needs a magnifier or a microscope camera and a multimeter; the bring-up with 48 V phantom power is advanced work (INC-AIN-TP). Cost: not stated in this note. Prices, fees and coupons change from day to day; read them on the order page on the day.
 
@@ -82,9 +92,9 @@ Table: Abbreviations used in this note {#tab-bgabbr}
 
 ### Order files {#sec-files}
 
-The public order files of the Audio IN Card v1.0.0-rc.1 are in the folder `order_files/` beside these documents. They are order records and keep the names they were ordered with (Gerber zip ordered as `Gerber_PCB1_IN_card.zip`). Upload all three exactly as published. @tab-files says what each file is, and @tab-sha gives its SHA-256 checksum. The full placement list of all 316 positions, with the test pads and the parts not fitted, is `data/INC-AIN_CPL_full_all_316_parts.csv`; it helps to find parts on the board and is not uploaded to JLCPCB. Its rows for the fitted parts are generated from `CPL_v3.csv`, so they carry the same positions and rotations, including D402, D432 and D462 at 180° and the relays K501, K601 and K701 as fitted [D, AIN-ORD].
+The public order files of the Audio IN Card v1.0.0-rc.1 are in the folder `order_files/` beside these documents. They keep their original names (Gerber zip `Gerber_PCB1_IN_card.zip`). Upload all three exactly as published. @tab-files says what each file is, and @tab-sha gives its SHA-256 checksum. The full placement list of all 316 positions, with the test pads and the parts not fitted, is `data/INC-AIN_CPL_full_all_316_parts.csv`; it helps to find parts on the board and is not uploaded to JLCPCB. Its rows for the fitted parts are generated from `CPL_v3.csv`, so they carry the same positions and rotations, including D402, D432 and D462 at 180° and the relays K501, K601 and K701 as fitted [D, AIN-ORD].
 
-Table: Public order files (as ordered on 14 Dec 2026) {#tab-files}
+Table: Public order files {#tab-files}
 
 | File | Size (bytes) | Content |
 |---|---|---|
@@ -117,13 +127,13 @@ The drill files hold 592 plated holes [C, drill files]: 540 vias, of which 493 h
 
 ### How the order files were made {#sec-made}
 
-1. **Gerber.** EasyEDA Pro v4.1 exported the zip with its one-click Gerber export on 2026-12-13, after the board was saved, closed and opened again. The design team then checked the exported files, not the editor view: outline, edge clearance of the copper pours, and the back silkscreen read from the back [D, AIN-ORD; C, AIN-GBR].
+1. **Gerber.** EasyEDA Pro v4.1 exported the zip with its one-click Gerber export, after the board was saved, closed and opened again. The design team then checked the exported files, not the editor view: outline, edge clearance of the copper pours, and the back silkscreen read from the back [D, AIN-ORD; C, AIN-GBR].
 2. **BOM and CPL.** EasyEDA exported its BOM and placement file. A script of the design team converted them to JLCPCB's columns and left out every position that is not in the BOM, so the files hold only the parts that JLCPCB places (`BOM.csv`, 78 lines, 292 parts) [D, AIN-ORD].
-3. **The v2 files.** On 2026-12-13 the three relays were added so that JLCPCB fits them [D, AIN-ORD]:
+3. **The v2 files.** The three relays were added so that JLCPCB fits them [D, AIN-ORD]:
    - `BOM_v2.csv` is the first BOM plus exactly one line: Omron G6K-2F-Y-TR DC5, K501, K601, K701, LCSC C47190, quantity 3 (79 lines, 295 parts);
-   - `CPL_v3.csv` is the first CPL plus exactly three rows, copied from the full placement export with the DNP flag dropped: K501 at (29.51, 82.22) mm, K601 at (29.51, 59.22) mm, K701 at (29.51, 41.22) mm, top side, rotation 0° (295 rows);
+   - `CPL_v2.csv` is the first CPL plus exactly three rows, copied from the full placement export with the DNP flag dropped: K501 at (29.51, 82.22) mm, K601 at (29.51, 59.22) mm, K701 at (29.51, 41.22) mm, top side, rotation 0° (295 rows);
    - the Gerber zip did not change.
-4. **The v3 files.** On 2026-12-14, before payment, the order was placed again with a parts change (decision IN-22; INC-AIN-AR, converter shutdown line) [D, AIN-DEC, AIN-ORD]:
+4. **The v3 files.** They carry a parts change (decision IN-22; INC-AIN-AR, converter shutdown line) [D, AIN-DEC, AIN-ORD]:
    - `BOM_v3.csv` is `BOM_v2.csv` with three lines changed: R206 moves from the 100 kΩ line (C25741) to the 10 kΩ line (C25744); D402, D432 and D462 leave the B5819W line (C8598, now D303 only) for a new line, BAT46W, Hongjiacheng (R+O), LCSC C7420332, same SOD-123 footprint (80 lines, 295 parts);
    - `CPL_v3.csv` is `CPL_v2.csv` with the rotation of D402, D432 and D462 changed from 0° to 180°. JLCPCB's model of C7420332 is drawn the other way round from the B5819W's: at 0° its preview put the cathode mark on pad 2. At 180° the mark sits on pad 1, the cathode, at ADC_SHDNZ, as the board needs [C, AIN-JLC];
    - the Gerber zip did not change.
@@ -133,13 +143,13 @@ How to rebuild the files from the design source is in @sec-annex-b.
 
 ### Parts of the BOM {#sec-bomparts}
 
-The 80 BOM lines are 40 JLCPCB Basic parts and 40 Extended parts [D, AIN-JLC; C]. JLCPCB matched all 80 lines to the same LCSC part numbers on 14 Dec 2026 (79 of 79 with BOM_v2 on 13 Dec 2026), with no substitution, and every line was in stock for the order quantity [D, AIN-JLC]. Each Extended part stays because no Basic part does the job; the reasons are in INC-AIN-AR.
+The 80 BOM lines are 40 JLCPCB Basic parts and 40 Extended parts [D, AIN-JLC; C]. JLCPCB matched all 80 lines to the same LCSC part numbers (79 of 79 with BOM_v2), with no substitution, and every line was in stock [D, AIN-JLC]. Each Extended part stays because no Basic part does the job; the reasons are in INC-AIN-AR.
 
 ### Parts you buy separately {#sec-separate}
 
-None for the card itself: JLCPCB fits every part of the BOM, the relays as its review decides (@sec-reflow) [D, AIN-JLC]. The leads that connect the card belong to the Hub enclosure and its harness, not to this order [D, AIN-ORD]. @tab-extra lists them so that a builder can plan them.
+None for the card itself: JLCPCB fits every part of the BOM, the relays by hand or by reflow (@sec-reflow) [D, AIN-JLC]. The leads that connect the card belong to the Hub enclosure and its harness, not to the card [D, AIN-ORD]. @tab-extra lists them so that a builder can plan them.
 
-Table: Items that connect the card but are not in this order {#tab-extra}
+Table: Items that connect the card but are not in the order files {#tab-extra}
 
 | Item | Where it plugs in | Notes |
 |---|---|---|
@@ -158,21 +168,21 @@ Not applicable: the card has no processor. The Hub firmware sets up the card ove
 
 ## Ordering the PCB and assembly {#sec-order}
 
-This chapter records the order form as it was filled in and submitted on 2026-12-13 [D, AIN-JLC]. The re-order of 2026-12-14 used the same options, with the files of @sec-made step 4, the production files confirmed by hand and the shorter reflow list in the assembly remark [D, AIN-JLC]. The order page of JLCPCB changes. Read it again on the day you order, and note any field that has changed.
+This chapter gives the choice for each field of the order form [D, AIN-JLC]. Use the version 3 files of @sec-made step 4, and confirm the production files by hand [D, AIN-JLC]. The order page of JLCPCB changes. Read it again on the day you order, and note any field that has changed.
 
-### PCB options as ordered {#sec-pcbopt}
+### PCB options {#sec-pcbopt}
 
 @tab-pcbopt lists the PCB options with the reason for each.
 
-Table: JLCPCB PCB options as ordered on 2026-12-13 and 2026-12-14, with the reason for each {#tab-pcbopt}
+Table: JLCPCB PCB options, with the reason for each {#tab-pcbopt}
 
-| Option | As ordered | Why |
+| Option | Choice | Why |
 |---|---|---|
 | Base material, layers | FR-4, 4 layers | Card build standard: a solid ground plane (L2) under the signal layers and a power layer (L3) [D, AIN-DEC; AIN-LAY] |
 | Size | 65 × 100 mm, read by JLCPCB from the outline Gerber | Card outline of the slot standard [D, AIN-DEC] |
-| Quantity | 5 boards, 1 design | Prototype run: 2 of the 5 are assembled (@tab-pcbaopt), 3 stay bare [D, AIN-JLC] |
+| Quantity | 5 boards, 1 design | Prototype quantity: 2 of the 5 with assembly (@tab-pcbaopt), 3 bare [D, AIN-JLC]. Choose your own |
 | Thickness | 1.6 mm | Slot guides and the slot header J101 [D, AIN-DEC] |
-| Material type | FR-4 TG135, as ordered | JLCPCB's form offered TG135 for this build; the requirements and the slot standard ask for TG155 [D, AIN-REQ; slot standard v0.8.1]. The hottest estimated junction on the card is about 73 °C (the TPS7A2033 3.3 V regulator in a 5 V supply fault); the phantom regulator TPS7A4001 reaches about 68 °C with all phantom legs shorted [E, AIN-CALC; C, INC-AIN-AR]. Both are far below the 135 °C glass transition |
+| Material type | FR-4 TG135 | JLCPCB's form offered TG135 for this build; the requirements and the slot standard ask for TG155 [D, AIN-REQ; slot standard v0.8.1]. The hottest estimated junction on the card is about 73 °C (the TPS7A2033 3.3 V regulator in a 5 V supply fault); the phantom regulator TPS7A4001 reaches about 68 °C with all phantom legs shorted [E, AIN-CALC; C, INC-AIN-AR]. Both are far below the 135 °C glass transition |
 | Surface finish | ENIG, 1 µ″ gold | 0.5 mm WQFN-24 (TLV320ADC5140, U801) and 0.45 mm VQFN-10 (TPS259470, U301) need a flat finish [D, AIN-ORD] |
 | Copper weight | 1 oz outer, 1 oz inner | The uniform card standard; the thermal check passed at 1.5 W with 1 oz inner copper [D, AIN-DEC] |
 | Specify stack-up | Yes: JLC041611-7628 | The 4-layer 1.6 mm stack-up with **1 oz inner copper**. JLC04161H-7628 is the 0.5 oz variant and is not used [D, AIN-DEC; AIN-INS] |
@@ -181,13 +191,13 @@ Table: JLCPCB PCB options as ordered on 2026-12-13 and 2026-12-14, with the reas
 | Via covering | Plugged | Tented was not offered for this build; plugged is JLCPCB's free option [D, AIN-JLC]. The vias inside exposed pads are discussed under @sec-viaep |
 | Minimum via hole / diameter | 0.3 mm / (0.4 / 0.45 mm) | The option without a surcharge. The board also has 47 vias with a 0.20 mm hole and 0.45 mm pad; JLCPCB charges extra only for a 0.20–0.25 mm hole with a pad under 0.45 mm, so none is expected [D, AIN-INS]. Whether JLCPCB's file review changes this field: OPEN. Its review may hold the order to ask about the 0.20 mm holes, because the form says 0.3 mm; answer with the hole and pad sizes above [E] |
 | Board outline tolerance | ±0.2 mm (regular) | JLCPCB's regular option [D, AIN-JLC] |
-| Confirm production file | Yes; on the re-order also with automatic confirmation off | To check JLCPCB's edited production files before manufacture, including the vias in the exposed pads (@sec-viaep) [D, AIN-JLC] |
+| Confirm production file | Yes; with version 3 also with automatic confirmation off | To check JLCPCB's edited production files before manufacture, including the vias in the exposed pads (@sec-viaep) [D, AIN-JLC] |
 | Mark on PCB | Remove mark | The card has no position reserved for JLCPCB's order number; without this option JLCPCB would place it where it likes [D, AIN-ORD] |
 | Electrical test | Flying probe, fully tested | Bare-board test for opens and shorts; the zip carries EasyEDA's flying-probe file [D, AIN-JLC] |
 | Other paid options (gold fingers, castellated holes, edge plating and similar) | None | Not used on the card [D, AIN-JLC] |
 | PCB remark | The text below | Ties the order to the exact files and repeats the stack-up request [D, AIN-JLC] |
 
-PCB remark as sent ("y11" is the design team's name for this layout state):
+PCB remark ("y11" is the design team's name for this layout state):
 
 ```text
 Stack-up JLC041611-7628 (1 oz inner) requested; no impedance control. ENIG.
@@ -196,26 +206,26 @@ Zip SHA-256 0da7a179d60acac6. Audio IN card y11.
 
 ### Vias in exposed pads {#sec-viaep}
 
-By design, 13 ground vias sit inside exposed pads to carry heat away: 9 in U801 (a 3 × 3 grid), 3 in U303 (one at the pad edge) and 1 in U302 [D, AIN-ORD; AIN-INS]. They have no fill and no cap, are open in the pad and are tented on the bottom (decision IN-16) [D, AIN-DEC]. One more small via sits in the pad of R902 pin 1, because no free spot was left next to it [D, AIN-ORD]. No PCB remark about these vias was sent. How JLCPCB's "plugged" process treats them is OPEN until the boards arrive; @sec-inspect lists what to check.
+By design, 13 ground vias sit inside exposed pads to carry heat away: 9 in U801 (a 3 × 3 grid), 3 in U303 (one at the pad edge) and 1 in U302 [D, AIN-ORD; AIN-INS]. They have no fill and no cap, are open in the pad and are tented on the bottom (decision IN-16) [D, AIN-DEC]. One more small via sits in the pad of R902 pin 1, because no free spot was left next to it [D, AIN-ORD]. The PCB remark does not mention these vias. How JLCPCB's "plugged" process treats them is OPEN; @sec-inspect lists what to check on arrival.
 
-Two things can go wrong with these vias [E]. If they stay open, solder can drain from the exposed-pad joint into them. If the solder mask plugs them from the top, a bump inside the pad can lift the package off its side pads; this matters most for U801, with 0.5 mm pitch. So, when JLCPCB sends its edited production files for confirmation ("Confirm production file", @tab-pcbopt), check the top solder mask and paste at U801, U303 and U302: the vias in the exposed pads must not be covered by mask on the top side. Version v1.0.0-rc.1 cannot change the via treatment; the next version uses filled and capped vias [D, AIN-DEC IN-20].
+Two things can go wrong with these vias [E]. If they stay open, solder can drain from the exposed-pad joint into them. If the solder mask plugs them from the top, a bump inside the pad can lift the package off its side pads; this matters most for U801, with 0.5 mm pitch. So, when JLCPCB sends its edited production files for confirmation ("Confirm production file", @tab-pcbopt), check the top solder mask and paste at U801, U303 and U302: the vias in the exposed pads must not be covered by mask on the top side. Version v1.0.0-rc.1 cannot change the via treatment; the design decision for the next version is filled and capped vias [D, AIN-DEC IN-20].
 
-### Assembly options as ordered {#sec-pcbaopt}
+### Assembly options {#sec-pcbaopt}
 
 @tab-pcbaopt lists the assembly options with the reason for each.
 
-Table: JLCPCB assembly options as ordered on 2026-12-13 and 2026-12-14, with the reason for each {#tab-pcbaopt}
+Table: JLCPCB assembly options, with the reason for each {#tab-pcbaopt}
 
-| Option | As ordered | Why |
+| Option | Choice | Why |
 |---|---|---|
 | Assembly type | Economic | Card build standard (decision IN-01): one-sided assembly, 2–50 boards, fixed reflow at 255 ± 5 °C [D, AIN-DEC] |
 | Assembly side | Top side only | All parts are on the top side; the bottom side has no parts and carries the brand block in silkscreen [D, AIN-ORD; AIN-GBR] |
 | Assembly quantity | 2 of the 5 boards | Prototype quantity, set by the project lead [D, AIN-JLC] |
 | Tooling holes | Added by JLCPCB | The design has no holes of its own for this [C, drill files] |
-| Confirm parts placement | No | It is a paid option on this build, and the project rule was to take it only if free. Instead, the design team checked JLCPCB's placement preview before ordering: 77 polarised parts, 63 correct, 14 without polarity, 0 wrong (@tab-polarity) [C, AIN-JLC] |
+| Confirm parts placement | No | It is a paid option on this build, and the project rule was to take it only if free. Instead, the design team checked JLCPCB's placement preview: 77 polarised parts, 63 correct, 14 without polarity, 0 wrong (@tab-polarity) [C, AIN-JLC] |
 | Bake components | No | Project default for every JLCPCB order [D, AIN-ORD]. The TI parts are moisture level 1 or 2; level 2, with a one-year floor life: TPS259470A, TPS7A4001, TLV320ADC5140 [D, AIN-RFL] |
 | Photo confirmation | No | Project default for every JLCPCB order [D, AIN-ORD] |
-| Board cleaning, conformal coating | No | Not requested for this prototype run [D, AIN-JLC] |
+| Board cleaning, conformal coating | No | Not requested for the prototype [D, AIN-JLC] |
 | Flying-probe test of the assembly, function test | No | Not requested; the first cards are tested on the bench with INC-AIN-TP [D, AIN-JLC] |
 | Solder paste | High temperature (lead-free) | JLCPCB's default for this build, matched to the 255 ± 5 °C profile [D, AIN-JLC] |
 | Nitrogen reflow | Yes | JLCPCB's default for this build, kept [D, AIN-JLC] |
@@ -232,7 +242,7 @@ The assembly is priced after JLCPCB's review, because hand-soldering the relays 
    - U101 (Microchip AT24CS02 ID memory, C2060969);
    - C511, C541, C611, C641, C711, C741 (JIERR 47 µF 63 V aluminium capacitors, C48971005);
    - D302 (Nexperia BAT46WJ, C114696);
-   - D303 (B5819W SL, C8598). D402, D432 and D462 were on this list as B5819W; as BAT46W (C7420332, rated 260 °C) they left it with the re-order [D, AIN-JLC; Hongjiacheng BAT46W];
+   - D303 (B5819W SL, C8598). D402, D432 and D462 were on this list as B5819W; as BAT46W (C7420332, rated 260 °C) they left it with version 3 [D, AIN-JLC; Hongjiacheng BAT46W];
    - D501, D601, D701 (1N4148W, C81598);
    - the 12 BAT54S dual diodes D512, D513, D542, D543, D612, D613, D642, D643, D712, D713, D742, D743 (Nexperia, C47546);
    - Q301 (FDV301N, C20069151);
@@ -255,40 +265,40 @@ Table: Positions left empty on purpose {#tab-dnp}
 | R317, C313 | RC snubber on the boost switch node (0805 each; C313 would be 470 pF 250 V C0G, LCSC C277525) | Not needed unless the switch node rings [D, AIN-CALC] | Only if the switch node rings above 80 V peak at full load (INC-AIN-TP, test 2.11) [D, AIN-TST]; then fitted by a third party or in the next version [D, AIN-DEC]. The value of R317 is set then: OPEN |
 | R501, R601, R701 | 0 Ω links from each XLR cable shield (header pin 3 of J501/J601/J701 = XLR pin 1) to the card ground (0402) | The shield is bonded to the chassis at the XLR socket only. The 4.7 nF C0G capacitors C501, C601 and C701 stay fitted from shield to ground [D, AIN-CALC; AIN-LAY] | Only if a bench or EMC test asks for a direct shield bond at the card, by a third party or in the next version [D, AIN-DEC]: OPEN |
 
-The relays K501, K601 and K701 were first planned as hand-fitted parts and marked "not in BOM". Since BOM_v2 they are in the order files and JLCPCB fits them; the EasyEDA project has them in the BOM since 14 Dec 2026 (@tab-diff).
+The relays K501, K601 and K701 were first planned as hand-fitted parts and marked "not in BOM". Since BOM_v2 they are in the order files and JLCPCB fits them; the EasyEDA project has them in the BOM (@tab-diff).
 
 ### Reflow and soldering notes {#sec-reflow}
 
 - **Profile.** JLCPCB's Economic assembly reflows at a fixed 255 ± 5 °C, which cannot be changed [D, JLCPCB capabilities page, read 2026-12-10, AIN-RFL].
 - **Rule.** So every reflowed part must be rated for a reflow peak of 260 °C or more (card build standard, decision IN-01). A part rated lower is fitted by hand or goes on the question list for JLCPCB (decision IN-05) [D, AIN-DEC].
-- **Relays.** The Omron G6K is rated for a peak of 250 °C at the terminals and 255 °C at the top of the case (infrared reflow with lead-free solder) [D, Omron G6K datasheet, "Recommended Soldering Method"]. That is below the Economic profile. JLCPCB was asked to solder them by hand after reflow or to confirm reflow (@sec-pcbaopt). **OPEN until JLCPCB answers.**
+- **Relays.** The Omron G6K is rated for a peak of 250 °C at the terminals and 255 °C at the top of the case (infrared reflow with lead-free solder) [D, Omron G6K datasheet, "Recommended Soldering Method"]. That is below the Economic profile. In the assembly remark, ask the board maker to solder them by hand after reflow or to confirm reflow (@sec-pcbaopt). **OPEN: no maker rating covers this profile** (relays rated 250 °C at the terminals, profile 255 ± 5 °C). Ask before production, or fit the relays by hand.
 - **No alternative relay.** The design team looked for a relay with the same footprint and pinout, a 5 V coil and a published peak of 260 °C or more. None passed: the candidates with a published figure are rated 240–250 °C (Hongfa HFD4 and HFD3, TE IM, KEMET EE2, FCL FTR-B4) [D, AIN-RFL].
 - **Relay land pattern.** The relay footprint is the LCSC/EasyEDA library land of C47190: 1.0 × 2.1 mm pads at 3.2 / 2.2 / 2.2 mm pitch, pad centres 7.02 mm apart across the body. Omron's recommended land is narrower across the body (pad centres about 5.2 mm) [C, AIN-RFL]. The relay feet reach ±3.9 mm [D], so they land on these pads [C, AIN-RFL], and JLCPCB's own model of the relay sat on all 8 pads in its preview [C, AIN-JLC]. A full check against Omron's drawing: OPEN, low risk.
 - **Hand-soldering limit for the relays**, if a third party ever fits them by hand: 350 °C or less, 3 s or less per pin [D, AIN-ORD].
-- **Parts with no published rating.** The 11 part types in the assembly remark (41 parts [C]) have no reflow rating in their makers' documents. JLCPCB was asked to confirm each [D, AIN-RFL; AIN-JLC]. **OPEN until JLCPCB answers.** If JLCPCB says no for a part, a third party fits it with the same footprint, or it is swapped for a part with a published rating of 260 °C or more and the checks are run again; the project lead does not hand-solder [D, AIN-ORD; AIN-DEC].
+- **Parts with no published rating.** The 11 part types in the assembly remark (41 parts [C]) have no reflow rating in their makers' documents. In the assembly remark, ask the board maker to confirm each [D, AIN-RFL; AIN-JLC]. **OPEN: no maker rating covers this profile** (11 part types without a rating, profile 255 ± 5 °C). Ask before production, or fit these parts by hand. If the board maker says no for a part, a third party fits it with the same footprint, or it is swapped for a part with a published rating of 260 °C or more and the checks are run again; the project lead does not hand-solder [D, AIN-ORD; AIN-DEC].
 - **All other reflowed parts** have a published rating of 260 °C or more [D, AIN-RFL].
 - **Through-hole connectors** J101 and J501–J801 do not go through the reflow oven [D, AIN-RFL].
 
-### Checks made before the order {#sec-precheck}
+### Checks made on the order files {#sec-precheck}
 
 - **Gerber** [C, AIN-GBR]:
   - outline 65.000 × 100.000 mm;
   - inner ground pours 0.350 mm from every edge (rule 0.30 mm);
   - back silkscreen read from the back: all texts correct, and the QR code decodes.
 - **Design rule check** after the board was reopened: 0 connection errors; every remaining item triaged and accepted [D, AIN-ORD].
-- **Hardware inspector (AI-assisted)** on the first file pair (`BOM.csv`, `CPL.csv` and the same Gerber zip), 2026-12-13 [D, AIN-INS]:
+- **Hardware inspector (AI-assisted)** on the first file pair (`BOM.csv`, `CPL.csv` and the same Gerber zip) [D, AIN-INS]:
   - PASS, no severity-1 and no severity-2 findings;
   - 0 opens and 0 shorts in the net check;
   - no clock within 1 mm of any input pair;
   - no high-voltage gap under 0.20 mm.
 - **v2 change** checked by comparison with the first pair (@sec-made) [C, AIN-ORD].
-- **v3 change** checked by comparison with the v2 pair (@sec-made): three BOM lines and three CPL rotations [C, AIN-ORD]. The hardware inspector's check of the v3 files: OPEN.
-- **EasyEDA project against the order files**, 14 Dec 2026, after the project's part data were set to BOM_v3: the same LCSC part for all 295 designators, the same positions and sides, the same rotations except the three 180° diodes, the same Gerber geometry and the same 188 nets [C, AIN-ORD].
-- **Hardware inspector (AI-assisted)**, on 13 Dec 2026, on the filled JLCPCB order form and the full order set including the v2 change: SUBMIT-OK, no blocking finding. Its report is on file: inspector report AUDIO_IN_jlc-form_20261213-1713 [D, AIN-INS].
-- **JLCPCB BOM match**: 79 of 79 lines with BOM_v2 (13 Dec) and 80 of 80 with BOM_v3 (14 Dec), all in stock, no substitution [D, AIN-JLC].
-- **JLCPCB placement preview**: 77 polarised parts checked, 63 correct, 14 without polarity, 0 wrong (@sec-annex-a); on 14 Dec the three BAT46W again, at 180° [C, AIN-JLC].
+- **v3 change** checked by comparison with the v2 pair (@sec-made): three BOM lines and three CPL rotations [C, AIN-ORD]. The hardware inspector (AI-assisted) checked the v3 files: pass, no severity-1 or severity-2 finding.
+- **EasyEDA project against the order files**, after the project's part data were set to BOM_v3: the same LCSC part for all 295 designators, the same positions and sides, the same rotations except the three 180° diodes, the same Gerber geometry and the same 188 nets [C, AIN-ORD].
+- **Hardware inspector (AI-assisted)** on the filled JLCPCB order form and the full order set including the v2 change: SUBMIT-OK, no blocking finding. Its report is on file: inspector report AUDIO_IN_jlc-form_20261213-1713 [D, AIN-INS].
+- **JLCPCB BOM match**: 79 of 79 lines with BOM_v2 and 80 of 80 with BOM_v3, all in stock, no substitution [D, AIN-JLC].
+- **JLCPCB placement preview**: 77 polarised parts checked, 63 correct, 14 without polarity, 0 wrong (@sec-annex-a); the three BAT46W again, at 180° [C, AIN-JLC].
 
-JLCPCB's preview is for reference only. Its own placement result (DFM) comes after the order and is still to be checked (OPEN).
+JLCPCB's preview is for reference only. Check its own placement result (DFM) too; no such result is recorded here (OPEN).
 
 ## Incoming inspection {#sec-inspect}
 
@@ -296,12 +306,12 @@ Check each assembled card before any power is applied. Judge the solder joints b
 
 Positions are in millimetres from the bottom-left corner, top view: front edge (x = 0) on the left, rear edge with the input connectors (x = 65) on the right, slot header J101 at the bottom [D, AIN-LAY]. These are the x and y of `CPL_v3.csv`; INC-AIN-DS calls the same axes card y and card z, after the slot standard.
 
-> [!NOTE] Most designators are not printed on the board: only 124 of the 316 are on the silkscreen [D, AIN-GBR]. Find a fitted part by its centre in `CPL_v3.csv`, and a test pad or an empty position in the full placement list `data/INC-AIN_CPL_full_all_316_parts.csv`. Some printed labels are hard to read: R441 and D701 overlap, about 15 % of the D742 label's ink lies on the pads of R719, the labels of the six TVS diodes D510, D540, D610, D640, D710 and D740 sit under their parts, and the U102 and U103 labels sit inside their IC outlines. These are legibility points only; the board was ordered with them [D, AIN-GBR].
+> [!NOTE] Most designators are not printed on the board: only 124 of the 316 are on the silkscreen [D, AIN-GBR]. Find a fitted part by its centre in `CPL_v3.csv`, and a test pad or an empty position in the full placement list `data/INC-AIN_CPL_full_all_316_parts.csv`. Some printed labels are hard to read: R441 and D701 overlap, about 15 % of the D742 label's ink lies on the pads of R719, the labels of the six TVS diodes D510, D540, D610, D640, D710 and D740 sit under their parts, and the U102 and U103 labels sit inside their IC outlines. These are legibility points only; the board was accepted with them [D, AIN-GBR].
 
-1. **Count and identity.** 2 assembled boards and 3 bare boards [D, AIN-JLC]. The top carries no logo or brand text. The back silkscreen reads "INCLUSIA AUDIO IN CARD", "REV A  2026-12", "Designed in Dryopi 2026" and "CERN-OHL-S-2.0", with the EcoFrames gear mark and a QR code. The code opens the project's YouTube channel (https://www.youtube.com/@inclusiahub) [D, AIN-GBR].
+1. **Count and identity.** The number of assembled and bare boards matches your order. The top carries no logo or brand text. The back silkscreen reads "INCLUSIA AUDIO IN CARD", "REV A  2026-12", "Designed in Dryopi 2026" and "CERN-OHL-S-2.0", with the EcoFrames gear mark and a QR code. The code opens the project's YouTube channel (https://www.youtube.com/@inclusiahub) [D, AIN-GBR].
 2. **No order number.** There is no JLCPCB order number anywhere on the board ("Remove mark").
 3. **Empty positions are empty.** The 15 test pads, C308, R317, C313, R501, R601 and R701 carry no part and no solder bridge (@tab-dnp).
-4. **Relays K501, K601, K701.** All three fitted, at (29.51, 82.22), (29.51, 59.22) and (29.51, 41.22) mm. Each sits flat. Pin 1 (coil +) is at the lower left, at the silk dot. All 8 pins of each relay are soldered, with no bridge. If a relay is missing, check JLCPCB's messages about the assembly remark and record it as a deviation.
+4. **Relays K501, K601, K701.** All three fitted, at (29.51, 82.22), (29.51, 59.22) and (29.51, 41.22) mm. Each sits flat. Pin 1 (coil +) is at the lower left, at the silk dot. All 8 pins of each relay are soldered, with no bridge. If a relay is missing, check the board maker's messages about the assembly remark and record it as a deviation.
 5. **Polarity.** Check every polarised part against @tab-polarity (@sec-annex-a). On the six 47 µF capacitors C511, C541, C611, C641, C711 and C741, pad 1 (+, silk "+") faces the input connectors (right) [D, AIN-TST].
 6. **Slot header J101.** The plastic body sits on the bottom edge; the 40 pins point straight down past the edge, all parallel. Pin 1 is at the front end (left), pad 1 at (8.37, 4.04) mm [C, AIN-ORD].
 7. **Input connectors J501, J601, J701, J801** (JST XH, side entry). Their openings face the rear edge [D, AIN-DEC]. Each housing sits flat, and each of the 3 pins shows a full solder fillet on the bottom side.
@@ -314,9 +324,9 @@ Positions are in millimetres from the bottom-left corner, top view: front edge (
 
 ## Hand assembly {#sec-hand}
 
-Not applicable: JLCPCB fits all 295 parts, including the through-hole connectors and, as its review of the assembly remark decides, the relays; no part is soldered by hand on the project's side [D, AIN-JLC; AIN-ORD].
+Not applicable: JLCPCB fits all 295 parts, including the through-hole connectors and the relays (by hand or by reflow, @sec-reflow); no part is soldered by hand on the project's side [D, AIN-JLC; AIN-ORD].
 
-If JLCPCB answers that it cannot fit the relays, it contacts the project before production. The fall-back is a third party that fits them [D, AIN-DEC]. The hand-soldering limit for the relays is in @sec-reflow.
+Ask the board maker to contact you before production if it cannot fit the relays. The fall-back is a third party that fits them [D, AIN-DEC]. The hand-soldering limit for the relays is in @sec-reflow.
 
 ## Programming and identification {#sec-program}
 
@@ -362,12 +372,12 @@ Table: Unit record (one copy per card) {#tab-unitrec}
 | Field | Entry |
 |---|---|
 | Card serial (factory serial of U101 at 0x58) | (to fill in) |
-| Board version | v1.0.0-rc.1. The silkscreen “INCLUSIA AUDIO IN CARD / REV A 2026-12” on the ordered cards marks Audio IN Card v1.0.0-rc.1 (back side) |
+| Board version | v1.0.0-rc.1. The silkscreen “INCLUSIA AUDIO IN CARD / REV A 2026-12” on the cards marks Audio IN Card v1.0.0-rc.1 (back side) |
 | Order files | Gerber zip SHA-256 0da7a179d60acac6…, `BOM_v3.csv` abe306892fc54eca…, `CPL_v3.csv` c3ae5090ad923792… |
 | Boards received | (date, condition) |
 | Incoming inspection (@sec-inspect, steps 1–13) | (pass or fail per step, date, by whom) |
-| Relays: fitted by JLCPCB, by hand or by reflow (JLCPCB's answer) | (to fill in) |
-| JLCPCB answers on the parts with no published rating | (to fill in) |
+| Relays: fitted by JLCPCB, by hand or by reflow (board maker's answer) | (to fill in) |
+| Board maker's answers on the parts with no published rating | (to fill in) |
 | Stage 0–7 results (INC-AIN-TP) | (to fill in) |
 | Rework, and empty positions fitted later with the reason | (what, by whom, date, or "–") |
 | Slot and Hub serial | (to fill in) |
@@ -381,7 +391,7 @@ Table: Build faults and first checks {#tab-trouble}
 
 | Symptom | Likely cause | First check |
 |---|---|---|
-| A relay is missing | JLCPCB declined the relays | JLCPCB's messages about the assembly remark; record the deviation; a third party fits the relays [D, AIN-DEC] |
+| A relay is missing | The board maker declined the relays | The board maker's messages about the assembly remark; record the deviation; a third party fits the relays [D, AIN-DEC] |
 | A relay or a polarised part sits turned | Placement error | @tab-polarity; do not power the card |
 | R434 to ground reads open or much more than R404 | R902 pin-1 joint open: solder drawn into the via in its pad [D, AIN-ORD] | @sec-inspect step 11; PH2 then has no pull-down. A third party re-solders the R902 pin-1 joint [E]; the project lead does not hand-solder [D, AIN-DEC] |
 | Converter not found at 0x4E | U801 joints (0.5 mm pitch, exposed pad) | Side fillets of U801; U801 supply pins |
@@ -399,7 +409,7 @@ The preview check compares JLCPCB's polarity mark in its placement preview with 
 - For two-pin parts, JLCPCB's "−" or "+" mark must sit on the right pad.
 - JLCPCB draws no pin-1 dot for the through-hole headers; they were checked by eye. A turned header would put its housing over the board, where it would be plain to see.
 
-Result: 77 polarised parts checked, 63 correct, 14 without polarity, 0 wrong [C, AIN-JLC]. A first run of the checking script read the "−" bar of four diodes as a "+"; a check by hand showed all four correct, and the rule was fixed and run again [C, AIN-JLC]. On 14 Dec 2026 the three BAT46W of the re-order were checked again: at 0° JLCPCB's model showed the cathode on pad 2, so CPL_v3 places them at 180°, where the mark sits on pad 1 [C, AIN-JLC].
+Result: 77 polarised parts checked, 63 correct, 14 without polarity, 0 wrong [C, AIN-JLC]. A first run of the checking script read the "−" bar of four diodes as a "+"; a check by hand showed all four correct, and the rule was fixed and run again [C, AIN-JLC]. The three BAT46W of version 3 were checked again: at 0° JLCPCB's model showed the cathode on pad 2, so CPL_v3 places them at 180°, where the mark sits on pad 1 [C, AIN-JLC].
 
 Table: Polarised parts and the placement preview check (77 parts) {#tab-polarity}
 
@@ -448,7 +458,7 @@ Totals: 63 correct and 14 without polarity, 77 in all. The ceramic capacitors an
 
 ## Annex B: Rebuilding the order files from source {#sec-annex-b} {-}
 
-The source is the EasyEDA Pro project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio IN Card v1.0.0-rc.1” (schematic INC-AIN-SCH, PCB INC-AIN-PCB), a copy of the as-ordered design, https://oshwlab.com/info765/project_vvfmarmk. To make a new order set:
+The source is the EasyEDA Pro project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio IN Card v1.0.0-rc.1” (schematic INC-AIN-SCH, PCB INC-AIN-PCB), a copy of the released design, https://oshwlab.com/info765/project_vvfmarmk. To make a new order set:
 
 1. Open the project in EasyEDA Pro (the order set was made with v4.1). Open INC-AIN-PCB. Save it, close it and open it again, so that the export comes from the saved state.
 2. Run the design rule check. The connection count must be 0 [D, AIN-ORD].
@@ -460,31 +470,36 @@ The source is the EasyEDA Pro project “EcoFrames Inclusia Hub — One Screenin
 
 ## Annex C: Differences between the order set and the design source {#sec-annex-c} {-}
 
-@tab-diff lists where the order set differs from the design source or from earlier design notes. In each case the order set is what was ordered.
+@tab-diff lists where the order set differs from the design source or from earlier design notes. In each case the order set is what counts.
 
 Table: Differences between the order set and the design source {#tab-diff}
 
 | Item | Design source or earlier notes | Order set | Effect |
 |---|---|---|---|
-| Relays K501, K601, K701 | The schematic PDF of 14 Dec 2026 still shows the “DNP” mark of the earlier hand-fit plan (decision IN-05) [D, AIN-DEC]; the EasyEDA project has them in the BOM since 14 Dec 2026 | In `BOM_v3.csv` and `CPL_v3.csv`, fitted by JLCPCB; the assembly remark asks for hand-soldering after reflow or a reflow confirmation [D, AIN-ORD] | The project lead does no hand soldering. The bench test notes of 2026-12-13 still list a step "fit the relays after stage C"; it does not apply to this order [D, AIN-TST] |
+| Relays K501, K601, K701 | Earlier schematic PDFs showed the “DNP” mark of the earlier hand-fit plan (decision IN-05) [D, AIN-DEC]; the present one does not; the EasyEDA project has them in the BOM | In `BOM_v3.csv` and `CPL_v3.csv`, fitted by JLCPCB; the assembly remark asks for hand-soldering after reflow or a reflow confirmation [D, AIN-ORD] | The project lead does no hand soldering. The bench test notes still list a step "fit the relays after stage C"; it does not apply to v1.0.0-rc.1 [D, AIN-TST] |
 | Relay footprint name | The board's footprint is named `RELAY-SMD_G6K-2F-X-XX` [D, AIN-NET] | The added BOM line names it `SMD-8_G6K-2F-Y` [D, AIN-ORD] | Text only: JLCPCB places from the CPL position and its own part model, which sat on all 8 pads in the preview [C, AIN-JLC] |
 | D402, D432, D462 rotation | 0° in the EasyEDA project and in a CPL exported from it; pad 1 is the cathode, at ADC_SHDNZ [D, AIN-NET] | 180° in `CPL_v3.csv` [D, AIN-ORD] | JLCPCB's model of the BAT46W (C7420332) is drawn the other way round; at 0° JLCPCB would fit the diodes the wrong way. Correct a CPL exported straight from EasyEDA before ordering with this part [C, AIN-JLC] |
 | Impedance control | Earlier design notes said "impedance control on" [D, AIN-DEC] | "No requirement", with the stack-up specified on its own [D, AIN-JLC] | None expected: the card has no impedance-controlled nets [D, AIN-LAY] |
 | Via covering | The order plan said tented, and the small vias are drawn tented [D, AIN-JLC; AIN-ORD] | Plugged: tented was not offered for this build [D, AIN-JLC] | Effect on the vias in the exposed pads: OPEN (@sec-viaep) |
-| Material | Requirements and slot standard: TG155 [D, AIN-REQ; slot standard v0.8.1] | TG135, as ordered [D, AIN-JLC] | None expected (@tab-pcbopt) |
+| Material | Requirements and slot standard: TG155 [D, AIN-REQ; slot standard v0.8.1] | TG135 [D, AIN-JLC] | None expected (@tab-pcbopt) |
 | Through-hole soldering | Earlier notes: by hand or by wave soldering, JLCPCB's pages disagree [D, AIN-RFL] | Hand-soldered by JLCPCB after reflow, with its hand-soldering and manual-assembly fees [D, AIN-JLC] | None |
 
-Two known points are in the design source and in the order set alike, and were ordered as they are; both are planned for the next revision:
+Two known points are in the design source and in the order set alike, and were accepted as they are for v1.0.0-rc.1:
 
 - **A dead-end 3V3 track.** About 6.3 mm of 3V3 copper near R804, on L1 and L4, ends in nothing [C, AIN-ORD]. It is not an open: every 3V3 pad is connected. It is harmless at audio frequencies [E, AIN-ORD].
 - **Silkscreen legibility.** The points listed in @sec-inspect [D, AIN-GBR].
 
 ## Colophon {-}
 
-- **Document**: INC-AIN-BG revision 1.6, 2026-12-18. Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.
-- **Source**: `docs_oshwlab/src/INC-AIN-BG.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1. The order files are in `docs_oshwlab/order_files/`.
+- **Document**: INC-AIN-BG revision 1.7. Status: Preliminary. Under development; no measured values.
+- **Source**: `src/INC-AIN-BG.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.2. The order files are in `order_files/`.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio IN Card v1.0.0-rc.1 - Build and Ordering Note* (INC-AIN-BG, revision 1.6). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos; a second-model review used Gemini 4 Neon and Gemini 4 Carbon. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; the project lead approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio IN Card v1.0.0-rc.1 - Build and Ordering Note* (INC-AIN-BG, revision 1.7). EcoFrames non-profit organisation, Greece.
 - **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.
+
+### Statement on AI assistance {-}
+
+The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+
+**Values:** No measurements of this card exist yet; values are calculated, estimated or from datasheets, as marked.

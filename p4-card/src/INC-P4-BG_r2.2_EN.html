@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>INC-P4-BG rev 2.2: Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note</title>
+<meta name="author" content="Inclusia Hub design team (AI-assisted, see the colophon)">
+<style>/* Inclusia documentation house style (print). SPDX-License-Identifier: CC-BY-SA-4.0
+   Font: Noto Sans 1.04 static files in fonts/ (Apache-2.0, see fonts/README.md).
+   Colours: navy #0b3d5c (headings), blue #155a7f (sub-headings), accent #c2185b, text #1a1a1a.
+   Every text colour here has >= 4.5:1 contrast on white; graphics >= 3:1 (WCAG 2.2 1.4.3, 1.4.11). */
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: normal; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inclusia Sans"; src: local("Noto Sans"); font-weight: 600 700; font-style: italic; }
+@page {
+  size: A4;
+  margin: 18mm 15mm 17mm 17mm;
+  @top-left { content: "INC-P4-BG rev 2.2"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PRELIMINARY"; font: 700 7.5pt "Inclusia Sans", sans-serif; color: #8a1240; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-left { content: "CC BY-SA 4.0 · EcoFrames Inclusia"; font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "Inclusia Sans", sans-serif; color: #3d4a55; vertical-align: top; padding-top: 3mm; }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Inclusia Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b4f7c; text-decoration: underline; }
+code, kbd, .mono { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f3f6f8; border: 1px solid #c9d3db; padding: 6px 8px; white-space: pre-wrap; break-inside: avoid; }
+
+/* headings: H1 only for the document title; chapters are H2 and start on a new page */
+h1, h2, h3, h4, h5 { color: #0b3d5c; line-height: 1.2; break-after: avoid; }
+main h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 3pt; border-bottom: 1.5pt solid #0b3d5c; break-before: page; }
+main h3 { font-size: 12.5pt; margin: 14pt 0 5pt; color: #0b3d5c; }
+main h4 { font-size: 10.5pt; margin: 12pt 0 4pt; color: #155a7f; }
+main h5 { font-size: 10pt; margin: 10pt 0 3pt; color: #155a7f; font-style: italic; }
+.secno { display: inline-block; min-width: 2.2em; }
+h2.unnum { font-size: 16pt; border-bottom: 1.5pt solid #0b3d5c; padding-bottom: 3pt; margin-top: 0; }
+
+/* cover */
+.cover { height: 255mm; position: relative; break-after: page; }
+.cover .org { font-size: 9pt; letter-spacing: 0.04em; color: #3d4a55; margin: 0 0 30mm; border-bottom: 3pt solid #c2185b; padding-bottom: 3mm; }
+.cover .doctype { font-size: 12pt; font-weight: 700; color: #155a7f; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.cover h1.title { font-size: 26pt; margin: 0 0 4mm; color: #0b3d5c; }
+.cover .subtitle { font-size: 12pt; color: #3d4a55; margin: 0 0 12mm; }
+.cover table.idblock { border-collapse: collapse; font-size: 10pt; margin-bottom: 8mm; }
+.cover table.idblock th { text-align: left; font-weight: 600; color: #3d4a55; padding: 1.5mm 8mm 1.5mm 0; border: none; background: none; }
+.cover table.idblock td { padding: 1.5mm 0; border: none; }
+.cover .statusnote { font-size: 9pt; border-left: 3pt solid #8a1240; padding: 2mm 4mm; background: #fbeef3; max-width: 150mm; }
+.cover .plain { margin-top: 8mm; border: 1pt solid #155a7f; padding: 3mm 5mm; max-width: 150mm; background: #f1f6fa; }
+.cover .plain .plainh { font-size: 11pt; margin: 0 0 2mm; border: none; break-before: avoid; }
+.cover .plain p { font-size: 10.5pt; margin: 0; }
+.cover .motto { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: #3d4a55; font-style: italic; }
+.status { font-weight: 700; padding: 0.5mm 2mm; border: 1pt solid currentColor; }
+.st-draft { color: #6b4e00; } .st-objective { color: #5a3d8a; } .st-preliminary { color: #8a1240; }
+.st-released { color: #0f6b3a; } .st-superseded, .st-withdrawn { color: #3d4a55; }
+
+/* document control + contents */
+.control { break-after: page; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li a { display: flex; text-decoration: none; color: #1a1a1a; padding: 1.2pt 0; }
+.toc li.toc1 a { font-weight: 600; margin-top: 4pt; }
+.toc li.toc2 a { padding-left: 2.4em; font-size: 9.5pt; }
+.toc .tnum { min-width: 2.6em; } .toc .ttext { flex: 1; }
+.toc .tpage { min-width: 2em; text-align: right; }
+
+/* tables: simple, one header row, units in the header, numbers right-aligned */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+caption { caption-side: top; text-align: left; font-size: 8.8pt; color: #3d4a55; padding-bottom: 2pt; font-weight: 600; }
+.capno { color: #0b3d5c; font-weight: 700; }
+th, td { border: 0.6pt solid #7d909e; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+thead th { background: #e3edf5; color: #0b3d5c; font-weight: 700; }
+tbody th { background: #f3f7fa; font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+table.kv th { width: 34%; background: #f3f7fa; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; height: auto; display: block; }
+figcaption, .caption { font-size: 8.8pt; color: #3d4a55; margin-top: 3pt; }
+
+/* callouts: the word (Note/Warning/...) is always written, colour is only a second cue */
+.callout { border-left: 3pt solid #155a7f; background: #f1f6fa; padding: 3pt 7pt; margin: 6pt 0; break-inside: avoid; }
+.callout p { margin: 2pt 0; }
+.callout.warning, .callout.caution { border-left-color: #8a1240; background: #fbeef3; }
+.callout.guide { border: 1pt dashed #5a3d8a; border-left: 3pt solid #5a3d8a; background: #f5f1fa; }
+.callout .cw { color: #0b3d5c; }
+.callout.warning .cw, .callout.caution .cw { color: #8a1240; }
+.callout.guide .cw { color: #5a3d8a; }
+
+/* value-source markers [M] [E] [D] [T] */
+.vs { font-size: 0.86em; font-weight: 700; white-space: nowrap; }
+.vs-M { color: #0f6b3a; } .vs-C { color: #0b4f7c; } .vs-E { color: #6b4e00; } .vs-D { color: #3d4a55; } .vs-T { color: #5a3d8a; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dl dt { font-weight: 700; } dl dd { margin: 0 0 4pt 1.4em; }
+hr { border: none; border-top: 0.6pt solid #7d909e; }
+
+/* keep a table caption with its table */
+caption { break-after: avoid-page; }
+thead, thead tr:first-child { break-before: avoid-page; }
+table { break-before: auto; }
+
+/* layout: compact - chapters flow on (short records: ADR, ECN, DR, ER, DC) */
+.layout-compact main h2 { break-before: auto; margin-top: 18pt; }
+.layout-compact .control { break-after: auto; margin-bottom: 14pt; }
+
+/* layout: brief - the two-page product brief: header block instead of a cover, control table at the end */
+.briefhead { border-bottom: 1.5pt solid #0b3d5c; margin-bottom: 6pt; padding-bottom: 4pt; }
+.briefhead .org { font-size: 8.5pt; color: #3d4a55; border-bottom: 3pt solid #c2185b; padding-bottom: 2mm; margin: 0 0 4mm; }
+.briefhead .doctype { font-size: 10pt; font-weight: 700; color: #155a7f; margin: 0 0 1mm; text-transform: uppercase; letter-spacing: 0.05em; }
+.briefhead h1.title { font-size: 20pt; margin: 0 0 2mm; color: #0b3d5c; }
+.briefhead .briefid { font-size: 9pt; margin: 0 0 3mm; color: #3d4a55; }
+.briefhead .plain { border: 1pt solid #155a7f; padding: 2mm 4mm; background: #f1f6fa; margin-bottom: 2mm; }
+.briefhead .plain .plainh { font-size: 10.5pt; margin: 0 0 1mm; border: none; }
+.briefhead .plain p { margin: 0; }
+.layout-brief main h2 { break-before: auto; font-size: 13pt; margin-top: 10pt; }
+.layout-brief .control { break-before: page; }
+
+/* IDs (PWR-RQ-011, INC-PWR-TR-002) never break at hyphens; short tables stay on one page */
+.id { white-space: nowrap; }
+table.short { break-inside: avoid; }
+/* brief: each content chapter is one page; colophon and document control share the last page */
+.layout-brief main h2 { break-before: page; }
+.layout-brief main h2:first-of-type { break-before: auto; }
+.layout-brief .control { break-before: auto; margin-top: 14pt; }
+
+/* code spans in tables at table size (not smaller than 8.5 pt) */
+table code { font-size: 1em; }
+</style></head>
+<body class="layout-standard">
+
+<section class="cover" aria-label="Cover">
+  <p class="org">EcoFrames · Inclusia Hub · open hardware</p>
+  <p class="doctype">Build guide</p>
+  <h1 class="title">Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note</h1>
+  <p class="subtitle">Order files, JLCPCB options, module fitting, the encoder, screen and combined builds, checks on arrival and the bring-up order of the rc.2 parts</p>
+  <table class="idblock"><caption class="visually-hidden">Document identification</caption>
+   <tbody>
+    <tr><th scope="row">Document ID</th><td>INC-P4-BG</td></tr>
+    <tr><th scope="row">Revision</th><td>2.2</td></tr>
+    <tr><th scope="row">Status</th><td><span class="status st-preliminary">Preliminary</span></td></tr>
+    <tr><th scope="row">Applies to</th><td>Inclusia Hub P4 Card v1.0.0-rc.2, all builds; schematic and board of 24 Dec 2026</td></tr>
+    <tr><th scope="row">Date</th><td>2026-12-28</td></tr>
+    <tr><th scope="row">Language</th><td>English</td></tr>
+   </tbody></table>
+  <p class="statusnote"><strong>Preliminary.</strong> Complete for the design stage; values come from calculation, simulation or part datasheets and can change after measurement.</p>
+  <section class="plain" aria-labelledby="plainh"><h2 id="plainh" class="plainh">In short</h2><p>How the P4 Card v1.0.0-rc.2 is ordered and assembled: the checked order files of 24 Dec 2026, the JLCPCB options with their reasons, the positions left empty, hand-fitting the ESP32-P4 modules, making the encoder, screen and combined builds, checks on arrival, the bring-up order of the rc.2 parts, writing the ID memory and the polarity of the 52 polarised parts. Release candidate v1.0.0-rc.2; revision 2.2 (Preliminary).</p></section>
+  <p class="motto">One screening for everyone.</p>
+</section>
+<section class="control" aria-label="Document control">
+<h2 class="unnum">Document control</h2>
+<table class="kv"><caption>Document information</caption><tbody>
+ <tr><th scope="row">Title</th><td>Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note</td></tr>
+ <tr><th scope="row">Document ID and revision</th><td>INC-P4-BG rev 2.2</td></tr>
+ <tr><th scope="row">Document type</th><td>Build guide</td></tr>
+ <tr><th scope="row">Status</th><td>Preliminary</td></tr>
+ <tr><th scope="row">Board and version</th><td>Inclusia Hub P4 Card v1.0.0-rc.2, all builds; schematic and board of 24 Dec 2026</td></tr>
+ <tr><th scope="row">Version date</th><td>2026-12-28</td></tr>
+ <tr><th scope="row">Authors (creator)</th><td>Inclusia Hub design team (AI-assisted, see the colophon)</td></tr>
+ <tr><th scope="row">Reviewers</th><td>Sophia Papachristou, independent review (AI-assisted, see the colophon)</td></tr>
+ <tr><th scope="row">Approved by</th><td>Kyriakos Liarakos (project owner)</td></tr>
+ <tr><th scope="row">Legal owner</th><td>EcoFrames non-profit organisation (Greece)</td></tr>
+ <tr><th scope="row">Licence</th><td>CC BY-SA 4.0</td></tr>
+ <tr><th scope="row">Source location</th><td>Design files: the schematic PDF and the manufacturing files in this folder (GitHub, p4-card/). EasyEDA Pro project: “EcoFrames Inclusia Hub — One Screening for Everyone” on OSHWLab, https://oshwlab.com/info765/project_vvfmarmk.</td></tr>
+ <tr><th scope="row">Language</th><td>English (en-GB)</td></tr>
+</tbody></table>
+<table class="revs"><caption>Revision history</caption>
+<thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">ECN</th></tr></thead>
+<tbody><tr><td>1.0</td><td>2026-12-13</td><td>Preliminary</td><td>First issue for the OSHWLab release and EasyEDA Spark 2026</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.1</td><td>2026-12-13</td><td>Preliminary</td><td>Independent review (AI-assisted, REVIEW_r1.0.md) applied; technical-lead decisions P1–P6</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.2</td><td>2026-12-14</td><td>Preliminary</td><td>Review of revision 1.1 (AI-assisted) and the boards inspector&#x27;s recheck applied (REVIEW_r1.1.md); technical-lead decisions of 14 Dec 2026</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.3</td><td>2026-12-14</td><td>Preliminary</td><td>Correction to the specified state: R115/R145 stay 10 kΩ on v1.0.0-rc.1 (bench check and rework option), no-paste note for the module lands, Hub rule without a ready line</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.4</td><td>2026-12-15</td><td>Preliminary</td><td>r1.4: names aligned to the Inclusia naming standard 2026-12-14</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.5</td><td>2026-12-16</td><td>Preliminary</td><td>Source line with the full project name and web address</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.6</td><td>2026-12-17</td><td>Preliminary</td><td>Related documents at their new revisions</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>1.7</td><td>2026-12-18</td><td>Preliminary</td><td>Pair widths of DSI and USB as adjusted by the manufacturer, production file checked; wording of the status and of open checks (last revision for v1.0.0-rc.1)</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>2.0</td><td>2026-12-24</td><td>Draft</td><td>Draft for v1.0.0-rc.2: 236 positions (228 factory-fitted), new positions-left-empty list, paste-off in the footprints, J605 fitted by JLCPCB, combined build, bring-up order of the rc.2 parts, polarity annex from the placed model; copper and order-file facts from the export of 24 Dec 2026</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>2.1</td><td>2026-12-27</td><td>Preliminary</td><td>Review (AI-assisted) of the schematic sheets against the documents (34 rows, 11 safety points) applied as far as it concerns rc.2: P7 current not measured (0.8 A is a firmware budget rule), J605 pin 1 is 5 V and at most 0.23 A, bench supply on J601 5.0 V with a 5.5 V limit (T12.7a stops at 5.5 V), shared P7 port on Motherboard v1.0.0-rc.2 and rc.3, box off before fitting, module lands bare gold (paste on every pad), TPS2116 values settled; block diagram links two-way</td><td>Inclusia Hub design team</td><td>–</td></tr><tr><td>2.2</td><td>2026-12-28</td><td>Preliminary</td><td>Author block, statement on AI assistance and dates in line with the project&#x27;s documentation rule; no technical change; the sentence on the file names in the release updated</td><td>Inclusia Hub design team</td><td>–</td></tr></tbody></table>
+<table class="rel"><caption>Related documents</caption><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Rev</th></tr></thead><tbody><tr><td>INC-P4-PB</td><td>Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief</td><td>2.2</td></tr><tr><td>INC-P4-DS</td><td>Inclusia Hub P4 Card v1.0.0-rc.2 - Datasheet</td><td>2.2</td></tr><tr><td>INC-P4-AR</td><td>Inclusia Hub P4 Card v1.0.0-rc.2 - Design Analysis and Verification Report</td><td>2.2</td></tr><tr><td>INC-P4-TP</td><td>Inclusia Hub P4 Card v1.0.0-rc.2 - Bring-up and Test Plan</td><td>2.2</td></tr></tbody></table>
+</section><nav class="toc" aria-labelledby="toch"><h2 id="toch" class="unnum">Contents</h2><ol><li class="toc1"><a href="#sec-before"><span class="tnum">1</span> <span class="ttext">Before you start</span><span class="tpage">5</span></a></li><li class="toc2"><a href="#sec-1-1"><span class="tnum">1.1</span> <span class="ttext">Abbreviations</span><span class="tpage">5</span></a></li><li class="toc1"><a href="#sec-need"><span class="tnum">2</span> <span class="ttext">What you need</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-2-1"><span class="tnum">2.1</span> <span class="ttext">Order files</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-2-2"><span class="tnum">2.2</span> <span class="ttext">Parts of the BOM</span><span class="tpage">7</span></a></li><li class="toc2"><a href="#sec-2-3"><span class="tnum">2.3</span> <span class="ttext">Parts you buy separately</span><span class="tpage">8</span></a></li><li class="toc2"><a href="#sec-2-4"><span class="tnum">2.4</span> <span class="ttext">Tools</span><span class="tpage">8</span></a></li><li class="toc1"><a href="#sec-order"><span class="tnum">3</span> <span class="ttext">Ordering the PCB and assembly</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-3-1"><span class="tnum">3.1</span> <span class="ttext">PCB options</span><span class="tpage">10</span></a></li><li class="toc2"><a href="#sec-3-2"><span class="tnum">3.2</span> <span class="ttext">Assembly options</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-3-3"><span class="tnum">3.3</span> <span class="ttext">Parts not fitted (DNP)</span><span class="tpage">11</span></a></li><li class="toc2"><a href="#sec-3-4"><span class="tnum">3.4</span> <span class="ttext">Points to check on order day</span><span class="tpage">12</span></a></li><li class="toc1"><a href="#sec-inspect"><span class="tnum">4</span> <span class="ttext">Incoming inspection</span><span class="tpage">13</span></a></li><li class="toc1"><a href="#sec-bringup"><span class="tnum">5</span> <span class="ttext">Bring-up order of the rc.2 parts</span><span class="tpage">14</span></a></li><li class="toc1"><a href="#sec-modules"><span class="tnum">6</span> <span class="ttext">Hand assembly</span><span class="tpage">16</span></a></li><li class="toc2"><a href="#sec-6-1"><span class="tnum">6.1</span> <span class="ttext">Fitting the modules</span><span class="tpage">16</span></a></li><li class="toc2"><a href="#sec-6-2"><span class="tnum">6.2</span> <span class="ttext">After fitting: what proves the joints</span><span class="tpage">17</span></a></li><li class="toc2"><a href="#sec-6-3"><span class="tnum">6.3</span> <span class="ttext">Making the screen build</span><span class="tpage">17</span></a></li><li class="toc2"><a href="#sec-6-4"><span class="tnum">6.4</span> <span class="ttext">Making the combined build</span><span class="tpage">18</span></a></li><li class="toc1"><a href="#sec-program"><span class="tnum">7</span> <span class="ttext">Programming and identification</span><span class="tpage">19</span></a></li><li class="toc1"><a href="#sec-test"><span class="tnum">8</span> <span class="ttext">Per-unit production test</span><span class="tpage">20</span></a></li><li class="toc1"><a href="#sec-install"><span class="tnum">9</span> <span class="ttext">Installing into the Hub</span><span class="tpage">21</span></a></li><li class="toc1"><a href="#sec-record"><span class="tnum">10</span> <span class="ttext">Unit record</span><span class="tpage">22</span></a></li><li class="toc1"><a href="#sec-trouble"><span class="tnum">11</span> <span class="ttext">Troubleshooting</span><span class="tpage">23</span></a></li><li class="toc1"><a href="#u-annex-polarity-of-the-52-polarised-parts"><span class="tnum"></span> <span class="ttext">Annex: Polarity of the 52 polarised parts</span><span class="tpage">25</span></a></li><li class="toc1"><a href="#u-colophon"><span class="tnum"></span> <span class="ttext">Colophon</span><span class="tpage">27</span></a></li></ol></nav>
+<main>
+<!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
+SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<h2 id="sec-before"><span class="secno">1</span> Before you start</h2>
+<p><strong>Status: release candidate v1.0.0-rc.2. Revision 2.2, Preliminary. Calculated or from datasheets; no measured values yet.</strong> Schematic, placement and copper are fixed; the manufacturing files of 24 Dec 2026 were checked. Numbers are marked <span class="vs vs-D" title="datasheet">[D]</span> datasheet or design document, <span class="vs vs-C" title="calculated">[C]</span> calculated, <span class="vs vs-E" title="estimated">[E]</span> estimated, <span class="vs vs-T" title="target">[T]</span> target; OPEN marks what the sources do not settle. Release v1.0.0-rc.1 (revision 1.7 of this note) does not change.</p>
+<p>The card is designed for <strong>Motherboard v1.0.0-rc.2 and v1.0.0-rc.3</strong> and fits every card slot (S1 to S7) of these Motherboards [D, net list: J1301 and J1401 carry the same signals on all 40 pins]. It also fits Motherboard v1.0.0-rc.1, where the P7 port feeds only the screen lead (<a href="#sec-install">section 9</a>).</p>
+<p>What the factory does and what you do:</p>
+<ul>
+<li><strong>JLCPCB</strong> makes the 6-layer board with controlled impedance and places the 228 top-side parts of the BOM, including the extra display connector J605 (an SMD part) and the through-hole connectors J501, J601, J602 and J604 [C, rc.2 netlist and placed model; D, owner decision, “jlc fit”].</li>
+<li><strong>You</strong> fit the <span class="id">ESP32-P4</span> modules, with solder paste on every pad (two for the encoder and the combined build, one for the screen build; <a href="#sec-modules">section 6</a>), check the card, write its ID memory, program the modules and fit the card into the Hub. For the screen and combined builds you also make or buy the leads.</li>
+</ul>
+<aside class="callout caution" role="note"><p><strong class="cw">Caution:</strong> The modules, the CH334F USB hub and the other semiconductors are sensitive to static. The ESD and moisture ratings of the Waveshare module are not stated in the sources used (OPEN). Work at an ESD-safe bench and keep the modules in their sealed bags until you fit them.</p>
+</aside>
+<aside class="callout warning" role="note"><p><strong class="cw">Warning:</strong> Use only modules with <span class="id">ESP32-P4</span> chip revision v3.1 or later; check the chip marking before you solder (<a href="#sec-modules">section 6</a>). <strong>Fit or remove the card only with the box off and the power plug out.</strong> Plug or unplug the screen cable and leads only with the box off. Live plugging of the P7 lead (T4.5 of <span class="id">INC-P4-TP</span>) is a bench step only, never in the Hub.</p>
+</aside>
+<aside class="callout caution" role="note"><p><strong class="cw">Caution:</strong> The <span class="id">USB-C</span> port J401 is a bench and service port. In rc.2 the power mux U101 (TPS2116) gives the slot 5 V priority over the USB 5 V [D, next-revision item 26]. Until the bench step T12.3 of <span class="id">INC-P4-TP</span> has passed, keep the rc.1 rule: do not connect J401 to a PC while the card is in a powered Hub (decision of the technical lead); after that, still only for service. The slot-first rule holds only while the slot 5 V is above about 3.7–4.4 V (3.65–4.42 V with 1 % resistors) <span class="vs vs-C" title="calculated">[C]</span>; below that the PC feeds the card.</p>
+</aside>
+<h3 id="sec-1-1"><span class="secno">1.1</span> Abbreviations</h3>
+<table id="tab-bgabbr"><caption><span class="capno">Table 1.</span> Abbreviations used in this note (the full list is in <span class="id">INC-P4-DS</span>)</caption>
+<thead>
+<tr>
+<th scope="col">Abbreviation</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI</td>
+<td>artificial intelligence</td>
+</tr>
+<tr>
+<td>AWG</td>
+<td>American wire gauge</td>
+</tr>
+<tr>
+<td>BOM, CPL</td>
+<td>bill of materials; component placement list</td>
+</tr>
+<tr>
+<td>CC</td>
+<td>configuration channel of a <span class="id">USB-C</span> port</td>
+</tr>
+<tr>
+<td>CE0, CE1, MISO</td>
+<td>the slot SPI chip selects and the data line from the card to the Hub</td>
+</tr>
+<tr>
+<td>CRC</td>
+<td>cyclic redundancy check, a checksum</td>
+</tr>
+<tr>
+<td>DNP</td>
+<td>do not place: a footprint left empty</td>
+</tr>
+<tr>
+<td>DSI</td>
+<td>the display link of the screen</td>
+</tr>
+<tr>
+<td>DTR, RTS</td>
+<td>the modem control lines of a serial adapter, often used for auto-reset</td>
+</tr>
+<tr>
+<td>EDA</td>
+<td>electronic design automation (the PCB design software)</td>
+</tr>
+<tr>
+<td>eFuse</td>
+<td>an electronic switch with current limit, soft start and over-voltage cut-off (U601)</td>
+</tr>
+<tr>
+<td>ENIG</td>
+<td>electroless nickel immersion gold, a flat pad finish</td>
+</tr>
+<tr>
+<td>ESD</td>
+<td>electrostatic discharge</td>
+</tr>
+<tr>
+<td>FPC, FFC</td>
+<td>flexible printed circuit connector; flat flexible cable</td>
+</tr>
+<tr>
+<td>GH</td>
+<td>a 1.25 mm-pitch wire-to-board connector type (J605)</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>ground</td>
+</tr>
+<tr>
+<td>GPIO</td>
+<td>general-purpose input/output pin</td>
+</tr>
+<tr>
+<td>GPIO35</td>
+<td>the module's boot pin: low at reset starts the ROM loader</td>
+</tr>
+<tr>
+<td>I²C</td>
+<td>a two-wire control bus</td>
+</tr>
+<tr>
+<td>ID</td>
+<td>identification</td>
+</tr>
+<tr>
+<td>LCSC</td>
+<td>the parts distributor that supplies JLCPCB</td>
+</tr>
+<tr>
+<td>LDO</td>
+<td>low-dropout linear regulator</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>light-emitting diode</td>
+</tr>
+<tr>
+<td>MIT</td>
+<td>the MIT licence, a permissive software licence</td>
+</tr>
+<tr>
+<td>MSL</td>
+<td>moisture sensitivity level</td>
+</tr>
+<tr>
+<td>OPEN</td>
+<td>a value or question not settled by the sources</td>
+</tr>
+<tr>
+<td>OVLO</td>
+<td>over-voltage lock-out of the eFuse</td>
+</tr>
+<tr>
+<td>PC</td>
+<td>personal computer</td>
+</tr>
+<tr>
+<td>PCB</td>
+<td>printed circuit board</td>
+</tr>
+<tr>
+<td>PCBA</td>
+<td>printed circuit board assembly: the factory fits the parts</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>portable document format</td>
+</tr>
+<tr>
+<td>POFV</td>
+<td>via in pad, filled with epoxy and plated over</td>
+</tr>
+<tr>
+<td>QFN, VQFN, VSON, WSON, USON</td>
+<td>small packages with flat pads underneath</td>
+</tr>
+<tr>
+<td>ROM loader</td>
+<td>the chip's own boot program in ROM that receives new firmware</td>
+</tr>
+<tr>
+<td>SDA, SCL</td>
+<td>data and clock lines of I²C</td>
+</tr>
+<tr>
+<td>SMD</td>
+<td>surface-mount device</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>serial peripheral interface</td>
+</tr>
+<tr>
+<td>TDM</td>
+<td>time-division multiplexing (audio bus)</td>
+</tr>
+<tr>
+<td>TG</td>
+<td>glass-transition temperature of the board material (TG155 = 155 °C)</td>
+</tr>
+<tr>
+<td>TI</td>
+<td>Texas Instruments</td>
+</tr>
+<tr>
+<td>TP</td>
+<td>test pad (TP1–TP16)</td>
+</tr>
+<tr>
+<td>UART</td>
+<td>serial port</td>
+</tr>
+<tr>
+<td>USB, VBUS</td>
+<td>universal serial bus; the 5 V supply line of a USB port</td>
+</tr>
+<tr>
+<td>WP</td>
+<td>write protect (of the ID memory)</td>
+</tr>
+<tr>
+<td>XH (JST XH)</td>
+<td>a 2.5 mm-pitch wire-to-board connector series made by JST</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-need"><span class="secno">2</span> What you need</h2>
+<h3 id="sec-2-1"><span class="secno">2.1</span> Order files</h3>
+<p>The rc.2 order files of 24 Dec 2026 were checked. They passed two separate file checks: 164 nets, 0 open, 0 shorts, and the same 228 parts in the BOM and the position file <span class="vs vs-C" title="calculated">[C]</span>. The table gives the size and the <span class="id">SHA-256</span> (in two halves; join them) of each checked file. In the release the files have the names below; check the sums before you use them.</p>
+<table class="short" id="tab-files"><caption><span class="capno">Table 2.</span> Public order files of v1.0.0-rc.2 (planned names)</caption>
+<thead>
+<tr>
+<th scope="col">File</th>
+<th scope="col">Size</th>
+<th scope="col"><span class="id">SHA-256</span></th>
+<th scope="col">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Inclusia_P4_Card_v1.0.0-rc.2_GERBER.zip</code></td>
+<td>995 429 bytes</td>
+<td><code>4b6ee8b772af77abbcd460a429ffeb45</code> <code>cc1e9bb5d7e9a17b0a277f504335ba3b</code></td>
+<td>Gerber and drill files of the 6 layers, EasyEDA Pro export</td>
+</tr>
+<tr>
+<td><code>Inclusia_P4_Card_v1.0.0-rc.2_BOM.csv</code></td>
+<td>11 492 bytes</td>
+<td><code>6d2cdd8018ce242d3e7a38950017e6f2</code> <code>eb0726942244a0ec2c8fec75e0628af8</code></td>
+<td>59 lines, 228 parts, 52 LCSC part numbers [C, see below]</td>
+</tr>
+<tr>
+<td><code>Inclusia_P4_Card_v1.0.0-rc.2_CPL.csv</code></td>
+<td>5 930 bytes</td>
+<td><code>9e34d3ce2cca84ccdf20bdd1dddd9236</code> <code>be3d5c4949a84431ba2be8f4e305e7a8</code></td>
+<td>Placement of the 228 factory-fitted parts, all top side [C, export of 24 Dec 2026]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Positions and BOM [C, by script from the frozen rc.2 netlist and BOM export of 22 Dec 2026].</strong> The schematic has <strong>236 parts, 164 nets and 762 pins</strong>. The frozen export has 61 lines, 228 parts and 54 LCSC part numbers, J605 (HCTL <span class="id">HC-GH-10PWT</span>, LCSC C2845405) included. The over-voltage divider change [D, design decision log, 22 Dec 2026] moves R608–R610 to 47 kΩ (C25792), 1 kΩ (C11702) and 10 kΩ (C25744), all already on the BOM, so the 12 kΩ and 15 kΩ lines go: <strong>59 lines, 228 parts, 52 LCSC part numbers; 27 JLCPCB Extended and 25 Basic</strong> [C, the frozen BOM against the JLC classes of the project's parts check; the two codes added after that check, C138719 and C2845405, are Extended]; recheck the classes on order day. The placed model marks the same 228 parts as fitted. Eight positions have no BOM line, on purpose: the six in <a href="#tab-dnp">Table 6</a> and the two module sites. The checked position file leaves out these eight as well [C, export of 24 Dec 2026]. If JLCPCB asks about them, answer “do not place” for exactly these eight, and for nothing else.</p>
+<p><strong>R115 and R145 are 47 kΩ</strong> in rc.2 (LCSC C25792, a Basic part, the same as R608) [D, next-revision item 29, ruling]; the v1.0.0-rc.1 rework is not needed.</p>
+<h3 id="sec-2-2"><span class="secno">2.2</span> Parts of the BOM</h3>
+<p>Each Extended part stays because no Basic part does the job [D, rc.2 change list §6]. The rc.2 additions over rc.1 are: TPS2116 (U101), TPS259470A (U601), INA3221 (U504), TMP112 (U505), SN74LVC244A (U507), the 50 mΩ shunts (R561, R562), TPS2553 (U606, the rc.1 U601 part) and the HCTL GH connector (J605). Each new reflowed part has a rating of at least 260 °C in its datasheet, except the 2N7002 (Q502, Q503), which is on the order-day list [D, rc.2 change list §6]; J605's maker states a 260 °C maximum and a 255 ± 5 °C / 20 s soldering-heat test [D, rc.2 aux proposal]. One BOM line has no manufacturer field in rc.1: the 100 nF capacitors, LCSC C1525 (Samsung CL05B104KO5NNNC) <span class="vs vs-D" title="datasheet">[D]</span>; rc.2 adds the field (next-revision item 5). Check stock on the day.</p>
+<h3 id="sec-2-3"><span class="secno">2.3</span> Parts you buy separately</h3>
+<table class="short" id="tab-extra"><caption><span class="capno">Table 3.</span> Parts not in the factory order</caption>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Quantity</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waveshare ESP32-P4-Core-32MB module</td>
+<td>2 per encoder or combined build, 1 per screen build</td>
+<td>Chip revision v3.1 or later (<span class="id">INC-P4-DS</span>, module compatibility). Not an LCSC part <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Stencil for the module lands, lead-free solder paste, flux and solder wick</td>
+<td>as needed</td>
+<td>the two module lands are bare gold (ENIG) and carry no solder: the order files put no paste on U201, U301 and JP501, and JLCPCB prints none there [D, rc.2 layout plan, item 33]. At U201 a flat stencil of the usual size does not lie flat (<a href="#sec-modules">section 6</a>)</td>
+</tr>
+<tr>
+<td>Screen and combined builds: 22-pin 0.5 mm flat cable, <strong>both types</strong></td>
+<td>1 of each</td>
+<td>Same-side and opposite-side contacts, same pitch and length: 150 mm, or 200 mm with a service loop. Which type gives pin 1 to pin 1 is checked on the bench <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Screen and combined builds: panel power lead</td>
+<td>1</td>
+<td>JST XH 2-pin (to J602) to MX1.25 2-pin (the panel's power socket) <span class="vs vs-D" title="datasheet">[D]</span>. J602 pin 1 is +5 V and pin 2 ground. You make this lead, and nothing on the card protects the panel against a reversed lead [D, net list]: before the first connection, check + and − at the panel plug with a meter against the panel's own marking. The backlight is capped at 0.4 A of panel current until the panel-voltage check (T4.1 of <span class="id">INC-P4-TP</span>) passes in the Hub [D, rc.2 change list E], then at 0.7 A, or at 0.4 A while the extra display is on: the P7 lead carries at most 0.8 A in total in normal use, a firmware rule [D, design decision log, 24 Dec 2026]. Nothing measures the P7 current: the firmware keeps the rule by limiting the backlight and the extra display <span class="vs vs-D" title="datasheet">[D]</span>; up to about 1.15 A without the cap <span class="vs vs-E" title="estimated">[E]</span>; the panel's MX1.25 socket is rated about 1 A per contact <span class="vs vs-D" title="datasheet">[D]</span>. Lead about 200 mm (about 135 mm needed), 26 AWG or thicker [D, design decision log, 21 Dec 2026]</td>
+</tr>
+<tr>
+<td>Screen and combined builds: P7 lead</td>
+<td>1</td>
+<td>XH 2-pin to XH 2-pin from the motherboard's J102 to J601, pin 1 to pin 1; 300 mm, 2 × 22 AWG, labelled “P7 IN, J601” [D, harness notes via the rc.2 change list]. In S4 the route needs about 215 mm of the 300 mm [C/E] [D, design decision log, 21 Dec 2026]. Feed J601 only from the Hub's P7 port. Never join P7 and the slot 5 V: the slot switch blocks reverse current only while it is off [D, sheet 06]</td>
+</tr>
+<tr>
+<td>Infrared receiver</td>
+<td>1, if infrared is used</td>
+<td>TSOP382xx type on a straight 3-pin XH lead to J604: card pins 1/2/3 to receiver OUT/GND/VS <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Extra display and its lead (optional)</td>
+<td>1, if used</td>
+<td>A small display that takes a <strong>5 V supply and 3.3 V logic signals</strong>, on a 10-pin GH (1.25 mm) lead to J605. <strong>J605 pin 1 carries 5 V</strong> (AUX_5V, from the panel 5 V through U606) [D, net list]: never connect a display whose supply pin wants 3.3 V. Pin 1 AUX_5V, 2 GND, 3 TX, 4 RX, 5 SCLK, 6 MOSI, 7 CS, 8 DC, 9 RST, 10 IO (backlight or BUSY) [D, rc.2 aux proposal §0]. A display with 5 V logic signals needs a level shifter in the lead <span class="vs vs-E" title="estimated">[E]</span>. It may draw at most 0.23 A (the lowest limit of U606, which limits at 0.23–0.30 A) <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Spare through-hole connectors</td>
+<td>only if your order does not place them</td>
+<td>J501 slot header (LCSC C124369), J601 and J602 JST <span class="id">B2B-XH-A</span> (C158012), J604 <span class="id">XH-3A</span> (C2908601) [D, rc.1]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-2-4"><span class="secno">2.4</span> Tools</h3>
+<ul>
+<li>ESD-safe bench, wrist strap, fine tweezers, magnifier or microscope.</li>
+<li>For the modules: a stencil for the module lands, lead-free solder paste, a hot-air station or a hot plate with bottom preheat, flux, solder wick and Kapton tape (<a href="#sec-modules">section 6</a>).</li>
+<li>Bench supply with two channels and current limits (3 A or more): slot 5 V on J501, and P7 on J601. In the Hub, J601 is fed only from the Hub's P7 port (cut-off at 5.64–5.86 V) <span class="vs vs-D" title="datasheet">[D]</span>. On the bench, set the P7 channel to 5.0 V with its voltage limit at 5.5 V at most; the over-voltage check T12.7a goes up to 5.5 V only, never higher <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Electronic load of at least 3 A (panel 5 V, aux 5 V), multimeter with a µA range, oscilloscope of 200 MHz or more (<span class="id">INC-P4-TP</span>) <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li><span class="id">USB-C</span> cable to a PC with esptool or <span class="id">ESP-IDF</span>.</li>
+<li>USB-to-UART adapter with 3.3 V logic, for the boot logs on the test pads <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>An I²C master with 3.3 V logic and its own 2.2–4.7 kΩ pull-ups, and a 3.3 V supply limited to 50 mA, to write the ID memory and read the monitors at 0x43 and 0x4B <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>A slot breakout for J501 (pull-ups and sources for RESET_N, BOOT_N, AUX1, the UART, SPI, TDM and INT_N), or a Hub slot, for the system steps <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Screen and combined builds: the 8-inch DSI panel with the cables above, and an infrared remote <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ul>
+<h2 id="sec-order"><span class="secno">3</span> Ordering the PCB and assembly</h2>
+<p>The settings below are the same as for v1.0.0-rc.1 where rc.2 does not change them. Prices and options shown by the order page are checked on order day.</p>
+<h3 id="sec-3-1"><span class="secno">3.1</span> PCB options</h3>
+<table id="tab-pcbopt"><caption><span class="capno">Table 4.</span> JLCPCB PCB options for v1.0.0-rc.2, with the reason for each</caption>
+<thead>
+<tr>
+<th scope="col">Option</th>
+<th scope="col">Setting</th>
+<th scope="col">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base material</td>
+<td><span class="id">FR-4</span>, TG155 (as rc.1)</td>
+<td>rc.1 got TG155 with the 0.2 mm via option; whether rc.2 needs that option is seen on the order page, see the via row <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Layers</td>
+<td>6</td>
+<td>As rc.1 [D, rc.2 layout plan]</td>
+</tr>
+<tr>
+<td>Size and quantity</td>
+<td>65 × 100 mm; quantity OPEN</td>
+<td>Card outline of the Motherboard's slot standard <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Thickness</td>
+<td>1.6 mm</td>
+<td>Slot guides and header <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Impedance control</td>
+<td>Yes. Specified stack-up: <strong><span class="id">JLC06161H-3313</span></strong> (as rc.1)</td>
+<td>The DSI pairs need 100 Ω and the USB pairs 90 Ω differential <span class="vs vs-D" title="datasheet">[D]</span>; the design files have the widths that JLCPCB set for rc.1 (see the PCB remark)</td>
+</tr>
+<tr>
+<td>Copper weight</td>
+<td>1 oz outer, 0.5 oz inner</td>
+<td>Set by the stack-up <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Via covering</td>
+<td><strong>Epoxy filled and capped (POFV): required</strong></td>
+<td>59 vias in or touching pads: 55 at part pads, 4 at test pads <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Via sizes</td>
+<td>612 of 0.20 mm hole / 0.45 mm pad and 573 of 0.30 / 0.60 mm [C, drill files]</td>
+<td>Fee-free rule: hole at least 0.30 mm with any pad, or 0.20/0.25 mm with a pad of at least 0.45 mm [D, rc.2 change list item 14]. rc.1 used a 0.198 mm hole, just under 0.20 mm <span class="vs vs-C" title="calculated">[C]</span>. Whether the small-via option is still charged is an order-day question</td>
+</tr>
+<tr>
+<td>Surface finish</td>
+<td>ENIG</td>
+<td>Flat pads for the 0.5 mm-pitch parts (QFN hub, <span class="id">SOT-583</span> mux, VQFN eFuse), the FPC connector and the hand-fitted modules <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Colour</td>
+<td>Green mask, white silkscreen</td>
+<td>Same on all project boards <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Silkscreen</td>
+<td>Top: “INCLUSIA HUB / P4 CARD v1.0.0-rc.2 / Designed in Dryopi 2026 / <span class="id">CERN-OHL-S-2</span>.0”; bottom: “INCLUSIA P4 CARD v1.0.0-rc.2 / <span class="id">CERN-OHL-S-2</span>.0 Dryopi 2026”. Part labels: 128 at 45 mil (0.85 mm printed), 29 at 40 mil (0.75 mm), 79 hidden and shown in a PDF label map</td>
+<td>[C, silk check of the board export of 24 Dec 2026]; the 1.0 mm text rule is waived until the rc.1 boards are judged [D, next-revision item 38]</td>
+</tr>
+<tr>
+<td>Confirm production file</td>
+<td>Yes (forced by impedance control)</td>
+<td>To check JLCPCB's impedance widths and the paste layer before manufacture <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>PCB remark</td>
+<td>Stack-up name, the drawn widths and the controlled nets: DSI_*_P/N 100 Ω, L1 0.138 / 0.361 mm and L3 0.125 / 0.297 mm; *USB_DP/DN 90 Ω, L1 0.170 / 0.315 mm and L3 0.150 / 0.250 mm, including USB_DP/USB_DN on L3; if the widths are adjusted, tell us the finished width. Clip the silkscreen at the mask openings</td>
+<td>JLCPCB may adjust widths under impedance control <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-3-2"><span class="secno">3.2</span> Assembly options</h3>
+<table class="short" id="tab-pcbaopt"><caption><span class="capno">Table 5.</span> JLCPCB assembly options for v1.0.0-rc.2, with the reason for each</caption>
+<thead>
+<tr>
+<th scope="col">Option</th>
+<th scope="col">Setting</th>
+<th scope="col">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assembly type</td>
+<td>Economic</td>
+<td>The project's rule for cards <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Assembly side</td>
+<td>Top side only</td>
+<td>All parts are on the top side [D, placed model]</td>
+</tr>
+<tr>
+<td>Through-hole parts</td>
+<td>J501, J601, J602, J604 placed and hand-soldered by JLCPCB (they are in the BOM)</td>
+<td>As rc.1. If your order does not accept them on Economic, mark them “do not place” too and fit them yourself before the first power (<span class="id">INC-P4-TP</span>, stage 0) <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>J605</td>
+<td>Placed by JLCPCB (HCTL <span class="id">HC-GH-10PWT</span>, LCSC C2845405)</td>
+<td>Owner decision; meets the 260 °C card rule [D, rc.2 aux proposal]. The pad-by-pad footprint check against the maker's land pattern is required <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Do not place</td>
+<td>Exactly 8 positions: C106, C116, C146, R207, R208, JP501, U201, U301</td>
+<td>Listed in the assembly remark; they are in neither the BOM nor the position file (<a href="#tab-dnp">Table 6</a>) [C, export of 24 Dec 2026]</td>
+</tr>
+<tr>
+<td>Photo confirmation, bake</td>
+<td>No</td>
+<td>Project default <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Assembly remark</td>
+<td>Repeats the do-not-place list and says: no solder paste on U201, U301 and JP501</td>
+<td>The modules are fitted later by the builder, with solder paste on every pad (<a href="#sec-modules">section 6</a>) <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Solder paste on the module lands and JP501</td>
+<td>None: the module footprints and JP501's footprint (SJ0402_NOPASTE) have no paste opening in rc.2</td>
+<td>Next-revision item 33 [D, rc.2 layout plan]; JLCPCB also prints no paste on parts that are not in the BOM [D, next-revision item 33]. The Gerber paste layer of 24 Dec 2026 has no opening there <span class="vs vs-C" title="calculated">[C]</span>; check the production file too. So the two module lands are bare gold (ENIG) and carry no solder <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-3-3"><span class="secno">3.3</span> Parts not fitted (DNP)</h3>
+<p>The schematic has 236 positions: 228 are fitted by the factory, 2 are the hand-fitted module sites and 6 stay empty <span class="vs vs-C" title="calculated">[C]</span>.</p>
+<table class="short" id="tab-dnp"><caption><span class="capno">Table 6.</span> Positions left empty</caption>
+<thead>
+<tr>
+<th scope="col">Positions</th>
+<th scope="col">What</th>
+<th scope="col">When to fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U201, U301</td>
+<td>The <span class="id">ESP32-P4</span> modules</td>
+<td>By the builder, with solder paste: U201 on every card, U301 on the encoder and the combined build (<a href="#sec-modules">section 6</a>)</td>
+</tr>
+<tr>
+<td>C106</td>
+<td>1206 pad on VBUS_F for a second 47 µF capacitor (C96123)</td>
+<td>Only if the hot-plug check T3.1 asks for it [D, next-revision item 6]</td>
+</tr>
+<tr>
+<td>C116, C146</td>
+<td>Third output capacitor of each buck, 10 µF 0603</td>
+<td>Only if the bench load-step check asks for it <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>R207, R208</td>
+<td>Spare 0 Ω links between the modules (GPIO30, GPIO31)</td>
+<td>Not planned <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>JP501</td>
+<td>Two bare pads: write enable of the ID memory</td>
+<td>Never soldered; bridged with tweezers only while writing (<a href="#sec-program">section 7</a>) <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>TP1–TP16</td>
+<td>Bare test pads</td>
+<td>Never: they are pads only; they are in neither the BOM nor the position file</td>
+</tr>
+</tbody>
+</table>
+<p>Q502, R517 and R206, empty on v1.0.0-rc.1, are fitted in rc.2 (INT_N driver of module 1, its 100 kΩ gate pull-down and the 1 kΩ link between the modules' GPIO29) [D, next-revision item 20].</p>
+<h3 id="sec-3-4"><span class="secno">3.4</span> Points to check on order day</h3>
+<ul>
+<li>Parts without a published peak-reflow rating of 260 °C, as for rc.1: the CH334F USB hub (LCSC C5187527), the 12 MHz crystal (C50430), the tact switch (C318884), the 1N4148W (C81598), the 2N7002 (C8545, now three parts: Q501–Q503) and the FPC connector (C49274837). This is a note, not a question to JLCPCB: the project does not hold the order for it [D, project rule]. Check these parts in the preview together with the part rotations, and look at them again on the first cards [D, rc.1 note; rc.2 change list §6].</li>
+<li>Check that JLCPCB's production file shows the wanted widths of the PCB remark before you confirm it <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>See on the order page whether the 0.20/0.45 mm vias still need the small-via option.</li>
+</ul>
+<h2 id="sec-inspect"><span class="secno">4</span> Incoming inspection</h2>
+<p>Check each card before you fit the modules. Steps 1–9 follow stages 0 and 1 of <span class="id">INC-P4-TP</span> and apply to every card; step 10 is for the first-article card only (stage 2).</p>
+<ol>
+<li><strong>Identity.</strong> Top silkscreen “INCLUSIA HUB / P4 CARD v1.0.0-rc.2” [D, rc.2 layout plan].</li>
+<li><strong>Positions left empty (T0.6).</strong> C106, C116, C146, R207, R208 have no parts; Q502, R517 and R206 are fitted. JP501 is open: an ohmmeter across its two pads reads open, and there is no solder bridge. The module lands U201 and U301 are bare gold and flat, not tinned <span class="vs vs-D" title="datasheet">[D]</span>; if a land carries solder after all, note it in the unit record (<a href="#sec-record">section 10</a>). If JP501 is bridged, remove the bridge with solder wick.</li>
+<li><strong>Polarity (T0.1, T12.1).</strong> Check the pin-1 mark of each of the 52 polarised parts against <a href="#tab-polarity">Table 12</a> in the annex; look closely at the LEDs D101, D201, D301, the diodes D111, D141, D142 and the new parts.</li>
+<li><strong>Fine-pitch joints (T0.1).</strong> No bridges on the USB hub U402 (QFN, 0.5 mm pitch), the bucks U111 and U141 (VSON), the mux U101 (<span class="id">SOT-583</span>, 0.5 mm), the eFuse U601 (<span class="id">VQFN-10</span>, 0.45 mm), the monitor U504 (<span class="id">QFN-16</span>), the aux switch U606 (<span class="id">WSON-6</span>) and the ESD arrays U401, U603, U604, U605 [D, rc.2 BOM].</li>
+<li><strong>Slot header J501.</strong> The plastic body sits on the bottom edge; the 40 pins point straight down past the edge, all parallel; pin 1 at the front end (x 8.37 mm) [C, placed model].</li>
+<li><strong>Connectors.</strong> J401 (<span class="id">USB-C</span>) on the top edge near the front; J603 (FPC) at the front edge near the top; J605 (GH 10-pin) on the top edge at x 31.4–47.3 mm, its opening facing up over the edge, both mounting tabs soldered; J604 in the top-right corner; J601, J602 and J604 seated flat [C, placed model].</li>
+<li><strong>No shorts (T0.2, T0.3)</strong> [D]:
+<ul>
+<li>slot 5 V, card 5 V (5V_OR), 5V_M1, 5V_M2, filtered VBUS, VMOD1, VMOD2, hub 3.3 V, slot 3.3 V, P7, panel 5 V, AUX_5V and panel 3.3 V to ground, red lead on the rail: none below 1 kΩ. The card 5 V reads about 26 kΩ (two 52 kΩ brown-out dividers in parallel) with the other loads <span class="vs vs-C" title="calculated">[C]</span>;</li>
+<li>adjacent pins of J501, J603, J601, J602, J604 and J605: more than 1 MΩ, except between ground pins;</li>
+<li>J501 pin 39 (PRES_N) to ground: tied on the card <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ul>
+</li>
+<li><strong>Power without modules (stage 1 of <span class="id">INC-P4-TP</span>)</strong> <span class="vs vs-C" title="calculated">[C]</span>. Do this before fitting modules: a wrong rail then costs no module.
+<ul>
+<li>5.00 V on J501 pins 2 and 4, current limit 100 mA: input 50 mA or less.</li>
+<li>TP1 (VMOD1) and TP6 (VMOD2): 3.334–3.489 V (decision of the technical lead, kept).</li>
+<li>Hub 3.3 V at C402: 3.267–3.333 V.</li>
+<li>VMOD2 rises once, cleanly, 0.6–3.4 s after power; TP7 (M2 CHIP_PU) goes high 0.70–3.71 s after power.</li>
+<li>TP2 (M1 CHIP_PU) goes high 121.7–354.6 ms after power; neither TP2 nor TP7 falls again.</li>
+<li>P7 at 5.0 V on J601 with no module: PANEL_5V (TP13) and AUX_5V (C610) at 0.1 V or less (T1.5).</li>
+</ul>
+</li>
+<li><strong>Back-feed and slot priority (T1.4, T12.2, T12.3 of <span class="id">INC-P4-TP</span>).</strong> Slot supply off and disconnected, 5 V from a bench <span class="id">USB-C</span> supply on J401: the slot 5 V pins (TP11) stay at 0.1 V or less. With both supplies on, the card runs from the slot.</li>
+<li><strong>First-article card only (stage 2 of <span class="id">INC-P4-TP</span>)</strong> [C]: the brown-out ramp T2.1, the USB hot-plug step T3.1, the capacitor check T2.7, and the rc.2 power steps T12.5–T12.8 (<a href="#sec-bringup">section 5</a>).</li>
+<li><strong>USB to a PC.</strong> Connect J401 of the other cards to a PC only after the first-article card has passed T3.1 and T2.7. Use the port on the bench only (<a href="#sec-before">section 1</a>).</li>
+</ol>
+<h2 id="sec-bringup"><span class="secno">5</span> Bring-up order of the rc.2 parts</h2>
+<p>The full steps and their sources are in <span class="id">INC-P4-TP</span> (stage 9, steps T12.1–T12.17). This is the order on the bench, with the limits to watch [C unless marked].</p>
+<table id="tab-bringup"><caption><span class="capno">Table 7.</span> Bring-up order of the parts new in rc.2</caption>
+<thead>
+<tr>
+<th scope="col">When</th>
+<th scope="col">Part</th>
+<th scope="col">What to do</th>
+<th scope="col">Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unpowered</td>
+<td>All new parts</td>
+<td>Pin 1 and joints (T12.1, <a href="#tab-polarity">Table 12</a>)</td>
+<td>as drawn</td>
+</tr>
+<tr>
+<td>First power, no module</td>
+<td>U101 TPS2116</td>
+<td>Slot and <span class="id">USB-C</span> both on, then each alone; ramp the slot 5 V (T12.2, T12.3)</td>
+<td>slot first; one clean change-over each way; change-over at 3.71–4.35 V, 4.03 V nominal (3.65–4.42 V with 1 % resistors) [D, TPS2116 §6.5; C]</td>
+</tr>
+<tr>
+<td>First power, no module</td>
+<td>U507, U508 gate</td>
+<td>Card off, drive the slot TDM, SCLK, MOSI and CE1 lines at 3.3 V; read the module 2 side and VMOD2 (T12.4)</td>
+<td>below 0.5 V <span class="vs vs-T" title="target">[T]</span></td>
+</tr>
+<tr>
+<td>Before the modules, first-article card</td>
+<td>U601 eFuse</td>
+<td>PNL_EN from the bench (3.3 V through 1 kΩ at R602 pin 1); ramp the J602 load (T12.5)</td>
+<td>limit 1.31–1.69 A; PNL_FLT_N low while limiting</td>
+</tr>
+<tr>
+<td>Before the modules, first-article card</td>
+<td>U601 soft start</td>
+<td>470 µF on J602; switch PNL_EN (T12.6)</td>
+<td>rise 18–83 ms; inrush at most 0.13 A</td>
+</tr>
+<tr>
+<td>Before the modules, first-article card</td>
+<td>R608–R610 OVLO</td>
+<td>Ramp P7 from 5.0 to 5.5 V and back, never higher, and meter PNL_OVLO at 5.0 V and 5.5 V (T12.7a); then, with P7 at a normal 5.0 V, drive PNL_OVLO (R608 pin 1 / TP16) through 10 kΩ from a lab supply, up until the panel 5 V turns off and down until it turns on, then remove the source (T12.7b); never take the pin above 1.5 V (absolute maximum 6.5 V). No trip test with P7 above 5.5 V: U602 is rated 6.0 V absolute maximum, and the card's own cut-off (6.07–6.63 V) lies above that, so it is a backup only [D, TLV757P §5.1; C]</td>
+<td>panel 5 V stays on from 5.0 to 5.5 V; PNL_OVLO 0.923–0.974 V at 5.0 V and 1.015–1.071 V at 5.5 V (T12.7a of <span class="id">INC-P4-TP</span>) <span class="vs vs-C" title="calculated">[C]</span>; pin thresholds 1.183–1.223 V rising, 1.076–1.116 V falling [D, TPS25947 datasheet §6.5]; panel back on without a power cycle</td>
+</tr>
+<tr>
+<td>Before the modules, first-article card</td>
+<td>U606 aux limit</td>
+<td>AUX_PWR_EN from the bench at R622 pin 1; load, then short J605 pin 1 (T12.8)</td>
+<td>AUX_5V off when disabled; limit 234–303 mA; AUX_FLT_N low; U601 not limiting</td>
+</tr>
+<tr>
+<td>Modules fitted</td>
+<td>U504, U505 monitors</td>
+<td>Read INA3221 channels and TMP112 against the bench (T12.9)</td>
+<td>channels agree with the supply (limit set from the first card)</td>
+</tr>
+<tr>
+<td>Slot breakout</td>
+<td>ID bus</td>
+<td>Scan the bus; 3V3_SLOT current; bus with 3V3_SLOT off (T12.10)</td>
+<td>0x43, 0x4B, 0x50, 0x58 only; at most 0.50 / 1.49 mA; while the ID memory is written with JP501 bridged about 3.8 mA (0.33 mA of it through R512), under 5 mA; bus not held low</td>
+</tr>
+<tr>
+<td>Slot breakout</td>
+<td>Q502, Q503 INT_N</td>
+<td>Each module drives its line; card off (T12.11)</td>
+<td>low at most 0.3 V <span class="vs vs-T" title="target">[T]</span>; card off at least 0.9 × the pull-up rail (2.97 V with 3.3 V)</td>
+</tr>
+<tr>
+<td>Screen and combined builds</td>
+<td>J605 extra display</td>
+<td>Display works; aux short with firmware; panel-end voltage with the aux load; back-feed (T12.12–T12.15)</td>
+<td>panel end at least 4.75 V before the firmware enables the aux power; back-feed at most 2.7 mA per line</td>
+</tr>
+<tr>
+<td>Combined build</td>
+<td>Whole card</td>
+<td>30 min, screen on, 16 streams; current per module and heat (T12.16, T12.17)</td>
+<td>slot 5 V peak at most 0.85 A; the design team sets the release limits after this step; the build is offered only then <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-modules"><span class="secno">6</span> Hand assembly</h2>
+<h3 id="sec-6-1"><span class="secno">6.1</span> Fitting the modules</h3>
+<p>The Waveshare ESP32-P4-Core-32MB has 76 castellated pads at 1.0 mm pitch on its four edges and no pads underneath <span class="vs vs-D" title="datasheet">[D]</span>. Every joint is at the module edge, where it can be seen.</p>
+<ol>
+<li><strong>Look at the underside of the module.</strong> It must be flat, with no parts and no bare copper; the maker's 3D model shows it flat, but no paper shows its copper (OPEN). If there is bare copper or anything that is not flat, <strong>stop and ask the project lead</strong>.</li>
+<li><strong>Chip revision.</strong> Read the manufacturing-code letter on the <span class="id">ESP32-P4</span> chip: G is v3.1, H or J is v3.2; reject F (v3.0) <span class="vs vs-D" title="datasheet">[D]</span>. The boot log confirms it later (T5.8, stage 3 of <span class="id">INC-P4-TP</span>).</li>
+<li><strong>Moisture.</strong> Waveshare states no moisture level or bake rule in the sources used (OPEN). Keep the modules sealed until you fit them.</li>
+<li><strong>Look at the lands, then apply paste.</strong> The two module lands are bare gold (ENIG) and carry no solder: the order files put no paste on U201, U301 and JP501, and JLCPCB prints none there <span class="vs vs-D" title="datasheet">[D]</span> (<a href="#sec-order">section 3</a>). If a land carries solder after all, note it in the unit record (<a href="#sec-record">section 10</a>). The modules are fitted after assembly and need lead-free solder paste on every pad. At U301 a flat stencil can lie on the card. At U201, 14 small parts stand close to the land (C503, R206, R611–R620, R623 and U505) [C, placed model], so a flat stencil of the usual size does not lie flat: use a stencil with openings over those parts, or put the paste on the module. No fitting method has been tried on this version yet.</li>
+<li><strong>Place</strong> the module on the paste. Both sites use rotation 180°. Module pad 1 goes on the land's pad 1, on the land edge nearer the card centre, towards the slot header: at x 32.5, y 17.0 mm (U201) and x 32.5, y 48.0 mm (U301) [C, placed model; both modules moved up 0.5 mm from rc.1]. Align the module with the two alignment dots at opposite corners of each land: (5.5, 12.0) and (35.5, 38.0) for U201; (5.8, 43.0) and (35.5, 69.0) for U301 [C, placed model]. The module lies flat on the card. Put nothing under it: a 0.5 mm pad would lift the solder edges off their lands <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li><strong>Solder once, lead-free.</strong> Melt the paste with hot air or a hot plate, with bottom preheat. Follow the maker's profile for the sister module ESP32-P4-Module: peak about 238–241 °C, above 217 °C for about 70–80 s, solder once <span class="vs vs-D" title="datasheet">[D]</span>. The hand method for the P4-Core module is OPEN until a first trial. <strong>Press the module flat on the card while the solder melts; no solder or flux residue under it.</strong> A gap of only 0.1 mm under the module can cost up to 0.09 A of the lasting current <span class="vs vs-C" title="calculated">[C]</span>. Solder each module once and do not reflow it again <span class="vs vs-D" title="datasheet">[D]</span>. Keep the hot air off the nearby small parts; the slot header J501 is 6.66 mm from the U201 land [C, rc.2 layout plan]. When you use hot air on M1, cover the column of small resistors beside it (R611–R620, R623 at x 37.4 mm, 3.63 mm from the land) with Kapton tape [C, order Gerber and CPL files]. Record the land state, the stencil and paste and the method in the unit record.</li>
+<li><strong>Inspect and buzz before power.</strong> Under magnification, check every castellation for a joint and for bridges, especially CHIP_PU (pad 1), the UART pads and the rail pads 74–76 <span class="vs vs-D" title="datasheet">[D]</span>. Test for shorts between neighbouring pads of different nets, and from each signal pad to ground [D, design decision log, 24 Dec 2026]. Then measure VMOD1 and VMOD2 to ground: no short, and close to the readings of the same card before fitting (<a href="#sec-inspect">section 4</a> step 7). These are H.4 and H.5 of <span class="id">INC-P4-TP</span>.</li>
+</ol>
+<p>On the encoder and the combined build, fit U201 and U301. On the screen build, fit U201 only; U301's site stays empty, and its buck and supervisor run without a module <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<p><strong>No thermal film and no heat sink on the first cards</strong> [D, design decision log, 24 Dec 2026]. The film would gain only about 2 K, and lose about 4 K where one side does not touch; a small heat sink gains about 1.7 K at the chip <span class="vs vs-C" title="calculated">[C]</span>. Both are a reserve, used only if the bench heat test (<span class="id">INC-P4-TP</span>, T8.1) still fails with the spring strip and the faster fan.</p>
+<h3 id="sec-6-2"><span class="secno">6.2</span> After fitting: what proves the joints</h3>
+<p>There is no X-ray check. The joints are proven by looking and by function.</p>
+<ul>
+<li><strong>Look.</strong> Each module sits flat; every castellation shows a fillet; no bridge and no solder ball under magnification.</li>
+<li><strong>Short check.</strong> Repeat <a href="#sec-inspect">section 4</a> step 7.</li>
+<li><strong>Function (stage 3 of <span class="id">INC-P4-TP</span>).</strong>
+<ul>
+<li>Power from 5.00 V on J501 with a 0.6 A current limit (decision of the technical lead): steady 0.35 A or less after boot; start-up surges shorter than 1 ms, typical 0.18–0.27 A, at most about 0.48 A at the worst corner [C, simulation S1 of rc.1]; VMOD1 and VMOD2 3.334–3.489 V <span class="vs vs-C" title="calculated">[C]</span>. Combined build: the bench current limit is OPEN (its peak is about 0.7–0.75 A or more (estimated), against the 0.85 A limit of S4 [D, design decision log, 21 Dec 2026]).</li>
+<li>Boot log on TP4/TP5 (M1) and TP9/TP10 (M2), ground on TP14 or TP15, at 115200 baud [E]: chip revision v3.1 or later, 400 MHz; M2 starts 0.70–3.71 s after power and 0.34–3.6 s after M1 (343 ms by simulation, 355 ms by hand) <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li>A module that boots and answers on its UART is soldered on its power, reset and UART pins <span class="vs vs-D" title="datasheet">[D]</span>. The USB, TDM, SPI, screen and J605 pads are proven by the later stages (3 to 5, 7 and 9).</li>
+<li>The monitors give a second view: INA3221 channels 1 and 2 show each module's 5 V current (T12.9).</li>
+</ul>
+</li>
+</ul>
+<aside class="callout caution" role="note"><p><strong class="cw">Caution:</strong> The modules are soldered once, with no second reflow [D, design decision]. Removing a module with hot air is a repair, not an assembly step: it puts the module and the parts around it at risk. If a repair cannot be avoided, work on one module at a time, cover the aux resistor column with Kapton, and inspect the neighbouring parts afterwards.</p>
+</aside>
+<h3 id="sec-6-3"><span class="secno">6.3</span> Making the screen build</h3>
+<ol>
+<li>Fit U201 only (above).</li>
+<li><strong>Check the flat cable first (T0.5 of <span class="id">INC-P4-TP</span>), unpowered.</strong> With a meter, check that J603 pins 1, 2, 3 and 22 reach the panel's pins 1, 2, 3 and 22 through the real cable. Keep the cable type that gives pin 1 to pin 1 <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Connect, with everything switched off:
+<ul>
+<li>the flat cable from J603 to the panel; close both locks;</li>
+<li>the panel power lead from J602 (pin 1 = +5 V) to the panel's MX1.25 power socket; before the first connection, check + and − at the panel plug with a meter against the panel's own marking (nothing on the card protects the panel against a reversed lead) <span class="vs vs-D" title="datasheet">[D]</span>; check + and − of the P7 lead for J601 the same way: a reversed P7 lead puts a negative voltage on the monitor U504, whose inputs take no more than −0.3 V [D, INA3221 datasheet §6.1]; the eFuse U601 withstands down to −15 V [D, TPS25947 datasheet];</li>
+<li>the P7 lead from the motherboard's J102 to J601;</li>
+<li>the infrared receiver lead to J604, if used (card pin 1 OUT, 2 GND, 3 VS) <span class="vs vs-D" title="datasheet">[D]</span>;</li>
+<li>the extra display lead to J605, if used: pin 1 = AUX_5V, which carries 5 V <span class="vs vs-D" title="datasheet">[D]</span>; only a display that takes a 5 V supply and 3.3 V signals, at most 0.23 A <span class="vs vs-C" title="calculated">[C]</span>; never a display whose supply pin wants 3.3 V;</li>
+<li><strong>do not swap J601 and J602.</strong> J601 (P7 in) and J602 (panel 5 V out) are the same 2-pin XH connector. Swapped, P7 feeds the panel net directly: the screen stays dark, U602 and U606 get supply before the firmware's go, and the eFuse's 1.31–1.69 A limit and its 6.07–6.63 V cut-off are by-passed: the card cannot switch it off. No damage is expected, because U601 blocks reverse current [D, TPS25947 §8.1]. The lead labelled “P7 IN, J601” goes into J601.</li>
+</ul>
+</li>
+<li>The panel stays dark until the Hub's “go” and M1's panel-enable (GPIO27) <span class="vs vs-D" title="datasheet">[D]</span>. The extra display stays off until the firmware sets AUX_PWR_EN (GPIO12), and the firmware does so only after T12.14 has shown at least 4.75 V at the panel end with the aux load [D, rc.2 aux proposal §0].</li>
+<li>Screen steps (stage 7 of <span class="id">INC-P4-TP</span>): panel 5 V 4.75–5.30 V at the panel end with a 1 A load, a short bench reading above the normal 0.8 A limit; one hard short at J602 limits at 1.31–1.69 A; picture, touch and infrared work <span class="vs vs-C" title="calculated">[C]</span>. On Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 the P7 port also feeds the HALL Board and the front board: normal about 1.24 A in total <span class="vs vs-E" title="estimated">[E]</span>, so about 0.44 A for these boards comes on top of the card's 0.8 A [C from E]. A screen overload can reach about 2.09 A against the port's 1.91 A minimum [C from E]; then the port can switch off first, the HALL Board loses its 5 V and its relays release. In a Hub with these Motherboards, make the J602 short only as T4.12, with nothing connected to the HALL relay contacts. “No trip of the P7 port” is to be expected only on Motherboard v1.0.0-rc.1, where P7 feeds only the screen lead.</li>
+</ol>
+<h3 id="sec-6-4"><span class="secno">6.4</span> Making the combined build</h3>
+<ol>
+<li>Fit U201 and U301 (above). Module 1 runs the screen; module 2 encodes up to 16 streams (designed for this) [D, rc.2 change list §1.1].</li>
+<li>Make the screen connections as for the screen build; the card goes into slot S4.</li>
+<li>The Hub reaches the screen module on SPI CE0 and the encoder module on CE1; the slot UART stays with module 1 (AUX1 high) <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>Write card type <strong>0x0006</strong> into the ID record (<a href="#sec-program">section 7</a>) [D, owner decision].</li>
+<li>The combined build is offered as a product only after the bench numbers of T12.16 and T12.17 [D, design decision log, 21 Dec 2026].</li>
+</ol>
+<h2 id="sec-program"><span class="secno">7</span> Programming and identification</h2>
+<p>The card firmware is still to be checked on this card (OPEN). The steps below put a module into its ROM loader so that firmware can be written over USB <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<p>Both modules start on their own when the card has 5 V: no Hub and no slot signals are needed <span class="vs vs-D" title="datasheet">[D]</span>. Power the card from 5 V on J501 pins 2 and 4, or from the <span class="id">USB-C</span> port J401 on the bench; never connect a PC to J401 while the card is in a powered Hub (<a href="#sec-before">section 1</a>). The PC sees the USB hub and one USB-Serial-JTAG port per fitted module.</p>
+<table class="short" id="tab-rom"><caption><span class="capno">Table 8.</span> Entering the ROM loader</caption>
+<thead>
+<tr>
+<th scope="col">Module</th>
+<th scope="col">From the buttons</th>
+<th scope="col">From the slot (breakout or Hub)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 (U201)</td>
+<td>Hold SW202 (BOOT, at x 57.6, y 79.5 mm), press and release SW201 (RST, at x 48.0, y 79.5 mm), then release BOOT</td>
+<td>AUX1 (pin 37) high or open; hold BOOT_N (pin 13) low while RESET_N (pin 11) goes low and back high, and 10 ms or more after the release (the chip needs 3 ms or more) [D, firmware brief 2.7]</td>
+</tr>
+<tr>
+<td>M2 (U301)</td>
+<td>Hold SW302 (BOOT, at x 57.6, y 86.0 mm), press and release SW301 (RST, at x 48.0, y 86.0 mm), then release BOOT</td>
+<td>AUX1 (pin 37) low; the same RESET_N and BOOT_N sequence. M1 keeps running</td>
+</tr>
+</tbody>
+</table>
+<p>The button positions are those of the placed rc.2 model <span class="vs vs-C" title="calculated">[C]</span>. The card has no DTR/RTS auto-reset circuit <span class="vs vs-D" title="datasheet">[D]</span>. With AUX1 selecting a module, the slot UART (pins 8 and 10) reaches that module's UART0, for flashing from the Hub <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<p><strong>ID record.</strong> The slot ID memory (AT24CS02 at 0x50; serial number at 0x58) is written once per card [D]:</p>
+<ol>
+<li>Power the memory from 3.3 V on J501 pins 1 and 17 (current limit 50 mA); connect the I²C master to pins 27 (SDA) and 28 (SCL) with its own pull-ups. The card has none <span class="vs vs-D" title="datasheet">[D]</span>. The monitors U504 (0x43) and U505 (0x4B) share this bus and this supply <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+<li>With the power on, short the two pads of JP501 (at x 61.0, y 11.5 mm) with fine tweezers, only for the write. Do not solder them. The short pulls WP low; 0.33 mA flows through R512 <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li>Write the record; release the tweezers.</li>
+<li>Check: a second write with JP501 open fails, and the read-back is unchanged with a correct CRC <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ol>
+<p>The record content (build, currents, TDM formats) is in <span class="id">INC-P4-DS</span>, firmware interface. rc.2 adds a combined-build card type (0x0006) and a “card monitors present” flag; the rc.2 record layout is a draft pending approval (OPEN) [D, rc.2 change list]. The current fields take the bench values (OPEN until then).</p>
+<h2 id="sec-test"><span class="secno">8</span> Per-unit production test</h2>
+<p>Every card passes these checks before it goes into a Hub <span class="vs vs-D" title="datasheet">[D]</span>. They are the production test of <span class="id">INC-P4-TP</span>, about 5–10 minutes per card.</p>
+<table id="tab-unittest"><caption><span class="capno">Table 9.</span> Minimum check per card (limits from <span class="id">INC-P4-TP</span>)</caption>
+<thead>
+<tr>
+<th scope="col">Step</th>
+<th scope="col">Check</th>
+<th scope="col">Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Rail resistances (<a href="#sec-inspect">section 4</a> step 7)</td>
+<td>none below 1 kΩ</td>
+</tr>
+<tr>
+<td>P1a</td>
+<td>New parts and the positions left empty (T12.1, T0.6)</td>
+<td>as drawn</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Chip marking of each module</td>
+<td>revision v3.1 or later</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Slot 5 V current, modules fitted, before the “go”</td>
+<td>0.35 A or less</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>VMOD1, VMOD2; hub 3.3 V</td>
+<td>3.334–3.489 V; 3.267–3.333 V</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>M2 start time</td>
+<td>4 s or less</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Flash every fitted module over <span class="id">USB-C</span>; AUX1 select check from the slot breakout</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>ID record written with JP501 shorted by tweezers, then read back with JP501 open</td>
+<td>CRC correct; write protect holds</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Screen and combined builds: panel 5 V with a 1 A load (a short bench reading above the normal limit); one hard short at J602 (in a Hub with Motherboard v1.0.0-rc.2 or v1.0.0-rc.3 only as T4.12, with nothing connected to the HALL relay contacts); J605 short if J605 is used</td>
+<td>4.75–5.30 V; eFuse limit 1.31–1.69 A; aux limit 234–303 mA; no P7 trip expected only on Motherboard v1.0.0-rc.1 (<a href="#sec-modules">section 6</a>, screen build step 5)</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Screen and combined builds: picture, touch, infrared</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>P9a</td>
+<td>ID bus: 0x43, 0x4B, 0x50, 0x58 answer; monitor readings plausible</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>Store the results with the serial number</td>
+<td>done</td>
+</tr>
+</tbody>
+</table>
+<p>Record the results in the unit record (<a href="#sec-record">section 10</a>).</p>
+<h2 id="sec-install"><span class="secno">9</span> Installing into the Hub</h2>
+<ol>
+<li>Switch the Hub off and pull its power plug: fit or remove the card only with the box off and the power plug out (<a href="#sec-before">section 1</a>).</li>
+<li>The card fits every card slot (S1 to S7) of Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 [D, net list]. Planned: the encoder and the combined build in slot S4, the screen build in slot S3; the screen lead J102 is beside S3 <span class="vs vs-D" title="datasheet">[D]</span>. On Motherboard v1.0.0-rc.1 the card fits too; there the P7 port feeds only the screen lead. Slide the card into the slot guides with pin 1 of J501 at the front, and press the header fully into the socket.</li>
+<li>Screen and combined builds: connect the P7 lead from the motherboard's J102 to J601, the panel power lead to J602, the flat cable to J603, the infrared lead to J604 and the extra display lead to J605, if used. For a card in S4 the P7 lead enters through the window between the S4 and S5 front fingers; that window, the J602 lead length and the room above the top edge for the GH plug are Enclosure items (OPEN) [D, rc.2 change list §1.2; rc.2 layout plan].</li>
+<li>For long heavy use the card must be <strong>pressed against its guide by the spring strip and pad; never the pad alone</strong> [D, design decision log, 24 Dec 2026]. The strip and pad are a fixed part of the case design; the parts are not chosen yet (OPEN). A pad without the spring is worse than no pad: the calculation gives a warmer card <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li>Close the lid. The <span class="id">USB-C</span> port J401 is a bench and service port: do not connect a PC to it while the card is in a powered Hub (<a href="#sec-before">section 1</a>).</li>
+<li>At power-up, check that the Hub reads the ID memory, then waits for this card's ready line INT_N, and sends the “go” (T11.1, stage 5 of <span class="id">INC-P4-TP</span>) <span class="vs vs-D" title="datasheet">[D]</span>.</li>
+</ol>
+<h2 id="sec-record"><span class="secno">10</span> Unit record</h2>
+<p>Keep one record per card.</p>
+<table id="tab-unitrec"><caption><span class="capno">Table 10.</span> Unit record (one row per card)</caption>
+<thead>
+<tr>
+<th scope="col">Field</th>
+<th scope="col">Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card serial (from the ID memory)</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Order set and Gerber hash</td>
+<td>order set: (to fill in); Gerber <span class="id">SHA-256</span> starts 4b6ee8b772af (<a href="#tab-files">Table 2</a>)</td>
+</tr>
+<tr>
+<td>Build (encoder, screen or combined)</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Module M1: chip marking and revision</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Module M2: chip marking and revision (encoder, combined)</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Underside of each module: flat, no bare copper</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Modules fitted by, date; lands as found (bare gold, or with solder after all); stencil and solder paste used; soldering method and profile; Kapton used</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Flat cable type that gives pin 1 to pin 1 (screen, combined)</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Extra display on J605 (type, or none)</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Results of stages 0–9 and H, and of P1–P10 (<span class="id">INC-P4-TP</span>)</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Bench 5 V currents written to the ID record</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>DNP positions fitted later (for example C106), and why</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Firmware version</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Slot (planned S3 or S4), Hub serial and Motherboard version; spring strip and pad fitted (yes or no)</td>
+<td>(to fill in)</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>(to fill in)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sec-trouble"><span class="secno">11</span> Troubleshooting</h2>
+<table id="tab-trouble"><caption><span class="capno">Table 11.</span> Assembly faults and first checks</caption>
+<thead>
+<tr>
+<th scope="col">Symptom</th>
+<th scope="col">First check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VMOD1 or VMOD2 missing</td>
+<td>Short to ground on that rail (<a href="#sec-inspect">section 4</a> step 7); the shunt R561 or R562 (50 mΩ) in the feed; the buck U111 or U141 (VSON) joints; the 0.47 µH inductor L111 or L141</td>
+</tr>
+<tr>
+<td>VMOD out of its window</td>
+<td>Divider of that buck: R111/R112 or R141/R142 (221 kΩ and 47.5 kΩ, 0.1 %); the 10 Ω feedback tops R120, R150 <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>VMOD2 never rises</td>
+<td>Its delay network: R143 (1 MΩ), C150 (10 µF), D142 orientation <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>A module stays in reset or keeps resetting</td>
+<td>Its supervisor (U112 or U142) and TP2 or TP7; R115 or R145 must be 47 kΩ (T0.7); the brown-out watch (U113 or U143) trips below 3.85–4.20 V and releases above 3.94–4.24 V on the card 5 V; RESET_N held low with that module selected <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>A module always starts the ROM loader</td>
+<td>GPIO35 at TP3 or TP8 must be high: pull-up R202 or R302; BOOT_N held low with that module selected; the BOOT button <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Card runs from <span class="id">USB-C</span> although the slot 5 V is on</td>
+<td>Slot 5 V on J501: below the change-over at about 3.7–4.4 V (3.65–4.42 V with 1 % resistors) it counts as absent <span class="vs vs-C" title="calculated">[C]</span>; U101 (TPS2116) joints and pin 1; the priority divider R106 (100 kΩ) / R107 (33 kΩ) on MUX_PR1 <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>USB plug-in resets the card</td>
+<td>VBUS damping parts R102, R103 (0.1 Ω) and C102, C103; fit the spare 47 µF at C106 if T3.1 asks for it <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>No USB devices on the PC</td>
+<td>The <span class="id">USB-C</span> cable carries data; the hub U402 joints and its 12 MHz crystal Y401; hub 3.3 V at C402 (LDO U403)</td>
+</tr>
+<tr>
+<td>Only one module on USB</td>
+<td>That module's 22 Ω resistors (R203/R204 for M1, R303/R304 for M2) and its pads 37 and 38</td>
+</tr>
+<tr>
+<td>Slot UART silent</td>
+<td>AUX1 selects the wrong module; the UART gates (U521/U522 for M1, U541/U542 for M2); R511, R521 or R541</td>
+</tr>
+<tr>
+<td>No SPI or TDM data at module 2</td>
+<td>VMOD2 present (the gate U507/U508 runs from VMOD2 and blocks while it is off); U507 (<span class="id">TSSOP-20</span>) and U508 joints [D, item 30]</td>
+</tr>
+<tr>
+<td>No SPI data from a module</td>
+<td>Its chip select (CE0 for M1, CE1 for M2); its MISO gate U527 or U547; R524 or R544</td>
+</tr>
+<tr>
+<td>Hub cannot read the ID memory or the monitors</td>
+<td>Slot 3.3 V on pins 1 and 17; U501, U504, U505 joints; the Hub's ID pull-ups; 0x43 and 0x4B must answer (T12.10)</td>
+</tr>
+<tr>
+<td>INT_N stays low</td>
+<td>Q502 or Q503 (2N7002) and their gate pull-downs R517, R519 (100 kΩ); a module firmware holding INT_DRV or M2_INT_DRV high <span class="vs vs-D" title="datasheet">[D]</span></td>
+</tr>
+<tr>
+<td>Panel dark (screen and combined builds)</td>
+<td>The Hub's “go” and GPIO27 (panel enable); P7 present on J601; the P7 lead and the panel lead swapped (J601 and J602 are the same XH connector; the lead labelled “P7 IN, J601” goes into J601) <span class="vs vs-D" title="datasheet">[D]</span>; PNL_FLT_N low means the eFuse U601 is in current limit; on Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 a screen overload can switch off the shared P7 port, and then the HALL Board loses its 5 V too; P7 above 5.64–5.86 V makes the Hub's P7 port cut off (the card's backup cut-off is at 6.07–6.63 V); panel lead polarity (J602 pin 1 = +5 V; check against the panel's own marking); flat cable type (T0.5) <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Panel 5 V rises slowly</td>
+<td>Normal: 18–83 ms after the panel enable <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Extra display dark</td>
+<td>Panel 5 V present (U606 runs from PANEL_5V, so only after the go); AUX_PWR_EN (GPIO12) from the firmware; AUX_FLT_N (GPIO13) low means U606 is limiting at 234–303 mA; R621 (100 kΩ) sets the limit; lead pin 1 = AUX_5V <span class="vs vs-C" title="calculated">[C]</span></td>
+</tr>
+<tr>
+<td>Touch does not work</td>
+<td>Panel 3.3 V at C605: 3.267–3.333 V; pull-ups R604 and R605 (2.2 kΩ); flat cable type</td>
+</tr>
+<tr>
+<td>Module too warm (shield above 75 °C at a 35 °C room)</td>
+<td>Spring strip and pad fitted and pressing the card against its guide; fan speed; card current on the INA3221 against the limits in <span class="id">INC-P4-DS</span></td>
+</tr>
+<tr>
+<td>Infrared does not work</td>
+<td>Receiver supply on J604 pin 3; receiver pin order OUT, GND, VS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Keep in a repair.</strong> These parts and choices protect the card; do not remove or change them:</p>
+<ul>
+<li>R102, R103 and C103: they damp the ring when a <span class="id">USB-C</span> cable is plugged in; the simulated peak on VBUS_F is 7.45 V without them and 5.69 V with them [C, simulation; sheet 01].</li>
+<li>The USB hub runs from 3.3 V on purpose: its V5 pin is rated 5.5 V absolute maximum, and the card 5 V (5V_OR) can peak at 5.96 V in a Hub converter fault [D, sheet 04].</li>
+<li>U601 pin 3 (AUXOFF) stays open on purpose [D, sheet 06].</li>
+<li>U606 is a second limiter for J605 because the eFuse type of U601 cannot be set below 0.5 A [D, sheet 06].</li>
+<li>R115 and R145 stay 47 kΩ (LCSC C25792), never 100 kΩ: the reset gate (SN74LVC1G125) may leak up to 10 µA <span class="vs vs-D" title="datasheet">[D]</span>; with 100 kΩ CHIP_PU would fall to 2.32 V, below the 2.50 V the <span class="id">ESP32-P4</span> needs; with 47 kΩ it stays at 2.85 V <span class="vs vs-C" title="calculated">[C]</span>.</li>
+<li>P7 and the slot 5 V are never joined (<a href="#tab-extra">Table 3</a>).</li>
+</ul>
+<h2 id="u-annex-polarity-of-the-52-polarised-parts">Annex: Polarity of the 52 polarised parts</h2>
+<p>Pin-1 positions read by script from the placed rc.2 model of 22 Dec 2026 (<code>data/INC-P4-PB-TP-BG_r2_counts.py</code>), as seen on the component side with the front edge to the left and the slot header at the bottom (as in the outline figure of <span class="id">INC-P4-DS</span>). “Offset” is pin 1 relative to the part centre, in mm <span class="vs vs-C" title="calculated">[C]</span>. The rotation is the EasyEDA placement value of the model; it is counted from each footprint's own 0° position, so two parts with different rotations can still have pin 1 in the same corner. The CPL of the order files and JLCPCB's placement preview are checked against this list on order day. The parts carried over from rc.1 have the same offsets as in revision 1.7 of this note, except U403 (rotated in rc.2).</p>
+<table id="tab-polarity"><caption><span class="capno">Table 12.</span> Polarised parts placed by the factory</caption>
+<thead>
+<tr>
+<th scope="col">Parts</th>
+<th scope="col">Package</th>
+<th scope="col">Rotation</th>
+<th scope="col">Pin 1</th>
+<th scope="col">Offset x, y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D101, D201, D301</td>
+<td>LED 0603, red</td>
+<td>90°</td>
+<td>upper pad = anode; cathode below</td>
+<td>0, +0.75</td>
+</tr>
+<tr>
+<td>D111, D141, D142</td>
+<td>1N4148W, <span class="id">SOD-123F</span></td>
+<td>90°</td>
+<td>lower pad = cathode (band)</td>
+<td>0, −1.73</td>
+</tr>
+<tr>
+<td>Q501, Q502, Q503</td>
+<td>2N7002, <span class="id">SOT-23</span></td>
+<td>0°</td>
+<td>lower right</td>
+<td>+1.00, −0.95</td>
+</tr>
+<tr>
+<td>U101</td>
+<td>TPS2116, <span class="id">SOT-583</span></td>
+<td>180°</td>
+<td>upper right</td>
+<td>+0.75, +0.64</td>
+</tr>
+<tr>
+<td>U111, U141</td>
+<td>TPS62825, <span class="id">VSON-6</span> 1.5 × 1.5 mm</td>
+<td>180°</td>
+<td>lower right</td>
+<td>+0.58, −0.50</td>
+</tr>
+<tr>
+<td>U112, U142</td>
+<td>TPS3839G33, <span class="id">SOT-23</span></td>
+<td>0°</td>
+<td>lower right</td>
+<td>+1.00, −0.95</td>
+</tr>
+<tr>
+<td>U113, U143</td>
+<td>TPS3700, <span class="id">SOT-23-6</span></td>
+<td>0°</td>
+<td>lower left</td>
+<td>−0.95, −1.15</td>
+</tr>
+<tr>
+<td>U401, U603</td>
+<td>TPD4E05U06, <span class="id">USON-10</span> 2.5 × 1.0 mm</td>
+<td>0°</td>
+<td>lower left</td>
+<td>−1.00, −0.40</td>
+</tr>
+<tr>
+<td>U604, U605</td>
+<td>TPD4E05U06, <span class="id">USON-10</span> 2.5 × 1.0 mm</td>
+<td>180°</td>
+<td>upper right</td>
+<td>+1.00, +0.40</td>
+</tr>
+<tr>
+<td>U402</td>
+<td>CH334F, <span class="id">QFN-24</span> 4 × 4 mm</td>
+<td>0°</td>
+<td>lower left, on the lower row</td>
+<td>−1.25, −2.00</td>
+</tr>
+<tr>
+<td>U403</td>
+<td>TLV75733P, <span class="id">SOT-23-5</span></td>
+<td>90°</td>
+<td>lower right</td>
+<td>+1.10, −0.95</td>
+</tr>
+<tr>
+<td>U602</td>
+<td>TLV75733P, <span class="id">SOT-23-5</span></td>
+<td>0°</td>
+<td>lower left</td>
+<td>−0.95, −1.10</td>
+</tr>
+<tr>
+<td>U501</td>
+<td>AT24CS02, <span class="id">SOT-23-5</span></td>
+<td>0°</td>
+<td>upper left</td>
+<td>−1.30, +0.95</td>
+</tr>
+<tr>
+<td>U504</td>
+<td>INA3221, <span class="id">QFN-16</span> 4 × 4 mm</td>
+<td>0°</td>
+<td>upper left, on the left row</td>
+<td>−1.97, +0.98</td>
+</tr>
+<tr>
+<td>U505</td>
+<td>TMP112, <span class="id">SOT-563</span></td>
+<td>0°</td>
+<td>lower right</td>
+<td>+0.75, −0.50</td>
+</tr>
+<tr>
+<td>U507</td>
+<td>SN74LVC244A, <span class="id">TSSOP-20</span></td>
+<td>0°</td>
+<td>lower left</td>
+<td>−2.93, −2.87</td>
+</tr>
+<tr>
+<td>U508, U521, U522, U524, U526, U527, U541, U542, U544, U546, U547</td>
+<td>SN74LVC1G125, <span class="id">SOT-23-5</span></td>
+<td>0°</td>
+<td>lower left</td>
+<td>−0.95, −1.15</td>
+</tr>
+<tr>
+<td>U523, U525, U543, U545</td>
+<td>SN74LVC1G32, <span class="id">SOT-23-5</span></td>
+<td>0°</td>
+<td>lower right</td>
+<td>+1.30, −0.95</td>
+</tr>
+<tr>
+<td>U601</td>
+<td>TPS259470A, <span class="id">VQFN-10</span> 2 × 2 mm</td>
+<td>0°</td>
+<td>upper left</td>
+<td>−0.91, +0.90</td>
+</tr>
+<tr>
+<td>U606</td>
+<td>TPS2553, <span class="id">WSON-6</span> 2 × 2 mm</td>
+<td>0°</td>
+<td>upper left</td>
+<td>−1.03, +0.65</td>
+</tr>
+<tr>
+<td>Y401</td>
+<td>Crystal 3.2 × 2.5 mm</td>
+<td>0°</td>
+<td>lower left</td>
+<td>−1.10, −0.85</td>
+</tr>
+<tr>
+<td>J501</td>
+<td>2 × 20 right-angle header</td>
+<td>0°</td>
+<td>front end (left), pin 1 at x 8.37, y 4.04</td>
+<td>−24.13, −1.27</td>
+</tr>
+<tr>
+<td>J601, J602</td>
+<td>JST XH 2-pin</td>
+<td>0°</td>
+<td>right pin (towards the rear)</td>
+<td>+1.25, 0</td>
+</tr>
+<tr>
+<td>J604</td>
+<td>XH 3-pin</td>
+<td>0°</td>
+<td>left pin (towards the front)</td>
+<td>−2.50, 0</td>
+</tr>
+<tr>
+<td>J603</td>
+<td>FPC 22-pin</td>
+<td>270°</td>
+<td>upper end, pin 1 at x 8.37, y 97.15</td>
+<td>+1.57, +5.25</td>
+</tr>
+<tr>
+<td>J605</td>
+<td>HCTL <span class="id">HC-GH-10PWT</span>, 10-pin 1.25 mm</td>
+<td>180°</td>
+<td>rear end (right), pin 1 at x 44.98, y 95.05; opening faces up over the top edge</td>
+<td>+5.63, −1.60</td>
+</tr>
+<tr>
+<td>J401</td>
+<td><span class="id">USB-C</span></td>
+<td>180°</td>
+<td>symmetric part; the opening faces out over the top edge</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<table class="short" id="tab-polhand"><caption><span class="capno">Table 13.</span> Polarised parts fitted by hand</caption>
+<thead>
+<tr>
+<th scope="col">Part</th>
+<th scope="col">Rotation</th>
+<th scope="col">Pin 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U201 (module M1)</td>
+<td>180°</td>
+<td>on the land edge nearer the card centre, towards the slot header; pad 1 at x 32.5, y 17.0</td>
+</tr>
+<tr>
+<td>U301 (module M2)</td>
+<td>180°</td>
+<td>the same corner of its land; pad 1 at x 32.5, y 48.0</td>
+</tr>
+</tbody>
+</table>
+<p>The capacitors on the card are ceramic and have no polarity; the tact switches, inductors and the 2-terminal shunts R561, R562 have none either <span class="vs vs-D" title="datasheet">[D]</span>.</p>
+<h2 id="u-colophon">Colophon</h2>
+<ul>
+<li><strong>Document</strong>: <span class="id">INC-P4-BG</span> revision 2.2, Preliminary. Release candidate v1.0.0-rc.2.</li>
+<li><strong>Source</strong>: <code>src/INC-P4-BG.md</code>, made with <code>tools/docbuild.py</code> of the Inclusia documentation standard <span class="id">INC-STD-DOC</span> rev 0.1. Counts, positions and pin-1 offsets by <code>data/INC-P4-PB-TP-BG_r2_counts.py</code> and the placed model of 22 Dec 2026.</li>
+<li><strong>Tool versions</strong>: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by <code>tools/pdf_finish.py</code> with PyMuPDF; checked with veraPDF for PDF/<span class="id">UA-1</span> and PDF/A-2a; EDA tool EasyEDA Pro.</li>
+<li><strong>Licence</strong>: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC <span class="id">BY-SA</span> 4.0). The hardware design files are licensed under <span class="id">CERN-OHL-S-2</span>.0; the scripts under MIT. The complete hardware source is the EasyEDA Pro project on OSHWLab.</li>
+<li><strong>How to cite</strong>: EcoFrames (2026). <em>Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note</em> (<span class="id">INC-P4-BG</span>, revision 2.2). EcoFrames non-profit organisation, Greece.</li>
+<li><strong>Statement on AI assistance</strong>: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.</li>
+<li><strong>Disclaimer</strong>: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.</li>
+</ul>
+<p><strong>Values:</strong> No measurements of this card exist yet; values are calculated, estimated or from datasheets, as marked.</p>
+
+</main>
+
+</body></html>

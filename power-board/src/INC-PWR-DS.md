@@ -6,14 +6,14 @@ doc_type: Board datasheet
 board: "Power Board"
 board_version: "v1.0.0-rc.1"
 applies_to: "Inclusia Hub Power Board v1.0.0-rc.1 (order files final7, 7 Dec 2026)"
-revision: "1.6"
+revision: "1.7"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Power Board documentation session (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Gemini 4 Neon (AI review of the drafts; no number taken from it)", "Independent adversarial design review of 6 Dec 2026 (sub-agent)"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
@@ -27,16 +27,17 @@ revisions:
   - {rev: "1.0", date: 2026-12-06, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: Power Board documentation session, ecn: "–"}
   - {rev: "1.1", date: 2026-12-07, status: Preliminary, change: "Order files final7; port clamps D28–D35 now B5819W SL (C8598)", by: Power Board design session, ecn: "–"}
   - {rev: "1.2", date: 2026-12-09, status: Preliminary, change: "Thermal cross-check and heat-sink figures updated to the thermal report rev 1.1 (box CFD vents corrected for entry loss; enclosure Rev N as drawn): U1 design case 75.3 °C (71.0–94.7), five-sink set 75.3 → 73.7 °C; verdicts unchanged", by: Power Board design session, ecn: "–"}
-  - {rev: "1.3", date: 2026-12-10, status: Preliminary, change: "Adapter limit written down: at most 5 A per input, limited power source (inspector finding P-06, 2026-12-10)", by: Power Board design session, ecn: "–"}
+  - {rev: "1.3", date: 2026-12-10, status: Preliminary, change: "Adapter limit written down: at most 5 A per input, limited power source (inspector finding P-06)", by: Power Board design session, ecn: "–"}
   - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: names aligned to the Inclusia naming standard 2026-12-14 (former names: Power board, PWR Power Board; files Power_Board_v1.0.0-rc.1_schematic_A3.pdf, power_board_v1.0.0-rc.1_20261206_final6.step, Power_board_v1.0.0-rc.1_STEP.zip); official titles; company name EcoFrames non-profit organisation; related documents at their current revisions. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.5", date: 2026-12-15, status: Preliminary, change: "r1.5: I²C pull-ups on the motherboard corrected from 2.2 kΩ to 1.3 kΩ (R304 and R305 of the motherboard)", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.6", date: 2026-12-18, status: Preliminary, change: "Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README; port table: P4 supplies slot S3 (P4 Card, screen variant), P7 supplies the 8-inch screen panel; 3D model row: 18 positions in the model are not fitted; parts list as ordered; new pictures of the board as the factory delivers it; wording of the release changed to rc1; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.6", date: 2026-12-18, status: Preliminary, change: "Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README; port table: P4 supplies slot S3 (P4 Card, screen variant), P7 supplies the 8-inch screen panel; 3D model row: 18 positions in the model are not fitted; parts list as specified; new pictures of the board as the factory delivers it; wording of the release changed to rc1; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance; order events, promises and the dates of orders, checks, reviews and approvals removed; related documents at their new revisions. Technical text change: P8 supplies slot S6; power-on reset 0.17–0.39 s and the known limit of the over-voltage trip (limitation 9); corrected block diagram; the power button is on the lid; operating rule for slot S6 until gate G-PEAKS", by: Inclusia Hub design team, ecn: "–"}
 related:
   - {id: INC-STD-DOC, title: "Inclusia board documentation standard", rev: "0.1"}
-  - {id: INC-PWR-AR, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.4"}
-  - {id: INC-PWR-TP, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.8"}
-  - {id: INC-PWR-BG, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Build and Ordering Note", rev: "1.5"}
-  - {id: INC-PWR-PB, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Product Brief", rev: "1.3"}
+  - {id: INC-PWR-AR, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.5"}
+  - {id: INC-PWR-TP, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.9"}
+  - {id: INC-PWR-BG, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Build and Ordering Note", rev: "1.6"}
+  - {id: INC-PWR-PB, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Product Brief", rev: "1.4"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -44,11 +45,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Overview {#sec-overview}
 
-> [!IMPORTANT] **Status: design frozen for the first order; under development; no measured values.** Values carry a source marker: [C] calculated, [E] estimated or simulated, [D] from a part datasheet, [T] target. There are no [M] measured values yet. Each marker names an evidence ID (for example PWR-CALC-001); Annex A lists them, and the analysis report INC-PWR-AR gives the details.
+> [!IMPORTANT] **Status: design frozen; under development; no measured values.** Values carry a source marker: [C] calculated, [E] estimated or simulated, [D] from a part datasheet, [T] target. There are no [M] measured values yet. Each marker names an evidence ID (for example PWR-CALC-001); Annex A lists them, and the analysis report INC-PWR-AR gives the details.
 
 ### Description
 
-The Inclusia Hub is an open-source box for cinemas. It lets each person in the audience choose their own sound, audio description, subtitles or language on their own phone, earbuds or hearing aids. The Power Board is the one board in the box that is connected to the power adapter. It takes 12–24 V from one or two adapters, makes a regulated 5 V bus and a 12 V rail, and feeds every other board through nine protected ports. It keeps the box running through short power drops, switches the box on and off with the front touch button, and reports its state to the hub processor over I²C. All outputs, the I²C link and a presence signal go to the motherboard through one 2 × 20 socket.
+The Inclusia Hub is an open-source box for cinemas. It lets each person in the audience choose their own sound, audio description, subtitles or language on their own smartphone, earbuds or hearing aids. The Power Board is the one board in the box that is connected to the power adapter. It takes 12–24 V from one or two adapters, makes a regulated 5 V bus and a 12 V rail, and feeds every other board through nine protected ports. It keeps the box running through short power drops, switches the box on and off with the touch button on the lid, and reports its state to the hub processor over I²C. All outputs, the I²C link and a presence signal go to the motherboard through one 2 × 20 socket.
 
 ![The Power Board seen from above at an angle. A 40-pin black socket runs along the front edge. Two small vertical input connectors stand on the neighbouring left edge, next to the 8-pin button connector. In the middle, a band of eight identical port circuits; behind them the large 5 V inductor, the bank capacitors and the converter area.](figures/board_picture_hero.jpg)
 
@@ -63,13 +64,13 @@ Figure: v1.0.0-rc.1 as the factory delivers it, shown from its order files (Dece
 - Nine TPS259470A eFuse ports with set current limits, soft start, a shared 5.73 V over-voltage lock-out, staggered start-up, a kill line and a fault flag each [C, PWR-CALC-001].
 - Bus over-voltage trip at 5.61 V that latches both inputs off within about 30–105 µs [C, PWR-CALC-004].
 - Ride-through bank (3 × 470 µF): about 16 ms at 24 V, about 11 ms at busy load [E, PWR-SIM-007].
-- Front touch button with RGB ring: on, off (2 s hold), fault and standby colours; auto-on after a power cut.
+- Touch button on the lid, with RGB ring: on, off (2 s hold), fault and standby colours; auto-on after a power cut.
 - I²C status and control (TCA6424A) and four TMP112 temperature sensors.
 - 100 × 100 mm, 4 layers, all parts on the top side; open hardware under CERN-OHL-S-2.0.
 
 ### Roles in the box
 
-Slot S6 is free: the card planned there was cancelled on 26 Oct 2026.
+Port P8 supplies slot S6.
 
 Table: What each port supplies in the 7-slot box (port names from the schematic, 6 Dec 2026) {#tab-roles}
 
@@ -82,16 +83,16 @@ Table: What each port supplies in the 7-slot box (port names from the schematic,
 | P5 | 5 V | Slot S4: P4 Card, encoder variant | 1.01 A [C, PWR-CALC-001 #43] |
 | P6 | 5 V | Slots S5 + S7: two S31 Cards | 1.85 A [C, PWR-CALC-001 #49] |
 | P7 | 5 V | 8-inch screen panel | 2.22 A [C, PWR-CALC-001 #55] |
-| P8 | 5 V | USB-A port (memory stick or 2.5-inch drive) | 1.52 A [C, PWR-CALC-001 #61] |
+| P8 | 5 V | Slot S6 | 1.52 A [C, PWR-CALC-001 #61] |
 | P9 | 12 V | 12 V to the cards (audio, fan) | 1.23 A [C, PWR-CALC-001 #265] |
 
 ### Block diagram
 
-![Block diagram. Inputs J1 and J2 (12–24 V, fuse and TVS) go to two LM74800 ideal-diode switches, then to the protected rail VIN_PROT with its ride-through bank and pi filter. VIN_BUCK feeds the LM61460 5 V buck and the TPS552872 12 V buck-boost, which is synchronised to the buck. The 5 V bus feeds eight eFuses P1 to P8 and the 12 V rail feeds eFuse P9; all nine go to the J4 socket. Either input also feeds the LM2936 standby regulator, which powers the button and fault logic, the J3 front button and the hub link (I/O expander and four temperature sensors, I²C through J4). The logic switches the inputs and the bank.](figures/block_diagram.svg)
+![Block diagram. Inputs J1 and J2 (12–24 V, fuse and TVS) go to two LM74800 ideal-diode switches, then to the protected rail VIN_PROT with its ride-through bank and pi filter. VIN_BUCK feeds the LM61460 5 V buck and the TPS552872 12 V buck-boost, which is synchronised to the buck. The 5 V bus feeds eight eFuses P1 to P8 and the 12 V rail feeds eFuse P9; all nine go to the J4 socket. Either input also feeds the LM2936 standby regulator, which powers the button and fault logic, the J3 lid button and the hub link (I/O expander and four temperature sensors, I²C through J4). Solid arrows show power flow, dashed lines control signals: the logic and the J3 lid button signal each other in both directions, the logic switches the inputs and the bank (RUN_OFF, RUN), and the hub link talks to J4 over I²C.](figures/block_diagram.svg)
 
 Figure: Block diagram of the Power Board {#fig-block}
 
-**Text version of @fig-block.** Power flows from J1 or J2 (each with a 7 A fuse and a TVS) through two LM74800 ideal-diode switches to VIN_PROT. VIN_PROT holds the switched ride-through bank and a second TVS (SMAJ28A), and a pi filter makes VIN_BUCK. VIN_BUCK feeds two converters: the LM61460 buck (+5V bus, 5 A) and the TPS552872 buck-boost (+12 V, 1 A), which a TLC555 one-shot synchronises to the buck. The +5V bus feeds eFuses P1–P8; the 12 V rail feeds eFuse P9; all ports go to the J4 socket. Separately, whichever input is live feeds the LM2936 standby regulator (5V_SB). 5V_SB powers the button and fault logic, the J3 front button and the TLV803 supervisor. The logic drives RUN_OFF (input switches) and RUN (bank switch). The hub link (TCA6424A and four TMP112 sensors) talks to the hub over I²C through J4.
+**Text version of @fig-block.** Power flows from J1 or J2 (each with a 7 A fuse and a TVS) through two LM74800 ideal-diode switches to VIN_PROT. VIN_PROT holds the switched ride-through bank and a second TVS (SMAJ28A), and a pi filter makes VIN_BUCK. VIN_BUCK feeds two converters: the LM61460 buck (+5V bus, 5 A) and the TPS552872 buck-boost (+12 V, 1 A), which a TLC555 one-shot synchronises to the buck. The +5V bus feeds eFuses P1–P8; the 12 V rail feeds eFuse P9; all ports go to the J4 socket. Separately, whichever input is live feeds the LM2936 standby regulator (5V_SB). 5V_SB powers the button and fault logic, the J3 lid button and the TLV803 supervisor. The logic drives RUN_OFF (input switches) and RUN (bank switch). The J3 lid button and the logic signal each other in both directions: the touch goes in, the ring colours come out. The hub link (TCA6424A and four TMP112 sensors) talks to the hub over I²C through J4. In the figure, solid arrows are power flow and dashed lines are control signals.
 
 ### Compatibility
 
@@ -101,7 +102,7 @@ Table: What this datasheet revision fits {#tab-compat}
 |---|---|
 | Board version | v1.0.0-rc.1 (silkscreen “POWER BOARD v1.0.0-rc.1”, back “INCLUSIA POWER BOARD v1.0.0-rc.1”) |
 | Order files | `gerber_20261207_final7.zip`, `Inclusia_Power_Board_v1.0.0-rc.1_BOM.csv`, `cpl_20261207_final7.csv` |
-| Motherboard interface | 2 × 20 pin map of `pcb/MB_CONNECTOR.md`, confirmed by the motherboard design on 6 Dec 2026 |
+| Motherboard interface | 2 × 20 pin map of `pcb/MB_CONNECTOR.md`, confirmed by the motherboard design |
 | Firmware interface | Port-0 configuration 0xEF (see @sec-firmware) |
 | Slot loads assumed | 7-slot box, slot standard v0.7 (motherboard estimates [E]) |
 
@@ -114,7 +115,7 @@ Table: Connectors {#tab-conn}
 | Ref | Part | Use |
 |---|---|---|
 | J1, J2 | Molex Micro-Fit 3.0, 2 pins, vertical (436500215, LCSC C293740) | Inputs 1 and 2, 12–24 V. Pin 1 +, pin 2 GND |
-| J3 | JST PH 8 pins (B8B-PH-K-S, C157974) | Front button Schurter CPS22 3-101-404: 1 5V_SB, 2 GND, 3 OUT1, 4 OUT2, 5 red, 6 green, 7 blue, 8 GND. LED inputs are active low |
+| J3 | JST PH 8 pins (B8B-PH-K-S, C157974) | Lid button Schurter CPS22 3-101-404: 1 5V_SB, 2 GND, 3 OUT1, 4 OUT2, 5 red, 6 green, 7 blue, 8 GND. LED inputs are active low |
 | J4 | 2 × 20 female socket, 2.54 mm, 8.5 mm, gold (C5124634) | Motherboard socket, all outputs and signals (@tab-j4). Contacts rated 2.5 A each [D, BOOMELE listing] |
 
 > [!WARNING] J4 has no latch and no keying. Mate and unmate it only with the box off. In the box, the Power Board and the motherboard sit on fixed standoffs, so the mounting holes set the mating position. Extra keying (a polarising plug or a guide) would belong on the motherboard side: an open question for the motherboard design.
@@ -180,7 +181,7 @@ Positions of TP1, TP2, TP10 and TP11 are from the rc1 layout (Power Board design
 
 ### Indicators and controls
 
-- Front button ring (through J3): green = on, blue = standby, red = fault. A fault shows pure red (blue is switched off) [C, PWR-CALC-001 #106].
+- Lid button ring (through J3): green = on, blue = standby, red = fault. A fault shows pure red (blue is switched off) [C, PWR-CALC-001 #106].
 - Green LED per port: lit while the port is on.
 - Power-up choice by resistor: R62 AUTO-ON fitted (the box starts when power is applied); fit R63 MANUAL instead to stay off until touched.
 
@@ -253,7 +254,7 @@ Sources: typical limits and delays [C, PWR-CALC-001 #19–#73, #265]; ranges [C,
 ### Timing of the controls
 
 - Hold the button: off after 1.93 s typical, 1.36–3.36 s worst case [C, PWR-CALC-001 #87–#89].
-- Debounce 1 ms; power-on reset 42–120 ms [C, PWR-CALC-001 #84, #90, #91].
+- Debounce 1 ms; power-on reset 0.17–0.39 s in all: 130–270 ms in the TLV803 supervisor [D], then 42–120 ms in the RC part [C, PWR-CALC-001 #84, #90, #91].
 - Normal cold plug: the box is on after about 34.5 ms [E, PWR-SIM-008].
 
 ## Power {#sec-power}
@@ -275,7 +276,7 @@ Table: Rails and nets {#tab-rails}
 
 ### Power-up and power-down
 
-1. An adapter is plugged in. 5V_SB comes up; the power-on reset runs; with AUTO-ON fitted, RUN is set.
+1. An adapter is plugged in. 5V_SB comes up; the power-on reset runs (0.17–0.39 s; the over-voltage trip does not act during this time, see @sec-limitations); with AUTO-ON fitted, RUN is set.
 2. The LM74800 switches ramp VIN_PROT slowly (6.7–15.6 ms) to limit the in-rush current [C, PWR-CALC-003].
 3. The 5 V converter starts above 9.85 V; when PGOOD is high, the bank switch closes and the TLC555 sync starts.
 4. The ports wait for MB_PRES_N and then start one after another over 0–0.4 s (@tab-ports).
@@ -291,7 +292,7 @@ Table: Protections and their thresholds {#tab-prot}
 | Input surge | SMAJ36CA per input, SMAJ28A on VIN_PROT | FET VDS margin 41.9 V over the clamp | [C, PWR-CALC-001 #110] |
 | Reverse polarity, back-feed | LM74800 ideal diode | No reverse current between inputs | [D] LM74800 |
 | In-rush, start-up FET stress | dV/dt ramp, 22 nF | SOA margin 1.49–1.62× at the 24 V worst corner, 2.7–4.0× typical | [C, PWR-CALC-003] |
-| 5 V converter failure (output high) | Bus trip 5.61 V → both inputs latched off | Latched off in about 30–105 µs; boards see at most 5.84 V | [C, PWR-CALC-004] |
+| 5 V converter failure (output high) | Bus trip 5.61 V → both inputs latched off | Latched off in about 30–105 µs; boards see at most 5.84 V. Not during the first 0.17–0.39 s after plug-in, see @sec-limitations | [C, PWR-CALC-004] |
 | 5 V too high at the ports | Shared eFuse OVLO | Ports open at 5.73 V, close again below 5.13 V | [C, PWR-CALC-001 #16, #17] |
 | Port overload or short | eFuse current limit, fault flag, auto-retry | @tab-ports | [C, PWR-CALC-001] |
 | Negative swing at a port output after a short | B5819W SL Schottky clamp (C8598) on P1–P8 | about −1.1 to −1.3 V instead of −1.6 to −7.6 V | [E, PWR-REV-001 follow-up] |
@@ -329,7 +330,7 @@ Table: Mechanical data {#tab-mech}
 | Item | Value | Source |
 |---|---|---|
 | Outline | 100 × 100 mm, 1.6 mm FR-4, 4 layers (JLC04161H-7628: outer 1 oz, inner 0.5 oz) | Gerber outline; `pcb/LAYOUT_CHECKLIST.md` |
-| Plated mounting holes, 2.7 mm (M2.5) | (4, 4), (37, 4), (96, 4), (4, 96), (49, 96), (96, 96); MH1–MH6 in this order. All six plated holes bond GND to the chassis (brass washer at MH6 = (96, 96) under the fan standoff; the other fan standoffs use nylon washers; owner decision 6 Dec 2026) | final6 drill file; Power Board design session |
+| Plated mounting holes, 2.7 mm (M2.5) | (4, 4), (37, 4), (96, 4), (4, 96), (49, 96), (96, 96); MH1–MH6 in this order. All six plated holes bond GND to the chassis (brass washer at MH6 = (96, 96) under the fan standoff; the other fan standoffs use nylon washers; owner decision) | final6 drill file; Power Board design session |
 | Fan holes, non-plated 2.7 mm | (13.5, 13.5), (96, 13.5), (13.5, 96); the fourth fan corner uses (96, 96) | final6 drill file |
 | Parts | All on the top side; 421 assembled parts; 993 vias covered by solder mask (plugged at JLC), all with a 0.3 mm hole | final7 BOM and drill file (drill unchanged since final6); VERIFICATION_REPORT |
 | 3D model | STEP export of final6 (`Inclusia_Power_Board_v1.0.0-rc.1_STEP.zip`, 55.5 MB unzipped; holes not modelled). The model also shows 18 positions that are not fitted on this version: 7 parts and the 11 test pads | Power Board design session |
@@ -361,13 +362,14 @@ Source: `p4-hub-firmware-prompt.md` (corrected to 0xEF on 6 Dec 2026) and the sc
 ## Known limitations {#sec-limitations}
 
 1. **No measured values yet.** Every value is [C], [E], [D] or [T].
-2. **5 V loop phase margin** is 41.8–42.4° in the worst simulated load case (USB drive on P8, card capacitance × 0.5), below the common 45° guide. Accepted; the bench Bode test decides (fallback: change the fitted feed-forward capacitor C1 from 18 pF to 15 or 22 pF).
+2. **5 V loop phase margin** is 41.8–42.4° in the worst simulated load case (USB drive on P8, card capacitance × 0.5) (load case from when P8 supplied a USB port; the slot S6 card is not simulated separately), below the common 45° guide. Accepted; the bench Bode test decides (fallback: change the fitted feed-forward capacitor C1 from 18 pF to 15 or 22 pF).
 3. **Sync one-shot pulse** (0.90 µs by RC) is below the TLC555's 1 µs storage-time note. Bench gate; fallback: leave U8 unfitted and let the 12 V converter free-run at 395 kHz.
-4. **Tight 5 V budgets.** The smallest margin in the 305 checks is 0.05 A: port P6 shorted while every other port is busy, with the Wi-Fi card, capped radio power and a USB drive, against the converter's 6.55 A [C, PWR-CALC-001 #209]. Operating rule: with the Wi-Fi card fitted, no full radio power while a USB drive is attached.
+4. **Tight 5 V budgets.** The smallest margin in the 305 checks is 0.05 A: port P6 shorted while every other port is busy, with the Wi-Fi card, capped radio power and a USB drive (load case from when P8 supplied a USB port; the slot S6 card is not simulated separately), against the converter's 6.55 A [C, PWR-CALC-001 #209]. Operating rule: with the Wi-Fi card fitted, no full radio power while a card in slot S6 draws a high current, until gate G-PEAKS has given the measured value.
 5. **L1 input vias**: 2 vias carry about 3.4 A at a 20 °C rise against a 3.47 A design maximum by the conservative IPC-2221 rule; the thermal model gives under 1 K local rise [E, PWR-SIM-011]. Infrared-camera check on the bench for the neck trace.
 6. **No clamp on P9** (12 V): no free spot on the top side. A bench test checks the negative swing on a far-end short (INC-PWR-TP, gate G-P9NEG); if it fails, the fallback is a clamp on the motherboard side.
 7. **Hot-plugging J4 is not allowed.**
 8. **Ripple and losses are not measured yet:** the 5 V ripple and the board losses above are calculations and simulations; stage 2 of INC-PWR-TP measures them.
+9. **Known limit of v1.0.0-rc.1.** The 5 V over-voltage trip does not act during the first 0.17 to 0.39 s after plug-in [C]. Unplugging the adapter clears a trip. If the 5 V converter has failed, plugging in again at 24 V can put more than 16 V on the 5 V bus for up to about 1.5 s [E]. After a trip (red light) do not plug the adapter in again: check the 5 V converter first. The next revision will let the trip act during the reset too.
 
 ## Abbreviations {#sec-abbr}
 
@@ -401,10 +403,15 @@ Table: Evidence IDs used in this datasheet (full register in INC-PWR-AR) {#tab-s
 
 ## Colophon {-}
 
-- **Document**: INC-PWR-DS revision 1.6, Preliminary, 2026-12-18.
+- **Document**: INC-PWR-DS revision 1.7, Preliminary.
 - **Source**: `docs_oshwlab/src/INC-PWR-DS.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet* (INC-PWR-DS, revision 1.6). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon reviewed drafts of this documentation for gaps and clarity; every number was checked against the design files, and none was taken from the AI review. Kyriakos Liarakos reviewed and decided every design choice and approves every release, and takes responsibility for the content. No measurements exist yet; values are calculated, simulated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet* (INC-PWR-DS, revision 1.7). EcoFrames non-profit organisation, Greece.
 - **Disclaimer**: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.
+
+### Statement on AI assistance {-}
+
+The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+
+**Values:** No measurements exist yet; values are calculated, simulated or from datasheets, as marked.

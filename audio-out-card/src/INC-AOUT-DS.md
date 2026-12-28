@@ -6,36 +6,39 @@ doc_type: Datasheet
 board: "Audio OUT Card (eight balanced XLR line outputs, operator headphone output, TDM input)"
 board_version: "v1.0.0-rc.1"
 applies_to: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 (silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12”)"
-revision: "1.4"
+revision: "1.5"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent AI-assisted reviews of the first draft: two read-only reviews and a second-model review (Gemini 4 Neon and Gemini 4 Carbon, with the BOM and the netlist), 14 Dec 2026; every point checked against the design files (REVIEW_r1.0.md)"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB; a copy of the design as ordered), https://oshwlab.com/info765/project_vvfmarmk"
+source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, board “Audio OUT Card v1.0.0-rc.1” (schematic INC-AOUT-SCH, PCB INC-AOUT-PCB), https://oshwlab.com/info765/project_vvfmarmk"
 summary: >-
   Datasheet of the Audio OUT Card v1.0.0-rc.1: features, block diagram, the 2 × 20 slot header pinout, the eight XLR
   output channels on four headers and the headphone header, the DAC and analogue output chain, muting, power,
   the TDM C input, the I²C and expander maps, the ID record, ratings, power budget, thermal and mechanical data,
-  test pads and the known limitations. Preliminary. Manufacturing order submitted 2026-12-14; under development;
+  test pads and the known limitations. Preliminary. Under development;
   no measured values.
 keywords: [datasheet, Audio OUT Card, line output, XLR, PCM1690, OPA1612, photorelay, headphone output, TDM, slot standard, audio description, hearing loop, assistive listening, open hardware, Inclusia]
 revisions:
-  - {rev: "1.0", date: 2026-12-14, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, from the design files as ordered (netlist, BOM and placement file of 14 Dec 2026)", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.0", date: 2026-12-14, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026, from the design files (netlist, BOM and placement file)", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.1", date: 2026-12-14, status: Preliminary, change: "Names aligned to the Inclusia naming standard 2026-12-14 (former names: Audio OUT card Rev A, AOUT card, OUT_card, PCB1); PhotoMOS changed to photorelay (Toshiba's term for the TLP172AM); the schematic, 3D model, placement list and assembly drawing files renamed to match; the schematic re-exported from the renamed project with the standard title block and a name line on every sheet, and two outdated sheet notes corrected (headphone gain −0.513; CS2100 note); the printed mark quoted with single spaces. No design, value or order change.", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.2", date: 2026-12-15, status: Preliminary, change: "r1.2: naming corrections after r1.1 (former names: see 1.1): company name EcoFrames non-profit organisation; the printed mark quoted in full; official titles in the citation and the related documents. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.3", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address; sheet count and file details of the schematic PDF moved to the README", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-18, status: Preliminary, change: "Wording of the release changed to rc1; related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance in the form used for all Inclusia Hub documents; order, review and approval dates and statements removed; safety notes of the README added as a box; related documents at revision 1.5. No change to the board", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Technical change: the firmware cap of the headphone level is −12 dB, not −3 dB, until the temperature of the headphone amplifier U1201 is measured (INC-AOUT-TP step 10.4), because U1201 is close to its 300 mW package rating at full scale (calculated 277 mW); the values that depend on the cap follow", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.5", date: 2026-12-28, status: Preliminary, change: "Technical text change: the card fits every slot S1 to S7 of the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3; calculated temperatures of the X5R capacitors with and without the pad and spring strip at the front guide (limitation 33); card mean 74 °C [C], not 63–65 °C [E]", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-AOUT-PB, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief", rev: "1.4"}
-  - {id: INC-AOUT-AR, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.4"}
-  - {id: INC-AOUT-TP, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.4"}
-  - {id: INC-AOUT-BG, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.4"}
+  - {id: INC-AOUT-PB, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Product Brief", rev: "1.5"}
+  - {id: INC-AOUT-AR, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.5"}
+  - {id: INC-AOUT-TP, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.5"}
+  - {id: INC-AOUT-BG, title: "Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Build and Ordering Note", rev: "1.5"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -43,7 +46,15 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Overview {#sec-overview}
 
-**Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.** Every number carries a marker: [D] from a part datasheet or a design document, [C] calculated, [E] estimated, [T] a target or a plan. OPEN marks a value or a question the sources do not settle. Source names such as AOUT-CALC are evidence IDs; Annex A lists them. Datasheets are cited by maker and part number.
+**Status: Preliminary. Under development; no measured values.** Every number carries a marker: [D] from a part datasheet or a design document, [C] calculated, [E] estimated, [T] a target or a plan. OPEN marks a value or a question the sources do not settle. Source names such as AOUT-CALC are evidence IDs; Annex A lists them. Datasheets are cited by maker and part number.
+
+> [!WARNING] **Safety notes for the Audio OUT Card v1.0.0-rc.1.**
+>
+> - Fit or remove the card only with the box off and the power plug out.
+> - Take the headset off before the box is switched on or off: at power-off a step of up to about 5.4 V (calculated) can reach the headphones even when they are muted (to be measured).
+> - XLR outputs 7 and 8 and the headphones share one digital level: raising one raises the other, and muting XLR 7 and 8 does not mute the headset.
+> - Never feed phantom power into the outputs: that the card survives it, powered or not, is not proven yet.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 ### Description
 
@@ -53,7 +64,7 @@ The motherboard sends the eight channels on the slot's TDM C bus [D AOUT-REQ]. A
 
 Every output is muted by hardware until the Hub unmutes it. The mute switches are photorelays that are open when their LED is off, so an unpowered or reset card is silent; the outputs mute again by themselves if the 12 V supply falls too low [D AOUT-REQ, AOUT-NET].
 
-The card sits in slot S2 of the default box; audio cards may use slots S1 to S4 [D AOUT-REQ]. It needs the slot's 5 V and 12 V; the 12 V jumper of the slot must be fitted [D AOUT-REQ, slot standard v0.8.1 §5.4].
+The card fits every slot S1 to S7 of the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3, once that slot's 12 V jumper is fitted; usual place S2 [D AOUT-DEC]. It needs the slot's 5 V and 12 V; the 12 V jumper of the slot must be fitted [D AOUT-REQ, slot standard v0.8.1 §5.4].
 
 ### Features
 
@@ -69,7 +80,7 @@ The card sits in slot S2 of the default box; audio cards may use slots S1 to S4 
 - Card logic: I²C buffer TCA9517A (U102), I/O expander TCA9535 at 0x24 (U1301), open-drain interrupt buffer SN74LVC1G07 (U103), ID EEPROM AT24CS02 at 0x50 (U101) [D AOUT-NET].
 - Supplies made on the card: 3.3 V (AMS1117-3.3, U201) from 5 V; the converter's analogue 5 V (TPS7A4901, U202) and a 6 V mid-rail reference (VMID, buffered by U204) from 12 V [D AOUT-NET].
 - Two red status LEDs (LED1301, LED1302) under firmware control [D AOUT-NET].
-- 65.0 × 100.0 × 1.6 mm, 6 layers, ENIG; 422 parts on the top side, fitted by the factory (order submitted); 12 positions not fitted (R102 and 11 bare test pads) [D AOUT-ORD].
+- 65.0 × 100.0 × 1.6 mm, 6 layers, ENIG; 422 parts on the top side, fitted by the factory; 12 positions not fitted (R102 and 11 bare test pads) [D AOUT-ORD].
 
 ### Roles in a screening
 
@@ -108,18 +119,18 @@ Table: What this datasheet revision applies to {#tab-compat}
 | Item | Value |
 |---|---|
 | Board | Inclusia Hub Audio OUT Card v1.0.0-rc.1; back silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12” [D AOUT-GBR] |
-| This document | INC-AOUT-DS revision 1.4 (Preliminary), 2026-12-18 |
-| Order files | Gerber zip, BOM and placement file of 14 Dec 2026, in `order_files/`; SHA-256 in INC-AOUT-BG [D AOUT-ORD] |
+| This document | INC-AOUT-DS revision 1.5 (Preliminary), 2026-12-28 |
+| Order files | Gerber zip, BOM and placement file, in `order_files/`; SHA-256 in INC-AOUT-BG [D AOUT-ORD] |
 | Slot standard | Inclusia slot standard v0.8 / v0.8.1: pinout, supplies, ID record v1, mechanics [D] |
-| Motherboard | Inclusia Hub motherboard with slots to v0.8.x; slot S2 in the default box plan (S1–S4 allowed), 12 V jumper fitted, TDM C to the slot through the motherboard's per-slot buffers [D AOUT-REQ, AOUT-REV] |
-| Hub firmware | Not written (OPEN). The card driver is planned to follow the firmware brief AOUT-FW and @sec-firmware [T] |
+| Motherboard | Inclusia Hub motherboard with slots to v0.8.x; every slot S1 to S7 of the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3, once that slot's 12 V jumper is fitted; usual place S2; TDM C to the slot through the motherboard's per-slot buffers [D AOUT-REQ, AOUT-REV] |
+| Hub firmware | Not written (OPEN). The firmware brief AOUT-FW and @sec-firmware describe the card driver [T] |
 | Back panel and harness | Eight XLR sockets and the operator headset jack with their leads, from the enclosure design; the panel wiring is not part of this card (OPEN here, @sec-limitations) |
 
-JLCPCB has not yet finished its review of the order. The order BOM lists LCSC C6186 for U201 (AMS1117-3.3), but JLCPCB's order page showed no supplier for it after submission, so the BOM may still change after that review (OPEN, @sec-limitations) [D AOUT-ORD, AOUT-JLC]. The build and ordering note INC-AOUT-BG holds the rc1 file list.
+The BOM lists LCSC C6186 for U201 (AMS1117-3.3); if a part changes, the documents get a new revision (@sec-limitations) [D AOUT-ORD]. The build and ordering note INC-AOUT-BG holds the rc1 file list.
 
 ### Identification
 
-- Back silkscreen: “INCLUSIA AUDIO OUT CARD”, “REV A 2026-12”, “Designed in Dryopi 2026”, “CERN-OHL-S-2.0”, the EcoFrames mark, an open-hardware gear, a QR code to the project's video channel, the pin labels of J1401–J1404 and J1201, and a test-pad table, and a label at every test pad except TP1507 [D AOUT-GBR]. The silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12” on the ordered cards marks Audio OUT Card v1.0.0-rc.1.
+- Back silkscreen: “INCLUSIA AUDIO OUT CARD”, “REV A 2026-12”, “Designed in Dryopi 2026”, “CERN-OHL-S-2.0”, the EcoFrames mark, an open-hardware gear, a QR code to the project's video channel, the pin labels of J1401–J1404 and J1201, and a test-pad table, and a label at every test pad except TP1507 [D AOUT-GBR]. The silkscreen “INCLUSIA AUDIO OUT CARD / REV A 2026-12” marks Audio OUT Card v1.0.0-rc.1.
 - Top silkscreen: 92 of the 434 part positions carry a printed designator; the others did not fit. A builder finds them in the assembly drawing `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_assembly_drawing.pdf`, or by their centre in the placement list `data/Inclusia_Audio_OUT_Card_v1.0.0-rc.1_CPL_full_434_parts.csv` of this release, which also lists R102 and the test pads [D AOUT-GBR, AOUT-ORD].
 - ID EEPROM: AT24CS02 at 0x50 on the ID bus. Its factory serial number reads at device address 0x58, word address 0x80, 16 bytes read from the start [D Microchip DS20006330A]. The record content is in @sec-idrecord.
 
@@ -231,7 +242,7 @@ Table: J1201 pin map [D AOUT-NET] {#tab-j1201}
 | 3 | GND | G | – | Headphone return | – | – |
 | 4 | GND | G | – | Headphone return | – | – |
 
-> [!WARNING] Hearing safety: full scale at the headphones is about 0.46 V rms, 6.6 mW into 32 Ω [C INC-AOUT-AR]. The firmware is planned to start the headphone volume at −12 dB with a user-set maximum [D AOUT-FW], and to cap the output at −3 dB digital on top of that maximum (converter attenuation 0xF9 on channels 7 and 8), about 0.33 V rms, 3.3 mW into 32 Ω, until the bench heat test allows more [D AOUT-DEC P2; C]. Put the headset on only after the level is set.
+> [!WARNING] Hearing safety: full scale at the headphones is about 0.46 V rms, 6.6 mW into 32 Ω [C INC-AOUT-AR]. The firmware is planned to start the headphone volume at −12 dB with a user-set maximum [D AOUT-FW], and to cap the output at −12 dB digital on top of that maximum (converter attenuation 0xE7 on channels 7 and 8), about 0.12 V rms, 0.4 mW into 32 Ω, until the temperature of U1201 is measured: U1201 is close to its 300 mW package rating at full scale (calculated 277 mW) [D AOUT-DEC P2; C]. Until then the user can only turn the volume down from the start level. Put the headset on only after the level is set.
 
 ### Test pads {#sec-testpads}
 
@@ -436,7 +447,7 @@ All [D AOUT-NET]. TDM slot n goes to output n + 1 (slots 0–7 → OUT1–OUT8) 
 
 U1201 (NJM4556AM, DMP-8) is an inverting amplifier with both halves referenced to VMID. Its left input takes CH7_HOT through R1201 39 kΩ, its right input CH8_HOT through R1205 39 kΩ; the feedback resistors R1202 and R1206 are 20 kΩ with 47 pF, so the gain is −0.513 [D BOM, AOUT-DEC; C]. Each output passes 47 Ω (R1203, R1207), a photorelay (K1201, K1202, LEDs in series, switched by Q1201 from HP_ON), and a 220 µF 16 V 105 °C electrolytic (C1204, C1205) to J1201 [D AOUT-NET]. On the amplifier side, R1211 and R1212 (10 kΩ) hold the capacitor at VMID while muted, so unmuting gives no step; on the jack side R1204 and R1208 (10 kΩ) hold the pin at 0 V. Each capacitor therefore pre-charges through 10 kΩ + 10 kΩ in series (left R1211 and R1204, right R1212 and R1208), time constant 4.4 s [C]; D1201 and D1202 (BAV99) clamp the amplifier side to the rails [D AOUT-NET].
 
-R1211/R1212 were changed from 100 kΩ to 10 kΩ, and R1202/R1206 from 10 kΩ to 20 kΩ, before manufacture: this shortens the capacitor pre-charge from about 24 s to about 4.4 s and doubles the headphone level [D AOUT-DEC; C]. The netlist of the order set was exported before this change and the placement list's “Device” column still names the old parts; the BOM and the schematic PDF of this release carry the ordered values and win [D AOUT-DEC].
+R1211/R1212 were changed from 100 kΩ to 10 kΩ, and R1202/R1206 from 10 kΩ to 20 kΩ, before manufacture: this shortens the capacitor pre-charge from about 24 s to about 4.4 s and doubles the headphone level [D AOUT-DEC; C]. The netlist of the order set was exported before this change and the placement list's “Device” column still names the old parts; the BOM and the schematic PDF of this release carry the specified values and win [D AOUT-DEC].
 
 The volume is set digitally by the Hub (router gain); the card has no volume control [D AOUT-REQ].
 
@@ -514,7 +525,7 @@ At power-off, D203 and D204 (B5819W) let the VMID capacitors discharge into 12V_
 
 ## Thermal {#sec-thermal}
 
-Rule: every part stays at least 10 K below its datasheet rating at a 35 °C room with the fan on [D slot standard v0.8.1 §9]. The slot standard names the Audio OUT Card as the hottest card in the box [E slot standard v0.8.1 §9]. The card mean is estimated at about 63–65 °C [E AOUT-REQ].
+Rule: every part stays at least 10 K below its datasheet rating at a 35 °C room with the fan on [D slot standard v0.8.1 §9]. The slot standard names the Audio OUT Card as the hottest card in the box [E slot standard v0.8.1 §9]. The card mean is calculated at about 74 °C, 83 °C at heavy load [C INC-AOUT-AR].
 
 Table: Estimated dissipation and temperatures (none measured) {#tab-thermal}
 
@@ -523,7 +534,7 @@ Table: Estimated dissipation and temperatures (none measured) {#tab-thermal}
 | U202 TPS7A4901 | Worst normal case: 12.3 V, 110 mA, 70 °C local air, θJA 63.4 K/W | 0.41 W, Tj about 96 °C | 115 °C | [C INC-AOUT-AR; D TI SBVS121E] |
 | U202 TPS7A4901 | Slot 12 V at the 15.7 V over-voltage cut-off (fault only) | 0.79 W, Tj about 120 °C | 115 °C | [C INC-AOUT-AR; AOUT-REV C3: accepted as a fault-only state] |
 | R203–R205 pre-drop | Worst normal case | 0.13 W each, 54 % of rating; 0.40 W in all | – | [C AOUT-CALC] |
-| U1201 NJM4556AM | 0 dBFS sine on both sides into 32 Ω (gain 0.513), 70 °C local air | 187–277 mW against the 300 mW package rating; Tj about 103–114 °C at θJA 120–160 K/W (the maker gives no θJA); about 162 °C at the 333 K/W implied by the 300 mW rating. At the firmware cap of −3 dB (@sec-j1201): about 246 mW (313 mW into a shorted plug), Tj about 100–109 °C | OPEN (no Tj rating published; ambient rating 85 °C) | [E INC-AOUT-AR; D Nisshinbo (formerly JRC) NJM4556AM; D AOUT-DEC P2] |
+| U1201 NJM4556AM | 0 dBFS sine on both sides into 32 Ω (gain 0.513), 70 °C local air | 187–277 mW against the 300 mW package rating; Tj about 103–114 °C at θJA 120–160 K/W (the maker gives no θJA); about 162 °C at the 333 K/W implied by the 300 mW rating. At the firmware cap of −12 dB (@sec-j1201): about 187 mW (213 mW into a shorted plug), Tj about 92–100 °C | OPEN (no Tj rating published; ambient rating 85 °C) | [E INC-AOUT-AR; D Nisshinbo (formerly JRC) NJM4556AM; D AOUT-DEC P2] |
 | U201 AMS1117-3.3 | 5.06 V in, about 0.1 A | 0.17 W, about +10 K | – | [C, E AOUT-CALC] |
 | U301 PCM1690 | 48 kHz, 70 °C local air, 29.2 K/W | 558 mW typical, 847 mW maximum; Tj about 95 °C at the maximum | Local air below 75 °C (ambient rating 85 °C) | [D TI SBAS448B §6.7; C INC-AOUT-AR] |
 | U401–U1101, U204 OPA1612 | Full scale into 600 Ω loads, 70 °C local air, 150 K/W (SOIC-8) | About 176 mW per package; Tj about 90–96 °C | 115 °C (operating range to 125 °C) | [C, E INC-AOUT-AR; D TI SBOS450C] |
@@ -532,7 +543,7 @@ Table: Estimated dissipation and temperatures (none measured) {#tab-thermal}
 
 - The converter LDO U202 and the pre-drop resistors sit low at the front edge, next to the front guide contact zone, as the slot standard asks for hot parts [D AOUT-LAY, slot standard v0.8.1 §9]. The converter U301 sits about 17 mm from U202 [C CPL].
 - The electrolytics C1204 and C1205 are 105 °C, 2000 h parts [D DMBJ RVT series].
-- The guide contact zones are GND copper on the outer layers, stitched to the inner ground planes; the solder side presses on the guide's soft pad and is the cold face [D AOUT-LAY, slot standard v0.8.1 §9].
+- The guide contact zones are GND copper on the outer layers, stitched to the inner ground planes; the solder side presses on the guide's soft pad and is the cold face [D AOUT-LAY, slot standard v0.8.1 §9]. Pad and spring strip are a condition for use: limitation 33, @sec-limitations.
 - The bench heat test (INC-AOUT-TP stage 10) decides; the NJM4556AM stays OPEN until TP step 10.4 [T AOUT-TST].
 
 ## Mechanical {#sec-mechanical}
@@ -704,15 +715,15 @@ The firmware brief also asks for a flag "bit 3 = 1: slot I²C at most 100 kHz" [
 1. **No measured values yet.** Every value is calculated, estimated or taken from datasheets and design documents.
 2. **No firmware.** The card driver, the mute order and the ID record content are planned only (@sec-firmware).
 3. **Converter clock not bench-proven.** The PCM1690 runs with SCKI = BCK at 256 fs in software mode, which the datasheet allows; the bench test (INC-AOUT-TP steps 4.3 and 6.11; row T7 of the internal plan) has never been run. The CS2100 clock-generator option was deleted from v1.0.0-rc.1, so there is no fallback clock on the board; INC-AOUT-TP compares THD+N with a clean external clock fed through R304 lifted [D AOUT-TST, AOUT-DSR].
-4. **JLCPCB review: OPEN.** The order BOM lists LCSC C6186 for U201 (AMS1117-3.3); JLCPCB's order page showed no supplier for it after submission. OPEN until JLCPCB's review; the BOM may change [D AOUT-ORD, AOUT-JLC].
-5. **Reflow ratings to confirm (OPEN).** JLCPCB was asked to confirm the 255 ± 5 °C Economic profile for 19 parts with no published ≥ 260 °C rating, among them the TLP172AM (no MSL published) and the 220 µF electrolytics (260 °C for 5 s, one reflow only). U203 (TPS3808 in the DRV package) is rated 260 °C, MSL 1 [D, TI Package Option Addendum].
+4. **U201 part.** The BOM lists LCSC C6186 for U201 (AMS1117-3.3); the BOM may change in a later version [D AOUT-ORD].
+5. **Reflow ratings to confirm (OPEN).** Ask JLCPCB to confirm the 255 ± 5 °C Economic profile for 19 parts with no published ≥ 260 °C rating, among them the TLP172AM (no MSL published) and the 220 µF electrolytics (260 °C for 5 s, one reflow only). U203 (TPS3808 in the DRV package) is rated 260 °C, MSL 1 [D, TI Package Option Addendum].
 6. **U301 solder-mask dam** is 0.092 mm, under JLCPCB's 0.10 mm minimum; gang relief between the pins was accepted. Check U301 for bridges under magnification before the first power-up [D AOUT-DEC, AOUT-TST].
 7. **Via-in-pad on small parts:** 28 0402 parts have a via fully or partly in one pad (confirmed by the hardware inspector's order-gate count), for example C501 and R511; they and the TSSOP pins with vias in the pad were accepted with filled and capped vias. INC-AOUT-BG lists them; INC-AOUT-TP step 0.2 inspects all of them for tombstones [D AOUT-DEC, AOUT-INS].
 8. **Mute off-isolation** is only about −40 dB at 20 kHz into 10 kΩ, because of the photorelay off capacitance. The converter's soft mute must come first [C AOUT-REV C1].
 9. **Power-down transients:** when 12 V falls, VMID and the muted nodes follow, giving a common-mode step of about −1.1 V per leg; the headphone clamps D1201/D1202 can pull the amplifier side down with 12V_A and couple a step to the headphones. Balanced inputs reject most of the line step; the size is to be measured (bench) [E AOUT-REV C2, AOUT-DEC]. The next board version adds a series resistor before the headphone clamp or moves it to the jack side.
 10. **VMID crosstalk into the headphones:** R217 sits outside the U204 follower loop, so low-frequency current from the eight output stages modulates VMID, which the headphone amplifier passes on (estimate about −47 dB for one channel at 20–100 Hz). The balanced line outputs cancel it [E AOUT-REV]. The next board version puts R217 inside the loop or enlarges C218.
 11. **VMID capacitors are X5R:** their DC bias lowers the capacitance and the 2.2 s time constant, so the power-up bump can reach 0.32–0.41 V instead of the 0.28 V nominal; INC-AOUT-TP step 5.1 records it [C, E INC-AOUT-AR; AOUT-REV].
-12. **NJM4556AM heat is OPEN:** at full headphone level it dissipates up to about 277 mW against its 300 mW package rating, and its junction temperature (about 103–114 °C; 100–109 °C at the −3 dB firmware cap, 246 mW) is estimated only. Until INC-AOUT-TP step 10.4 (row 22 of the internal plan) decides, the firmware caps the headphone output at −3 dB digital (@sec-j1201) [E INC-AOUT-AR; D AOUT-DEC P2].
+12. **NJM4556AM heat is OPEN:** at full headphone level it dissipates up to about 277 mW against its 300 mW package rating, and its junction temperature (about 103–114 °C; 92–100 °C at the −12 dB firmware cap, 187 mW) is estimated only. Until INC-AOUT-TP step 10.4 (row 22 of the internal plan) decides, the firmware caps the headphone output at −12 dB digital (@sec-j1201) [E INC-AOUT-AR; D AOUT-DEC P2].
 13. **TPS7A4901 at the 12 V over-voltage cut-off** (15.7 V) reaches about 120 °C (0.79 W), over the 115 °C rule limit; accepted as a fault-only state [C INC-AOUT-AR, AOUT-REV C3].
 14. **Surge-resistor pulse rating:** the 47 Ω 1206 resistors take about 7.4 mJ and 33 W peak per phantom short; the maker's pulse curve was not checked (OPEN, INC-AOUT-TP step 7.2) [C INC-AOUT-AR].
 15. **No TVS on the outputs:** an ESD strike at the XLR reaches the 1 nF 0603 capacitor first, then the BAV99 through the DC block [E AOUT-REV C8].
@@ -729,10 +740,11 @@ The firmware brief also asks for a flag "bit 3 = 1: slot I²C at most 100 kHz" [
 26. **Bus flag for 100 kHz** has no defined bit in slot standard v0.8.1 (@sec-idrecord).
 27. **Output noise** is an estimate only (about −93.9 dBu typical, −89.6 dBu worst, @tab-bydesign), and no noise target is set (OPEN); TP measures it at digital zero.
 28. **Harness:** the XLR and headset jack wiring and the fit of the mated XH plugs behind the rear edge are to be checked on the first card (OPEN).
-29. **No hardware limit on the headphone level:** the safe start level relies on the firmware's −12 dB default and its −3 dB cap (@sec-j1201).
+29. **No hardware limit on the headphone level:** the safe start level relies on the firmware's −12 dB default and its −12 dB cap (@sec-j1201).
 30. **LED-string resistors:** the nine 1.5 kΩ 0603 resistors run at about 65 % of their 0.1 W rating (117 mW only in the 15.7 V fault band), above the 60 % rule; accepted for v1.0.0-rc.1, INC-AOUT-TP step 3.10 measures the string current; the next board version uses 1206 parts or 2 × 3.0 kΩ [C INC-AOUT-AR; D AOUT-DEC P1].
 31. **5 V capacitance at the limit:** 42.7 µF nominal reaches 47.0 µF, the slot limit, only at +10 % capacitance tolerance; accepted for v1.0.0-rc.1, the next board version trims one capacitor [C INC-AOUT-AR; D AOUT-DEC P3].
 32. **Clipping before the mute:** with a fast 12 V drop at full scale, the op amps can clip at about the same 12 V level at which the supervisor mutes (9.8 V into 10 kΩ, 10.2 V into 600 Ω), so a short clipped burst is possible; at −6 dBFS there is none. The Hub soft-mutes the card on any slot power warning before the hardware mute trips [C INC-AOUT-AR; D AOUT-DEC P4].
+33. **X5R capacitors near the front edge need the pad and the spring strip.** They are rated 85 °C; the 10 K rule asks for 75 °C. Calculated for the board under them, 35 °C room, fan on, not measured [C INC-AOUT-AR]: **card not pressed to the guide:** C205, C207, C208 and C209 75–88 °C, at heavy load 82–97 °C; C212, C301, C304, C305, C307 and C310 70–84 °C, at heavy load 77–93 °C, so the parts can be above their rating; **card pressed with pad and spring strip:** C205 and C207 to C209 71 °C, at heavy load 78 °C; C212 67 °C, at heavy load 74 °C. Above their rating the parts lose capacitance and age faster. Condition for use: the card is pressed to the front guide with the pad and the spring strip, never with the pad alone [D AOUT-DEC]. **Never run the card at heavy load without the pad and the spring strip.** INC-AOUT-TP step 10.8 measures C205 and C208.
 
 ## Abbreviations {#sec-abbr}
 
@@ -791,32 +803,33 @@ Table: Evidence used in this datasheet {#tab-sources}
 
 | ID | Title and date |
 |---|---|
-| AOUT-REQ | Audio OUT Card phase-1 report with the project lead's decisions of 8 Dec 2026 (slot, TDM C format, op amps, photorelay muting, headers, budgets, heat rule) |
-| AOUT-DEC | Design decisions of 10–14 Dec 2026: review fixes, accepted layout exceptions, value changes before manufacture (R1202/R1206, R1211/R1212) |
-| AOUT-CALC | Calculations (phase 2 script and output, 10 Dec 2026), design-rule tests DR1–DR14 on the drawn values, and the pre-layout verification report with its addendum of 14 Dec 2026 |
-| AOUT-DSR | Datasheet facts (TLP172AM, RVT electrolytic, JST XH, NJM4556AM, TPS7A4901, TPS3808) and the PCM1690 TDM check, 8–14 Dec 2026 |
-| AOUT-NET | Netlist (PADS and EasyEDA export), BOM and placement file of the order set, 14 Dec 2026 |
-| AOUT-LAY | Layout notes, routing plan and placement notes, 10–12 Dec 2026, and the part export of the design |
-| AOUT-GBR | Gerber zip, drill files and IPC-D-356A netlist of the order set, 14 Dec 2026, with the back-silkscreen content |
-| AOUT-INS | Hardware inspector (AI-assisted) reports: order gate pass, BOM rows, silkscreen, back silkscreen, submit check, 13–14 Dec 2026 |
-| AOUT-ORD | Order notes and settings as ordered, 14 Dec 2026 |
-| AOUT-JLC | JLCPCB form record: stack-up, options, BOM match (59 of 59 lines) and placement-viewer pin-1 check, 14 Dec 2026 |
-| AOUT-TST | Bench test plan rev 0.1 with its 14 Dec 2026 updates and the test-pad map |
-| AOUT-FW | Firmware brief rev 0.2, 10 Dec 2026, with the 13–14 Dec 2026 additions |
-| AOUT-REV | Phase-4 independent schematic review (10 Dec 2026) and the second-model design review with its triage (14 Dec 2026) |
+| AOUT-REQ | Audio OUT Card phase-1 report with the project lead's decisions (slot, TDM C format, op amps, photorelay muting, headers, budgets, heat rule) |
+| AOUT-DEC | Design decisions: review fixes, accepted layout exceptions, value changes before manufacture (R1202/R1206, R1211/R1212) |
+| AOUT-CALC | Calculations (phase 2 script and output), design-rule tests DR1–DR14 on the drawn values, and the pre-layout verification report with its addendum |
+| AOUT-DSR | Datasheet facts (TLP172AM, RVT electrolytic, JST XH, NJM4556AM, TPS7A4901, TPS3808) and the PCM1690 TDM check |
+| AOUT-NET | Netlist (PADS and EasyEDA export), BOM and placement file of the order set |
+| AOUT-LAY | Layout notes, routing plan and placement notes, and the part export of the design |
+| AOUT-GBR | Gerber zip, drill files and IPC-D-356A netlist of the order set, with the back-silkscreen content |
+| AOUT-INS | Hardware inspector (AI-assisted) reports: order gate pass, BOM rows, silkscreen, back silkscreen, submit check |
+| AOUT-ORD | Order notes and settings |
+| AOUT-JLC | JLCPCB form record: stack-up, options, BOM match (59 of 59 lines) and placement-viewer pin-1 check |
+| AOUT-TST | Bench test plan rev 0.1 with its updates and the test-pad map |
+| AOUT-FW | Firmware brief rev 0.2, with its additions |
+| AOUT-REV | Phase-4 independent schematic review and the second-model design review with its triage |
 
 Where two sources disagree, the order netlist, BOM and placement file win. Superseded notes, not used here: relays, NE5532 op amps, a ULN2803 driver, a CS2100 clock generator, a TCA9555 expander and 3-pin headers in the early plans; the PCM1690 address 0x4C; 33 Ω TDM series resistors; a 4-layer stack-up; the 100 kΩ / 10 kΩ headphone values; the CS2100 address 0x4F in the ID record; and older test-pad and probe positions in the test plan (the placement list is used).
 
 ## Annex B: Typical characteristics {-}
 
-None yet. Curves will be added from the bench measurements of INC-AOUT-TP.
+No measured curves exist. INC-AOUT-TP gives the bench steps that measure them.
 
 ## Colophon {-}
 
-- **Document**: INC-AOUT-DS revision 1.4, 2026-12-18. Status: Preliminary. Manufacturing order submitted 2026-12-14; under development; no measured values.
+- **Document**: INC-AOUT-DS revision 1.5, 2026-12-28. Status: Preliminary. Under development; no measured values.
 - **Source**: `docs_oshwlab/src/INC-AOUT-DS.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1. The outline figure is drawn by `src/make_outline_svg.py` from the order files (outline Gerber, drill file, top solder mask, placement list) and a part export.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet* (INC-AOUT-DS, revision 1.4). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos; a second-model review checked the design before the order. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; the project lead approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub Audio OUT Card v1.0.0-rc.1 - Datasheet* (INC-AOUT-DS, revision 1.5). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+- **Values**: No measurements of this card exist yet; values are calculated, estimated or from datasheets, as marked.
 - **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.

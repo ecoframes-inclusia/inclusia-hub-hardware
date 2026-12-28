@@ -28,7 +28,7 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
 
 ### Added
 - Motherboard v1.0.0-rc.3: schematic and manufacturing files, with a list of what to know before you order.
-- P4 Card v1.0.0-rc.2: order files, schematic, 3D model and five documents at revision 2.1. Details in the
+- P4 Card v1.0.0-rc.2: order files, schematic, 3D model and five documents at revision 2.2. Details in the
   [P4 Card changelog](p4-card/CHANGELOG.md).
 - Case set v1.0.0-rc.2 (8-inch screen) for the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 in `enclosure/`: 18 parts,
   each with its CASE code and version in its own folder under `enclosure/parts/`; two back panels, for the HALL
@@ -43,6 +43,10 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
 - Authors, reviewers, approval and legal owner are stated the same way everywhere, with one statement on AI assistance.
 - Product names: Inclusia Hub development prototype, Show Player Windows software, EcoFrames Listen Android app.
 - Issue, review and approval dates removed from the texts.
+- Documents of the boards issued again with the author block, the statement on AI assistance and the new names:
+  HALL Board r3.1, S31 Card r1.7, Audio IN Card r1.7, Audio OUT Card r1.5, P4 Card r2.2 and Power Board
+  (PB 1.4, DS 1.7, AR 1.5, TP 1.9, BG 1.6). Each document's revision table lists its changes.
+- Test report INC-HUB-TR-001 issued again as revision 1.1, with the same records and results.
 
 ### Removed
 - The Motherboard v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.

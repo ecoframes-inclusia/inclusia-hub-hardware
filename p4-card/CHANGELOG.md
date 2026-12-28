@@ -15,7 +15,7 @@ Tags: [D] design file or datasheet, [C] calculated, [E] estimate, OPEN = not yet
 Status: release candidate v1.0.0-rc.2. Calculated or from datasheets; no measured values yet.
 Release v1.0.0-rc.1 describes the rc.1 card.
 
-Documents: revision 2.1 of 27 December 2026 (approved on 27 December 2026). Layout and manufacturing files of 24 December 2026
+Documents: revision 2.2 of 28 December 2026. Layout and manufacturing files of 24 December 2026
 (Gerber SHA-256 `4b6ee8b7…`).
 
 **Pairing:** designed for the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7 circuit). The card fits every card slot; planned: encoder
@@ -45,7 +45,9 @@ and combined build in S4, screen build in S3.
 | Parts | 198 positions | 236 positions, 228 fitted at assembly [D] |
 
 ### Documents
-- **Revision 2.1 (27 Dec 2026):** a review of the schematic sheets against the documents (34 rows, 11 of them safety points)
+- **Revision 2.2 (28 Dec 2026):** author block, statement on AI assistance and dates in line with the project's
+  documentation rule; no technical change.
+- **Revision 2.1 (27 Dec 2026):** a review (AI-assisted) of the schematic sheets against the documents (34 rows, 11 of them safety points)
   is applied as far as it concerns rc.2. Main points:
   - the P7 current is not measured, so the 0.8 A at J601 is a firmware budget rule;
   - J605 pin 1 carries 5 V, and an extra display may take at most 0.23 A;

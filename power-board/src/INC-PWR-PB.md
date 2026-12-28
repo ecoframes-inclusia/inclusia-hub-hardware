@@ -7,14 +7,14 @@ doc_type: Product brief
 board: "Power Board"
 board_version: "v1.0.0-rc.1"
 applies_to: "Inclusia Hub Power Board v1.0.0-rc.1"
-revision: "1.3"
+revision: "1.4"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Power Board documentation session (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Gemini 4 Neon (AI review of the drafts; no number taken from it)"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
@@ -29,9 +29,10 @@ revisions:
   - {rev: "1.1", date: 2026-12-07, status: Preliminary, change: "Related documents at rev 1.1 (order files final7)", by: Power Board design session, ecn: "–"}
   - {rev: "1.2", date: 2026-12-15, status: Preliminary, change: "r1.2: names aligned to the Inclusia naming standard 2026-12-14 (former names: Power board, PWR Power Board; files Power_Board_v1.0.0-rc.1_schematic_A3.pdf, power_board_v1.0.0-rc.1_20261206_final6.step, Power_board_v1.0.0-rc.1_STEP.zip); official titles; company name EcoFrames non-profit organisation; related documents at their current revisions. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.3", date: 2026-12-18, status: Preliminary, change: "Source line with the full project name and web address; new picture of the board as the factory delivers it; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.4", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance; order, review and approval dates removed; related documents at their new revisions. Technical text change: 5 V for the card slots instead of a USB port; corrected block diagram", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-PWR-DS, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet (the source of every number on page 2)", rev: "1.6"}
-  - {id: INC-PWR-AR, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.4"}
+  - {id: INC-PWR-DS, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Datasheet (the source of every number on page 2)", rev: "1.7"}
+  - {id: INC-PWR-AR, title: "Inclusia Hub Power Board v1.0.0-rc.1 - Design Analysis and Verification Report", rev: "1.5"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -57,7 +58,7 @@ Figure: The Power Board as the factory delivers it, shown from its order files (
 
 - Numbers marked [C] are calculated and [E] are estimated by simulation. None are measured yet.
 - Runs from one or two 12–24 V adapters; the stronger one takes over.
-- 5 V for the processors, radio transmitters, screen and USB port, up to 5 A, and 12 V for the audio cards and the fan, up to 1 A [C, INC-PWR-DS].
+- 5 V for the processors, radio transmitters, screen and card slots, up to 5 A, and 12 V for the audio cards and the fan, up to 1 A [C, INC-PWR-DS].
 - Nine separately protected outputs: within the box's load rules, a fault on one card does not stop the others.
 - Rides through short power dips on a 24 V adapter: about 16 ms at typical load, about 11 ms when the box is busy [E, INC-PWR-DS].
 - One touch button with a coloured ring: green on, blue standby, red fault.
@@ -91,7 +92,7 @@ Table: Key specifications (copied from INC-PWR-DS; none measured yet) {#tab-pbsp
 
 ### Block diagram
 
-![Block diagram: two 12–24 V inputs with fuses and surge diodes feed two ideal-diode switches and a protected rail with a ride-through bank. It feeds a 5 V converter and a 12 V converter. The 5 V converter feeds eight protected ports and the 12 V converter one protected port, all to the motherboard socket. A standby supply powers the button, the control logic and the hub link.](figures/block_diagram.svg)
+![Block diagram: two 12–24 V inputs with fuses and surge diodes feed two ideal-diode switches and a protected rail with a ride-through bank. It feeds a 5 V converter and a 12 V converter. The 5 V converter feeds eight protected ports and the 12 V converter one protected port, all to the motherboard socket. A standby supply powers the button, the control logic and the hub link. Solid arrows show power flow, dashed lines control signals; the button on the lid and the control logic signal each other in both directions.](figures/block_diagram.svg)
 
 Figure: How the power flows through the board {#fig-pbblock}
 
@@ -103,12 +104,12 @@ Table: Status, licences, contact and citation {#tab-pbfacts}
 
 | Item | Content |
 |---|---|
-| **Status** | v1.0.0-rc.1, release candidate. Design checked and frozen for the first order on 6 Dec 2026; under development; no measured values yet. Not for sale. |
+| **Status** | v1.0.0-rc.1, release candidate. Design checked and frozen; under development; no measured values yet. Not for sale. |
 | **Licences** | Hardware CERN-OHL-S-2.0; documents CC BY-SA 4.0; scripts MIT. |
 | **Source** | EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk. |
 | **Programme** | Entered in EasyEDA Spark 2026. |
 | **Contact** | EcoFrames non-profit organisation, Greece, through the OSHWLab project page. |
-| **How to cite** | EcoFrames (2026). *Inclusia Hub Power Board v1.0.0-rc.1 - Product Brief* (INC-PWR-PB, revision 1.3). EcoFrames non-profit organisation, Greece. |
+| **How to cite** | EcoFrames (2026). *Inclusia Hub Power Board v1.0.0-rc.1 - Product Brief* (INC-PWR-PB, revision 1.4). EcoFrames non-profit organisation, Greece. |
 
 ### Warnings
 
@@ -116,10 +117,15 @@ Table: Status, licences, contact and citation {#tab-pbfacts}
 
 ## Colophon {-}
 
-- **Document**: INC-PWR-PB revision 1.3, Preliminary, 2026-12-18.
+- **Document**: INC-PWR-PB revision 1.4, Preliminary.
 - **Source**: `docs_oshwlab/src/INC-PWR-PB.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub Power Board v1.0.0-rc.1 - Product Brief* (INC-PWR-PB, revision 1.3). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this board were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation sessions under the direction of Kyriakos Liarakos. Google Gemini 4 Neon reviewed drafts of this documentation for gaps and clarity; every number was checked against the design files, and none was taken from the AI review. Kyriakos Liarakos reviewed and decided every design choice and approves every release, and takes responsibility for the content. No measurements exist yet; values are calculated, simulated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub Power Board v1.0.0-rc.1 - Product Brief* (INC-PWR-PB, revision 1.4). EcoFrames non-profit organisation, Greece.
 - **Disclaimer**: Provided without warranty. The board is a prototype for use inside the Inclusia Hub.
+
+### Statement on AI assistance {-}
+
+The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+
+**Values:** No measurements exist yet; values are calculated, simulated or from datasheets, as marked.

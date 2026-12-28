@@ -5,34 +5,35 @@ subtitle: "Two-site ESP32-P4 card for the Inclusia Hub: Opus encoder (S4), touch
 doc_type: Datasheet
 board: "P4 Card (encoder build, slot S4; screen build, slot S3; combined build, slot S4)"
 board_version: "v1.0.0-rc.2"
-applies_to: "Inclusia Hub P4 Card v1.0.0-rc.2 (silkscreen “P4 CARD v1.0.0-rc.2”), all builds: schematic of 21 Dec 2026 (236 parts, 164 nets, 762 pins), J605 part swap and placement of 22 Dec 2026; board routed and order files checked on 24 Dec 2026"
-revision: "2.1"
+applies_to: "Inclusia Hub P4 Card v1.0.0-rc.2 (silkscreen “P4 CARD v1.0.0-rc.2”), all builds: schematic of 21 Dec 2026 (236 parts, 164 nets, 762 pins), J605 part swap and placement of 22 Dec 2026; board routed; order files of 24 Dec 2026"
+revision: "2.2"
 status: Preliminary
-date: 2026-12-27
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Schematic sheets against the documents, 27 Dec 2026"]
-approver: "Kyriakos Liarakos (revision 2.1 approved 2026-12-27)"
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: "Kyriakos Liarakos (project owner)"
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
-source_location: "EasyEDA Pro project of P4 Card v1.0.0-rc.2 (private while in design; to be shared on the OSHWLab page of “EcoFrames Inclusia Hub — One Screening for Everyone” with the release). The v1.0.0-rc.1 source is public at https://oshwlab.com/info765/project_vvfmarmk"
+source_location: "Design files: the schematic PDF and the manufacturing files in this folder (GitHub, p4-card/). EasyEDA Pro project: “EcoFrames Inclusia Hub — One Screening for Everyone” on OSHWLab, https://oshwlab.com/info765/project_vvfmarmk."
 summary: >-
   Datasheet of the Inclusia Hub P4 Card v1.0.0-rc.2 (encoder build, slot S4; screen build, slot S3; combined build,
   slot S4): features, block diagram, the slot header and extra-display pinouts, the module pads used, ratings, power per
   build, the new card monitors, the firmware interface and the known limitations. Release candidate v1.0.0-rc.2;
-  revision 2.1 of 27 Dec 2026, Preliminary, approved on 27 Dec 2026.
+  revision 2.2, Preliminary.
 keywords: [datasheet, P4 Card, ESP32-P4, Waveshare ESP32-P4-Core, Opus encoder, MIPI DSI, TDM, SPI, INA3221, TMP112, eFuse, slot standard, open hardware, Inclusia]
 revisions:
-  - {rev: "1.7", date: 2026-12-18, status: Preliminary, change: "Last revision for P4 Card v1.0.0-rc.1 (approved 18 Dec 2026); kept in docs_oshwlab", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "2.0", date: 2026-12-24, status: Draft, change: "First draft for P4 Card v1.0.0-rc.2: combined build, priority power mux, M2 input gate, INT_N ready line, card monitors, panel eFuse, extra display connector J605, ID record additions; copper values from the board export of 24 Dec 2026", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "2.1", date: 2026-12-27, status: Preliminary, change: "Review of the schematic sheets against the documents (27 Dec 2026, 34 rows, 11 safety points) applied as far as it concerns rc.2: P7 current not measured (0.8 A is a firmware budget rule), J605 pin 1 is 5 V and at most 0.23 A, bench supply on J601 5.0 V with a 5.5 V limit (T12.7a stops at 5.5 V), shared P7 port on Motherboard v1.0.0-rc.2 and rc.3, box off before fitting, module lands bare gold (paste on every pad), TPS2116 values settled; block diagram links two-way. Approved 2026-12-27", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-18, status: Preliminary, change: "Last revision for P4 Card v1.0.0-rc.1", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.0", date: 2026-12-24, status: Draft, change: "First draft for P4 Card v1.0.0-rc.2: combined build, priority power mux, M2 input gate, INT_N ready line, card monitors, panel eFuse, extra display connector J605, ID record additions; copper values from the board export of 24 Dec 2026", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.1", date: 2026-12-27, status: Preliminary, change: "Review (AI-assisted) of the schematic sheets against the documents (34 rows, 11 safety points) applied as far as it concerns rc.2: P7 current not measured (0.8 A is a firmware budget rule), J605 pin 1 is 5 V and at most 0.23 A, bench supply on J601 5.0 V with a 5.5 V limit (T12.7a stops at 5.5 V), shared P7 port on Motherboard v1.0.0-rc.2 and rc.3, box off before fitting, module lands bare gold (paste on every pad), TPS2116 values settled; block diagram links two-way", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "2.2", date: 2026-12-28, status: Preliminary, change: "Author block, statement on AI assistance and dates in line with the project's documentation rule; no technical change", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-P4-PB, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief", rev: "2.1"}
-  - {id: INC-P4-AR, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Design Analysis and Verification Report", rev: "2.1"}
-  - {id: INC-P4-TP, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Bring-up and Test Plan", rev: "2.1"}
-  - {id: INC-P4-BG, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note", rev: "2.1"}
+  - {id: INC-P4-PB, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Product Brief", rev: "2.2"}
+  - {id: INC-P4-AR, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Design Analysis and Verification Report", rev: "2.2"}
+  - {id: INC-P4-TP, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Bring-up and Test Plan", rev: "2.2"}
+  - {id: INC-P4-BG, title: "Inclusia Hub P4 Card v1.0.0-rc.2 - Build and Ordering Note", rev: "2.2"}
   - {id: INC-P4-DS, title: "Inclusia Hub P4 Card v1.0.0-rc.1 - Datasheet (previous board version)", rev: "1.7"}
 ---
 
@@ -41,7 +42,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Overview {#sec-overview}
 
-**Status: release candidate v1.0.0-rc.2. Revision 2.1 of 27 Dec 2026, Preliminary, approved on 27 Dec 2026. Calculated or from datasheets; no measured values yet.** The layout is finished; layout figures come from the board export of 24 Dec 2026, which passed two separate file checks (164 nets, 0 open, 0 shorts) [C]. The board maker's impedance value for the pairs is OPEN. Every number is marked: [D] from a part datasheet or a design document, [C] calculated, [E] estimated, [T] a target. OPEN marks a value or question the sources do not settle. Annex A lists the sources.
+**Status: release candidate v1.0.0-rc.2. Revision 2.2, Preliminary. Calculated or from datasheets; no measured values yet.** The layout is finished; layout figures come from the board export of 24 Dec 2026, which passed two separate file checks (164 nets, 0 open, 0 shorts) [C]. The board maker's impedance value for the pairs is OPEN. Every number is marked: [D] from a part datasheet or a design document, [C] calculated, [E] estimated, [T] a target. OPEN marks a value or question the sources do not settle. Annex A lists the sources.
 
 ### Description
 
@@ -152,7 +153,7 @@ The card's land has 76 pads (pad use in @tab-modpads). Its copper area is 26 × 
 
 - Top silkscreen: “INCLUSIA HUB / P4 CARD v1.0.0-rc.2 / Designed in Dryopi 2026 / CERN-OHL-S-2.0” [D]. Checked on the Gerber print layer of 24 Dec 2026 [C].
 - Bottom silkscreen: “INCLUSIA P4 CARD v1.0.0-rc.2 / CERN-OHL-S-2.0 Dryopi 2026” [D].
-- Part labels: 157 designators printed and 79 hidden; the hidden ones go on a PDF map, as in rc.1 [C, silk check of 24 Dec 2026].
+- Part labels: 157 designators printed and 79 hidden; the hidden ones go on a PDF map, as in rc.1 [C, silk check of the board export of 24 Dec 2026].
 - Slot ID memory: AT24CS02 at 0x50 on the ID bus; its factory serial number is readable at 0x58 [D]. The record content, with the rc.2 additions, is in @sec-firmware.
 - Schematic: “INC-P4-SCH”, 9 pages, board “P4 Card v1.0.0-rc.2” in the EasyEDA project [D].
 
@@ -228,7 +229,7 @@ Rules the card keeps [D]: the slot 3.3 V reaches only the three ID bus parts; th
 
 ### J605 extra display {#sec-j605}
 
-Pin map read by script from the rc.2 netlist [C]; pin choice and parts from the design proposal approved by the supervisor on 21 Dec 2026 [D]. All signal pins are 3.3 V logic; pin 1 is a 5 V supply.
+Pin map read by script from the rc.2 netlist [C]; pin choice and parts from the design proposal accepted for rc.2 [D, design decision log, 21 Dec 2026]. All signal pins are 3.3 V logic; pin 1 is a 5 V supply.
 
 > [!CAUTION]
 > J605 pin 1 carries 5 V (AUX_5V, from the panel 5 V through U606) [D, net list]. The signals are 3.3 V logic. The display must take a 5 V supply and have 3.3 V signals: never connect a display whose supply pin wants 3.3 V. Load at most 0.23 A [C].
@@ -432,9 +433,9 @@ Table: Main electrical characteristics by design {#tab-char}
 | M2 input gate delay | 1–5 ns extra on M2's SCLK, MOSI, TDM and CE1, equal on SCLK and MOSI | [E], [D] |
 | MISO hand-over between modules | the gate turns off within 5.0 ns; the Hub needs a gap of more than 5 ns between CE0 and CE1 | [D] |
 | Hub crystal | 12 MHz, ±10 ppm initial, ±20 ppm over −40 to +85 °C; no external load capacitors | [D] |
-| DSI pairs | 100 Ω differential target; track / gap as drawn: L1 0.138 / 0.361 mm, L3 0.125 / 0.297 mm. Routed 69.2–69.7 mm; P and N within 0.01 mm over the full path, pair to pair 0.54 mm [C, second check of the order files, 24 Dec 2026]. Impedance: 96–101 Ω calculated for these widths [C, rc.1]; the manufacturer's own value is OPEN: it needs the production file | [D], [C] |
-| USB pairs | 90 Ω differential target; track / gap as drawn: L1 0.170 / 0.315 mm, L3 0.150 / 0.250 mm; a short piece at J401 is 0.200 mm wide. Routed: port to hub 37.2 mm, hub to M1 98.1 mm, hub to M2 48.1 mm; P and N within 0.01 mm over the full path [C, second check of the order files, 24 Dec 2026]. Impedance: 87–95 Ω calculated for these widths [C, rc.1]; the manufacturer's own value is OPEN: it needs the production file | [D], [C] |
-| Copper resistance of the supply paths, on the card | Slot 5 V, J501 to U101: about 90 mΩ (90 mV at 1 A, 180 mV at 2 A). Module 3.3 V: 55 mV (M1) and 30 mV (M2) at 1 A. Panel 5 V: 22 mV at 1.5 A. The measured drops are OPEN: bench | [C, second check of the order files, 24 Dec 2026] |
+| DSI pairs | 100 Ω differential target; track / gap as drawn: L1 0.138 / 0.361 mm, L3 0.125 / 0.297 mm. Routed 69.2–69.7 mm; P and N within 0.01 mm over the full path, pair to pair 0.54 mm [C, second check of the order files of 24 Dec 2026]. Impedance: 96–101 Ω calculated for these widths [C, rc.1]; the manufacturer's own value is OPEN: it needs the production file | [D], [C] |
+| USB pairs | 90 Ω differential target; track / gap as drawn: L1 0.170 / 0.315 mm, L3 0.150 / 0.250 mm; a short piece at J401 is 0.200 mm wide. Routed: port to hub 37.2 mm, hub to M1 98.1 mm, hub to M2 48.1 mm; P and N within 0.01 mm over the full path [C, second check of the order files of 24 Dec 2026]. Impedance: 87–95 Ω calculated for these widths [C, rc.1]; the manufacturer's own value is OPEN: it needs the production file | [D], [C] |
+| Copper resistance of the supply paths, on the card | Slot 5 V, J501 to U101: about 90 mΩ (90 mV at 1 A, 180 mV at 2 A). Module 3.3 V: 55 mV (M1) and 30 mV (M2) at 1 A. Panel 5 V: 22 mV at 1.5 A. The measured drops are OPEN: bench | [C, second check of the order files of 24 Dec 2026] |
 
 ### Power consumption {#sec-current}
 
@@ -570,8 +571,8 @@ Table: Mechanical data {#tab-mech}
 | Outline | 65.0 × 100.0 mm, 1.6 mm thick | [D] placement export |
 | Layers and use | 6 layers. Rules: fast nets on L1/L3; extra-display lines on L6, 3 × the line width away from the DSI and USB pairs, over solid ground; power tracks 0.4 mm or wider on L1/L6; L5 power islands. Stack-up and finish as rc.1 (JLC06161H-3313, 1 oz outer, 0.5 oz inner, ENIG) | [D] |
 | Vias | rules: 0.20 mm drill / 0.45 mm pad for signals, 0.30 / 0.60 mm for power, drills set in mm; 2 or more vias at each power layer change (the slot 5 V feed keeps single vias). 1185 vias: 612 of 0.20 / 0.45 mm and 573 of 0.30 / 0.60 mm [C, drill files]. 59 of them sit in or touch pads (55 at part pads, 4 at test pads), so the filled-and-capped option (POFV) is required [C] | [D], [C] |
-| Clearance | rules: 0.15 mm; copper to edge 0.30 mm. In the Gerber files: smallest gap between two nets 0.148 mm (between via rings); from a filled area to another net 0.25 mm; copper to the board edge at least 0.30 mm; via hole to other copper 0.272 mm; hole to hole 0.30 mm | [D] rules; [C, second check of the order files, 24 Dec 2026] |
-| Connections | 164 nets, 762 connected pins: 0 open, 0 shorts | [C, Gerber check of 24 Dec 2026] |
+| Clearance | rules: 0.15 mm; copper to edge 0.30 mm. In the Gerber files: smallest gap between two nets 0.148 mm (between via rings); from a filled area to another net 0.25 mm; copper to the board edge at least 0.30 mm; via hole to other copper 0.272 mm; hole to hole 0.30 mm | [D] rules; [C, second check of the order files of 24 Dec 2026] |
+| Connections | 164 nets, 762 connected pins: 0 open, 0 shorts | [C, check of the Gerber export of 24 Dec 2026] |
 | Other holes | 40 header holes; 7 holes for the XH connectors; 4 plated USB-C shell slots; 2 non-plated Ø0.60 mm pegs | [D] placement export |
 | Mounting holes | None | [D] |
 | Guide strips | x 0–3 mm and x 62–65 mm, y 0–84 mm: no parts | [D] card rules |
@@ -615,7 +616,7 @@ Table: Module GPIO use (pads in @tab-modpads) {#tab-gpio}
 | 54 | Extra-display IO: BUSY (e-paper) or backlight | yes | – |
 | DSI | 2-lane MIPI DSI to the panel | yes | – |
 
-**ID record** (AT24CS02 at 0x50, written once per card on the bench with JP501 bridged; format version 1 of the Motherboard's slot standard with the rc.2 additions, approved by the supervisor as an addition to the Motherboard's slot standard; the parser and registry entries are integ's step, OPEN) [D]:
+**ID record** (AT24CS02 at 0x50, written once per card on the bench with JP501 bridged; format version 1 of the Motherboard's slot standard with the rc.2 additions, accepted as an addition to the Motherboard's slot standard; the parser and registry entries are integ's step, OPEN) [D]:
 
 Table: ID record fields that are new or changed for rc.2 {#tab-idrec}
 
@@ -640,9 +641,9 @@ Table: ID record fields that are new or changed for rc.2 {#tab-idrec}
 
 1. Check the chip revision at every start: v3.1 or later, running at 400 MHz.
 2. After every boot, wait for the Hub's “go” message before starting heavy loads: encoding, PNL_EN, AUX_PWR_EN. Before the go the card may draw 0.35 A from the slot and 0.05 A from P7.
-3. Cap the panel backlight at 0.4 A (interim, supervisor 15 Dec 2026) until bench test T4.1 passes in the Hub. The rule for the sum: total at J601 (panel 5 V, panel 3.3 V and extra display) at most 0.8 A in normal use [D, design decision log, 24 Dec 2026]. So after T4.1 the panel 5 V may take up to 0.7 A while the extra display is off; while it is on, the panel 5 V stays at 0.4 A or less and the extra display at 0.23 A or less. **This is a firmware budget rule: nothing measures the P7 current, so the firmware keeps the sum by limiting the backlight level and the extra display. The only hardware limit for the sum is U601, 1.31–1.69 A [C].** The current per backlight step comes from bench step T4.6 (OPEN until then).
+3. Cap the panel backlight at 0.4 A (interim, supervisor) until bench test T4.1 passes in the Hub. The rule for the sum: total at J601 (panel 5 V, panel 3.3 V and extra display) at most 0.8 A in normal use [D, design decision log, 24 Dec 2026]. So after T4.1 the panel 5 V may take up to 0.7 A while the extra display is off; while it is on, the panel 5 V stays at 0.4 A or less and the extra display at 0.23 A or less. **This is a firmware budget rule: nothing measures the P7 current, so the firmware keeps the sum by limiting the backlight level and the extra display. The only hardware limit for the sum is U601, 1.31–1.69 A [C].** The current per backlight step comes from bench step T4.6 (OPEN until then).
 4. Turn the extra display's power on only after the bench has shown J602 at 4.75 V or more with the extra-display load (INC-P4-TP T12.14, a 0.23 A load); the shared P7 path drops up to about 90 mV more at 0.3 A, the upper end of the U606 limit [E].
-5. INT_N rule (integ, 21 Dec 2026; the owner decides): INT_N low means “a module needs the Hub”; the Hub then reads both SPI statuses (CE0 M1, CE1 M2). Before the go, only M1 drives INT_N, and only when both modules are up (M2 “up” on GPIO29). M2 never drives Q503 before its own go. M1 releases INT_N when the go reaches it. After the go an event is a level held until the Hub has read the status. A module that reboots while running holds INT_N low again until its next go (M1 does it for M2 when it sees M2 restart on GPIO29).
+5. INT_N rule (integ; the owner decides): INT_N low means “a module needs the Hub”; the Hub then reads both SPI statuses (CE0 M1, CE1 M2). Before the go, only M1 drives INT_N, and only when both modules are up (M2 “up” on GPIO29). M2 never drives Q503 before its own go. M1 releases INT_N when the go reaches it. After the go an event is a level held until the Hub has read the status. A module that reboots while running holds INT_N low again until its next go (M1 does it for M2 when it sees M2 restart on GPIO29).
 6. UART0 on GPIO37/38 carries the ROM boot messages. On the screen build the link to the Hub uses UART1 mapped onto GPIO37/38 after boot; the application console goes to USB-Serial-JTAG.
 7. The card has no DTR/RTS auto-reset circuit [D]; reset and download mode come from the buttons or the slot's RESET_N and BOOT_N.
 8. Encoder: both modules receive TDM A and B as slaves (six inputs each); M1 can split the 16 streams 8/8, 9/7 or 16/0. Combined build: M2 takes all 16. A “start at frame N” command over the link, then counting WS, aligns them.
@@ -663,7 +664,7 @@ Table: ID record fields that are new or changed for rc.2 {#tab-idrec}
 
 ## Known limitations {#sec-limitations}
 
-1. **Release candidate v1.0.0-rc.2; revision 2.1 (Preliminary, approved on 27 Dec 2026).** Every value is [C], [E], [D] or [T]. The board maker's impedance value for the pairs is OPEN.
+1. **Release candidate v1.0.0-rc.2; revision 2.2 (Preliminary).** Every value is [C], [E], [D] or [T]. The board maker's impedance value for the pairs is OPEN.
 2. **Firmware not yet written for rc.2.** The rules in @sec-firmware must be in place before the first “go”; the extra-display drivers come later.
 3. **Module current not measured.** For the combined build the margin to 0.85 A is only about 0.10–0.15 A, or less, because M2 runs near full load at 16 streams (bench kit: about 85 % load, current not measured) [E]. The card's INA3221 measures it on the bench.
 4. **Module temperature rating** is not stated by Waveshare; the chip is rated to 85 °C in the air next to it [D].
@@ -689,7 +690,7 @@ Table: ID record fields that are new or changed for rc.2 {#tab-idrec}
 24. **VMOD in power-save mode above the motherboard's module-rail window** (3.334–3.489 V against 3.33–3.47 V) [C]; as rc.1, accepted on the ESP32-P4's 3.0–3.6 V rating. Lowering the set-point (NEXT_REV item 27) is on HOLD.
 25. **UART RX gate during reset** follows the module selection only (NEXT_REV item 28, on HOLD); harmless while the module keeps its GPIO36 pull-up.
 26. **eFuse fault timer.** U601's ITIMER pin is left open (shortest blanking); the bench decides whether the panel's start needs more (OPEN).
-27. **Slot 5 V path.** From J501 to U101 it is one 0.5 mm track with single 0.20 mm vias, about 90 mΩ [C, second check of the order files, 24 Dec 2026]. Accepted for rc.2; the drop is measured on the bench, and the path gets wider in the next version.
+27. **Slot 5 V path.** From J501 to U101 it is one 0.5 mm track with single 0.20 mm vias, about 90 mΩ [C, second check of the order files of 24 Dec 2026]. Accepted for rc.2; the drop is measured on the bench, and the path gets wider in the next version.
 28. **Phantom holes.** The EasyEDA footprints of J401 and U601 carry hole fields that must not be drilled [D]; the drill files of 24 Dec 2026 have no hole at those 8 spots [C].
 29. **Panel over-voltage protection is the Hub's.** The P7 port's cut-off (5.64–5.86 V) protects the panel, U602 and U606. The card's eFuse cut-off (6.07–6.63 V) is a backup and releases at 5.52–6.05 V, so the panel always comes back at a normal P7 [C]. Above 6.0 V U602 is over its rating, so P7 is never raised to the backup trip; the trip and the release are checked by driving the OVLO pin at a normal P7 (INC-P4-TP T12.7b) [D, design decision log, 22 Dec 2026]. T12.7a ramps P7 only from 5.0 V to 5.5 V and back, never higher; no trip test with P7 above 5.5 V [D].
 30. **Slow edges.** The edges on RESET_N, BOOT_N and NSEL1 (AUX1 inverted by Q501) are slower than the gate datasheet asks; accepted, the bench check is one clean reset [D].
@@ -780,10 +781,10 @@ Table: Abbreviations {#tab-abbr}
 
 ## Related documents and resources {#sec-related}
 
-- INC-P4-PB r2.1: product brief.
-- INC-P4-AR r2.1: the checks and calculations behind these numbers.
-- INC-P4-TP r2.1: bring-up stages, bench tests and limits.
-- INC-P4-BG r2.1: order files, JLCPCB options, module fitting, checks on arrival.
+- INC-P4-PB r2.2: product brief.
+- INC-P4-AR r2.2: the checks and calculations behind these numbers.
+- INC-P4-TP r2.2: bring-up stages, bench tests and limits.
+- INC-P4-BG r2.2: order files, JLCPCB options, module fitting, checks on arrival.
 - INC-P4-DS r1.7: the datasheet of P4 Card v1.0.0-rc.1, for the parts and circuits rc.2 keeps unchanged.
 - Waveshare: ESP32-P4-Core schematic and dimension drawing. Espressif: *ESP32-P4 Series Datasheet*.
 - Texas Instruments datasheets: TPS62825, TPS3839, TPS3700, TPS2116, TPS259470A, TPS2553, INA3221, TMP112, SN74LVC244A, SN74LVC1G125, SN74LVC1G32, TLV757P, TPD4E05U06. WCH: CH334. Microchip: AT24CS02. Vishay: WSLP. HCTL: HC-GH-10PWT.
@@ -802,26 +803,28 @@ Table: Sources used in this datasheet (paths relative to the card folder of the 
 | Layout plan | Update result, rules, J605 land pattern, placement, silk, brand text | `RC2_LAYOUT_PLAN_2026-12-22.md` |
 | Routing plan | Routing rules and steps, supervisor rulings, R3 checklist | `RC2_ROUTING_PLAN_2026-12-22.md` |
 | Floor plan | Block positions, ring exceptions, supervisor review | `layout/rc2/FLOOR_PLAN_v1.md` |
-| Netlist and BOM | Frozen export of 22 Dec 2026 (after the J605 swap and the placement tweaks): 236 parts, 164 nets, 762 pins; BOM 61 lines, 228 parts, 54 part codes (27 JLCPCB Extended); after the over-voltage divider change of 22 Dec 2026 (R608–R610 to values already on the BOM): 59 lines, 228 parts, 52 part codes | `rc2_work/exports_20261222/snap_tweak1_netlist.txt`, `P4_rc2_BOM_raw.csv` |
+| Netlist and BOM | Frozen export of 22 Dec 2026 (after the J605 swap and the placement tweaks): 236 parts, 164 nets, 762 pins; BOM 61 lines, 228 parts, 54 part codes (27 JLCPCB Extended); after the over-voltage divider change (R608–R610 to values already on the BOM): 59 lines, 228 parts, 52 part codes | `rc2_work/exports_20261222/snap_tweak1_netlist.txt`, `P4_rc2_BOM_raw.csv` |
 | Counts and maps by script | Parts, nets, pins, J501/J605 maps, module pad use, the recalculated values | `docs_oshwlab_rc2/data/INC-P4-AR_r2_calc.py` and its results file |
 | Placement export | Outline, drill and part positions for @fig-outline (snapshot reopen2 named in the routing plan) | `layout/rc2/snap/gerber_reopen2.zip`, `snap_reopen2_parts.json` |
 | Board export | Order files of 24 Dec 2026 and their two checks: nets, gaps, holes, pair widths and lengths, copper resistance | `reviews_inspector/P4_rc2_EXPORT_20261224-0628.md`, `P4_rc2_EXPORT3_20261224-1351.md` |
 | Next revision | Items carried into rc.2 and those on hold | `NEXT_REV.md` |
-| Sheet review | Schematic sheets against the rc.2 documents (27 Dec 2026), with the Motherboard v1.0.0-rc.2 net list, slot standard v0.8.3 and the TPS2116, TPS25947, TPS2553, TLV757P and SN74LVC1G125 datasheets | review table of 27 Dec 2026 (kept outside the card folder) |
+| Sheet review (AI-assisted) | Schematic sheets against the rc.2 documents, with the Motherboard v1.0.0-rc.2 net list, slot standard v0.8.3 and the TPS2116, TPS25947, TPS2553, TLV757P and SN74LVC1G125 datasheets | review table (kept outside the card folder) |
 | Firmware brief | BOOT_N hold time (item 2.7) | `FIRMWARE_BRIEF.md` |
 | Names | Official name and document codes | `box/NAMING_NOTICE_2026-12-15.md` |
 | rc.1 datasheet | Unchanged parts and circuits | `docs_oshwlab/src/INC-P4-DS.md` (r1.7) |
 
 ## Annex B: Typical characteristics {-}
 
-None yet. Curves will be added from the bench measurements of INC-P4-TP.
+None. No bench measurements of this card exist yet; INC-P4-TP lists the bench tests.
 
 ## Colophon {-}
 
-- **Document**: INC-P4-DS revision 2.1, Preliminary, 2026-12-27. Approved 2026-12-27.
+- **Document**: INC-P4-DS revision 2.2, Preliminary.
 - **Source**: `src/INC-P4-DS.md`, made into this PDF with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC. The outline figure is drawn by `src/INC-P4-DS_make_outline_svg_rc2.py` (a copy of the rc.1 script) from the rc.2 placement export.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.2 - Datasheet* (INC-P4-DS, revision 2.1). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos, who decides every design choice and approves each release before it is published. This revision was approved on 27 Dec 2026.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub P4 Card v1.0.0-rc.2 - Datasheet* (INC-P4-DS, revision 2.2). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
 - **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.
+
+**Values:** No measurements of this card exist yet.

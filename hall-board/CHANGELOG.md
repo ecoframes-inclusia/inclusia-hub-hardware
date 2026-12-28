@@ -14,8 +14,12 @@ Tags: [D] design file or datasheet, OPEN = not yet settled.
 
 Status: release candidate, under development. These are checks of the design files only; nothing has been measured.
 
-Documents: revision 3.0 (approved 27 Dec 2026) for the layout of 24 Dec 2026. Revision 2.1 (approved 24 Dec 2026) fixed the
-text after an independent review of revision 2.0.
+Documents: revision 3.1 (28 Dec 2026) for the layout of 24 Dec 2026.
+
+### 28 Dec 2026: documents r3.1 (no change to the board or the order files)
+
+- Author block and statement on AI assistance in the form used for all Inclusia Hub documents. Statements about
+  orders and approvals, and the dates of checks, reviews and decisions, are taken out of the documents. No number and no safety note changed.
 
 ### 27 Dec 2026: net name PORT7, Motherboard v1.0.0-rc.3 (no change to the order files)
 
@@ -25,15 +29,15 @@ text after an independent review of revision 2.0.
 - Documents r3.0: also designed for the Motherboard v1.0.0-rc.3 (J610 unchanged). Its J610 pin map, the four standoff holes,
   the free height under the HALL Board and J1906/J1907 under the DE-9 tab are the same as on the Motherboard v1.0.0-rc.2;
   checked on the design files of both motherboards, not on boards [D].
-- Fit on the Motherboard, done on 27 Dec 2026 (was open): checked on the order files of the Motherboard v1.0.0-rc.2 and the
-  design files of v1.0.0-rc.3. J611 to J610 16 of 16; standoff holes and USB-A sockets at the same places on both; the
-  enclosure 3D check with the rc.2 board file (26 Dec 2026) shows no clash with HALL rc.2 [C].
+- Fit on the Motherboard (was open): checked on the design files of the Motherboard v1.0.0-rc.2 and
+  v1.0.0-rc.3. J611 to J610 16 of 16; standoff holes and USB-A sockets at the same places on both; the
+  enclosure 3D check with the rc.2 board file shows no clash with HALL rc.2 [C].
 - Schematic PDF of 27 Dec 2026 (4 pages): same circuit; the sheet texts name the Motherboard v1.0.0-rc.2 or v1.0.0-rc.3 and
   the net PORT7.
 
 ### 24 Dec 2026: serial socket centred, shell on its own net, revision strap
 
-The layout of 21 Dec 2026 (Gerber SHA-256 0ecfcd16…) was published and is withdrawn. It was changed
+The layout of 21 Dec 2026 was changed
 in three places. The version stays v1.0.0-rc.2, so every HALL rc.2 board has this
 layout. No part was added or removed.
 
@@ -55,7 +59,7 @@ socket on the board, uses through-hole relays and makes the board smaller: 79.4 
 against 104.6 × 56.3 mm on rc.1 [D]. Every part soldered in the reflow oven is rated for 260 °C or more,
 so the board can use JLCPCB Economic assembly.
 
-**Pairing:** HALL Board rc.2 works only with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (under development). HALL Board rc.1 is meant
+**Pairing:** HALL Board rc.2 works only with the Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same circuit). HALL Board rc.1 is meant
 for the Motherboard v1.0.0-rc.1. It is also designed to work on the Motherboard v1.0.0-rc.2 with its own power inputs
 left unused, the rc.1 back panel and the planned firmware setting; this was checked from the design files only, not on a board.
 

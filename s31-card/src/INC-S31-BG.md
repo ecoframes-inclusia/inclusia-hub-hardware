@@ -1,39 +1,40 @@
 ---
 doc_id: INC-S31-BG
 title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note"
-subtitle: "Order files, JLCPCB options as submitted, module fitting and checks on arrival"
+subtitle: "Order files, JLCPCB options, module fitting and checks on arrival"
 doc_type: Build guide
 board: "S31 Card (two-module LE Audio broadcast card)"
 board_version: "v1.0.0-rc.1"
-applies_to: "Inclusia Hub S31 Card v1.0.0-rc.1 (silkscreen “INCLUSIA S31 CARD / REV A 2026-12”), order files of 12 Dec 2026 (Gerber zip SHA-256 f439533291e6e4d1…)"
-revision: "1.6"
+applies_to: "Inclusia Hub S31 Card v1.0.0-rc.1 (silkscreen “INCLUSIA S31 CARD / REV A 2026-12”), order files with Gerber zip SHA-256 f439533291e6e4d1…"
+revision: "1.7"
 status: Preliminary
-date: 2026-12-18
+date: 2026-12-28
 lang: en-GB
 language_name: English
-authors: ["Inclusia Hub design team (AI-assisted, Claude Opus 5.5)"]
-reviewers: ["Independent AI-assisted review of revision 1.0, 13 Dec 2026 (REVIEW_r1.0.md); every point checked against the netlist, BOM and design files. The order files were checked by independent AI-assisted design reviews, 10–13 Dec 2026", "Google Gemini 4 Neon and Gemini 4 Carbon: two independent reviews of revision 1.1, 13 Dec 2026 (REVIEW_r1.2.md); every point checked against the netlist, BOM and design log"]
-approver: Kyriakos Liarakos (approved 2026-12-18)
+authors: ["Inclusia Hub design team (AI-assisted, see the colophon)"]
+reviewers: ["Sophia Papachristou, independent review (AI-assisted, see the colophon)"]
+approver: Kyriakos Liarakos (project owner)
 owner: "EcoFrames non-profit organisation (Greece)"
 licence: CC BY-SA 4.0
 licence_short: CC BY-SA 4.0
 source_location: "EasyEDA Pro / OSHWLab project “EcoFrames Inclusia Hub — One Screening for Everyone”, https://oshwlab.com/info765/project_vvfmarmk (the complete design source)"
 summary: >-
-  How the S31 Card v1.0.0-rc.1 is ordered and built: the public order files, every JLCPCB option as submitted on
-  2026-12-13 with its reason, the parts left unfitted, hand-fitting the two radio modules, checks on arrival,
-  first programming, installing the card and the polarity of the 30 polarised parts. Preliminary: manufacturing order submitted 2026-12-13, under development.
+  How the S31 Card v1.0.0-rc.1 is ordered and built: the public order files, every JLCPCB option
+  with its reason, the parts left unfitted, hand-fitting the two radio modules, checks on arrival,
+  first programming, installing the card and the polarity of the 30 polarised parts. Preliminary: release candidate, under development.
 keywords: [build guide, ordering, JLCPCB, PCBA, ENIG, hand assembly, LGA module, S31 Card, Inclusia]
 revisions:
   - {rev: "1.0", date: 2026-12-13, status: Preliminary, change: "First issue for the OSHWLab release and EasyEDA Spark 2026", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent review (REVIEW_r1.0.md) applied and aligned with INC-S31-TP r1.1: stage-1 current and rail limits, joint checks by function, module 2 without a Hub, stencil and reflow profile, USB speed, R502 option, antenna mapping, netlist in the order files, order status", by: Inclusia Hub design team, ecn: "–"}
-  - {rev: "1.2", date: 2026-12-13, status: Preliminary, change: "Gemini reviews (REVIEW_r1.2.md) applied: values of the empty positions, BOM file encoding, order-day questions status, SMA label names, rotation note, EN before IO61", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.1", date: 2026-12-13, status: Preliminary, change: "Independent AI-assisted review (REVIEW_r1.0.md) applied and aligned with INC-S31-TP r1.1: stage-1 current and rail limits, joint checks by function, module 2 without a Hub, stencil and reflow profile, USB speed, R502 option, antenna mapping, netlist in the order files", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.2", date: 2026-12-13, status: Preliminary, change: "Two AI-assisted reviews (REVIEW_r1.2.md) applied: values of the empty positions, BOM file encoding, SMA label names, rotation note, EN before IO61", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.3", date: 2026-12-15, status: Preliminary, change: "r1.3: names aligned to the Inclusia naming standard 2026-12-14 (former names: S31 card Rev A, rev A2, INC-S31C). No technical change; schematic PDF re-exported with the new names", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.4", date: 2026-12-15, status: Preliminary, change: "r1.4: naming corrections after r1.3 (former names: see 1.3): company name EcoFrames non-profit organisation; Power Board written as its official name; “next board version” as in the other boards; official titles in the related documents. No technical change", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.5", date: 2026-12-16, status: Preliminary, change: "Source line with the full project name and web address", by: Inclusia Hub design team, ecn: "–"}
   - {rev: "1.6", date: 2026-12-18, status: Preliminary, change: "Related documents at their new revisions; wording of the status and of open checks", by: Inclusia Hub design team, ecn: "–"}
+  - {rev: "1.7", date: 2026-12-28, status: Preliminary, change: "Author block and statement on AI assistance renewed; order, review and approval dates and order status removed; safety notes added; one rule for fitting and removing the card. No change to the circuit or to any value", by: Inclusia Hub design team, ecn: "–"}
 related:
-  - {id: INC-S31-DS, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet", rev: "1.6"}
-  - {id: INC-S31-TP, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.6"}
+  - {id: INC-S31-DS, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Datasheet", rev: "1.7"}
+  - {id: INC-S31-TP, title: "Inclusia Hub S31 Card v1.0.0-rc.1 - Bring-up and Test Plan", rev: "1.7"}
 ---
 
 <!-- SPDX-FileCopyrightText: 2026 EcoFrames non-profit organisation and contributors
@@ -41,7 +42,15 @@ SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 ## Before you start {#sec-before}
 
-**Status: Preliminary. Manufacturing order submitted 2026-12-13; under development; no measured values.** The order for five cards with factory assembly was submitted on 2026-12-13. Nothing in this note has been tried on a real card yet. Numbers are marked [D] datasheet or design document, [C] calculated, [E] estimated, [T] target; OPEN marks what the sources do not settle.
+**Status: Preliminary. Release candidate v1.0.0-rc.1; under development; no measured values.** Nothing in this note has been tried on a real card yet. Numbers are marked [D] datasheet or design document, [C] calculated, [E] estimated, [T] target; OPEN marks what the sources do not settle.
+
+> [!WARNING] **Safety notes for the S31 Card v1.0.0-rc.1.**
+>
+> - Fit or remove the card only with the box off and the power plug out.
+> - At the first power-up on the bench, use a current-limited 5 V supply: 100 mA without modules, 0.35 A with modules. The card has no fuse.
+> - Never write module eFuses on this card (its rail is 3.35 V; the limit for eFuse writing is 3.3 V), and never burn EFUSE_JTAG_SEL_ENABLE.
+> - Never transmit without an antenna or a 50 Ω load on each module, and not with an Inclusia S31 module before the firmware has its transmit-power ceiling: either can damage the module.
+> - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 What the factory does and what you do:
 
@@ -78,9 +87,9 @@ Table: Abbreviations used in this note (the full list is in INC-S31-DS) {#tab-bg
 
 These are the public order files of v1.0.0-rc.1, published in the folder `order_files/` beside these documents. Upload the first three exactly as published; the netlist is for checking only.
 
-Table: Public order files (order set of 12 Dec 2026) {#tab-files}
+Table: Public order files {#tab-files}
 
-| Ordered as | Size | SHA-256 | Content |
+| Original name | Size | SHA-256 | Content |
 |---|---|---|---|
 | `S31_card_Gerber.zip` | 541,964 bytes | f439533291e6e4d1aac99c201543fab60f8bcd01b852a0fa62c9c39226d65508 | Gerber and drill files, EasyEDA Pro v4.1 export; no impedance table |
 | `S31_card_BOM.csv` | 3,114 bytes | 359f447d80b1f8f5657b43d86d71d2966e6b732b6f953f93b726130f30d1f539 | 30 lines, 116 parts, LCSC part numbers; UTF-8 text, tab-separated |
@@ -91,7 +100,7 @@ The CPL holds only the parts in the BOM. The 40 positions that stay empty are le
 
 ### Parts of the BOM
 
-Of the 30 BOM lines, 12 are JLCPCB Extended parts, one (SRV05-4) is on JLCPCB's Promotional list, and the other 17 are Basic parts [D]. Each Extended part stays because no Basic part does the job: the power switch, the bucks and their inductors, the supervisors, the I²C buffer and expander, the ID memory, the open-drain buffers, the USB hub, the USB-C port, the slot header and the hub crystal [D]. JLCPCB matched all 30 lines on 13 Dec 2026 with none short [D].
+Of the 30 BOM lines, 12 are JLCPCB Extended parts, one (SRV05-4) is on JLCPCB's Promotional list, and the other 17 are Basic parts [D]. Each Extended part stays because no Basic part does the job: the power switch, the bucks and their inductors, the supervisors, the I²C buffer and expander, the ID memory, the open-drain buffers, the USB hub, the USB-C port, the slot header and the hub crystal [D]. JLCPCB matched all 30 lines with none short [D].
 
 ### Parts you buy separately
 
@@ -117,9 +126,9 @@ Table: Parts not in the factory order {#tab-extra}
 
 ## Ordering the PCB and assembly {#sec-order}
 
-### PCB options as submitted
+### PCB options
 
-Table: JLCPCB PCB options as submitted on 2026-12-13, with the reason for each {#tab-pcbopt}
+Table: JLCPCB PCB options, with the reason for each {#tab-pcbopt}
 
 | Option | Setting | Why |
 |---|---|---|
@@ -142,9 +151,9 @@ Table: JLCPCB PCB options as submitted on 2026-12-13, with the reason for each {
 | Gold fingers, castellated holes, edge plating, blind slots, UL marking | No | Not used [D] |
 | PCB remark | “Stack-up JLC041611-7628 (1 oz inner) requested; no impedance control. Zip SHA-256 f439533291e6e4d1” | Ties the order to the exact files [D] |
 
-### Assembly options as submitted
+### Assembly options
 
-Table: JLCPCB assembly options as submitted on 2026-12-13, with the reason for each {#tab-pcbaopt}
+Table: JLCPCB assembly options, with the reason for each {#tab-pcbaopt}
 
 | Option | Setting | Why |
 |---|---|---|
@@ -153,10 +162,10 @@ Table: JLCPCB assembly options as submitted on 2026-12-13, with the reason for e
 | Quantity | 5 (all boards) | [D] |
 | Tooling holes | Added by JLCPCB | [D] |
 | Confirm parts placement | Yes | To check JLCPCB's placement of every polarised part before production. The preview was checked: 30 of 30 polarised parts correct [C] |
-| Bake components | No | Decided by the project lead on 13 Dec 2026. The CH334F is moisture level 3 [D]; inspect its joints on arrival (@sec-inspect) |
-| Photo confirmation | No | Decided by the project lead on 13 Dec 2026 |
+| Bake components | No | Decided by the project lead. The CH334F is moisture level 3 [D]; inspect its joints on arrival (@sec-inspect) |
+| Photo confirmation | No | Decided by the project lead |
 | Board cleaning, conformal coating | No | Not needed inside the Hub |
-| Solder paste | High temperature (lead-free) | Every reflowed part is rated for 260 °C or more, against Economic's fixed 255 ± 5 °C profile, except the CH334F, which has no published rating (order-day question, below) [D] |
+| Solder paste | High temperature (lead-free) | Every reflowed part is rated for 260 °C or more, against Economic's fixed 255 ± 5 °C profile, except the CH334F, which has no published rating (question for JLCPCB, below) [D] |
 | Flying probe test of the assembly | No | Not offered for this order [D] |
 | Function test | No | The card cannot work without its hand-fitted modules |
 | Assembly remark | DNP and hand-fit list (U301, U401: modules fitted by the customer) | Tells the factory the empty module lands are intended [D] |
@@ -178,9 +187,9 @@ Table: Positions left empty {#tab-dnp}
 | Q501, Q502, R503–R505 | Holds the USB hub in reset when no USB host is present: Q501, Q502 2N7002; R503 10 kΩ; R504, R505 100 kΩ [D, schematic] | Only after a bench check (INC-S31-TP) [D] |
 | R502 | Strap on the hub's PSELF pin, 10 kΩ [D, schematic]; left open, the hub reports itself as self-powered | Not planned [D] |
 
-### Questions for JLCPCB on order day
+### Questions for JLCPCB
 
-Status 13 Dec 2026: the order is submitted and not yet paid; JLCPCB's answers are not recorded yet (OPEN).
+The answers are not recorded in this note (OPEN).
 
 - The CH334F (LCSC C5187527) has no published reflow peak or moisture rating in its datasheet; JLCPCB's part page lists moisture level 3. Ask whether it is fine on the 255 ± 5 °C profile [D].
 - The 80 module ground vias have a 0.075 mm annular ring (0.30 mm hole, 0.45 mm pad) [C]; confirm that this via option is accepted without a surcharge.
@@ -190,7 +199,7 @@ Status 13 Dec 2026: the order is submitted and not yet paid; JLCPCB's answers ar
 
 Check each card before you fit the modules.
 
-1. **Count and identity.** Five boards; top silkscreen “INCLUSIA S31 CARD” and “REV A 2026-12” [D]. The silkscreen “INCLUSIA S31 CARD / REV A 2026-12” on the ordered cards marks S31 Card v1.0.0-rc.1.
+1. **Count and identity.** Five boards; top silkscreen “INCLUSIA S31 CARD” and “REV A 2026-12” [D]. The silkscreen “INCLUSIA S31 CARD / REV A 2026-12” marks S31 Card v1.0.0-rc.1.
 2. **Module lands are bare.** U301 and U401 have no paste, no solder and no parts, including the nine diamond-shaped centre pads and the alignment dots ST1–ST4 [D]. The 24 test pads are bare too.
 3. **Polarity.** Check the pin-1 mark of each of the 30 polarised parts against @tab-polarity in the annex.
 4. **Slot header J101.** The plastic body sits on the bottom edge; the 40 pins point straight down past the edge, all parallel; pin 1 (marked “1”) at the front end [D].
@@ -279,7 +288,7 @@ Record the results in the unit record (@sec-record).
 
 ## Installing into the Hub {#sec-install}
 
-1. Switch the Hub off.
+1. Switch the Hub off and pull the power plug. Fit or remove the card only with the box off and the power plug out.
 2. The default Hub takes S31 Cards in slots S5 and S7 [D]. Slide the card into the slot guides with the components on the slot's component side and pin 1 of J101 at the front; press the header fully into the socket.
 3. Connect the pigtails: on the card in S5, the 200 mm pigtails; on the card in S7, the 150 mm pigtails [D]. Push each u.FL plug straight down onto its module's socket until it clicks. Route the cables along the rear of the card, clear of the front and rear 3 mm guide strips; the exact route and clips are set by the enclosure design (OPEN).
 4. Fit each SMA socket in its Ø6.5 mm panel hole with its nut and lock washer [D]. Match each module to its rear-panel SMA position as in @tab-antmap; the names are the panel labels of the Hub [D, order notes]. Each name, minus sign included, is the label printed beside its hole on the rear panel; it is not a voltage or a signal value.
@@ -368,10 +377,11 @@ The 10 µF and 22 µF capacitors are ceramic and have no polarity [D].
 
 ## Colophon {-}
 
-- **Document**: INC-S31-BG revision 1.6, Preliminary, 2026-12-18.
+- **Document**: INC-S31-BG revision 1.7, Preliminary, 2026-12-28.
 - **Source**: `docs_oshwlab/src/INC-S31-BG.md`, built with `tools/docbuild.py` of the Inclusia documentation standard INC-STD-DOC rev 0.1.
 - **Tool versions**: Markdown with markdown-it-py on Python 3.12; printed by Microsoft Edge in headless mode; finished by `tools/pdf_finish.py` with PyMuPDF; checked with veraPDF 1.30.3 for PDF/UA-1 and PDF/A-2a; EDA tool EasyEDA Pro v4.1.
 - **Licence**: © 2026 EcoFrames non-profit organisation and contributors. This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). The hardware design files are licensed under CERN-OHL-S-2.0; the scripts under MIT. The complete hardware source is the EasyEDA Pro project shared on the OSHWLab page.
-- **How to cite**: EcoFrames (2026). *Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note* (INC-S31-BG, revision 1.6). EcoFrames non-profit organisation, Greece.
-- **AI assistance**: The design, analysis and documentation of this card were carried out with the help of generative AI models (Anthropic Claude), working as design, review and documentation assistants under the direction of Kyriakos Liarakos. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the content; he approves each release before it is published, and this revision was approved on 18 Dec 2026. No measurements exist yet; values are calculated, estimated or from datasheets, as marked.
+- **How to cite**: EcoFrames (2026). *Inclusia Hub S31 Card v1.0.0-rc.1 - Build and Ordering Note* (INC-S31-BG, revision 1.7). EcoFrames non-profit organisation, Greece.
+- **Statement on AI assistance**: The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+- **Values**: No measurements of this card exist yet; values are calculated, estimated or from datasheets, as marked.
 - **Disclaimer**: Provided without warranty. The card is a prototype for use inside the Inclusia Hub.

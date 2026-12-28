@@ -53,15 +53,15 @@ v1.0.0-rc.1: [p4-card at tag v1.0.0-rc.1](https://github.com/ecoframes-inclusia/
 
 | File | Pages | What it is for |
 |---|---|---|
-| `docs/INC-P4-PB_r2.1_EN.pdf` | 7 | Product brief: what the card does for an accessible screening, in plain language (start here) |
-| `docs/INC-P4-DS_r2.1_EN.pdf` | 39 | Datasheet: builds, features, block diagram, J501 slot pinout, USB-C, screen and extra-display connectors, monitors, ratings, power, timing, heat, mechanical drawing, firmware interface, known limitations |
-| `docs/INC-P4-AR_r2.1_EN.pdf` | 33 | Design analysis and verification report: changes from rc.1, file checks with results, analyses of the new parts, review findings, open bench gates, evidence register, capacitor voltage annex |
-| `docs/INC-P4-TP_r2.1_EN.pdf` | 42 | Bring-up and test plan: stages from unpowered checks to the screen, the encoder and the rc.2 hardware, every pass limit with its source, blank measurement log |
-| `docs/INC-P4-BG_r2.1_EN.pdf` | 27 | Build and ordering note: manufacturing files with hashes, JLCPCB options, module fitting with paste, the three builds, first checks, bring-up order, polarity table |
+| `docs/INC-P4-PB_r2.2_EN.pdf` | 7 | Product brief: what the card does for an accessible screening, in plain language (start here) |
+| `docs/INC-P4-DS_r2.2_EN.pdf` | 39 | Datasheet: builds, features, block diagram, J501 slot pinout, USB-C, screen and extra-display connectors, monitors, ratings, power, timing, heat, mechanical drawing, firmware interface, known limitations |
+| `docs/INC-P4-AR_r2.2_EN.pdf` | 33 | Design analysis and verification report: changes from rc.1, file checks with results, analyses of the new parts, review findings, open bench gates, evidence register, capacitor voltage annex |
+| `docs/INC-P4-TP_r2.2_EN.pdf` | 42 | Bring-up and test plan: stages from unpowered checks to the screen, the encoder and the rc.2 hardware, every pass limit with its source, blank measurement log |
+| `docs/INC-P4-BG_r2.2_EN.pdf` | 27 | Build and ordering note: manufacturing files with hashes, JLCPCB options, module fitting with paste, the three builds, first checks, bring-up order, polarity table |
 | `CHANGELOG.md` | — | What changed from v1.0.0-rc.1 to v1.0.0-rc.2, and the document revisions |
 | `data/INC-P4-AR_annexB_capacitor_voltage.csv` | — | Capacitor voltage check (Annex B of INC-P4-AR): working voltage against rating for every capacitor group |
 | `src/*.md` | — | Markdown sources of the five documents |
-| `src/INC-P4-*_r2.1_EN.html` | — | HTML versions (open in a browser from `src/`, so the figures load) |
+| `src/INC-P4-*_r2.2_EN.html` | — | HTML versions (open in a browser from `src/`, so the figures load) |
 | `src/figures/` | — | Block diagram (SVG, real text) and outline drawing (SVG, real text, drawn from the placement export of 22 Dec 2026; the part positions are the same in the manufacturing files) |
 | `src/INC-P4-DS_make_outline_svg_rc2.py`, `src/INC-P4-DS_snap2cpl.py` | — | Scripts that draw the outline figure (MIT) |
 | `schematic/Inclusia_P4_Card_v1.0.0-rc.2_SCH.pdf` | 10 | Schematic: front page with block diagram and picture, cover and 8 sheets (A3). Sheet texts and safety notes of 27 Dec 2026; every part label and value of the schematic behind the manufacturing files of 24 Dec 2026 is on its sheet (text check). 1,787,689 bytes, SHA-256 `8553f992998d0f967242489f977264b512ba5c0197cfa32352197c87d56a1973` |
@@ -87,26 +87,24 @@ v1.0.0-rc.1: [p4-card at tag v1.0.0-rc.1](https://github.com/ecoframes-inclusia/
   does not lie flat: use a stencil with openings over those parts, or put the paste on the module. INC-P4-BG gives the
   steps.
 - The manufacturing files are published unchanged (only the public file names follow the naming standard). They were
-  checked and carry no customer code, order number or personal data. An independent check of the Gerber files passed them on 24 Dec 2026.
+  checked and carry no customer code, order number or personal data. An independent check of the Gerber files (AI-assisted) passed them.
 
-The documents carry no prices, order numbers, VAT number or address; the only personal name is the project lead's.
+The documents carry no prices, order numbers, VAT number or address; the only personal names are those of the project lead and the reviewer.
 
 ## Checks run
 
-- Design checks of 24 Dec 2026 on the manufacturing files: Gerber net check 164 nets, 0 opens, 0 shorts; parts list and placement
+- Design checks of the manufacturing files of 24 Dec 2026: Gerber net check 164 nets, 0 opens, 0 shorts; parts list and placement
   file agree (228 parts, positions and rotations); the pair widths measured in the Gerber match the agreed widths; no paste
-  on the module lands and JP501. An independent check of the Gerber files, from its own trace of the Gerber: PASS
-  (24 Dec 2026).
-- Review of the schematic sheets against the documents (27 Dec 2026): 34 rows, 11 of them safety points; revision 2.1
-  applies them as far as they concern rc.2. Its text has had no separate review yet.
+  on the module lands and JP501. An independent check of the Gerber files (AI-assisted), from its own trace of the Gerber: PASS.
+- Review (AI-assisted) of the schematic sheets against the documents: 34 rows, 11 of them safety points; revision 2.1
+  applies them as far as they concern rc.2.
 - veraPDF 1.30.3: all five PDFs pass PDF/UA-1 (106 rules, 0 failed) and PDF/A-2a (153 rules, 0 failed).
 - Tagged PDF with real headings and bookmarks, alternative text on every figure, a text version of the block diagram,
   table captions and header rows, document language en-GB, embedded Noto Sans.
 - Public-safe scan of the sources, the PDF text and the manufacturing files: no prices, order numbers, customer codes, addresses
   or local paths.
-- Every number was taken from the design files, the independent checks of the Gerber files or the part datasheets. Where no source exists
+- Every number was taken from the design files, the independent checks (AI-assisted) of the Gerber files or the part datasheets. Where no source exists
   the text says OPEN.
-- Approval: the project lead approves each release before it is published; revision 2.1 of the five documents was approved on 27 Dec 2026.
 
 ## Rebuild
 
@@ -117,8 +115,8 @@ For the project team: `docbuild.py` and `verapdf_check.py` belong to the Inclusi
 cd src
 set DOCBUILD_TMP=<a temporary folder>
 python <documentation-standard>/tools/docbuild.py INC-P4-DS.md --out ../docs --keep-html
-python <documentation-standard>/tools/verapdf_check.py ../docs/INC-P4-DS_r2.1_EN.pdf ua1
-python <documentation-standard>/tools/verapdf_check.py ../docs/INC-P4-DS_r2.1_EN.pdf 2a
+python <documentation-standard>/tools/verapdf_check.py ../docs/INC-P4-DS_r2.2_EN.pdf ua1
+python <documentation-standard>/tools/verapdf_check.py ../docs/INC-P4-DS_r2.2_EN.pdf 2a
 ```
 
 docbuild needs Python 3.12 with the packages of the documentation standard and Microsoft Edge for printing; veraPDF

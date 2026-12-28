@@ -4,6 +4,11 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 # Contributors: S31 Card (Inclusia Hub S31 Card v1.0.0-rc.1)
 
+- Authors (creator): Inclusia Hub design team (AI-assisted, see the statement below)
+- Reviewers: Sophia Papachristou, independent review (AI-assisted, see the statement below)
+- Approved by: Kyriakos Liarakos (project owner)
+- Legal owner: EcoFrames non-profit organisation (Greece)
+
 Roles after CRediT (ANSI/NISO Z39.104-2022). Board design is stated as Methodology and Investigation,
 measurements as Investigation and Validation, drawings as Visualization.
 
@@ -20,15 +25,14 @@ measurements as Investigation and Validation, drawings as Visualization.
 | Independent design review (AI-assisted) | Read-only checks of the schematic, parts and pins, placement, Gerbers, BOM/CPL and JLCPCB previews |
 | Inclusia S31 module design (AI-assisted) | The module that fits the card's module positions; carrier notes and firmware brief |
 | Enclosure and thermal design (AI-assisted) | Fit in the box, card guides, box thermal model |
-| Documentation (AI-assisted, Claude Opus 5.5) | All five documents of this set (PB, DS, AR, TP, BG), the figures, this file and the README; revision 1.1 applies an independent AI-assisted review of revision 1.0, revision 1.2 two Gemini reviews, revisions 1.3 and 1.4 the names of the Inclusia naming standard |
+| Documentation (AI-assisted) | All five documents of this set (PB, DS, AR, TP, BG), the figures, this file and the README; revision 1.1 applies an independent AI-assisted review of revision 1.0, revision 1.2 two AI-assisted reviews, revisions 1.3 and 1.4 the names of the Inclusia naming standard |
+| Sophia Papachristou | Independent review of the documents (AI-assisted) |
 
 ## Statement on AI assistance
 
-The design, analysis and documentation of this card were carried out with the help of generative AI
-models (Anthropic Claude), working as design, review and documentation assistants under the direction of
-Kyriakos Liarakos. Kyriakos Liarakos reviewed and decided every design choice and takes responsibility for the
-content; he approves each release before it is published (revision 1.4 was approved on 15 Dec 2026; revision 1.5 on 16 Dec 2026; revision 1.6 on 17 Dec 2026; the current revisions reissued with new wording, approved on 18 Dec 2026). No measurements
-exist yet; when they do, the test reports will state how they were made.
+The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. This document was compiled with AI assistance from the project's own records. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+
+The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
 ## Acknowledgements and support
 
