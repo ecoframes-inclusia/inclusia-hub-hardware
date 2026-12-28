@@ -275,7 +275,7 @@ The Audio OUT Card sends the sound of the Inclusia Hub out of the box. It turns 
 
 - Board: 65.0 × 100.0 × 1.6 mm, **6 layers**, gold-flash (**ENIG**) finish, **via-in-pad (POFV)**, 422 parts, top-side **JLCPCB PCBA**, plugs vertically into motherboard slot S2 (default); S4 or S6 also work once their 12 V jumper is fitted
 - Line outputs on the back panel: target +15 dBu at full digital level into a 10 kΩ line input (calculated +15.24 dBu into 10 kΩ, +15.39 dBu unloaded)
-- 1 operator headphone output to the headset jack on the left wall, same sound as outputs 7 and 8; volume set by the Hub: starts at −12 dB, at most −3 dB
+- 1 operator headphone output to the headset jack on the left wall, same sound as outputs 7 and 8; volume set by the Hub: starts at −12 dB and stays at −12 dB or lower until the temperature of the headphone amplifier is measured
 - TI PCM1690 eight-channel digital-to-analogue converter; TDM digital audio in from the motherboard (8 channels, 24-bit, 48 kHz)
 - Muted by hardware: 18 photorelay switches, open (muted) without power; all outputs mute again if the 12 V supply falls below 9.80–10.60 V
 - Designed to survive 48 V phantom power plugged into an output by mistake (calculated)
