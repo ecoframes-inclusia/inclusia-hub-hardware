@@ -35,6 +35,8 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
   Board v1.0.0-rc.2 and v1.0.0-rc.1. Details in the [case changelog](enclosure/CHANGELOG.md).
 
 ### Changed
+- The texts that say what the project is made for name EasyEDA Spark 2027 instead of 2026; revision tables keep
+  their history.
 - Case set v1.0.0-rc.3 (8-inch screen) in `enclosure/`: the front panel CASE-FP-8IN v1.0.0-rc.5 is changed so that a
   milling tool can reach every cut, and its bonding thread (point 9) moved above the screen; the bonding lead between
   points 8 and 9 is now 180 long (estimated). Use the front panel v1.0.0-rc.5, not v1.0.0-rc.3. All other parts are

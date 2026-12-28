@@ -236,7 +236,7 @@ def page(file, title, description, body, sources):
 documents) and <a href="{FW}">inclusia-hub-firmware</a> (Firmware). Where a page says "this repository", it means that
 repository on GitHub.</p>
 <p>Hardware: CERN-OHL-S-2.0. Firmware: Apache-2.0. Apps and tools: MIT. Documents and pictures: CC BY-SA 4.0. See
-<a href="{HW}/blob/main/LICENSES.md">the licence map</a>. Project page: <a href="{SPARK}">EasyEDA Spark 2026</a>.
+<a href="{HW}/blob/main/LICENSES.md">the licence map</a>. Project page: <a href="{SPARK}">EasyEDA Spark 2027</a>.
 Videos: <a href="{VIDEOS}">YouTube @inclusiahub</a>. Questions: <a href="https://github.com/orgs/{ORG}/discussions">Discussions</a>
 or info@ecoframes.gr.</p>
 <p>Bluetooth® and Auracast™ are trademarks of Bluetooth SIG, Inc. This open-source project is not qualified or licensed by

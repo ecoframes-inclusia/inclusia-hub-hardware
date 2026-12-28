@@ -4,7 +4,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 # Inclusia Hub S31 Card v1.0.0-rc.1: attachment documents
 
-For the OSHWLab project page and the EasyEDA Spark 2026 jury. Built with the Inclusia documentation standard
+For the OSHWLab project page and the EasyEDA Spark 2027 jury. Built with the Inclusia documentation standard
 INC-STD-DOC rev 0.1, from the order files (Gerber zip SHA-256 `f439533291e6e4d1…`). Revision 1.0
 was the first issue; revision 1.1 applies an independent AI-assisted review (`REVIEW_r1.0.md`); revision 1.2 applies two
 AI-assisted reviews, each point checked against the design files (`REVIEW_r1.2.md`); revision 1.3 aligns the names to the

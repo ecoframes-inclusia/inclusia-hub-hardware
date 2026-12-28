@@ -4,7 +4,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 # Inclusia Hub Power Board v1.0.0-rc.1: attachment documents
 
-For the OSHWLab project page and the EasyEDA Spark 2026 jury. Revision 1.0 of 6 Dec 2026, revision 1.1 of 7 Dec 2026 (order files final7: D28–D35 now B5819W SL C8598, silkscreen labels re-laid out), with the Inclusia documentation
+For the OSHWLab project page and the EasyEDA Spark 2027 jury. Revision 1.0 of 6 Dec 2026, revision 1.1 of 7 Dec 2026 (order files final7: D28–D35 now B5819W SL C8598, silkscreen labels re-laid out), with the Inclusia documentation
 standard INC-STD-DOC rev 0.1. **Status: release candidate v1.0.0-rc.1.** Marks in the documents: calculated [C],
 simulated or estimated [E], from a datasheet [D], target [T].
 

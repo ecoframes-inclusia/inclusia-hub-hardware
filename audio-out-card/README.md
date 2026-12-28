@@ -4,7 +4,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 # Inclusia Hub Audio OUT Card v1.0.0-rc.1: attachment documents
 
-For the OSHWLab project page “EcoFrames Inclusia Hub — One Screening for Everyone” and the EasyEDA Spark 2026 jury. Revision 1.5, made with the
+For the OSHWLab project page “EcoFrames Inclusia Hub — One Screening for Everyone” and the EasyEDA Spark 2027 jury. Revision 1.5, made with the
 Inclusia documentation standard INC-STD-DOC rev 0.1, from the order files (Gerber zip SHA-256
 `e23468e6fc848c3b…`). **Status: release candidate v1.0.0-rc.1.** Marks in the documents: calculated [C], estimated [E], from a datasheet or
 design document [D], target [T]; OPEN where the sources do not settle it. If a part changes, the documents get a new revision. Revisions 1.1 and 1.2 change names only (Inclusia

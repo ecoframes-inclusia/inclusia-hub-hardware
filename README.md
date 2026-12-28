@@ -6,11 +6,11 @@
 
 **An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences. The idea was field-tested over 10 days at the 12th Peloponnisos International Documentary Film Festival across 137 films for a hall of up to 250 people. A world first: one open-source box in the projection booth that serves every audience in the same screening and runs the hall too.**
 
-By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for EasyEDA Spark 2026.
+By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for EasyEDA Spark 2027.
 
 **Website:** [inclusia.ecoframes.gr](https://inclusia.ecoframes.gr/): the whole project, every board with its documents, and the firmware, in your browser.
 
-**Video:** [Inclusia Hub: one screening, for every person](https://www.youtube.com/watch?v=hlHL67SGR10&list=PLKTj6hUsmWjo) (6:43), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
+**Video:** [Inclusia Hub: one screening, for every person](https://www.youtube.com/watch?v=hlHL67SGR10&list=PLKTj6hUsmWjo) (6:43), in our EasyEDA Spark playlist on YouTube. Spoken in 14 languages: English, Arabic, Chinese, French, German, Greek, Hindi, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish (Latin America) and Turkish, each also with audio description. Captions in 25 languages.
 
 > ## WARNING: project under development. Release candidates
 > This project is **under development**. Files, documents and numbers can still change.
@@ -24,7 +24,7 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 - **What it is:** one open-source box in the projection booth. The film plays once; every person chooses their own audio or subtitle version on their own smartphone, Auracast™-ready earbuds or hearing aids, at their own volume and in sync with the picture.
 - **Who it serves:** blind and low-vision, Deaf and hard-of-hearing, Deafblind, neurodivergent, multilingual and older audience members, all in the same screening.
 - **Measured on the Inclusia Hub development prototype:** 4 sound versions at once from one ESP32-S31 radio, in 2 Bluetooth® LE Audio broadcasts; audio within about 20 ms of the hall sound (bench test).
-- **Designed for Spark 2026:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, release candidates (the HALL Board and the P4 Card at v1.0.0-rc.2, the Motherboard at v1.0.0-rc.3, the others at v1.0.0-rc.1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
+- **Designed for Spark 2027:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, release candidates (the HALL Board and the P4 Card at v1.0.0-rc.2, the Motherboard at v1.0.0-rc.3, the others at v1.0.0-rc.1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
 - **Open source:** hardware under CERN-OHL-S-2.0. Each board folder in this repository holds the schematic PDF and the order files; all but the Motherboard folder also hold the product brief and the 3D model.
 - **Follow the project:** [YouTube @inclusiahub](https://www.youtube.com/@inclusiahub)
 
@@ -124,7 +124,7 @@ Every circuit board in the Hub is a custom EasyEDA Pro design. The boards sit in
 
 [![Moving preview of the video Meet the seven boards: the closed Inclusia Hub with its four antennas opens, the cards rise out of their slots and every part floats apart, ending on an exploded view of the whole Hub. Opens the video on YouTube.](images/meet-the-seven-boards.gif)](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo)
 
-**Video:** [Meet the seven boards](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo) (2:44), in our EasyEDA Spark 2026 playlist on YouTube. Spoken in the same 14 languages as the main video, each also with audio description. Captions in 25 languages.
+**Video:** [Meet the seven boards](https://www.youtube.com/watch?v=qJ97qKoPXL4&list=PLKTj6hUsmWjo) (2:44), in our EasyEDA Spark playlist on YouTube. Spoken in the same 14 languages as the main video, each also with audio description. Captions in 25 languages.
 
 ### Power Board v1.0.0-rc.1
 
@@ -367,7 +367,7 @@ How we check the work:
 
 ---
 
-## Manufacturing: The JLC Ecosystem (Rev 1, for Spark 2026)
+## Manufacturing: The JLC Ecosystem (Rev 1, for Spark 2027)
 
 Every part of the Hub, from the circuit boards to the case, is designed to be made with JLC services. The six released boards and the case can be ordered from the open files listed under [Open Source](#open-source-replicability--licence).
 
@@ -446,7 +446,7 @@ Every board folder except `motherboard/` holds the order files (Gerber, BOM, pla
 - **Motherboard:** [`motherboard/`](motherboard/): the schematic (PDF), the order files (Gerber, BOM, placement) and what to know before you order. Release candidate v1.0.0-rc.3. The documents and the 3D model of the earlier version are in [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/v1.0.0-rc.1/motherboard).
 - **Clickable parts lists:** one per board, attached to [release v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/v1.0.0-rc.1) (for the HALL Board v1.0.0-rc.2, to [release hall-board-v1.0.0-rc.2](https://github.com/ecoframes-inclusia/inclusia-hub-hardware/releases/tag/hall-board-v1.0.0-rc.2); the one for the P4 Card shows v1.0.0-rc.1) and linked under each board above. Each zip holds one HTML page made by EasyEDA's soldering-assistant viewer. Open it in a browser; it needs no installation. When opened, EasyEDA's viewer may try to contact EasyEDA servers (lceda.cn) to look up parts; the page works without them, also offline. The 3D shapes of purchased parts come from the EasyEDA/LCSC library and remain the property of their owners; our licence does not cover them. About 90–120 MB unpacked; best in a desktop browser.
 
-**Schematics, PCB layouts and parts lists** of the competition entry are also in the EasyEDA Spark project on OSHWLab. The editable EasyEDA project follows in a later update.
+**Schematics, Gerber files and parts lists** of each board are in its folder in this repository; the editable design is an EasyEDA Pro project that belongs to our OSHWLab project page.
 
 ### Hardware Licence Notice
 
@@ -485,7 +485,7 @@ Vendor models and datasheets are not included; each board README lists where to 
 
 Design professional PCBs directly in your browser with EasyEDA! https://easyeda.com/
 
-EasyEDA Spark: $85,000 PCB Design Competition: https://oshwlab.com/activities/easyeda-spark-2026
+EasyEDA Spark, PCB design competition: https://oshwlab.com/activities/easyeda-spark-2026
 
 ## Related
 The firmware (Apache-2.0) is in a separate repository: [inclusia-hub-firmware](https://github.com/ecoframes-inclusia/inclusia-hub-firmware).

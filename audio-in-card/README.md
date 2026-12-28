@@ -4,7 +4,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 # Inclusia Hub Audio IN Card v1.0.0-rc.1: attachment documents
 
-For the OSHWLab project page “EcoFrames Inclusia Hub — One Screening for Everyone” and the EasyEDA Spark 2026 jury. Revision 1.7 is made with the Inclusia
+For the OSHWLab project page “EcoFrames Inclusia Hub — One Screening for Everyone” and the EasyEDA Spark 2027 jury. Revision 1.7 is made with the Inclusia
 documentation standard INC-STD-DOC rev 0.2, from the order files (Gerber zip SHA-256
 `0da7a179d60acac6…`; `BOM_v3.csv`, `CPL_v3.csv`). Revision 1.0 was the first issue; revision 1.1 applied a second review round; revision 1.2 follows a parts change (decision IN-22): R206 is 10 kΩ instead of 100 kΩ, and D402/D432/D462 are BAT46W instead of B5819W, so that diode leakage cannot hold the converter in shutdown; revision 1.3 aligns the names with the Inclusia naming standard 2026-12-14 (former names: Audio IN card Rev A, IN_card, PCB1_1, project “Inclusia Audio IN card”), with no change to the board; revision 1.4 completes the names and corrects the company name, with no technical change; revision 1.5 gives the source line with the full project name and web address; revision 1.6 changes the wording of the release to rc1; revision 1.7 brings the new author block and statement on AI assistance and removes order, review and approval dates; as technical text changes it adds a box with the safety notes below and corrects the TP1007 warning (up to about 80 V), one file name, the inspector result for the v3 files and the remarks on the relay DNP mark. **Status: release candidate v1.0.0-rc.1.** Marks in the documents: calculated [C], estimated [E], from a datasheet or
 design document [D], target [T]; OPEN where the sources do not settle it.
