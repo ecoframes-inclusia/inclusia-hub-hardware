@@ -192,7 +192,7 @@ The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim an
 
 - Bluetooth® LE Audio broadcast for Auracast™-ready receivers: **8 named broadcasts with the standard two S31 Cards (calculated); more S31 Cards add more**
 - 2 named broadcasts per ESP32-S31, 2 S31 modules per S31 Card, LC3 24 kHz mono, individual QR codes
-- Measured on the Inclusia Hub development prototype: 4 versions as Bluetooth® LE Audio broadcasts at the same time (international mix, Greek dub, audio description, children's version) from a single ESP32-S31 radio, in 2 broadcasts with 2 versions each
+- Measured on the Inclusia Hub development prototype (Waveshare ESP32-P4-Module-DEV-KIT and Espressif ESP32-S31 boards): 4 versions as Bluetooth® LE Audio broadcasts at the same time (international mix, Greek dub, audio description, children's version) from a single ESP32-S31 radio, in 2 broadcasts with 2 versions each
 
 The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to the audience's own earbuds, hearing aids and smartphones, so that each person chooses their own language or the audio description track, or hears the film more clearly without the echo of the hall. There is no pairing and no limit on listeners.
 

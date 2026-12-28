@@ -358,7 +358,7 @@ browser.</p>
 <figure><img src="images/inclusia-hub-case.jpg" alt="Three computer images made from the case's design files, not photographs: the open case with its boards and cards; an exploded view that names the front panel, the 8-inch screen, the base plate, the lid with two buttons, both side walls, the back panel and the Motherboard with cards; and the closed case from behind, with four antennas and two rows of round sockets." loading="lazy"><figcaption>Case set v1.0.0-rc.2, computer images made from its design files, not photographs.</figcaption></figure></section>
 <h2 id="tests-and-measurements">Tests and measurements</h2>
 <section class="board" aria-labelledby="report"><h3 id="report">Test, simulation and measurement report</h3>
-<p><a href="docs/{tr.name}">{tr.stem.replace("_EN", "").replace("_r", " r")}</a> <span class="rev">PDF, {tr.stat().st_size / 1e6:.1f} MB</span>: the tests, simulations and measurements made so far, on the prototype (ESP32 development boards).</p></section>
+<p><a href="docs/{tr.name}">{tr.stem.replace("_EN", "").replace("_r", " r")}</a> <span class="rev">PDF, {tr.stat().st_size / 1e6:.1f} MB</span>: the tests, simulations and measurements made so far, on the Inclusia Hub development prototype.</p></section>
 """
 
 

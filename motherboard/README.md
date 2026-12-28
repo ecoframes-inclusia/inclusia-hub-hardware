@@ -49,7 +49,8 @@ Where a HALL text names only the Motherboard v1.0.0-rc.2, it was written before 
 
 **Firmware**
 
-6. The [public firmware](https://github.com/ecoframes-inclusia/inclusia-hub-firmware) runs today on the Inclusia Hub development prototype. Its
+6. The [public firmware](https://github.com/ecoframes-inclusia/inclusia-hub-firmware) runs today on the Inclusia Hub development prototype
+   (Waveshare ESP32-P4-Module-DEV-KIT and Espressif ESP32-S31 boards). Its
    support for the boards of the Inclusia Hub is under development.
 
 **Ordering the board**
