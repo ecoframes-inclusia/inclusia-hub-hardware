@@ -1,6 +1,6 @@
 # Names and file naming
 
-The project's naming standard (of 14 Dec 2026, with the changes of 15 Dec 2026).
+The project's naming standard.
 
 ## Boards and cards
 A **Board** is fixed in the box. A **Card** plugs into a slot.

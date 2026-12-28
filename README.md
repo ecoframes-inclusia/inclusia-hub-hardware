@@ -23,7 +23,7 @@ By [EcoFrames non-profit organisation](https://ecoframes.gr), Greece. Made for E
 
 - **What it is:** one open-source box in the projection booth. The film plays once; every person chooses their own audio or subtitle version on their own smartphone, Auracast™-ready earbuds or hearing aids, at their own volume and in sync with the picture.
 - **Who it serves:** blind and low-vision, Deaf and hard-of-hearing, Deafblind, neurodivergent, multilingual and older audience members, all in the same screening.
-- **Measured on the prototype:** 4 sound versions at once from one ESP32-S31 radio, in 2 Bluetooth® LE Audio broadcasts; audio within about 20 ms of the hall sound (bench test).
+- **Measured on the Inclusia Hub development prototype:** 4 sound versions at once from one ESP32-S31 radio, in 2 Bluetooth® LE Audio broadcasts; audio within about 20 ms of the hall sound (bench test).
 - **Designed for Spark 2026:** custom boards in EasyEDA Pro for **JLCPCB** factory assembly (**PCBA**) with **LCSC** parts, release candidates (the HALL Board and the P4 Card at v1.0.0-rc.2, the Motherboard at v1.0.0-rc.3, the others at v1.0.0-rc.1): Power Board, HALL Board (hall control), S31 Card (two ESP32-S31 radios), P4 Card (encoder and screen), Audio IN Card and Audio OUT Card, on an ESP32-P4 Motherboard in a CNC-machined aluminium case (**JLCCNC**). Capacity: 16 USB audio channels, 8 named Bluetooth® LE Audio broadcasts, up to 16 smartphone streams.
 - **Open source:** hardware under CERN-OHL-S-2.0. Each board folder in this repository holds the schematic PDF and the order files; all but the Motherboard folder also hold the product brief and the 3D model.
 - **Follow the project:** [YouTube @inclusiahub](https://www.youtube.com/@inclusiahub)
@@ -36,7 +36,7 @@ We compared the Hub with the cinema accessibility systems on the market and with
 - **Deafblind audience members are included.** Subtitles and description text go line by line to refreshable braille displays. We found no cinema system designed for this.
 - **It runs the hall too.** The same box fades the house lights slowly, controls the projector and takes the venue's fire-alarm input. We found no cinema accessibility system that does this.
 - **Open, low-cost and off-grid.** Open-source hardware under CERN-OHL-S-2.0, built on low-cost ESP32 chips, running on 12–24 V DC from a battery or solar system. Festivals, cinema clubs, schools and solar cinemas can build, repair and adapt it. We found no other cinema accessibility hardware that is open source or runs off-grid.
-- **Tested at a real festival.** The development prototype served 137 films over 10 days in a hall of up to 250 people.
+- **Tested at a real festival.** The Inclusia Hub development prototype served 137 films over 10 days in a hall of up to 250 people.
 
 ## The Problem: Why Separate Screenings—and Standard DCPs—Leave People Out
 
@@ -54,7 +54,7 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 
 ## Who Benefits
 
-- **Blind and low-vision people:** audio description in their own headphones, through the app or over the hall speakers; dubbing; and a listener app that works with Android TalkBack and has a high-contrast mode (≥ 7:1).
+- **Blind and low-vision people:** audio description in their own headphones, through the app or over the hall speakers; dubbing; and the EcoFrames Listen Android app, which works with Android TalkBack and has a high-contrast mode (≥ 7:1).
 - **Deafblind people:** subtitles and description text, line by line, on a **refreshable braille display** through Android's TalkBack.
 - **Deaf and hard-of-hearing people:** SDH subtitles on the big screen or on their smartphone; a clearer "clean audio" dialogue mix; mono downmix for single-sided hearing; personal volume; and Bluetooth® LE Audio broadcasts designed for Auracast™-ready hearing aids and cochlear-implant sound processors.
 - **Older people and people with dyslexia:** spoken subtitles read aloud in the ear, dubbing, large-print subtitles on the smartphone, and clearer dialogue.
@@ -96,11 +96,11 @@ Independent festivals, small cinemas, and outdoor screenings rarely receive DCPs
 
 ### Software Ecosystem
 
-![Software: the Show Player on a laptop (Inclusia on air with live USB levels, holding slide and sound check), the hub's 8-inch screen with live levels for 16 channels, and the EcoFrames Listen Android app on three smartphones (start, choosing the film sound, captions)](images/software.jpg)
+![Software: the Show Player Windows software on a laptop (Inclusia on air with live USB levels, holding slide and sound check), the hub's 8-inch screen with live levels for 16 channels, and the EcoFrames Listen Android app on three smartphones (start, choosing the film sound, captions)](images/software.jpg)
 
-- **Show Player (laptop):** our open-source professional screening solution: playlists with timed starts and end actions; pre-show checks of every film and track (e.g. a programme that promises audio description but a file without it); crash-safe resume; 16-channel, 24-bit USB audio to the hub; picture-to-sound sync with projector-lag compensation; captions and spoken subtitles to smartphones; programme import; conversion of unencrypted DCPs before the show day; and lighting control via OSC, sACN, Art-Net, USB-DMX (ENTTEC DMX USB Pro), Shelly, Home Assistant or a Hue bridge.
+- **Show Player Windows software (laptop):** our open-source professional screening solution: playlists with timed starts and end actions; pre-show checks of every film and track (e.g. a programme that promises audio description but a file without it); crash-safe resume; 16-channel, 24-bit USB audio to the hub; picture-to-sound sync with projector-lag compensation; captions and spoken subtitles to smartphones; programme import; conversion of unencrypted DCPs before the show day; and lighting control via OSC, sACN, Art-Net, USB-DMX (ENTTEC DMX USB Pro), Shelly, Home Assistant or a Hue bridge.
 - **Hub Screen & Web UI:** live 16-channel level meters, stream health, QR codes, and booth control on the 8" screen or remotely from any browser.
-- **EcoFrames Listen (Android):** our open-source listener app; joins the venue's 5 GHz Wi-Fi via QR code; works with wired headphones (lowest delay), and screen readers (TalkBack), which can also drive a braille display; keeps audio playing with the screen locked; and provides fine sync adjustment, a dark "Cinema" theme and a high-contrast theme (text at least 7:1).
+- **EcoFrames Listen Android app:** our open-source listener app; joins the venue's 5 GHz Wi-Fi via QR code; works with wired headphones (lowest delay), and screen readers (TalkBack), which can also drive a braille display; keeps audio playing with the screen locked; and provides fine sync adjustment, a dark "Cinema" theme and a high-contrast theme (text at least 7:1).
 
 ---
 
@@ -184,7 +184,7 @@ The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim an
 
 ![Four labelled views of the HALL Board v1.0.0-rc.2, a green circuit board 79.4 by 56.78 millimetres, on white: the top side with the DMX512 output and the RS-232 DE-9 socket, the rear edge with the contact inputs, the DE-9 and the relay contacts, the board from the front with its two white relays, and the underside with the 2 x 8 socket to the motherboard.](images/hall-board.jpg)
 
-*HALL Board v1.0.0-rc.2 (layout of 24 Dec 2026), a computer image made from its order files, not a photograph. The contact inputs work alongside the venue's own fire safety and never replace it.*
+*HALL Board v1.0.0-rc.2, a computer image made from its order files, not a photograph. The contact inputs work alongside the venue's own fire safety and never replace it.*
 
 ### S31 Card v1.0.0-rc.1
 
@@ -192,7 +192,7 @@ The HALL Board links the Inclusia Hub to the cinema hall. It lets the Hub dim an
 
 - Bluetooth® LE Audio broadcast for Auracast™-ready receivers: **8 named broadcasts with the standard two S31 Cards (calculated); more S31 Cards add more**
 - 2 named broadcasts per ESP32-S31, 2 S31 modules per S31 Card, LC3 24 kHz mono, individual QR codes
-- Measured on the prototype (ESP32 development boards): 4 versions as Bluetooth® LE Audio broadcasts at the same time (international mix, Greek dub, audio description, children's version) from a single ESP32-S31 radio, in 2 broadcasts with 2 versions each
+- Measured on the Inclusia Hub development prototype: 4 versions as Bluetooth® LE Audio broadcasts at the same time (international mix, Greek dub, audio description, children's version) from a single ESP32-S31 radio, in 2 broadcasts with 2 versions each
 
 The S31 Card is the radio card of the Inclusia Hub. It sends the film's sound to the audience's own earbuds, hearing aids and smartphones, so that each person chooses their own language or the audio description track, or hears the film more clearly without the echo of the hall. There is no pairing and no limit on listeners.
 
@@ -331,7 +331,7 @@ Over a two-hour film, an uncorrected 20–50 ppm crystal mismatch drifts by 140�
 
 ### Radio Architecture & Coexistence
 
-- **Separate named broadcasts:** each S31 module transmits 2 named broadcasts with one version each (e.g., `"Cinema EL"`, `"Cinema AD"`). Testing on the prototype revealed that some smartphones collapse nested multi-stream broadcasts under one name and play only one track, making separate named broadcasts essential.
+- **Separate named broadcasts:** each S31 module transmits 2 named broadcasts with one version each (e.g., `"Cinema EL"`, `"Cinema AD"`). Testing on the Inclusia Hub development prototype revealed that some smartphones collapse nested multi-stream broadcasts under one name and play only one track, making separate named broadcasts essential.
 - **Hearing-aid compatibility:** LC3 at 24 kHz mono is the mandatory baseline every Auracast™ receiver—including hearing aids—must decode, and it keeps 2.4 GHz airtime comfortable in crowded auditoriums.
 - **Clean 2.4 GHz coexistence:** the hub has no internal Wi-Fi radio (smartphone streams exit over wired Ethernet to the venue's 5 GHz AP), the S31 Cards sit physically separated from processors and DC-DC converters, and external rear-panel antennas can be mounted above head height (≥ 1.8 m) via extension cables.
 
@@ -341,20 +341,29 @@ Over a two-hour film, an uncorrected 20–50 ppm crystal mismatch drifts by 140�
 
 ## Field Test: 12th Peloponnisos International Documentary Film Festival
 
-![Photos from the 12th Peloponnisos International Documentary Film Festival: a full hall of about 250 people; audience members putting on headphones to choose their own sound; the prototype screen and antennas on the balcony above the hall; and the projection booth with the Show Player on a laptop next to the projector and mixer](images/festival-field-test.jpg)
+![Photos from the 12th Peloponnisos International Documentary Film Festival: a full hall of about 250 people; audience members putting on headphones to choose their own sound; the screen and antennas of the development prototype on the balcony above the hall; and the projection booth with the Show Player Windows software on a laptop next to the projector and mixer](images/festival-field-test.jpg)
 
-Lab tests prove timing; a full hall is the real test. From **20 to 29 November 2026**, the Inclusia prototype (Show Player, EcoFrames Listen, and ESP32 development boards) ran live at the **12th Peloponnisos International Documentary Film Festival**—**137 films**, **up to 250 people** in the hall, with Greek dubbing and audio description prepared locally. The problems the daily show logs recorded were analysed, and the fixes went into new Show Player versions between festival days; the field records are in our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf) (pages 185–186). The Rev 1 custom boards turn that festival-tested prototype into a rugged, replicable booth unit.
+Lab tests prove timing; a full hall is the real test. From **20 to 29 November 2026**, the Inclusia Hub development prototype, with the Show Player Windows software and the EcoFrames Listen Android app, ran live at the **12th Peloponnisos International Documentary Film Festival**—**137 films**, **up to 250 people** in the hall, with Greek dubbing and audio description prepared locally. The problems the daily show logs recorded were analysed, and the fixes went into new Show Player versions between festival days; the field records are in our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf) (pages 185–186). The Rev 1 custom boards turn that development prototype into a rugged, replicable booth unit.
 
 ---
 
 ## How We Used AI, and How We Check It
 
-EcoFrames is a small non-profit organisation. AI assistance (Anthropic Claude, working in EasyEDA Pro) let our small team design seven boards to professional practice, and we say so openly. Our project lead set every requirement, reviewed and decided every design choice, and takes responsibility for the result.
+EcoFrames is a small non-profit organisation, and we say openly how this work was made. The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. Bench measurements were made on the Inclusia Hub development prototype; each record says how.
+
+| Role | Who |
+|---|---|
+| Authors (creator) | Inclusia Hub design team (AI-assisted, see the statement above) |
+| Reviewers | Sophia Papachristou, independent review (AI-assisted, see the statement above) |
+| Approved by | Kyriakos Liarakos (project owner) |
+| Legal owner | EcoFrames non-profit organisation (Greece) |
+
+How we check the work:
 
 - **Checked by tools, not by trust:** scripts recalculate each design from its own files. On the Power Board, 305 automated checks ran, and a mutation test proved the checks work: all 8 deliberately planted faults were caught.
 - **Inspected separately:** each of the six boards had its design files inspected against the Motherboard and the datasheets by a separate inspector, also AI-assisted, that works apart from the design and only from its files; the findings and fixes are in each board's design report.
 - **Open for anyone to check:** the schematics, order files, parts lists, design reports and test plans of the six boards are public (linked under each board above).
-- **Proof on the bench:** each of the six boards has a published step-by-step test plan whose pass limits trace back to a calculation, a simulation or a datasheet. The bring-up follows these plans, and the results go into our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf), whose section 3.5 (page 12) describes these checks. So far the report holds 159 bench tests on development kits, 41 automated checks on a PC, 31 simulations and calculations, 29 design reviews and inspections, 29 app tests and 6 records from festival screenings; 125 checks are still to run.
+- **Proof on the bench:** each of the six boards has a published step-by-step test plan whose pass limits trace back to a calculation, a simulation or a datasheet. The bring-up follows these plans, and the results go into our [test report](docs/INC-HUB-TR-001_r1.0_EN.pdf), whose section 3.5 (page 12) describes these checks. So far the report holds 159 bench tests on the Inclusia Hub development prototype, 41 automated checks on a PC, 31 simulations and calculations, 29 design reviews and inspections, 29 app tests and 6 records from festival screenings; 125 checks are still to run.
 
 ---
 

@@ -3,12 +3,12 @@ message: "If you use this design, please cite it as below."
 title: "Inclusia Hub: open hardware for multilingual accessible film screenings"
 type: dataset
 authors:
-  - name: "EcoFrames non-profit organisation"
+  - name: "Inclusia Hub design team"
 version: "v1.0.0-rc.1"
 license: CERN-OHL-S-2.0
 repository-code: "https://github.com/ecoframes-inclusia/inclusia-hub-hardware"
 url: "https://inclusia.ecoframes.gr/"
-abstract: "Release-candidate boards for a multilingual film-screening system: Power Board, HALL Board, S31 Card, P4 Card, Audio IN Card, Audio OUT Card, and the Motherboard. Release candidates, under development, not certified."
+abstract: "Release-candidate boards for a multilingual film-screening system: Power Board, HALL Board, S31 Card, P4 Card, Audio IN Card, Audio OUT Card, and the Motherboard. Release candidates, under development, not certified. Authors (creator): Inclusia Hub design team (AI-assisted). Reviewers: Sophia Papachristou, independent review (AI-assisted). Approved by Kyriakos Liarakos (project owner). Legal owner: EcoFrames non-profit organisation (Greece)."
 keywords:
   - open hardware
   - accessibility

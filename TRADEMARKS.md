@@ -32,4 +32,4 @@ belong to their owners.
 ## Questions and permission
 Write to the contact in [SECURITY.md](SECURITY.md) (info@ecoframes.gr).
 
-Registration status: not registered yet (2026-12-16). Planned after the EasyEDA Spark competition.
+Registration status: not registered yet. Planned after the EasyEDA Spark competition.

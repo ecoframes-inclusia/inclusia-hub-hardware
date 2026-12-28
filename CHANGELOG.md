@@ -35,11 +35,14 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
   Board v1.0.0-rc.2 and v1.0.0-rc.1. Details in the [case changelog](enclosure/CHANGELOG.md).
 
 ### Changed
-- Power Board v1.0.0-rc.1: schematic issued 27 December 2026, with notes for reviewers; the circuit is unchanged.
-- S31 Card, Audio IN Card and Audio OUT Card v1.0.0-rc.1: schematics issued again on 27 December 2026: sheet texts corrected, safety notes added, front-page diagram corrected; the circuit is unchanged.
+- Power Board v1.0.0-rc.1: schematic issued again, with notes for reviewers; the circuit is unchanged.
+- S31 Card, Audio IN Card and Audio OUT Card v1.0.0-rc.1: schematics issued again: sheet texts corrected, safety notes added, front-page diagram corrected; the circuit is unchanged.
 - Status texts shortened; no change to files, values or safety notes.
 - The P4 Card picture shows v1.0.0-rc.2.
 - The case picture shows the case set v1.0.0-rc.2.
+- Authors, reviewers, approval and legal owner are stated the same way everywhere, with one statement on AI assistance.
+- Product names: Inclusia Hub development prototype, Show Player Windows software, EcoFrames Listen Android app.
+- Issue, review and approval dates removed from the texts.
 
 ### Removed
 - The Motherboard v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.
@@ -47,9 +50,6 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
 - The enclosure Rev O files (v1.0.0-rc.1) from the main branch. They stay in release v1.0.0-rc.1.
 
 ## [hall-board-v1.0.0-rc.2] - 2026-12-27
-
-First released on 2026-12-23 and made again on 2026-12-27 with the layout of 24 December 2026. The files of the first
-release are withdrawn; they stay in the history of the repository.
 
 ### Added
 - HALL Board v1.0.0-rc.2: order files, schematic, 3D model and five documents at revision 3.0, and its net list for
@@ -63,7 +63,7 @@ release are withdrawn; they stay in the history of the repository.
 - Safety notes at the top of the READMEs of the Power Board, Audio IN Card, Audio OUT Card, S31 Card and P4 Card.
 
 ### Changed
-- HALL Board v1.0.0-rc.2, layout of 24 December 2026: the serial socket J602 moves by 2 mm, to the middle between
+- HALL Board v1.0.0-rc.2: the serial socket J602 moves by 2 mm, to the middle between
   the terminal blocks, to fit the new back panel, and its shell has its own net. All its files are new. Details in the
   [HALL Board changelog](hall-board/CHANGELOG.md).
 - **Breaking:** the HALL Board has no power input any more. The Motherboard v1.0.0-rc.2 takes it over.
