@@ -28,6 +28,8 @@ manufacturing source.
 > - TP1007, the boost switch node, peaks at up to about 80 V: use a scope probe rated 100 V or more, never a meter lead. P48 can stay up for several seconds after power-off.
 > - The numbers are calculated or come from datasheets and design files; there are no measured values yet.
 
+> **Safety note, before the first 12 V:** with all power off, also measure across R320 (top side, centre at x 2.75 mm, y 85.8 mm from the bottom-left corner, top view), black lead on the upper pad (GND, y 86.55 mm) and red lead on the lower pad (y 85.05 mm). It must read about 10 kΩ (9.5 to 10.5 kΩ); if it reads near 0 Ω or anything else outside this range, do not apply 12 V, because the 51 V supply could run without control. The TP1005 check in the revision 1.7 documents finds only an open R319, not a shorted R320.
+
 ## Where the files are in this repository
 
 This README describes the full file set of the board. In this repository the files are arranged like this:

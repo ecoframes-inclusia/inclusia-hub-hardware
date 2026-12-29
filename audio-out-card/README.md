@@ -68,6 +68,8 @@ The project is under development; all files are release candidate v1.0.0-rc.1.
 | `NOTICE` | – | Licence notice for the hardware (CERN-OHL-S v2): copyright, what is covered, Source Location |
 | `LICENSE` | – | Full text of the CERN Open Hardware Licence Version 2 - Strongly Reciprocal |
 
+In the placement files, the Device column names a wrong part for R1202, R1206 (right: 0402WGF2002TCE, 20 kΩ) and R1211, R1212 (right: 0402WGF1002TCE, 10 kΩ). The Value column and the parts list are right; use the parts list to buy or fit parts. See also the build guide INC-AOUT-BG.
+
 The documents carry no prices, order numbers, VAT number or address; the only personal names are those of the project owner and the reviewer,
 as in the other boards' documents. Third-party datasheets are cited by maker and part number and are not attached.
 
