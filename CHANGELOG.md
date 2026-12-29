@@ -62,7 +62,7 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
 - Audio OUT Card README, a note: in the placement files, the Device column names a wrong part for R1202, R1206 (right:
   0402WGF2002TCE, 20 kΩ) and R1211, R1212 (right: 0402WGF1002TCE, 10 kΩ). The Value column and the parts list are
   right; use the parts list to buy or fit parts. See also the build guide INC-AOUT-BG.
-- README, the website and `enclosure/README.md`: for the 7-inch screen (Waveshare 7inch DSI LCD (H)) there is a separate
+- README and the website: for the 7-inch screen (Waveshare 7inch DSI LCD (H)) there is a separate
   flat front, [CASE-FP-7IN-FLAT v1.0.0-rc.1](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure/releases/tag/case-front-7in-flat-v1.0.0-rc.1)
   in inclusia-hub-enclosure. It takes the place of the 8-inch front and its four screen clamps.
 
@@ -76,7 +76,8 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
 
 ### Removed
 - The case: it moved to its own repository, [inclusia-hub-enclosure](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure), with its releases (the case
-  sets v1.0.0-rc.2 and v1.0.0-rc.3 and the case of v1.0.0-rc.1). `enclosure/README.md` points there.
+  sets v1.0.0-rc.2 and v1.0.0-rc.3 and the case of v1.0.0-rc.1). The README and the website link there; the
+  `enclosure/` folder is gone from the main branch.
 - The Motherboard v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.
 - The P4 Card v1.0.0-rc.1 files from the main branch. They stay in release v1.0.0-rc.1.
 - The enclosure Rev O files (v1.0.0-rc.1) from the main branch. They stay in release v1.0.0-rc.1.
