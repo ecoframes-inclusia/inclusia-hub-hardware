@@ -58,7 +58,7 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
   HALL Board r3.1, S31 Card r1.7, Audio IN Card r1.7, Audio OUT Card r1.5, P4 Card r2.2 and Power Board
   (PB 1.4, DS 1.7, AR 1.5, TP 1.9, BG 1.6). Each document's revision table lists its changes.
 - Test report INC-HUB-TR-001 issued again as revision 1.1, with the same records and results.
-- Audio IN Card README: a safety note to measure R320 before the first 12 V.
+- Audio IN Card README: a safety note to measure R320 and the ratio of the R319 / R320 divider before the first 12 V.
 - Audio OUT Card README, a note: in the placement files, the Device column names a wrong part for R1202, R1206 (right:
   0402WGF2002TCE, 20 kΩ) and R1211, R1212 (right: 0402WGF1002TCE, 10 kΩ). The Value column and the parts list are
   right; use the parts list to buy or fit parts. See also the build guide INC-AOUT-BG.
