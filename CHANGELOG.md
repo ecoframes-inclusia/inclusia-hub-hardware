@@ -27,10 +27,13 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
 ## [Unreleased]
 
 ### Added
-- README and website: in the table "What each board folder holds", a turning picture of every board, a computer
-  image made from its design files, with a still picture for reduced motion; a click opens the board's folder.
-  On the website, wide tables scroll sideways on small screens. The sentence about the editable EasyEDA project
-  is gone from this README and from the Audio OUT Card README. The board files are unchanged.
+- README and website: under How to Order, one table for every board: a turning picture (a computer image made from
+  its design files, with a still picture for reduced motion; a click opens the board's folder), its code and its
+  order files. It replaces the section "What each board folder holds"; links to that section still land on the table.
+  Under Design Details, every board has a newer picture: four labelled views. The Power Board's adapter line now
+  separates 24 V / 60 W for the board alone from 24 V and 75 W or more for the whole Hub at full load (calculated).
+  On the website, wide tables scroll sideways on small screens. The sentence about the editable EasyEDA project is
+  gone from this README and from the Audio OUT Card README. The board files are unchanged.
 - Motherboard v1.0.0-rc.3: schematic and manufacturing files, with a list of what to know before you order.
 - P4 Card v1.0.0-rc.2: order files, schematic, 3D model and five documents at revision 2.2. Details in the
   [P4 Card changelog](p4-card/CHANGELOG.md).

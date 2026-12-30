@@ -74,6 +74,8 @@ def tidy(body, fix_link):
     body = re.sub(r'<div class="markdown-heading"><h([1-6]) class="heading-element">(.*?)</h\1>'
                   r'<a id="user-content-([^"]+)" class="anchor"[^>]*>.*?</a></div>',
                   r'<h\1 id="\3">\2</h\1>', body, flags=re.S)
+    # An anchor of its own in the README (<a id="name"></a>): GitHub calls it user-content-name, the website name
+    body = re.sub(r'<a id="user-content-([^"]+)"></a>', r'<a id="\1"></a>', body)
     seen = {}
 
     def head(m):
