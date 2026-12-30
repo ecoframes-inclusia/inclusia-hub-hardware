@@ -42,6 +42,9 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
   Board v1.0.0-rc.2 and v1.0.0-rc.1. Details in the [case changelog](https://github.com/ecoframes-inclusia/inclusia-hub-enclosure/blob/main/CHANGELOG.md).
 
 ### Changed
+- README and website: the seven board pictures under Design Details have more realistic light and surfaces;
+  each board lies on a light grey table. Same boards, same labels and texts; five views are now seen from above at a
+  slight angle instead of straight down.
 - README: the software picture shows the Show Player, the hub's screen and EcoFrames Listen as their own test
   programs draw them, with no screen size; the firmware page shows the hub's screen with all 16 USB channels in use.
 - README and P4 Card README: the Hub has two screen options, 7-inch and 8-inch; the screen build is designed
