@@ -41,7 +41,7 @@ This README describes the full file set of the board. In this repository the fil
 | the 3D model (STEP, zipped) | `3d/` |
 | `CONTRIBUTORS.md`, `NOTICE`, `LICENSE` | this folder |
 | `src/`, `data/` | `src/`, `data/` (same revision as the PDFs) |
-| Review records, `superseded_*/` | not in this repository; the editable EasyEDA project follows in a later update |
+| Review records, `superseded_*/` | not in this repository |
 
 The project is under development; all files are release candidate v1.0.0-rc.1.
 

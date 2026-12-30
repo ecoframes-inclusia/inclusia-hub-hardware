@@ -60,8 +60,15 @@ def tidy(body, fix_link):
     """Heading anchors, links that work on the website, plain images, scrollable tables."""
     body = body.replace("<markdown-accessiblity-table>", '<div class="table">')
     body = body.replace("</markdown-accessiblity-table>", "</div>")
+    # GitHub's README mode no longer marks tables: give every bare table the scrolling box too,
+    # one that a keyboard can reach and scroll
+    body = re.sub(r"<table>(.*?)</table>", r'<div class="table" tabindex="0" role="group" '
+                  r'aria-label="Table, scrolls sideways"><table>\1</table></div>', body, flags=re.S)
     # GitHub wraps every image in a link to itself: keep the image only
     body = re.sub(r'<a target="_blank" rel="noopener noreferrer" href="([^"]+)">(<img src="\1"[^>]*>)</a>', r"\2", body)
+    # In a linked <picture>, GitHub moves the image out of the picture and the link: put it back
+    body = re.sub(r'(<a href="[^"]*">)<themed-picture data-catalyst-inline="true"><picture>((?:<source [^>]*>)+)'
+                  r'</picture></themed-picture></a>(<img [^>]*>)', r"\1<picture>\2\3</picture></a>", body)
     body = body.replace(' style="max-width: 100%;"', "")
     # GitHub's heading with its anchor: keep GitHub's anchor name as the heading's id
     body = re.sub(r'<div class="markdown-heading"><h([1-6]) class="heading-element">(.*?)</h\1>'
@@ -373,6 +380,14 @@ def sources_of(text):
     return html.unescape(m.group(1)) if m else ""
 
 
+def broken(text):
+    """An empty link, or a <picture> without its image: GitHub has changed the HTML that tidy() repairs."""
+    for m in re.finditer(r"<a\b[^>]*\bhref=[^>]*>\s*</a>|<picture\b(?:(?!</picture>).)*</picture>", text, re.S):
+        if m.group(0).startswith("<a") or "<img " not in m.group(0):
+            return m.group(0)[:120]
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--firmware", type=pathlib.Path, help="folder of an inclusia-hub-firmware checkout")
@@ -390,8 +405,13 @@ def main():
             bad.append("firmware.html")
         for f in bad:
             print(f"{f} was made from an older README: run python tools/make_site.py --firmware <folder>")
-        print("ok" if not bad else "out of date")
-        return 1 if bad else 0
+        broke = [(f, broken((ROOT / f).read_text(encoding="utf-8")))
+                 for f in ("index.html", "boards.html", "firmware.html")]
+        broke = [(f, b) for f, b in broke if b]
+        for f, b in broke:
+            print(f"{f} holds an empty link or a picture without its image: {b}")
+        print("ok" if not bad and not broke else "out of date" if bad else "broken page")
+        return 1 if bad or broke else 0
 
     if not fw_md:
         sys.exit("give --firmware <folder of an inclusia-hub-firmware checkout>")
@@ -405,6 +425,11 @@ def main():
                             "Release candidates, under development.", boards_body(md), hw_src),
         "firmware.html": page("firmware.html", "Firmware | Inclusia Hub", first_sentence(fw_md), fw, fw_src),
     }
+    for f, text in out.items():
+        b = broken(text)
+        if b:
+            sys.exit(f"{f} would hold an empty link or a picture without its image, so no page was written: {b}\n"
+                     "GitHub has changed its HTML: adjust tidy() in tools/make_site.py")
     for f, text in out.items():
         (ROOT / f).write_text(text, encoding="utf-8", newline="\n")
         print(f, len(text))

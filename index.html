@@ -8,7 +8,7 @@
 <!-- Built by tools/make_site.py from the README files: edit those, not this page. -->
 <title>Inclusia Hub: one screening for everyone, open hardware and firmware</title>
 <meta name="description" content="An open-source, modular audio-routing and wireless broadcast hub that makes a single cinema screening accessible at the same time to blind, Deaf, neurodivergent, multilingual, and older audiences.">
-<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=3601eca866d3a84303d590c7bdf409ce88849849693147ac3b508ddaa9e2daa0">
+<meta name="inclusia-sources" content="inclusia-hub-hardware/README.md sha256=2fb1621e483d5f694d08aff47b5d802f99c6b212a459600b6bbaa457354ef51d">
 <link rel="canonical" href="https://inclusia.ecoframes.gr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inclusia Hub">
@@ -399,7 +399,7 @@ with example numbers.</em></p>
 <hr>
 <h2 id="how-we-used-ai-and-how-we-check-it">How We Used AI, and How We Check It</h2>
 <p>EcoFrames is a small non-profit organisation, and we say openly how this work was made. The design, testing, analysis and documentation of the Inclusia Hub were carried out with the help of generative AI models (Anthropic Claude; Google Gemini for some reviews), working as design, test, review and documentation assistants under the direction of Kyriakos Liarakos, who decided every design choice and takes responsibility for the content. Bench measurements were made on the Inclusia Hub development prototype; each record says how.</p>
-<table>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
 <th>Role</th>
@@ -424,7 +424,7 @@ with example numbers.</em></p>
 <td>EcoFrames non-profit organisation (Greece)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>How we check the work:</p>
 <ul>
 <li>
@@ -468,7 +468,7 @@ v1.0.0-rc.2 and v1.0.0-rc.3; its two modules are fitted by hand, with solder pas
 <li>Turn on PCB Assembly, upload the board's BOM and CPL, and click "Process BOM&amp;CPL".</li>
 <li>Before you pay, check that every part matched its LCSC number and that every part sits and turns right in the placement preview.</li>
 </ol>
-<table>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
 <th>Board</th>
@@ -521,7 +521,7 @@ v1.0.0-rc.2 and v1.0.0-rc.3; its two modules are fitted by hand, with solder pas
 <td><a href="motherboard/manufacturing/jlcpcb/Inclusia_Motherboard_v1.0.0-rc.3_JLCPCB-CPL.csv">CPL</a></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The BOM and CPL files in each <code>manufacturing/jlcpcb/</code> folder hold the same data as the order files one folder up, in one
 format for every board: UTF-8 CSV with JLCPCB's column names. <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/tools/make_jlcpcb_files.py"><code>tools/make_jlcpcb_files.py</code></a>
 writes them, and the automatic checks keep them in step with the order files.</p>
@@ -583,55 +583,64 @@ Machined parts: <a href="https://jlccnc.com/cnc-machining-quote" rel="nofollow">
 </ul>
 <h2 id="what-each-board-folder-holds">What each board folder holds</h2>
 <p>README, product brief (PB), design report (AR), datasheet-style summary (DS), test plan (TP), build guide (BG), schematic PDF,
-BOM, placement file (CPL), Gerber files, 3D model (STEP). The editable EasyEDA project follows in a later update.</p>
-<table>
-<thead>
-<tr>
+BOM, placement file (CPL), Gerber files, 3D model (STEP).</p>
+<p>The pictures below show each board turning, one turn in about 8 seconds. If your system asks for reduced motion,
+you see a still picture instead. The pictures are computer images made from the boards' design files, not
+photographs; colour is approximate, some part shapes are simplified, and each board is scaled to fill its picture.
+A click opens the board's folder. Every folder but <code>motherboard/</code> also holds the board's 3D model (STEP, in a zip
+in its <code>3d/</code> folder).</p>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
+<tbody><tr>
+<th width="150">Turning picture</th>
 <th>Board</th>
 <th>Code</th>
 <th>Folder</th>
 </tr>
-</thead>
-<tbody>
 <tr>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/power-board"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/power-board.jpg"><img src="images/turning/power-board.gif" width="120" alt="Power Board v1.0.0-rc.1, a square green board full of small parts, with a long black socket on one edge, two black power connectors at a corner and several round silver capacitors. Opens the board's folder." loading="lazy"></picture></a></td>
 <td>Power Board</td>
 <td>INC-PWR</td>
 <td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/power-board"><code>power-board/</code></a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/hall-board.jpg"><img src="images/turning/hall-board.gif" width="120" alt="HALL Board v1.0.0-rc.2, a small green board with a nine-pin metal socket between two green screw-terminal blocks along one edge, and two white relays behind them. Opens the board's folder." loading="lazy"></picture></a></td>
 <td>HALL Board</td>
 <td>INC-HALL</td>
 <td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/hall-board"><code>hall-board/</code></a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/s31-card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/s31-card.jpg"><img src="images/turning/s31-card.gif" width="120" alt="S31 Card v1.0.0-rc.1, a green card with two large metal-covered modules next to a double row of gold pins, and one USB-C socket at the other end. Opens the board's folder." loading="lazy"></picture></a></td>
 <td>S31 Card</td>
 <td>INC-S31</td>
 <td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/s31-card"><code>s31-card/</code></a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/p4-card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/p4-card.jpg"><img src="images/turning/p4-card.gif" width="120" alt="P4 Card v1.0.0-rc.2, a green card with two square metal-covered modules, a double row of gold pins at one end and small sockets at the other end. Opens the board's folder." loading="lazy"></picture></a></td>
 <td>P4 Card</td>
 <td>INC-P4</td>
 <td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/p4-card"><code>p4-card/</code></a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-in-card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/audio-in-card.jpg"><img src="images/turning/audio-in-card.gif" width="120" alt="Audio IN Card v1.0.0-rc.1, a green card full of small parts, with a row of white sockets along one long edge, black square parts, round silver capacitors and gold pins at one end. Opens the board's folder." loading="lazy"></picture></a></td>
 <td>Audio IN Card</td>
 <td>INC-AIN</td>
 <td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-in-card"><code>audio-in-card/</code></a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-out-card"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/audio-out-card.jpg"><img src="images/turning/audio-out-card.gif" width="120" alt="Audio OUT Card v1.0.0-rc.1, a green card with long rows of small black chips, a row of white sockets along one long edge and gold pins at one end. Opens the board's folder." loading="lazy"></picture></a></td>
 <td>Audio OUT Card</td>
 <td>INC-AOUT</td>
 <td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/audio-out-card"><code>audio-out-card/</code></a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/motherboard"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/motherboard.jpg"><img src="images/turning/motherboard.gif" width="120" alt="Motherboard v1.0.0-rc.3, a wide green board with seven long black card slots side by side, a square metal-covered module, and sockets for network, USB and power along one edge. Opens the board's folder." loading="lazy"></picture></a></td>
 <td>Motherboard (README, schematic PDF, BOM, CPL and Gerber files only)</td>
 <td>INC-MB</td>
 <td><a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/tree/main/motherboard"><code>motherboard/</code></a></td>
 </tr>
-</tbody>
-</table>
+</tbody></table></div>
 <h2 id="licences">Licences</h2>
-<table>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
 <th>What</th>
@@ -652,7 +661,7 @@ BOM, placement file (CPL), Gerber files, 3D model (STEP). The editable EasyEDA p
 <td>MIT</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Details: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/LICENSES.md">LICENSES.md</a>. Names and logo: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/TRADEMARKS.md">TRADEMARKS.md</a>. Credit: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/ATTRIBUTION.md">ATTRIBUTION.md</a>.
 Vendor models and datasheets are not included; each board README lists where to get them.</p>
 <h2 id="easyeda">EasyEDA</h2>

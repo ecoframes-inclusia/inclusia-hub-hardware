@@ -180,7 +180,7 @@ every person and the hall. Green: audio in. Blue: audio and data out. Amber: hal
                                                            \--Ethernet--&gt; Opus/RTP multicast --&gt; venue Wi-Fi --&gt; smartphones
 </code></pre>
 <h3 id="where-each-firmware-runs">Where Each Firmware Runs</h3>
-<table>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
 <th>Firmware</th>
@@ -223,9 +223,9 @@ every person and the hall. Green: audio in. Blue: audio and data out. Amber: hal
 <td>a test tool, outside the Hub</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The rest of this repository:</p>
-<table>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
 <th>Folder</th>
@@ -252,7 +252,7 @@ every person and the hall. Green: audio in. Blue: audio and data out. Amber: hal
 <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/tools/build.py">build.py</a> (firmware), <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/tools/test_host.py">test_host.py</a> (PC tests), <code>versions.lock</code> (the toolchain)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="the-software-around-it">The Software Around It</h3>
 <p><img src="images/software.jpg" alt="Software, drawn by the apps' own test programs and the firmware's PC preview with invented films, not photographs: the Show Player Windows software on a laptop (the Show layout with a film playing, the playlist and live levels of the film's versions), the hub's screen (the Overview page with live levels for all 16 USB channels), and the EcoFrames Listen Android app on three smartphones (start, the Greek audio description playing, subtitles)" loading="lazy"></p>
 <p><em>Drawn by the programs' own test tools with invented films, not photographs. The three screens are separate examples
@@ -279,7 +279,7 @@ smartphones only. The Auracast, Phones and Setup pages show an invented film in 
 photographs of a hub.</em></p>
 <p>On the development prototype the screen runs on its own ESP32-P4 board (<code>fw-p4-panel</code>), which gets live data from the
 hub over a UART link; the hub board itself runs without a screen during a show. The screens are drawn at 1280 × 720.</p>
-<table>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
 <th>Panel</th>
@@ -305,7 +305,7 @@ hub over a UART link; the hub board itself runs without a screen during a show. 
 <td>no setting</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="synchronisation-and-latency">Synchronisation and Latency</h2>
 <p>Over a two-hour film, a clock mismatch of 20 to 50 ppm adds up to 140 to 360 ms: easy to see on the lips. The firmware
 handles every clock boundary:</p>
@@ -344,7 +344,7 @@ the Bluetooth SIG.</em></p>
 <p>On the Inclusia Hub development prototype with this firmware. Each line names its record in our test report
 <a href="https://github.com/ecoframes-inclusia/inclusia-hub-hardware/blob/main/docs/INC-HUB-TR-001_r1.1_EN.pdf">INC-HUB-TR-001</a>
 (in the hardware repository), which gives the method and the full result.</p>
-<table>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
 <th>What</th>
@@ -389,7 +389,7 @@ the Bluetooth SIG.</em></p>
 <td>HUB-TC-189</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The report lists failures as well as passes: for example, the ESP32-S31 board of the development prototype had 5 Bluetooth controller
 errors after 0.5 to 8.9 hours of running, each followed by a restart (HUB-TC-155).</p>
 <h2 id="field-test-12th-peloponnisos-international-documentary-film-festival">Field Test: 12th Peloponnisos International Documentary Film Festival</h2>
@@ -414,7 +414,7 @@ Kyriakos Liarakos, who decided every design choice and takes responsibility for 
 made on the Inclusia Hub development prototype; each record says how. Every change had to pass the PC tests and the
 firmware builds before it joined the code.</li>
 </ul>
-<table>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
 <th>Role</th>
@@ -439,7 +439,7 @@ firmware builds before it joined the code.</li>
 <td>EcoFrames non-profit organisation (Greece)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="run-the-tests-on-a-pc">Run the Tests on a PC</h2>
 <p>You need CMake 3.20 or newer, Ninja, a C compiler (GCC or Clang; on Windows for example w64devkit) and Python 3.10.</p>
 <pre><code>python tools/test_host.py
@@ -477,7 +477,7 @@ description.</li>
 welcome to open an issue in this repository or write to <a href="mailto:info@ecoframes.gr">info@ecoframes.gr</a>.</li>
 </ul>
 <h2 id="licences">Licences</h2>
-<table>
+<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>
 <thead>
 <tr>
 <th>What</th>
@@ -498,7 +498,7 @@ welcome to open an issue in this repository or write to <a href="mailto:info@eco
 <td>CERN-OHL-S-2.0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Some files come from other projects and keep their own licences: <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/NOTICE">NOTICE</a> and <a href="https://github.com/ecoframes-inclusia/inclusia-hub-firmware/blob/main/REUSE.toml">REUSE.toml</a> list
 them. A few components that the build downloads (<code>esp_audio_codec</code>, <code>esp_asrc</code>, <code>esp_audio_effects</code>) may be used
 <strong>only on Espressif chips</strong>; they are not in this repository.</p>

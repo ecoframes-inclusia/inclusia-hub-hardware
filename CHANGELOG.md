@@ -27,6 +27,10 @@ v1.0.0-rc.2 pairs with Motherboard v1.0.0-rc.2 and v1.0.0-rc.3 (same slot and P7
 ## [Unreleased]
 
 ### Added
+- README and website: in the table "What each board folder holds", a turning picture of every board, a computer
+  image made from its design files, with a still picture for reduced motion; a click opens the board's folder.
+  On the website, wide tables scroll sideways on small screens. The sentence about the editable EasyEDA project
+  is gone from this README and from the Audio OUT Card README. The board files are unchanged.
 - Motherboard v1.0.0-rc.3: schematic and manufacturing files, with a list of what to know before you order.
 - P4 Card v1.0.0-rc.2: order files, schematic, 3D model and five documents at revision 2.2. Details in the
   [P4 Card changelog](p4-card/CHANGELOG.md).

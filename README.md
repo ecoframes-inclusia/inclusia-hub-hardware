@@ -462,17 +462,24 @@ Every board folder except `motherboard/` holds the order files (Gerber, BOM, pla
 ## What each board folder holds
 
 README, product brief (PB), design report (AR), datasheet-style summary (DS), test plan (TP), build guide (BG), schematic PDF,
-BOM, placement file (CPL), Gerber files, 3D model (STEP). The editable EasyEDA project follows in a later update.
+BOM, placement file (CPL), Gerber files, 3D model (STEP).
 
-| Board | Code | Folder |
-|---|---|---|
-| Power Board | INC-PWR | [`power-board/`](power-board/) |
-| HALL Board | INC-HALL | [`hall-board/`](hall-board/) |
-| S31 Card | INC-S31 | [`s31-card/`](s31-card/) |
-| P4 Card | INC-P4 | [`p4-card/`](p4-card/) |
-| Audio IN Card | INC-AIN | [`audio-in-card/`](audio-in-card/) |
-| Audio OUT Card | INC-AOUT | [`audio-out-card/`](audio-out-card/) |
-| Motherboard (README, schematic PDF, BOM, CPL and Gerber files only) | INC-MB | [`motherboard/`](motherboard/) |
+The pictures below show each board turning, one turn in about 8 seconds. If your system asks for reduced motion,
+you see a still picture instead. The pictures are computer images made from the boards' design files, not
+photographs; colour is approximate, some part shapes are simplified, and each board is scaled to fill its picture.
+A click opens the board's folder. Every folder but `motherboard/` also holds the board's 3D model (STEP, in a zip
+in its `3d/` folder).
+
+<table>
+<tr><th width="150">Turning picture</th><th>Board</th><th>Code</th><th>Folder</th></tr>
+<tr><td><a href="power-board/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/power-board.jpg"><img src="images/turning/power-board.gif" width="120" alt="Power Board v1.0.0-rc.1, a square green board full of small parts, with a long black socket on one edge, two black power connectors at a corner and several round silver capacitors. Opens the board's folder."></picture></a></td><td>Power Board</td><td>INC-PWR</td><td><a href="power-board/"><code>power-board/</code></a></td></tr>
+<tr><td><a href="hall-board/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/hall-board.jpg"><img src="images/turning/hall-board.gif" width="120" alt="HALL Board v1.0.0-rc.2, a small green board with a nine-pin metal socket between two green screw-terminal blocks along one edge, and two white relays behind them. Opens the board's folder."></picture></a></td><td>HALL Board</td><td>INC-HALL</td><td><a href="hall-board/"><code>hall-board/</code></a></td></tr>
+<tr><td><a href="s31-card/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/s31-card.jpg"><img src="images/turning/s31-card.gif" width="120" alt="S31 Card v1.0.0-rc.1, a green card with two large metal-covered modules next to a double row of gold pins, and one USB-C socket at the other end. Opens the board's folder."></picture></a></td><td>S31 Card</td><td>INC-S31</td><td><a href="s31-card/"><code>s31-card/</code></a></td></tr>
+<tr><td><a href="p4-card/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/p4-card.jpg"><img src="images/turning/p4-card.gif" width="120" alt="P4 Card v1.0.0-rc.2, a green card with two square metal-covered modules, a double row of gold pins at one end and small sockets at the other end. Opens the board's folder."></picture></a></td><td>P4 Card</td><td>INC-P4</td><td><a href="p4-card/"><code>p4-card/</code></a></td></tr>
+<tr><td><a href="audio-in-card/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/audio-in-card.jpg"><img src="images/turning/audio-in-card.gif" width="120" alt="Audio IN Card v1.0.0-rc.1, a green card full of small parts, with a row of white sockets along one long edge, black square parts, round silver capacitors and gold pins at one end. Opens the board's folder."></picture></a></td><td>Audio IN Card</td><td>INC-AIN</td><td><a href="audio-in-card/"><code>audio-in-card/</code></a></td></tr>
+<tr><td><a href="audio-out-card/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/audio-out-card.jpg"><img src="images/turning/audio-out-card.gif" width="120" alt="Audio OUT Card v1.0.0-rc.1, a green card with long rows of small black chips, a row of white sockets along one long edge and gold pins at one end. Opens the board's folder."></picture></a></td><td>Audio OUT Card</td><td>INC-AOUT</td><td><a href="audio-out-card/"><code>audio-out-card/</code></a></td></tr>
+<tr><td><a href="motherboard/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/turning/motherboard.jpg"><img src="images/turning/motherboard.gif" width="120" alt="Motherboard v1.0.0-rc.3, a wide green board with seven long black card slots side by side, a square metal-covered module, and sockets for network, USB and power along one edge. Opens the board's folder."></picture></a></td><td>Motherboard (README, schematic PDF, BOM, CPL and Gerber files only)</td><td>INC-MB</td><td><a href="motherboard/"><code>motherboard/</code></a></td></tr>
+</table>
 
 ## Licences
 
